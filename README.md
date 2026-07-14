@@ -261,15 +261,21 @@ python3 scripts/build_independent_celeste2_player.py
   `artifacts/browser/player-start-reload-verification.json`
 - Player 宿主 pause/resume、音频唤醒和 sound toggle smoke：`public/player-controls-smoke.html`、
   `artifacts/browser/player-controls-verification.json`
+- 独立 WebAudio 用户手势 smoke：`public/audio-gesture-smoke.html`
+  `artifacts/browser/audio-gesture-verification.json`
 - 输入/音频/持久化兼容性边界：`public/input-audio-persistence-smoke.html`、
   `artifacts/browser/input-audio-persistence-verification.json`
-- 输入视觉差分诊断：`public/input-visual-smoke.html`（`animated_input`、`raw_input`、
+- PICO-8 `cartdata()` 跨 disposable iframe 持久化：`public/save-persistence-smoke.html`、
+  `artifacts/browser/save-persistence-verification.json`
+- 输入视觉差分诊断：`public/input-visual-smoke.html`（`animated_input`、`animated_fixed`、
+  `frame_counter`、`animated_simple`、`animated_modulo`、`animated_printh`、`raw_input`、
   `raw_input_update`、`raw_input_draw_if`、`raw_color`），
   `artifacts/browser/input-visual-verification.json`、
   `artifacts/browser/input-visual-raw-verification.json`、
   `artifacts/browser/input-visual-update-verification.json`、
   `artifacts/browser/input-visual-draw-if-verification.json`、
-  `artifacts/browser/input-visual-color-verification.json`
+  `artifacts/browser/input-visual-color-verification.json`、
+  `artifacts/browser/input-visual-differential-verification.json`
 - IDE 编译并运行证据：`artifacts/browser/ide-verification.json`
 - 浏览器日志与网络证据：`artifacts/browser/`
 - 浏览器编译验证：`artifacts/browser/no-cli-compiler-browser-verification.json`
@@ -328,6 +334,7 @@ runtime 可接受的语义兼容，不承诺 PXA 字节流与官方完全相同�
 纯浏览器 Worker 已完成原型，但仍从固定 CDN 加载 Pyodide，完全离线发行需要把 Pyodide
 runtime 一并打包。
 
-尚未验证：同 VM 任意换卡、command 9 异步 loader 的成功调用、自动化环境下的可听音频、
-输入驱动 Lua 与 save persistence 的完整兼容性，以及官方 runtime 的产品再分发许可。
+尚未完成：同 VM 任意换卡、command 9 异步 loader 的成功调用、自动化环境下的可听音频、
+输入与 save persistence 的跨 runtime 版本完整兼容矩阵，以及官方 runtime 的产品再分发许可；
+当前 PICO-8 v0.2.7 已有最小输入消费与跨 disposable iframe `cartdata()` 通过证据。
 PICO-8 升级后必须重跑全套 golden diff、payload swap 和浏览器验证。

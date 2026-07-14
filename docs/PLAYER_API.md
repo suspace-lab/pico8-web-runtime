@@ -30,7 +30,9 @@ Methods:
 - `pause()` / `resume()`: request the official shell's `Module.pico8SetPaused()` path and
   pause/resume the Emscripten main loop as a deterministic host fallback. The event detail
   includes `paused` (host state) and `pico8Paused` (the runtime's asynchronously reported state).
-- `resumeAudio()`: request the shell-owned `AudioContext` to resume; call from a user gesture.
+- `resumeAudio()`: synchronously call the same-origin shell audio creation/resume path when
+  available, then send the shell command fallback; call directly from a user gesture. The final
+  `AudioContext.state` remains browser-policy dependent (see `public/audio-gesture-smoke.html`).
 - `toggleSound()`: call the official shell's `Module.pico8ToggleSound()` path.
 - `setButtons(bitfield)`: set player-one PICO-8 button bits.
 - `dispose()`: remove the iframe and listeners; call before discarding the instance.

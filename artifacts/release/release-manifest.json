@@ -23,6 +23,11 @@
       "size": 2650
     },
     {
+      "path": "audio-gesture-smoke.html",
+      "sha256": "0a6d60e9be910642008aa6e5f8a2a3706b4531e1d82065f02e00078361734efc",
+      "size": 3400
+    },
+    {
       "path": "bootstrap.js",
       "sha256": "d0f3b568faac749af3670a55b3b71145100653b0b35960f708758c6859b2ace1",
       "size": 10764
@@ -109,8 +114,8 @@
     },
     {
       "path": "input-visual-smoke.html",
-      "sha256": "93cc14cf8dd3dc00d83f355e5f4a20a7799c73c0e89779fafa4b9a1a16d9da1d",
-      "size": 8419
+      "sha256": "f1015559166b746b214fc982826c8c6ee1696d9adf438f3b4df3da00ed59663a",
+      "size": 8511
     },
     {
       "path": "manifest.json",
@@ -149,8 +154,8 @@
     },
     {
       "path": "player-sdk.js",
-      "sha256": "44cf76f550a25f129e009edd22b1a6b2797dccda757ae8e57e31c9263cb4c07c",
-      "size": 8307
+      "sha256": "62bd15a967099bd98d099dac1a975950c27dbcc26a2cf1544db4199cc3fa15e5",
+      "size": 8977
     },
     {
       "path": "player-start-reload-smoke.html",
@@ -181,6 +186,11 @@
       "path": "runtime/runtime.js",
       "sha256": "9f870fb7c16ea27c328070761c6da28eff5493361494a04168506a26eb33b1dd",
       "size": 241703
+    },
+    {
+      "path": "save-persistence-smoke.html",
+      "sha256": "aa16e6c7d1bf41a397e60132ae8c0144047705e0b3fd693322a92049c8aaf514",
+      "size": 3953
     },
     {
       "path": "service-worker.js",

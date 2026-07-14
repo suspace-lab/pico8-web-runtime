@@ -10,6 +10,11 @@ known-color draw baseline:
 - `raw_input_draw_if.p8`: `_draw` reads the boolean through an `if` before calling `cls`; this
   is the passing `_draw` control and distinguishes runtime input from Lua type coercion.
 - `raw_color.p8`: draws `cls(8)` without input, isolating payload execution and canvas probing.
+- `frame_counter.p8`, `animated_simple.p8`, `animated_modulo.p8`, `animated_printh.p8`: minimal
+  animation/input differential controls.
+- `animated_fixed.p8`: the original animation with `tostr(btn(1))`; this is the passing control
+  for the type error in `animated_input.p8`.
+- `save_persistence_fresh.p8`: one-shot clean-key `cartdata()`/`dset()`/`dget()` persistence probe.
 
 Build its independent payload without the official CLI:
 
@@ -32,9 +37,12 @@ the query string, for example:
 http://127.0.0.1:8127/public/input-visual-smoke.html?fixture=raw_input_update
 ```
 
-The current run is a diagnostic gate: it confirms shell button injection and audio initialization,
-but it does not claim Lua input consumption or save persistence until the second-VM runtime event
-path is made deterministic. See `artifacts/browser/input-audio-persistence-verification.json`.
+The legacy input/audio page remains a diagnostic gate for shell button injection and audio
+initialization. Lua input consumption is covered by the visual differential fixtures; save
+persistence is covered by the dedicated iframe-shell-log smoke:
+`public/save-persistence-smoke.html` and `artifacts/browser/save-persistence-verification.json`.
+Audible audio remains browser-policy dependent; see `public/audio-gesture-smoke.html` and
+`artifacts/browser/audio-gesture-verification.json`.
 
 The host-setButtons experiment for `raw_input_update` is recorded in
 `artifacts/browser/input-visual-update-verification.json`: the runtime advances from frame 22 to

@@ -20,6 +20,27 @@ python3 scripts/compile_p8.py experiments/player-runtime-smoke/raw_input_draw_if
 python3 scripts/compile_p8.py experiments/player-runtime-smoke/raw_color.p8 \
   --output artifacts/independent-payloads/raw_color.cart \
   --manifest artifacts/independent-payloads/raw_color.json >/dev/null
+python3 scripts/compile_p8.py experiments/player-runtime-smoke/frame_counter.p8 \
+  --output artifacts/independent-payloads/frame_counter.cart \
+  --manifest artifacts/independent-payloads/frame_counter.json >/dev/null
+python3 scripts/compile_p8.py experiments/player-runtime-smoke/animated_simple.p8 \
+  --output artifacts/independent-payloads/animated_simple.cart \
+  --manifest artifacts/independent-payloads/animated_simple.json >/dev/null
+python3 scripts/compile_p8.py experiments/player-runtime-smoke/animated_modulo.p8 \
+  --output artifacts/independent-payloads/animated_modulo.cart \
+  --manifest artifacts/independent-payloads/animated_modulo.json >/dev/null
+python3 scripts/compile_p8.py experiments/player-runtime-smoke/animated_printh.p8 \
+  --output artifacts/independent-payloads/animated_printh.cart \
+  --manifest artifacts/independent-payloads/animated_printh.json >/dev/null
+python3 scripts/compile_p8.py experiments/player-runtime-smoke/animated_fixed.p8 \
+  --output artifacts/independent-payloads/animated_fixed.cart \
+  --manifest artifacts/independent-payloads/animated_fixed.json >/dev/null
+python3 scripts/compile_p8.py experiments/player-runtime-smoke/save_persistence.p8 \
+  --output artifacts/independent-payloads/save_persistence.cart \
+  --manifest artifacts/independent-payloads/save_persistence.json >/dev/null
+python3 scripts/compile_p8.py experiments/player-runtime-smoke/save_persistence_fresh.p8 \
+  --output artifacts/independent-payloads/save_persistence_fresh.cart \
+  --manifest artifacts/independent-payloads/save_persistence_fresh.json >/dev/null
 python3 -m unittest -v tests/test_decompress_cart_code.py tests/test_compile_p8.py tests/test_browser_compiler_assets.py tests/test_multicart.py
 node scripts/cart_format_check.mjs
 png_check_tmp="$(mktemp -d)"

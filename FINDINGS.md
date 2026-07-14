@@ -607,7 +607,8 @@ info 字节，并出现 `Asset changed — Run uses the edited payload` 和 dirt
 `scripts/build_compatibility_report.py` 生成 `artifacts/compatibility/compatibility-report.*`：
 11 个官方金样全部资源区和解码 Lua 通过，8/11 wire payload 字节完全一致；runtime_smoke
 与 Celeste 2 无官方金样，因此只报告独立编译结果和 Celeste 2 解码语义 fixture。报告把
-music、输入、音频、save persistence 标为待补门禁，不把缺失证据写成通过。
+music 和 audible audio 保留为待补门禁；输入与 cartdata persistence 已有独立浏览器证据，
+但尚未做跨 runtime 版本 sweep。
 
 `public/service-worker.js`、`public/pwa-manifest.json` 和 `scripts/build_release.py` 已形成
 静态发布切片。`artifacts/release/release-manifest.json` 对官方 v0.2.7 runtime、WASM、
@@ -652,8 +653,8 @@ WebAudio 为 48 kHz、1024 sample buffer；没有持续的真实用户音频 res
 
 证据：`artifacts/browser/input-audio-persistence-verification.json`。这意味着当前 SDK 可
 安全承诺 shell 级按钮注入、音频初始化和新 VM 生命周期；Lua 输入消费已有 `_update` 与
-语义正确 `_draw` 的最小通过证据，但 WebAudio audible 播放和跨 VM save persistence 仍
-必须进入 M3 golden suite 后才能进入产品兼容矩阵。
+语义正确 `_draw` 的最小通过证据；跨 VM save persistence 已由独立干净 key smoke 通过，
+而 WebAudio audible 播放仍受浏览器策略限制，不能写成通过。
 
 补充的动态输入 fixture `experiments/player-runtime-smoke/animated_input.p8` 使用独立
 Shrinko8 payload，`public/input-visual-smoke.html` 记录了按钮从 `0` 到 `2` 再回到 `0` 的
@@ -681,6 +682,37 @@ Shrinko8 payload，`public/input-visual-smoke.html` 记录了按钮从 `0` 到 `
 驱动拒绝，未作为输入通过证据。该无输入基线的完整浏览器结果保存在
 `artifacts/browser/input-visual-color-verification.json`；其状态为 `partial` 是因为 smoke
 故意要求输入产生视觉变化，而不是因为 payload 或绘制失败。
+
+#### cartdata 跨 VM 持久化
+
+新增 `experiments/player-runtime-smoke/save_persistence_fresh.p8`，在干净的 cartdata key 上
+先读取 `0`、写入 `42`，再由 `Pico8Player.dispose()` 销毁第一个 iframe 并创建第二个 VM。
+第二个 shell 的官方 runtime 日志读取到 `SAVE_VALUE:42`；两次都经过
+`/user_data/cdata/` 的 IDBFS 挂载。结果为 `status:ok`，证明 `cartdata()/dset()/dget()` 可以
+跨 disposable iframe 复用同源持久化。之前 `runtime_smoke.p8` 的 partial 是旧 key 已被填充
+以及父页面 log event 在第二次启动时有时错过，不是 save 数据丢失。证据见
+`artifacts/browser/save-persistence-verification.json` 和 `public/save-persistence-smoke.html`。
+该 smoke 使用 iframe 内 `#prototype-log` 作为最终日志来源，避免把消息时序误判成 runtime 失败。
+
+#### WebAudio 用户手势边界
+
+`Pico8Player.resumeAudio()` 已增加同源同步路径：在用户点击处理器内直接调用 shell 的
+`p8_create_audio_context()` 和 `AudioContext.resume()`，同时保留 `postMessage` fallback。
+`public/audio-gesture-smoke.html` 的实际浏览器结果为：runtime 已运行，点击前后均为
+`AudioContext.state: suspended`、`sampleRate:48000`，且没有 `audio` 事件。由此只能确认官方
+shell 的音频初始化和唤醒入口可调用；当前 in-app browser 环境仍受 autoplay policy 限制，
+不能把 audible audio 写成通过。证据见 `artifacts/browser/audio-gesture-verification.json`。
+
+#### 动态输入失败的最小化定位
+
+新增的 `frame_counter`、`animated_simple`、`animated_modulo` 和 `animated_printh` 四个
+对照样本全部为 `ok`：帧号推进、`pico8_buttons[0]` 的 `0→2→0` 变化、画布差分和
+`INPUT_RIGHT` 日志都可复现。最后只改一处的 `animated_fixed.p8` 将
+`print("right "..btn(1))` 改为 `print("right "..tostr(btn(1)))`，结果同样为 `ok`，
+帧号 `22→44→64→136`，画布在按下时变化，且看到 `INPUT_RIGHT`。因此，原始
+`animated_input` 的 partial 不是 runtime、`requestAnimationFrame` 或输入桥故障，而是
+卡带代码把 `btn()` 返回的布尔值直接用于字符串连接，触发 Lua 类型错误。完整矩阵和
+运行参数见 `artifacts/browser/input-visual-differential-verification.json`。
 
 ### IDE 项目持久化与归档（M6 首个切片）
 
@@ -781,9 +813,9 @@ localStorage fallback。存储层对文件名、文件数、UTF-8 源码大小�
 - 真正同一运行中 VM 内无页面重建的任意 cart 热切换。
 - 官方 raw/PXA 选择规则的完整边界 sweep、完整 token-limit 等价性和 PXA 逐字节匹配。
 - audible audio（in-app browser 的 shell context 报 suspended）。
-- animated 动态 fixture 仍为 partial，原因尚未单独定位；最小、语义正确的输入控制已经
-  通过，见 `artifacts/browser/input-visual-update-verification.json` 和
-  `artifacts/browser/input-visual-draw-if-verification.json`。另外，本机对一个新鲜的
+- 原始 `animated_input` 仍可作为“类型错误”回归样本保留，但动态输入能力已由
+  `animated_fixed` 和四个最小对照样本验证通过，见
+  `artifacts/browser/input-visual-differential-verification.json`。另外，本机对一个新鲜的
   PICO-8 v0.2.7 导出命令曾观察到退出码 `134` 且 stdout/stderr 为空；这只是当前 CLI
   环境边界，不能当作浏览器 runtime 结论。历史已提交的官方导出仍有正式的 exit-status=0
   记录。

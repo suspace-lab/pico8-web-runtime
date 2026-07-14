@@ -18,7 +18,7 @@
   const startButton = document.querySelector("#start");
   const player = new Pico8Player("#player");
   const requestedFixture = new URLSearchParams(location.search).get("fixture");
-  const fixture = ["raw_input", "raw_input_update", "raw_input_draw_if", "raw_color"].includes(requestedFixture) ? requestedFixture : "animated_input";
+  const fixture = ["raw_input", "raw_input_update", "raw_input_draw_if", "raw_color", "frame_counter", "animated_simple", "animated_modulo", "animated_printh", "animated_fixed"].includes(requestedFixture) ? requestedFixture : "animated_input";
   const fixtureFilename = `${fixture}.p8`;
   const keyboardMode = new URLSearchParams(location.search).get("input") === "keyboard";
   const events = [];

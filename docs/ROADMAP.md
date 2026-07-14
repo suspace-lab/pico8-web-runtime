@@ -52,6 +52,13 @@ The minimal input controls now pass when `btn(1)` is sampled from `_update` and 
 `_draw` branch; see `artifacts/browser/input-visual-update-verification.json` and
 `artifacts/browser/input-visual-draw-if-verification.json`. The raw `cls(btn(1))` probe is kept
 only as a Lua type-coercion diagnostic.
+The follow-up differential matrix proves that modulo arithmetic, `rectfill`, `printh`, and the
+same animation loop all pass; `animated_input` alone failed because it concatenated the boolean
+returned by `btn(1)` directly into a string. The typed fix using `tostr(btn(1))` is green in
+`artifacts/browser/input-visual-differential-verification.json`.
+The dedicated `save_persistence_fresh.p8` fixture also proves `cartdata()/dset()/dget()` across
+two disposable iframe VMs: the first VM logs `SAVE_VALUE:0` and `SAVE_SET:42`, while the second
+logs `SAVE_VALUE:42`. Evidence is in `artifacts/browser/save-persistence-verification.json`.
 
 ### M3 — Compatibility suite
 
@@ -60,6 +67,8 @@ PICO-8 characters, token/code limits, multicart loading, save data, SFX/music, a
 When PICO-8 is present, generate golden payloads locally; CI validates committed fixtures and
 semantic decode results.
 
+Current browser evidence covers host-setButtons input and `cartdata()` persistence for v0.2.7;
+audible WebAudio remains policy-dependent and music still lacks a deterministic golden fixture.
 Gate: every supported PICO-8/runtime version has a manifest and a repeatable compatibility report.
 
 ### M4 — Code-first IDE (first slice complete)

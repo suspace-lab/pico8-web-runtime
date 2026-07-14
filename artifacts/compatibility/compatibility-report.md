@@ -27,10 +27,10 @@ Compiler: `pinned Shrinko8` at `5bf57274b35f0533413cd03b12204c8765d14372`; `offi
 - **music**: not yet backed by an official golden fixture
 - **includes**: Celeste 2 include expansion compiles and runs semantically
 - **token_and_code_length**: covered by length_short/length_long; PXA boundary remains heuristic
-- **input_audio_save**: runtime_smoke browser evidence is partial; see artifacts/browser/input-audio-persistence-verification.json
+- **input_audio_save**: host-setButtons input and cartdata persistence pass; audible WebAudio remains browser-policy dependent; see artifacts/browser/input-visual-differential-verification.json, artifacts/browser/save-persistence-verification.json, and artifacts/browser/audio-gesture-verification.json
 - **multicart**: two fixed blocks packed and visible through loadCarts()
 
 ## Limitations
 
 - Official PXA byte identity is not promised; decoded Lua and resource equality are the semantic gates.
-- Music, input, audio, and persistence still need deterministic golden fixtures across runtime versions.
+- Music and audible WebAudio still need deterministic golden fixtures across runtime versions; input and cartdata persistence are covered by browser evidence but not yet version-swept.

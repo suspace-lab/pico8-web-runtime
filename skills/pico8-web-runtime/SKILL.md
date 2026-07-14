@@ -63,6 +63,16 @@ compatibility fixtures in this repository.
   semantically valid `_draw` branch). The first is intentionally a type-coercion diagnostic:
   `btn(1)` returns a boolean and must not be passed directly to numeric `cls`. Record browser
   evidence rather than treating a changed `pico8_buttons[0]` global as proof of Lua behavior.
+- For animated input regressions, also run the differential fixtures `frame_counter.p8`,
+  `animated_simple.p8`, `animated_modulo.p8`, `animated_printh.p8`, and `animated_fixed.p8`.
+  A failure limited to `animated_input.p8` is most likely the intentional boolean-to-string
+  concatenation trap (`"right "..btn(1)`); the `tostr(btn(1))` control must be green before
+  blaming the runtime or input transport.
+- For save changes, run `public/save-persistence-smoke.html` with a clean cartdata key and record
+  the first VM's `SAVE_VALUE:0`/`SAVE_SET:42` plus the second VM's `SAVE_VALUE:42` from the iframe
+  shell log. For audio, run `public/audio-gesture-smoke.html`; treat `AudioContext.state` as
+  browser-policy dependent even when the SDK invokes the shell wake-up path synchronously from
+  a user gesture.
 
 ## Where to look
 

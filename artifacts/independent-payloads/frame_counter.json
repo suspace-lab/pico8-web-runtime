@@ -1,0 +1,27 @@
+{
+  "code": {
+    "decoded_length": 94,
+    "decoded_sha256": "f541ab08f9761a663f1c988e0e7259116cd2408387c0141517f7a0721d60dfac",
+    "encoded_length": 80,
+    "encoding": "pxa"
+  },
+  "compiler": "shrinko8",
+  "force_compress": false,
+  "official_cli_invoked": false,
+  "output": "artifacts/independent-payloads/frame_counter.cart",
+  "payload_sha256": "a13a20d03178db6e5cf1831fb3805722400a9f28dbb1a4684f50ef21ba72a0b3",
+  "payload_size": 32768,
+  "preprocessed_code_length": 94,
+  "resource_sha256": "57eee9fa94becff27929baa7de5b4f5fd75705abf73837141d75830059060c09",
+  "resource_size": 17152,
+  "selection": {
+    "encoding": "pxa",
+    "forced_pxa_encoded_length": 80,
+    "inferred_from_v027_samples": true,
+    "observed_pxa_threshold": 80,
+    "rule": "force_pxa or code_length >= 80 or pxa_size < raw_size",
+    "unforced_encoded_length": 94
+  },
+  "shrinko8_commit": "5bf57274b35f0533413cd03b12204c8765d14372",
+  "source": "experiments/player-runtime-smoke/frame_counter.p8"
+}

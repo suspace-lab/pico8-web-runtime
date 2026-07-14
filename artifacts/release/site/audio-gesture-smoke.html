@@ -1,0 +1,66 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>PICO-8 audio user gesture smoke</title>
+<style>
+  body { margin: 0; background: #11151d; color: #e9edf7; font: 14px ui-monospace, monospace; }
+  #status, #log { margin: 16px; white-space: pre-wrap; }
+  #player { width: 100%; height: 720px; }
+  button { margin: 0 8px 16px 16px; }
+</style>
+<div id="status">starting…</div>
+<pre id="log"></pre>
+<button id="start" type="button">Load runtime</button>
+<button id="wake" type="button" disabled>Wake audio (user gesture)</button>
+<div id="player"></div>
+<script type="module">
+  import { Pico8Player } from "./player-sdk.js";
+  const status = document.querySelector("#status");
+  const logElement = document.querySelector("#log");
+  const startButton = document.querySelector("#start");
+  const wakeButton = document.querySelector("#wake");
+  const player = new Pico8Player("#player");
+  const events = [];
+  const write = value => { logElement.textContent += `${value}\n`; };
+  player.addEventListener("running", event => events.push({ type: "running", detail: event.detail }));
+  player.addEventListener("audio", event => events.push({ type: "audio", detail: event.detail }));
+  player.addEventListener("error", event => { events.push({ type: "error", detail: event.detail }); write(`error: ${event.detail.message}`); });
+  const sleep = milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds));
+  async function waitForRunning() {
+    const deadline = Date.now() + 15000;
+    while (Date.now() < deadline) {
+      if (events.some(event => event.type === "running")) return true;
+      await sleep(100);
+    }
+    return false;
+  }
+  startButton.addEventListener("click", async () => {
+    startButton.disabled = true;
+    try {
+      const payload = await (await fetch("../artifacts/independent-payloads/runtime_smoke.cart", { cache: "no-store" })).arrayBuffer();
+      await player.load(payload, { filename: "runtime_smoke.p8" });
+      player.start();
+      const running = await waitForRunning();
+      const before = { running, state: player.iframe?.contentWindow?.pico8_audio_context?.state || "missing", sample_rate: player.iframe?.contentWindow?.pico8_audio_context?.sampleRate || 0 };
+      window.__audioGestureBefore = before;
+      write(`before gesture: ${JSON.stringify(before)}`);
+      wakeButton.disabled = !running;
+      status.textContent = running ? "ready — click Wake audio" : "runtime did not start";
+    } catch (error) {
+      write(error.stack || String(error));
+      status.textContent = "smoke error";
+    }
+  }, { once: true });
+  wakeButton.addEventListener("click", async () => {
+    const before = window.__audioGestureBefore || {};
+    // This call is intentionally the first synchronous action in the user gesture.
+    player.resumeAudio();
+    await sleep(500);
+    const frame = player.iframe?.contentWindow;
+    const after = { state: frame?.pico8_audio_context?.state || "missing", sample_rate: frame?.pico8_audio_context?.sampleRate || 0 };
+    const result = { status: after.state === "running" ? "ok" : "partial", before, after, audio_event_seen: events.some(event => event.type === "audio"), official_cli_invoked: false };
+    window.__audioGestureSmokeResult = result;
+    write(JSON.stringify(result));
+    status.textContent = `smoke ${result.status}`;
+  }, { once: true });
+  status.textContent = "ready — click Load runtime";
+</script>

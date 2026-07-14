@@ -6,7 +6,7 @@
     "flags_and_labels": "label section present in all controlled carts; resource bytes inspected",
     "gfx_and_sprite_nibbles": "covered by sprite_a/sprite_b",
     "includes": "Celeste 2 include expansion compiles and runs semantically",
-    "input_audio_save": "runtime_smoke browser evidence is partial; see artifacts/browser/input-audio-persistence-verification.json",
+    "input_audio_save": "host-setButtons input and cartdata persistence pass; audible WebAudio remains browser-policy dependent; see artifacts/browser/input-visual-differential-verification.json, artifacts/browser/save-persistence-verification.json, and artifacts/browser/audio-gesture-verification.json",
     "map_lower_32_rows": "covered by map_a/map_b",
     "multicart": "two fixed blocks packed and visible through loadCarts()",
     "music": "not yet backed by an official golden fixture",
@@ -15,7 +15,7 @@
   },
   "limitations": [
     "Official PXA byte identity is not promised; decoded Lua and resource equality are the semantic gates.",
-    "Music, input, audio, and persistence still need deterministic golden fixtures across runtime versions."
+    "Music and audible WebAudio still need deterministic golden fixtures across runtime versions; input and cartdata persistence are covered by browser evidence but not yet version-swept."
   ],
   "official_cli_invoked": false,
   "resource_bytes": 17152,

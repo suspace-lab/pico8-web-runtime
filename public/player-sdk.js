@@ -165,6 +165,18 @@ export class Pico8Player extends EventTarget {
   /** Wake the shell-owned WebAudio context from a user gesture when browsers suspend it. */
   resumeAudio() {
     if (!this.iframe?.contentWindow) throw new Error("player is not loaded");
+    // Keep the same-origin path synchronous so a caller can invoke this method
+    // directly from a click/touch handler without losing transient user activation.
+    // The message remains as a cross-frame fallback and for the shell's normal
+    // notification path.
+    try {
+      const frame = this.iframe.contentWindow;
+      if (typeof frame.p8_create_audio_context === "function") frame.p8_create_audio_context();
+      const context = frame.pico8_audio_context;
+      if (context && typeof context.resume === "function") void context.resume();
+    } catch (error) {
+      this._emit("error", { message: error.stack || error.message || String(error) });
+    }
     this.iframe.contentWindow.postMessage({ type: "pico8-player-command", command: "resume-audio", instance: this.instance.id }, location.origin);
     return this;
   }

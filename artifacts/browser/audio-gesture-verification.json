@@ -1,0 +1,12 @@
+{
+  "run_id": "audio-gesture-20260715",
+  "page": "public/audio-gesture-smoke.html",
+  "fixture": "artifacts/independent-payloads/runtime_smoke.cart",
+  "status": "partial",
+  "before_gesture": {"running": true, "state": "suspended", "sample_rate": 48000},
+  "after_gesture": {"state": "suspended", "sample_rate": 48000},
+  "audio_event_seen": false,
+  "gesture_path": "Wake audio button -> Pico8Player.resumeAudio() synchronous same-origin call plus shell postMessage fallback",
+  "conclusion": "The SDK now calls the shell audio creation/resume path synchronously from a user gesture, but the in-app browser still keeps AudioContext suspended. This is browser autoplay/environment policy evidence, not a runtime audio initialization failure.",
+  "official_cli_invoked": false
+}
