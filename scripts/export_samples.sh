@@ -8,6 +8,8 @@ set -u
 SCRIPT_DIR=$(CDPATH= cd "$(dirname "$0")" && pwd -P)
 ROOT_DIR=$(CDPATH= cd "$SCRIPT_DIR/.." && pwd -P)
 PICO8_BIN=${PICO8_BIN:-/Applications/PICO-8.app/Contents/MacOS/pico8}
+SDL_VIDEODRIVER_VALUE=${SDL_VIDEODRIVER:-dummy}
+SDL_AUDIODRIVER_VALUE=${SDL_AUDIODRIVER:-dummy}
 SAMPLES_DIR="$ROOT_DIR/samples"
 EXPORTS_DIR=${EXPORTS_DIR:-"$ROOT_DIR/exports"}
 
@@ -39,11 +41,13 @@ export_one() {
     return 1
   fi
 
-  printf "cd '%s' && '%s' '%s' -export '%s'\n" \
-    "$output_dir" "$PICO8_BIN" "$input" "$export_param" >"$output_dir/command.txt"
+  printf "cd '%s' && SDL_VIDEODRIVER='%s' SDL_AUDIODRIVER='%s' '%s' '%s' -export '%s'\n" \
+    "$output_dir" "$SDL_VIDEODRIVER_VALUE" "$SDL_AUDIODRIVER_VALUE" \
+    "$PICO8_BIN" "$input" "$export_param" >"$output_dir/command.txt"
   printf 'exporting %s (%s) -> %s/%s\n' "$input" "$mode" "$output_dir" "$output_name"
 
-  if (cd "$output_dir" && "$PICO8_BIN" "$input" -export "$export_param") \
+  if (cd "$output_dir" && SDL_VIDEODRIVER="$SDL_VIDEODRIVER_VALUE" \
+      SDL_AUDIODRIVER="$SDL_AUDIODRIVER_VALUE" "$PICO8_BIN" "$input" -export "$export_param") \
       >"$output_dir/stdout.log" 2>"$output_dir/stderr.log"; then
     exit_status=0
   else

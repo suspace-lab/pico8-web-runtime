@@ -65,6 +65,9 @@ trap - EXIT
 rm -rf "${png_check_tmp}"
 python3 scripts/verify_independent_compiler.py
 python3 scripts/build_compatibility_report.py
+python3 scripts/compare_multicart_runtime.py \
+  --json artifacts/multicart-load-runtime-comparison.json \
+  --markdown artifacts/multicart-load-runtime-comparison.md
 python3 scripts/build_independent_celeste2_player.py
 python3 scripts/compare_pxa.py \
   --pair sprite_a artifacts/payloads/sprite_a-cart-payload.bin artifacts/independent-payloads/sprite_a.cart \
@@ -72,6 +75,8 @@ python3 scripts/compare_pxa.py \
   --pair sfx_a artifacts/payloads/sfx_a-cart-payload.bin artifacts/independent-payloads/sfx_a.cart \
   --pair sfx_b artifacts/payloads/sfx_b-cart-payload.bin artifacts/independent-payloads/sfx_b.cart \
   --pair length_long artifacts/payloads/length_long-cart-payload.bin artifacts/independent-payloads/length_long.cart \
+  --pair multicart_load_main artifacts/payloads/multicart_load_main-cart-payloads/00-multicart_load_main.p8.bin artifacts/independent-payloads/multicart_load_main.cart \
+  --pair multicart_load_data artifacts/payloads/multicart_load_main-cart-payloads/01-multicart_load_data.p8.bin artifacts/independent-payloads/multicart_load_data.cart \
   --json artifacts/pxa-comparison.json --markdown artifacts/pxa-comparison.md
 python3 scripts/summarize_pxa_boundary.py \
   --json artifacts/pxa-boundary.json --markdown artifacts/pxa-boundary.md

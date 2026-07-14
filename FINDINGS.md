@@ -52,7 +52,9 @@ pico8 mygame.p8 -export "mygame.html"
 HTTP server。手册还明确支持最多 32 个 bundled carts，并允许卡带 Lua 内调用
 `LOAD("GAME2.P8")`，但这不等于宿主 JavaScript 热加载 API。
 
-沙箱内直接运行 exporter 以 exit 134 退出；授权正常访问本机 app 资源后 exit 0。
+在当前 macOS headless 会话中不设置 SDL dummy 驱动时 exporter 会在 AppKit 初始化阶段
+以 exit 134 退出；设置 `SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy` 后可稳定 exit 0。
+正式单卡和 bundled 多卡命令均保留了环境变量、stdout/stderr 和 exit status。
 
 ## 阶段 1：差分样本与实际导出
 
@@ -379,31 +381,39 @@ payload”。原始结果见 `artifacts/browser/hot-switch-reset-verification.js
 为验证官方手册中“最多 32 张 bundled carts、Lua 可调用 `LOAD()`”的实际行为，新增了
 两个最小卡带：`samples/multicart_load_main.p8` 在第 30 帧调用
 `load("multicart_load_data.p8")`，`samples/multicart_load_data.p8` 提供不同的 `_draw()`。
-两张卡由独立编译器生成后，以 2×32 KiB 固定块通过 `Pico8Player.loadCarts()` 预挂载到同一
-iframe。浏览器实验 `public/multicart-load-smoke.html` 等待异步加载并严格比较切换前后的
-iframe、document 和 `contentWindow.Module` 身份。
+官方 CLI 通过 `scripts/export_multicart_load.sh` 生成了真实的 HTML/JS/WASM bundled export；
+提取结果为 2×32 KiB、cart names 为 `multicart_load_main.p8` 和
+`multicart_load_data.p8`。浏览器页面的 `?source=official` 模式加载这份提取 payload，
+而默认模式仍用本地 Pyodide/Shrinko8 重新编译两张卡。两种来源都通过 `Pico8Player.loadCarts()`
+预挂载到同一 iframe。浏览器实验等待异步加载并严格比较切换前后的 iframe、document 和
+`contentWindow.Module` 身份。
 
 结果全部为真：`same_iframe=true`、`same_document=true`、`same_module=true`。同一份 runtime
 日志依次包含：
 
 ```text
 payload ready: 2 cart(s), 65536 bytes
-mount_embedded_cart: main.p8 (166 chars)
+mount_embedded_cart: multicart_load_main.p8 (166 chars)
 mount_embedded_cart: multicart_load_data.p8 (62 chars)
-run_cart current_filename: main.p8
+run_cart current_filename: multicart_load_main.p8
 -> returning vdisk file: multicart_load_data.p8 (rb)
 -> returning vdisk file: multicart_load_data.p8 (r)
 run_cart current_filename: multicart_load_data.p8
 ```
 
-固定结果见 `artifacts/browser/multicart-load-verification.json`，可复现 bundle 见
-`artifacts/multicart/load-main-data.cartpack` 及其 manifest。这个结果把产品边界收紧为：
+固定结果见 `artifacts/browser/multicart-load-verification.json`（独立编译）和
+`artifacts/browser/multicart-load-official-verification.json`（官方 CLI 提取）；可复现
+bundle 见 `artifacts/multicart/load-main-data.cartpack` 及其 manifest。官方导出的完整文件和
+payload manifest 位于 `exports/multicart_load_main/official-wasm/` 与
+`artifacts/payloads/multicart_load_main-cart-payload*`。这个结果把产品边界收紧为：
 “预先知道文件名并把卡带放进同一虚拟磁盘时，卡带自身可以在同一 VM 内 LOAD 另一张卡”；
 它没有暴露一个可由宿主随时传入任意 payload 的公开 API，也不能替代 command-9 失败实验。
-本轮也按手册语法实际尝试了官方 `EXPORT` bundled 命令；当前 headless 环境连已知
-`constant_a` 控制都在生成文件前以 exit 134 退出，完整命令和空 stdout/stderr 见
-`artifacts/official-export-multicart-attempt.json`。因此上述正向结论的证据层级是：
-官方 v0.2.7 runtime + 独立编译器 payload，而不是“官方 CLI 已成功生成这两张 multicart”。
+本轮也按手册语法实际尝试了官方 `EXPORT` bundled 命令；无 SDL dummy 的失败和 dummy
+环境下的成功都记录在 `artifacts/official-export-multicart-attempt.json`。官方导出与独立
+编译结果的 PXA/资源/解码代码比较见 `artifacts/multicart-load-pxa-comparison.{json,md}`。
+官方 bundled 与单卡官方导出的 WASM 和归一化 runtime/HTML 对照见
+`artifacts/multicart-load-runtime-comparison.{json,md}`；该报告的全部 invariant checks 为
+`true`。
 
 ## 阶段 6：动态播放器原型
 
@@ -920,8 +930,8 @@ rename/replace merge、IndexedDB 读写；证据见 `artifacts/browser/ide-persi
   之间的单一格式问题。
 - 宿主侧真正同一运行中 VM 内无页面重建的任意 cart 热切换；当前只支持卡带控制的、预挂载
   命名卡 `LOAD()` 路径。
-- 新增 bundled `EXPORT` 的官方 CLI 尝试仍受当前环境 exit 134 限制；这不影响已有 22 次
-  正式单卡导出证据，但多卡官方导出文件尚未取得。
+- 官方 bundled `EXPORT` 已在 SDL dummy headless 配置下成功；无 dummy 时的 AppKit exit 134
+  仍是环境复现注意事项，不再是多卡格式的未解决项。
 - 官方 raw/PXA 选择规则的完整边界 sweep、完整 token-limit 等价性和 PXA 逐字节匹配。
 - audible audio（in-app browser 的 shell context 报 suspended）；音乐资源 transport 已有
   独立语义 smoke，但仍缺官方 exporter 金样和可重复的真实波形断言。

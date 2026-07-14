@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_NAME = "pico8-web-runtime-shell-v10";
+const CACHE_NAME = "pico8-web-runtime-shell-v11";
 const LOCAL_ASSETS = [
   "ide.html", "ide.css", "ide.js", "ide.js?v=project-archive-2", "project-store.js", "ide-persistence-smoke.html", "p8-png.js", "cart-format.js", "pwa-manifest.json",
   "compiler.html", "compiler-smoke.html", "compiler-performance-smoke.html", "compiler-worker.js", "compiler-client.js", "compiler/shrinko8-runtime.zip", "music-resource-smoke.html", "hot-switch-reset-smoke.html", "multicart-load-smoke.html",

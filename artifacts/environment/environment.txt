@@ -1,9 +1,9 @@
-collected_at_utc=2026-07-10T13:27:28Z
+collected_at_utc=2026-07-14T18:35:55Z
 working_root=/Users/qiaosu/codes/pico8-web-runtime
-uname=Darwin IBN5100 25.5.0 Darwin Kernel Version 25.5.0: Mon Apr 27 20:39:29 PDT 2026; root:xnu-12377.121.6~2/RELEASE_ARM64_T8142 arm64
+uname=Darwin IBN5100 25.5.0 Darwin Kernel Version 25.5.0: Tue Jun  9 22:28:17 PDT 2026; root:xnu-12377.121.10~1/RELEASE_ARM64_T8142 arm64
 ProductName:		macOS
-ProductVersion:		26.5.1
-BuildVersion:		25F80
+ProductVersion:		26.5.2
+BuildVersion:		25F84
 pico8_app=/Applications/PICO-8.app
 pico8_bin=/Applications/PICO-8.app/Contents/MacOS/pico8
 pico8_bundle_version=0.2.7

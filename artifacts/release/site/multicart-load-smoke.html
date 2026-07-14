@@ -10,19 +10,52 @@
   const result = document.querySelector("#result");
   const player = new Pico8Player("#player");
   try {
-    const compiler = new BrowserCompiler("./compiler-worker.js?multicart-load=local");
-    const ready = await compiler.ready;
-    const sources = await Promise.all([
-      ["main.p8", "../samples/multicart_load_main.p8"],
-      ["multicart_load_data.p8", "../samples/multicart_load_data.p8"],
-    ].map(async ([name, url]) => [name, await fetch(url, { cache: "no-store" }).then(response => {
-      if (!response.ok) throw new Error(`${name}: HTTP ${response.status}`);
-      return response.arrayBuffer();
-    })]));
-    const compiled = {};
-    for (const [name, source] of sources) compiled[name] = await compiler.compile({ [name]: source }, name);
+    const source = new URLSearchParams(location.search).get("source") || "local";
+    let provenance;
+    let compiled;
+    if (source === "official") {
+      const manifest = await fetch("../artifacts/payloads/multicart_load_main-cart-payload.json", { cache: "no-store" })
+        .then(response => {
+          if (!response.ok) throw new Error(`official manifest: HTTP ${response.status}`);
+          return response.json();
+        });
+      const payload = new Uint8Array(await fetch("../artifacts/payloads/multicart_load_main-cart-payload.bin", { cache: "no-store" })
+        .then(response => {
+          if (!response.ok) throw new Error(`official payload: HTTP ${response.status}`);
+          return response.arrayBuffer();
+        }));
+      if (payload.byteLength !== manifest.payload_size) throw new Error("official multicart payload size mismatch");
+      compiled = Object.fromEntries(manifest.cart_names.map((name, index) => [name, {
+        payload: payload.slice(index * 0x8000, (index + 1) * 0x8000),
+      }]));
+      provenance = {
+        pyodide: null,
+        pyodide_mode: "not_used",
+        official_cli_invoked: false,
+        payload_origin: "official_cli_export",
+        official_payload_sha256: manifest.payload_sha256,
+      };
+    } else {
+      const compiler = new BrowserCompiler("./compiler-worker.js?multicart-load=local");
+      const ready = await compiler.ready;
+      const sources = await Promise.all([
+        ["main.p8", "../samples/multicart_load_main.p8"],
+        ["multicart_load_data.p8", "../samples/multicart_load_data.p8"],
+      ].map(async ([name, url]) => [name, await fetch(url, { cache: "no-store" }).then(response => {
+        if (!response.ok) throw new Error(`${name}: HTTP ${response.status}`);
+        return response.arrayBuffer();
+      })]));
+      compiled = {};
+      for (const [name, sourceBytes] of sources) compiled[name] = await compiler.compile({ [name]: sourceBytes }, name);
+      provenance = {
+        pyodide: ready.pyodide,
+        pyodide_mode: ready.pyodide_mode,
+        official_cli_invoked: false,
+        payload_origin: "browser_compiler",
+      };
+    }
     await player.loadCarts([
-      { payload: compiled["main.p8"].payload, filename: "main.p8" },
+      { payload: compiled[Object.keys(compiled)[0]].payload, filename: "multicart_load_main.p8" },
       { payload: compiled["multicart_load_data.p8"].payload, filename: "multicart_load_data.p8" },
     ]);
     player.start();
@@ -34,19 +67,22 @@
     await new Promise(resolve => setTimeout(resolve, 6000));
     const frame = document.querySelector("#player iframe");
     const runtimeLog = frame?.contentDocument?.querySelector("#prototype-log")?.textContent || "";
+    const cartNames = frame?.contentWindow?._cartname || [];
+    const firstCartRunObserved = cartNames[0]
+      ? runtimeLog.includes(`current_filename: ${cartNames[0]}`)
+      : false;
     const loadObserved = /current_filename:\s*multicart_load_data\.p8/.test(runtimeLog)
       || /run_cart.*multicart_load_data\.p8/.test(runtimeLog);
     result.textContent = JSON.stringify({
       status: loadObserved ? "ok" : "not_observed",
       load_observed: loadObserved,
-      pyodide: ready.pyodide,
-      pyodide_mode: ready.pyodide_mode,
-      official_cli_invoked: false,
-      cart_names: frame?.contentWindow?._cartname || null,
+      source,
+      ...provenance,
+      cart_names: cartNames,
       same_iframe: Boolean(frame),
       same_document: Boolean(frame && frame.contentDocument === firstDocument),
       same_module: Boolean(frame && frame.contentWindow?.Module === firstModule),
-      first_cart_run_observed: /current_filename:\s*main\.p8/.test(runtimeLog),
+      first_cart_run_observed: firstCartRunObserved,
       runtime_log_excerpt: runtimeLog.slice(-5000),
     }, null, 2);
   } catch (error) {

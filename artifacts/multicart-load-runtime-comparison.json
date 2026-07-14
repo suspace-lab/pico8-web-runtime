@@ -1,0 +1,58 @@
+{
+  "cart_block_count": 2,
+  "cart_block_sha256": [
+    "5a6ccc629df2462a72863585e95ce7d2124779b3b911116a2bc228b598400fb3",
+    "854cb7f39ceb9d1c2c5fdbb47bef5e018e785c117d5484056144727940266b29"
+  ],
+  "cart_names": [
+    "multicart_load_main.p8",
+    "multicart_load_data.p8"
+  ],
+  "checks": {
+    "names_match_manifest": true,
+    "payload_manifest_matches": true,
+    "shared_html_after_js_filename_normalization": true,
+    "shared_runtime_after_wasm_filename_normalization": true,
+    "shared_wasm_binary": true,
+    "single_reference_is_one_cart": true,
+    "two_fixed_cart_blocks": true
+  },
+  "files": {
+    "multicart_html": {
+      "path": "exports/multicart_load_main/official-wasm/multicart_load_main.html",
+      "sha256": "d80a9374123d8235c2bfe1b5de0c670efba3892eb678440328a725c420199f98",
+      "size": 42755
+    },
+    "multicart_js": {
+      "path": "exports/multicart_load_main/official-wasm/multicart_load_main.js",
+      "sha256": "f50652e88947b9dad154e7339044632cce0fc1517c88ad39b723eb2ce43f93c8",
+      "size": 374115
+    },
+    "multicart_wasm": {
+      "path": "exports/multicart_load_main/official-wasm/multicart_load_main.wasm",
+      "sha256": "bcaf84b38af47bf0a32e02f8455714a2ce6b0868d2c3c1be0ecf2a15512ab92b",
+      "size": 729399
+    },
+    "reference_wasm": {
+      "path": "exports/empty/wasm/empty.wasm",
+      "sha256": "bcaf84b38af47bf0a32e02f8455714a2ce6b0868d2c3c1be0ecf2a15512ab92b",
+      "size": 729399
+    }
+  },
+  "interpretation": "The official bundled export carries a larger cart header/payload, but the WASM and normalized runtime/HTML shell match the single-cart official export.",
+  "manifest_payload_sha256": "6ee58e862c9c0b5d4772626a842baec604629399d82195e587b4da0fb2299a4e",
+  "official_export": "exports/multicart_load_main/official-wasm",
+  "offsets": {
+    "cartdat_close_end": 132396,
+    "cartdat_declaration": 105,
+    "cartdat_values_end": 132394,
+    "cartdat_values_start": 119,
+    "cartname_declaration": 0,
+    "runtime_start": 132398
+  },
+  "payload_manifest": "artifacts/payloads/multicart_load_main-cart-payload.json",
+  "payload_sha256": "6ee58e862c9c0b5d4772626a842baec604629399d82195e587b4da0fb2299a4e",
+  "payload_size": 65536,
+  "reference_export": "exports/empty/wasm",
+  "schema_version": 1
+}

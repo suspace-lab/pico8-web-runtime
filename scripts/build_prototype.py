@@ -94,7 +94,11 @@ def main() -> int:
         injection = 'e.src = "empty.js";'
         if official_html.count(injection) != 1:
             raise ValueError("could not find one official empty.js injection point")
-        player_html = official_html.replace(injection, 'e.src = "bootstrap.js";')
+        player_html = official_html.replace(
+            injection,
+            'var runtimeInstance = new URLSearchParams(location.search).get("instance") || "direct";\n'
+            '\t\te.src = "bootstrap.js?instance=" + encodeURIComponent(runtimeInstance);',
+        )
         body_marker = '<body style="padding:0px; margin:0px; background-color:#222; color:#ccc">'
         if player_html.count(body_marker) != 1:
             raise ValueError("could not find the official body marker")
@@ -109,10 +113,15 @@ def main() -> int:
             describe_existing(PUBLIC / "bootstrap.js"),
             write_derived(empty_js, PUBLIC / "runtime" / "runtime.js", runtime),
             copy(BASE / "empty.wasm", PUBLIC / "runtime" / "empty.wasm"),
-            write_derived(official_html_path, PUBLIC / "index.html", player_html.encode("utf-8")),
+            write_derived(official_html_path, PUBLIC / "index.html", (player_html.rstrip("\n") + "\n").encode("utf-8")),
             write_derived(cart_a_source, PUBLIC / "carts" / "a.cart", cart_a),
             write_derived(cart_b_source, PUBLIC / "carts" / "b.cart", cart_b),
         ]
+        music_cart = PUBLIC / "carts" / "music_resource.cart"
+        if music_cart.is_file():
+            music_entry = describe_existing(music_cart)
+            music_entry["source"] = "scripts/compile_p8.py samples/music_resource.p8 (no CLI)"
+            files.append(music_entry)
     except (OSError, ValueError) as error:
         print(f"build_prototype.py: {error}", file=sys.stderr)
         return 1
@@ -123,7 +132,7 @@ def main() -> int:
         "switch_level": "full page/VM reinitialization per cart; shared runtime.js and empty.wasm URLs",
         "cart_transport": "one extracted 32768-byte _cartdat block per .cart file",
         "runtime_file_count": 2,
-        "cart_count": 2,
+        "cart_count": sum(1 for item in files if str(item["path"]).startswith("public/carts/")),
         "legacy_unreferenced_files": ["public/player.html"],
         "files": files,
     }

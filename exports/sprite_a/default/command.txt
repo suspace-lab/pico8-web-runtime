@@ -1,1 +1,1 @@
-cd '/Users/qiaosu/codes/pico8-web-runtime/exports/sprite_a/default' && '/Applications/PICO-8.app/Contents/MacOS/pico8' '/Users/qiaosu/codes/pico8-web-runtime/samples/sprite_a.p8' -export 'sprite_a.html'
+cd '/Users/qiaosu/codes/pico8-web-runtime/exports/sprite_a/default' && SDL_VIDEODRIVER='dummy' SDL_AUDIODRIVER='dummy' '/Applications/PICO-8.app/Contents/MacOS/pico8' '/Users/qiaosu/codes/pico8-web-runtime/samples/sprite_a.p8' -export 'sprite_a.html'

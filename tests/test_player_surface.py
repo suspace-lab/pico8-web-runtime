@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+import json
 import unittest
 
 
@@ -8,6 +9,13 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 class PlayerSurfaceTests(unittest.TestCase):
+    def test_prototype_build_preserves_multi_instance_bridge_and_music_fixture(self) -> None:
+        shell = (ROOT / "public" / "index.html").read_text(encoding="utf-8")
+        manifest = json.loads((ROOT / "public" / "manifest.json").read_text(encoding="utf-8"))
+        self.assertIn('new URLSearchParams(location.search).get("instance")', shell)
+        self.assertEqual(3, manifest["cart_count"])
+        self.assertIn("public/carts/music_resource.cart", [entry["path"] for entry in manifest["files"]])
+
     def test_hot_switch_probe_is_pinned_as_negative_boundary(self) -> None:
         probe = (ROOT / "public" / "hot-switch-reset-smoke.html").read_text(encoding="utf-8")
         service_worker = (ROOT / "public" / "service-worker.js").read_text(encoding="utf-8")
@@ -34,10 +42,13 @@ class PlayerSurfaceTests(unittest.TestCase):
     def test_bundled_load_smoke_is_pinned_as_same_vm_positive_boundary(self) -> None:
         smoke = (ROOT / "public" / "multicart-load-smoke.html").read_text(encoding="utf-8")
         evidence = (ROOT / "artifacts" / "browser" / "multicart-load-verification.json").read_text(encoding="utf-8")
+        official_evidence = (ROOT / "artifacts" / "browser" / "multicart-load-official-verification.json").read_text(encoding="utf-8")
         for marker in ("loadCarts", "same_document", "same_module", "multicart_load_data.p8"):
             self.assertIn(marker, smoke)
         for marker in ('"status": "ok"', '"same_document": true', '"same_module": true', 'run_cart current_filename: multicart_load_data.p8'):
             self.assertIn(marker, evidence)
+            self.assertIn(marker, official_evidence)
+        self.assertIn('"payload_origin": "official_cli_export"', official_evidence)
 
 
 if __name__ == "__main__":

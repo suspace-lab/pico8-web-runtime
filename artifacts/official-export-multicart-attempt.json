@@ -2,10 +2,10 @@
   "date": "2026-07-15",
   "pico8_version": "0.2.7",
   "executable": "/Applications/PICO-8.app/Contents/MacOS/pico8",
-  "purpose": "Attempt a real official CLI bundled multicart export for the new LOAD() fixture",
+  "manual_syntax": "EXPORT MYGAME.HTML DAT1.P8 DAT2.P8 GAME2.P8",
   "commands": [
     {
-      "kind": "bundled",
+      "kind": "baseline_without_sdl_dummy",
       "command_file": "exports/multicart_load_main/wasm/command.txt",
       "exit_status": 134,
       "stdout": "exports/multicart_load_main/wasm/stdout.log",
@@ -13,13 +13,26 @@
       "output_files": []
     },
     {
-      "kind": "standalone_control",
-      "command_file": "exports/multicart_load_main/known/command.txt",
-      "exit_status": 134,
-      "stdout": "exports/multicart_load_main/known/stdout.log",
-      "stderr": "exports/multicart_load_main/known/stderr.log",
-      "output_files": []
+      "kind": "official_bundled_export",
+      "script": "scripts/export_multicart_load.sh",
+      "command_file": "exports/multicart_load_main/official-wasm/command.txt",
+      "exit_status": 0,
+      "stdout": "exports/multicart_load_main/official-wasm/stdout.log",
+      "stderr": "exports/multicart_load_main/official-wasm/stderr.log",
+      "output_files": [
+        "exports/multicart_load_main/official-wasm/multicart_load_main.html",
+        "exports/multicart_load_main/official-wasm/multicart_load_main.js",
+        "exports/multicart_load_main/official-wasm/multicart_load_main.wasm"
+      ],
+      "cart_names": [
+        "multicart_load_main.p8",
+        "multicart_load_data.p8"
+      ],
+      "payload_size": 65536,
+      "payload_sha256": "6ee58e862c9c0b5d4772626a842baec604629399d82195e587b4da0fb2299a4e",
+      "wasm_sha256": "bcaf84b38af47bf0a32e02f8455714a2ce6b0868d2c3c1be0ecf2a15512ab92b",
+      "payload_manifest": "artifacts/payloads/multicart_load_main-cart-payload.json"
     }
   ],
-  "interpretation": "The current headless CLI environment aborted before producing files, including for a known constant_a control. This is retained as a CLI-environment limitation and is not used as evidence about the browser runtime or bundled LOAD() semantics. The positive browser experiment uses independently compiled fixed-size payloads in the official v0.2.7 runtime."
+  "interpretation": "The first attempt aborted in the current macOS headless AppKit environment before EXPORT. Setting SDL_VIDEODRIVER=dummy and SDL_AUDIODRIVER=dummy, keeping extra carts relative to the exporter working directory, and adding the required label section produced a real official bundled HTML/JS/WASM export. The browser experiment can now consume the extracted official payload without invoking the CLI in the browser."
 }

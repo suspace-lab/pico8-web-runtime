@@ -45,7 +45,9 @@ compatibility fixtures in this repository.
 2. Add or update a fixture under `samples/` or `external-carts/`; include provenance and license
    information for external carts.
 3. Run `./scripts/run_no_cli_all.sh`. If the official exporter is available, also run
-   `./scripts/run_all.sh` and regenerate the runtime manifest.
+   `./scripts/run_all.sh` and regenerate the runtime manifest. The latter includes the
+   real bundled `EXPORT` gate in `scripts/export_multicart_load.sh`; on macOS headless
+   sessions preserve the SDL dummy environment recorded by that script.
 4. For browser changes, serve over HTTP and exercise the real page. Capture console/network
    evidence under `artifacts/browser/`; do not infer browser success from a Python unit test.
 5. Run `python3 scripts/build_compatibility_report.py` for compiler/fixture changes and
@@ -117,7 +119,11 @@ compatibility fixtures in this repository.
   `artifacts/browser/hot-switch-reset-verification.json`
 - Bundled multicart LOAD boundary: `public/multicart-load-smoke.html`,
   `artifacts/browser/multicart-load-verification.json`,
+  `artifacts/browser/multicart-load-official-verification.json`,
   `samples/multicart_load_main.p8`, `samples/multicart_load_data.p8`
+- Official bundled export/runtime comparison: `scripts/export_multicart_load.sh`,
+  `scripts/compare_multicart_runtime.py`,
+  `artifacts/multicart-load-runtime-comparison.{json,md}`
 - IDE persistence/archive: `public/project-store.js`, `public/ide-persistence-smoke.html`,
   `docs/IDE.md`
 - Archive compatibility API: `mergeProjects()` in `public/project-store.js`; schema notes and

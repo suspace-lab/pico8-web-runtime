@@ -1,0 +1,6 @@
+EXPORT: -w multicart_load_main.html multicart_load_data.p8
+exporting 2 carts
+
+multicart_load_main.wasm
+multicart_load_main.js
+multicart_load_main.html

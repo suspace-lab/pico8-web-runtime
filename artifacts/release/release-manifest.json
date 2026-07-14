@@ -174,8 +174,8 @@
     },
     {
       "path": "multicart-load-smoke.html",
-      "sha256": "59200b6342e90d7d6a1b9ef3d2acb7e2d5917f829155bcf8b0ff604f9116fff6",
-      "size": 2727
+      "sha256": "db72f1f0f67f8cbd585ef0236e62123b9ae02b2c911873e975e12e00a5b8d639",
+      "size": 4306
     },
     {
       "path": "multicart-sdk-smoke.html",
@@ -254,7 +254,7 @@
     },
     {
       "path": "service-worker.js",
-      "sha256": "a6024944d1026f0f4bf84b39acc0c0e1a6defa01ca21eabf34a26f29bc66347f",
+      "sha256": "c0eddd72f7b25343cd88c51fd473f6d55abf1189760e1c0af3ee032b025e2687",
       "size": 1750
     }
   ],

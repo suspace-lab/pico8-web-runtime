@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+import json
 import tempfile
 import unittest
 
@@ -43,7 +44,7 @@ class MultiCartTests(unittest.TestCase):
         self.assertEqual(2 * CART_BYTES, len(data))
         self.assertEqual(
             ["main.p8", "multicart_load_data.p8"],
-            [entry["name"] for entry in __import__("json").loads(manifest_path.read_text())["carts"]],
+            [entry["name"] for entry in json.loads(manifest_path.read_text())["carts"]],
         )
         self.assertEqual(
             (ROOT / "artifacts" / "independent-payloads" / "multicart_load_main.cart").read_bytes(),
@@ -52,6 +53,40 @@ class MultiCartTests(unittest.TestCase):
         self.assertEqual(
             (ROOT / "artifacts" / "independent-payloads" / "multicart_load_data.cart").read_bytes(),
             data[CART_BYTES:],
+        )
+
+    def test_official_cli_multicart_export_is_extracted_and_two_carts(self) -> None:
+        export_dir = ROOT / "exports" / "multicart_load_main" / "official-wasm"
+        manifest = json.loads(
+            (ROOT / "artifacts" / "payloads" / "multicart_load_main-cart-payload.json").read_text()
+        )
+        self.assertEqual("0", (export_dir / "exit-status.txt").read_text().strip())
+        self.assertIn("SDL_VIDEODRIVER=dummy", (export_dir / "command.txt").read_text())
+        self.assertIn("exporting 2 carts", (export_dir / "stdout.log").read_text())
+        for name in ("multicart_load_main.html", "multicart_load_main.js", "multicart_load_main.wasm"):
+            self.assertTrue((export_dir / name).is_file(), name)
+        self.assertEqual(2, manifest["cart_block_count"])
+        self.assertEqual(
+            ["multicart_load_main.p8", "multicart_load_data.p8"],
+            manifest["cart_names"],
+        )
+        official_data = (
+            ROOT / "artifacts" / "payloads" / "multicart_load_main-cart-payloads"
+            / "01-multicart_load_data.p8.bin"
+        ).read_bytes()
+        self.assertEqual(
+            official_data,
+            (ROOT / "artifacts" / "independent-payloads" / "multicart_load_data.cart").read_bytes(),
+        )
+
+    def test_official_multicart_runtime_comparison_is_all_shared(self) -> None:
+        report = json.loads(
+            (ROOT / "artifacts" / "multicart-load-runtime-comparison.json").read_text()
+        )
+        self.assertTrue(all(report["checks"].values()))
+        self.assertEqual(
+            ["multicart_load_main.p8", "multicart_load_data.p8"],
+            report["cart_names"],
         )
 
 

@@ -82,6 +82,15 @@ pico8 mygame.p8 -export "mygame.html"
 /Applications/PICO-8.app/Contents/MacOS/pico8 sample.p8 -export "-w sample.html"
 ```
 
+当前 macOS headless 会话需要 SDL dummy 驱动；脚本会把它写进每个 `command.txt`：
+
+```bash
+SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy ./scripts/export_multicart_load.sh
+```
+
+该命令按官方手册的 `EXPORT MYGAME.HTML DAT1.P8 ...` 语法生成真实 bundled HTML/JS/WASM，
+并自动提取 2×32 KiB payload。
+
 每次命令、stdout、stderr 和 exit status 都保存在
 `exports/<sample>/{default,wasm}/`。22 次正式导出全部 exit 0。
 
@@ -128,9 +137,10 @@ docs/          产品架构、IDE/API、路线图和 requirement completion audi
 
 1. 收集环境信息；
 2. 用官方 CLI 重导出全部 11 个样本的 default 和 WASM 版本；
-3. 构建共享 runtime 原型；
-4. 生成文件清单、32 KiB payload、解压 Lua、受控 diff、strings 和 WASM 接口清单；
-5. 生成 A-runtime/B-cart 替换实验。
+3. 用官方 CLI 生成 bundled `LOAD()` 多卡 HTML/JS/WASM，并提取两个固定 payload；
+4. 构建共享 runtime 原型；
+5. 生成文件清单、32 KiB payload、解压 Lua、受控 diff、strings 和 WASM 接口清单；
+6. 生成 A-runtime/B-cart 替换实验和 bundled/runtime 归一化比较。
 
 脚本更新目录内的派生文件但不删除现有文件。若 PICO-8 不在默认位置：
 
@@ -175,8 +185,11 @@ http://127.0.0.1:8123/public/?cart=a
 http://127.0.0.1:8123/public/multicart-load-smoke.html
 ```
 
-该页面使用本地 Pyodide 编译两张 fixture，等待官方 runtime 的异步 `LOAD()`，并把结果写入
-`artifacts/browser/multicart-load-verification.json`（浏览器自动化运行后手工更新 artifact）。
+该页面默认使用本地 Pyodide 编译两张 fixture；追加 `?source=official` 时改用官方 CLI
+bundled 导出提取出的两个 payload。两种模式都会等待官方 runtime 的异步 `LOAD()`，结果分别
+写入 `artifacts/browser/multicart-load-verification.json` 和
+`artifacts/browser/multicart-load-official-verification.json`（浏览器自动化运行后手工更新
+artifact）。
 
 选择 A/B 后点击官方三角形 Play；`Restart` 调用当前 VM 的
 `Module.pico8Reset()`。必须通过 HTTP 运行，不能依赖 `file://`。
@@ -252,6 +265,7 @@ python3 scripts/build_independent_celeste2_player.py
 - `build_browser_compiler_assets.py`：打包固定编译器归档，并校验仓库内 Pyodide 核心 hash；
 - `fetch_pyodide_assets.py`：按固定 URL/SHA-256 下载或离线校验 Pyodide 0.26.2 及 MPL-2.0 许可证；
 - `run_no_cli_all.sh`：运行无 CLI 编译、PXA 和静态验证套件；
+- `export_multicart_load.sh`：用正版 CLI 生成 bundled `LOAD()` HTML/JS/WASM，并提取 payload；
 - `build_compatibility_report.py`：生成官方金样与独立编译器的语义/字节级兼容矩阵；
 - `build_release.py`：校验 runtime/cart/compiler hash 并复制静态发布目录；
 - `swap_cart_payload.py`：只替换 `_cartdat` values body 并记录前后 hashes。
@@ -278,7 +292,11 @@ python3 scripts/build_independent_celeste2_player.py
   `experiments/complex-cart-celeste2/player-independent/`
 - 固定第三方源码和许可证：`third_party/SHRINKO8.md`、`third_party/shrinko8/`
 - 热加载失败证据：`experiments/hot-load-command-9/`
-- 官方 bundled `EXPORT` 尝试及当前环境 exit-134 对照：`artifacts/official-export-multicart-attempt.json`
+- 官方 bundled `EXPORT` 成功产物、无 SDL dummy 的 exit-134 对照：`artifacts/official-export-multicart-attempt.json`
+- 官方 bundled 导出文件：`exports/multicart_load_main/official-wasm/`；提取 payload：
+  `artifacts/payloads/multicart_load_main-cart-payload*`
+- 官方 bundled 与单卡 runtime/WASM 归一化比较：`artifacts/multicart-load-runtime-comparison.{json,md}`
+- 官方/独立 bundled payload 比较：`artifacts/multicart-load-pxa-comparison.{json,md}`
 - 无官方 CLI 浏览器编译入口：`public/compiler.html` + `scripts/pico8_compile_server.py`
 - 纯浏览器编译入口：`public/compiler.html` + `public/compiler-worker.js` +
   `public/compiler-client.js`；复杂卡带 smoke：`public/compiler-smoke.html`

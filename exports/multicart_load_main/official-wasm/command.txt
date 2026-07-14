@@ -1,0 +1,1 @@
+SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy cd /Users/qiaosu/codes/pico8-web-runtime/exports/multicart_load_main/official-wasm /Applications/PICO-8.app/Contents/MacOS/pico8 multicart_load_main.p8 -export -w multicart_load_main.html multicart_load_data.p8
