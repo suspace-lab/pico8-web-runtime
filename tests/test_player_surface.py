@@ -23,6 +23,7 @@ class PlayerSurfaceTests(unittest.TestCase):
         for asset in (
             '"compiler.html"',
             '"compiler-smoke.html"',
+            '"compiler-performance-smoke.html"',
             'compiler/pyodide/0.26.2/pyodide.js',
             'compiler/pyodide/0.26.2/pyodide.asm.wasm',
             'compiler/pyodide/0.26.2/python_stdlib.zip',

@@ -93,7 +93,9 @@ Sprite/map/flags/music/SFX editing, SFX info-byte editing, payload-level `.cart`
 payload-only `.p8.png` import/export, PWA shell caching, a static release copier, runtime
 provenance checks, and a self-contained Pyodide 0.26.2 bundle are now present. Archive v1→v2
 migration and explicit source-file merge policies are also implemented and browser-tested. The
-next slices are editor hardening, cold-start/performance measurement, and optional Tauri packaging.
+next slices are editor hardening, network-cold performance measurement on target devices, and
+optional Tauri packaging. The cache-warm baseline is recorded in
+`artifacts/browser/no-cli-compiler-performance-verification.json`.
 
 ## Explicitly deferred
 

@@ -560,6 +560,12 @@ lock manifest 纳入 `public/compiler/pyodide/0.26.2/`，并在
 bytes；没有 console runtime error。证据：
 `artifacts/browser/no-cli-compiler-local-pyodide-verification.json`。
 
+性能 smoke 在同源 service-worker 缓存已经就绪的浏览器中测得 `init_ms=557`、
+`compile_ms=4`、`total_ms=563`（constant_a，278-byte source，32768-byte payload）。这不是
+网络冷启动：它只回答“资源已缓存后新 Worker/Pyodide 初始化要多久”，首次安装的约 13 MB
+网络成本仍需在目标设备上单独测量。证据：
+`artifacts/browser/no-cli-compiler-performance-verification.json`。
+
 ### Player SDK 生命周期
 
 `public/player-sdk.js` 将共享 runtime shell 封装为 `Pico8Player`，提供 `load`、`start`、

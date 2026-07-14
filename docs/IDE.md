@@ -58,7 +58,10 @@ because the second fresh VM did not always repeat the print callback in the embe
 - the PWA service worker caches the same-origin player/compiler shell, Shrinko8 archive, and the
   pinned Pyodide 0.26.2 core plus stdlib. The default Worker path is self-contained; an explicit
   `compiler-worker.js?pyodide=cdn` query remains available only as a diagnostic fallback. The
-  bundle is about 13 MB before browser caching, so cold-start size is a product metric;
+  bundle is about 13 MB before browser caching, so cold-start size is a product metric. The
+  cache-warm Worker/Pyodide baseline is `init_ms=557`, `compile_ms=4` in
+  `artifacts/browser/no-cli-compiler-performance-verification.json`; this is not a network-cold
+  measurement;
 - `public/music-resource-smoke.html` is a compatibility page backed by the no-CLI sample cart in
   `public/carts/music_resource.cart`. It checks the official runtime's
   `peek(0x3100..0x3103)` and `stat(57)` logs; it does not assert audible output and is not a

@@ -51,6 +51,8 @@ compatibility fixtures in this repository.
    `python3 scripts/build_release.py` when runtime, manifest, or offline-shell files change.
    Browser compiler changes must also prove the local Pyodide path in a real browser, not only
    the CDN fallback.
+   For startup/performance changes, run `public/compiler-performance-smoke.html` and label
+   cache-warm and network-cold measurements separately.
 6. Update `FINDINGS.md` for research conclusions and `docs/` for product/API behavior.
 7. Make a focused Git commit with the test command and compatibility scope in the message.
 
@@ -100,7 +102,8 @@ compatibility fixtures in this repository.
 - Compiler: `scripts/compile_p8.py`, `third_party/shrinko8/`
 - Browser compiler prototype: `scripts/pico8_compile_server.py`, `public/compiler.html`
 - Browser compiler Worker: `public/compiler-worker.js`, `public/compiler-client.js`,
-  `scripts/build_browser_compiler_assets.py`
+  `public/compiler-performance-smoke.html`, `scripts/build_browser_compiler_assets.py`,
+  `scripts/fetch_pyodide_assets.py`
 - Player API: `public/player-sdk.js`, `docs/PLAYER_API.md`, `public/bootstrap.js`,
   `public/runtime/`, `public/carts/`
 - Music/resource browser gate: `public/music-resource-smoke.html`,

@@ -301,6 +301,8 @@ python3 scripts/build_independent_celeste2_player.py
 - 浏览器日志与网络证据：`artifacts/browser/`
 - 浏览器编译验证：`artifacts/browser/no-cli-compiler-browser-verification.json`
 - 同源自包含 Pyodide 浏览器验证：`artifacts/browser/no-cli-compiler-local-pyodide-verification.json`
+- 本地缓存冷启动/编译基线：`public/compiler-performance-smoke.html`、
+  `artifacts/browser/no-cli-compiler-performance-verification.json`
 - 音乐资源兼容性验证：`public/music-resource-smoke.html`、
   `artifacts/browser/music-resource-verification.json`
 - 复杂 Celeste 2 编译 API 验证：`artifacts/browser/no-cli-compiler-celeste2-api-verification.json`
