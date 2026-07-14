@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PICO-8 no-CLI compiler prototype</title>
+  <style>
+    :root { color-scheme: dark; font: 14px ui-monospace, SFMono-Regular, Menlo, monospace; }
+    body { margin: 0; background: #11151d; color: #e9edf7; }
+    main { max-width: 1120px; margin: auto; padding: 24px; }
+    button, input { font: inherit; }
+    button { margin: 0 8px 8px 0; padding: 9px 12px; border: 1px solid #53617b; border-radius: 6px; background: #253047; color: #fff; cursor: pointer; }
+    button:disabled { opacity: .45; cursor: wait; }
+    code { color: #9fe7ff; }
+    #status { color: #79d8ff; }
+    #log { min-height: 110px; padding: 12px; border: 1px solid #303a50; border-radius: 8px; white-space: pre-wrap; color: #b9f5c8; }
+    iframe { width: 100%; height: 700px; border: 1px solid #303a50; border-radius: 8px; background: #222; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>No-official-CLI browser compiler</h1>
+  <p>Source is posted to the local Shrinko8-backed service. This page never invokes PICO-8 CLI; the returned 32 KiB payload is then run by the shared official JS/WASM runtime.</p>
+  <p><span id="status" data-testid="status">waiting for source</span></p>
+  <div>
+    <button data-testid="compile-sample" id="compile-sample">Compile sample A</button>
+    <label>Upload .p8/include files <input data-testid="source-files" id="source-files" type="file" multiple accept=".p8,.txt"></label>
+    <button data-testid="compile-upload" id="compile-upload" disabled>Compile selected files</button>
+    <button data-testid="run-compiled" id="run-compiled" disabled>Run compiled cart</button>
+  </div>
+  <pre id="log" data-testid="log"></pre>
+  <iframe id="player" data-testid="player" title="compiled PICO-8 cart" hidden></iframe>
+</main>
+<script>
+  const status = document.querySelector("#status");
+  const logElement = document.querySelector("#log");
+  const fileInput = document.querySelector("#source-files");
+  const compileUpload = document.querySelector("#compile-upload");
+  const runButton = document.querySelector("#run-compiled");
+  const player = document.querySelector("#player");
+  let compiled = null;
+
+  function log(message) {
+    logElement.textContent += `[${new Date().toISOString().slice(11, 23)}] ${message}\n`;
+  }
+  function bytesToBase64(bytes) {
+    let binary = "";
+    for (let i = 0; i < bytes.length; i += 0x8000) binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+    return btoa(binary);
+  }
+  async function readFiles(files) {
+    const result = {};
+    for (const file of files) result[file.name] = bytesToBase64(new Uint8Array(await file.arrayBuffer()));
+    return result;
+  }
+  async function compile(files, main) {
+    status.textContent = "compiling without official CLI…";
+    compileUpload.disabled = true;
+    try {
+      const response = await fetch("/api/compile", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ files, main }) });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || `HTTP ${response.status}`);
+      compiled = data;
+      const selection = data.manifest.selection;
+      status.textContent = `compiled ${data.filename}: ${data.manifest.payload_size} bytes`;
+      log(`compiler=${data.manifest.compiler}; official_cli_invoked=${data.official_cli_invoked}`);
+      log(`payload=${data.manifest.payload_sha256}`);
+      log(`encoding=${selection.encoding}; decoded_code=${data.manifest.code.decoded_length}; pxa_length=${selection.forced_pxa_encoded_length}`);
+      runButton.disabled = false;
+    } catch (error) {
+      status.textContent = "compile error";
+      log(`ERROR ${error.stack || error.message || error}`);
+    } finally {
+      compileUpload.disabled = fileInput.files.length === 0;
+    }
+  }
+  document.querySelector("#compile-sample").addEventListener("click", async () => {
+    try {
+      const response = await fetch("../samples/constant_a.p8", { cache: "no-store" });
+      if (!response.ok) throw new Error(`sample HTTP ${response.status}`);
+      await compile({ "constant_a.p8": bytesToBase64(new Uint8Array(await response.arrayBuffer())) }, "constant_a.p8");
+    } catch (error) { status.textContent = "sample fetch error"; log(`ERROR ${error.message}`); }
+  });
+  fileInput.addEventListener("change", () => { compileUpload.disabled = fileInput.files.length === 0; });
+  compileUpload.addEventListener("click", async () => {
+    const files = await readFiles(fileInput.files);
+    const main = Array.from(fileInput.files).find(file => file.name.toLowerCase().endsWith(".p8"));
+    await compile(files, main && main.name);
+  });
+  runButton.addEventListener("click", () => {
+    if (!compiled) return;
+    sessionStorage.setItem("pico8-compiled-cart", compiled.payload_base64);
+    sessionStorage.setItem("pico8-compiled-cart-name", compiled.filename);
+    player.hidden = false;
+    player.src = "index.html?cart=compiled";
+    log("opened public/index.html?cart=compiled; this creates a fresh VM while reusing runtime/empty.wasm");
+  });
+  window.addEventListener("error", event => log(`ERROR ${event.message}`));
+</script>
+</body>
+</html>

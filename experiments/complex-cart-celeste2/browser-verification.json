@@ -1,0 +1,55 @@
+{
+  "date": "2026-07-11",
+  "browser": "Codex in-app browser",
+  "url": "http://127.0.0.1:8123/experiments/complex-cart-celeste2/player/",
+  "result": "success",
+  "runtime_status": "Celeste 2 running on shared runtime",
+  "mounted_cart": {
+    "name": "celeste2-web.p8",
+    "decoded_chars": 45733,
+    "content_id": "5f72aa6aef7e977669d014763605328b6212ab96"
+  },
+  "visual_checks": {
+    "title_screen_rendered": true,
+    "first_level_scene_rendered": true
+  },
+  "input_check": {
+    "bridge": "pico8_buttons[0]",
+    "bit": "0x20",
+    "hold_ms": 250,
+    "title_to_level_transition": true
+  },
+  "audio_initialization": {
+    "sample_rate": 48000,
+    "buffer_size": 1024,
+    "audible_output_asserted": false
+  },
+  "network": [
+    {"path": "/experiments/complex-cart-celeste2/player/", "status": 200},
+    {"path": "/experiments/complex-cart-celeste2/player/bootstrap.js", "status": 200},
+    {"path": "/experiments/complex-cart-celeste2/celeste2.cart", "status": 200},
+    {"path": "/public/runtime/runtime.js", "status": 304},
+    {"path": "/public/runtime/empty.wasm", "status": 304}
+  ],
+  "console_entry_count": 60,
+  "console_error_count": 0,
+  "non_fatal_observation": "Emscripten logged concurrent FS.syncfs work",
+  "evidence": [
+    {
+      "path": "experiments/complex-cart-celeste2/browser-console.json",
+      "sha256": "cce03ee3f7debcfd3f6c06e7e6b7497dc0750b24af1c6f5c2344e58fa7fc6f2d"
+    },
+    {
+      "path": "experiments/complex-cart-celeste2/browser-player.log",
+      "sha256": "18486f98b9e92d619c5634f595581d0d0f78a99b7e2c73a8a0c45069d0372565"
+    },
+    {
+      "path": "artifacts/screenshots/complex-cart-celeste2-title.jpg",
+      "sha256": "b829af5b41537baa3d47d3590b879300d125f7195feb7e084587d4ff1a2863e4"
+    },
+    {
+      "path": "artifacts/screenshots/complex-cart-celeste2-level.jpg",
+      "sha256": "7dd3f189fd095151df4ac76c6a4a794b71033a4b4a8f9ad7b96b01e95d20bfa2"
+    }
+  ]
+}

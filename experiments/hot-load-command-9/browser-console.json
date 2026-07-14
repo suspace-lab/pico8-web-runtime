@@ -1,0 +1,200 @@
+[
+  {
+    "level": "log",
+    "message": "[codo] >codo_init",
+    "timestamp": "2026-07-10T13:54:25.111Z",
+    "url": "http://127.0.0.1:8123/public/runtime/empty.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] platform: Emscripten",
+    "timestamp": "2026-07-10T13:54:25.111Z",
+    "url": "http://127.0.0.1:8123/public/runtime/empty.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] codo_system_init",
+    "timestamp": "2026-07-10T13:54:25.111Z",
+    "url": "http://127.0.0.1:8123/public/runtime/empty.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] codo_reset_timer",
+    "timestamp": "2026-07-10T13:54:25.111Z",
+    "url": "http://127.0.0.1:8123/public/runtime/empty.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] codo_gui_init",
+    "timestamp": "2026-07-10T13:54:25.111Z",
+    "url": "http://127.0.0.1:8123/public/runtime/empty.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] codo_keys_init",
+    "timestamp": "2026-07-10T13:54:25.111Z",
+    "url": "http://127.0.0.1:8123/public/runtime/empty.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] codo_text_init",
+    "timestamp": "2026-07-10T13:54:25.111Z",
+    "url": "http://127.0.0.1:8123/public/runtime/empty.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] codo_video_init",
+    "timestamp": "2026-07-10T13:54:25.111Z",
+    "url": "http://127.0.0.1:8123/public/runtime/empty.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] codo_mouse_init",
+    "timestamp": "2026-07-10T13:54:25.111Z",
+    "url": "http://127.0.0.1:8123/public/runtime/empty.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] codo_joystick_init",
+    "timestamp": "2026-07-10T13:54:25.111Z",
+    "url": "http://127.0.0.1:8123/public/runtime/empty.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] <ok",
+    "timestamp": "2026-07-10T13:54:25.111Z",
+    "url": "http://127.0.0.1:8123/public/runtime/empty.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] codo_load_pod: data.pod ok ",
+    "timestamp": "2026-07-10T13:54:25.112Z",
+    "url": "http://127.0.0.1:8123/public/runtime/empty.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] codo_set_screen 128 128 8 100",
+    "timestamp": "2026-07-10T13:54:25.116Z",
+    "url": "http://127.0.0.1:8123/public/runtime/empty.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo]  desktop size: 0 0",
+    "timestamp": "2026-07-10T13:54:25.117Z",
+    "url": "http://127.0.0.1:8123/public/runtime/empty.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] ok",
+    "timestamp": "2026-07-10T13:54:25.117Z",
+    "url": "http://127.0.0.1:8123/public/runtime/empty.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] codo_sound_init mix_buffer_size: 1024",
+    "timestamp": "2026-07-10T13:54:25.119Z",
+    "url": "http://127.0.0.1:8123/public/runtime/empty.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] audio_init_webaudio audio_init",
+    "timestamp": "2026-07-10T13:54:25.119Z",
+    "url": "http://127.0.0.1:8123/public/runtime/empty.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] audio_init_webaudio found pico8_audio_context",
+    "timestamp": "2026-07-10T13:54:25.119Z",
+    "url": "http://127.0.0.1:8123/public/runtime/empty.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] audio_init_webaudio Sample Rate: 48000",
+    "timestamp": "2026-07-10T13:54:25.119Z",
+    "url": "http://127.0.0.1:8123/public/runtime/empty.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] audio_init_webaudio Buffer Size: 1024",
+    "timestamp": "2026-07-10T13:54:25.119Z",
+    "url": "http://127.0.0.1:8123/public/runtime/empty.js"
+  },
+  {
+    "level": "log",
+    "message": "warning: 2 FS.syncfs operations in flight at once, probably just doing extra work",
+    "timestamp": "2026-07-10T13:54:25.122Z",
+    "url": "http://127.0.0.1:8123/public/runtime/empty.js"
+  },
+  {
+    "level": "log",
+    "message": "codo: mounted filesystem.\n",
+    "timestamp": "2026-07-10T13:54:25.126Z",
+    "url": "http://127.0.0.1:8123/public/runtime/empty.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] loading embedded cartridge",
+    "timestamp": "2026-07-10T13:54:28.129Z",
+    "url": "http://127.0.0.1:8123/public/runtime/empty.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] prepare_loaded_cart: looking for sandboxed cart patch: /user_data/cstore/__82132befd97f5cbb11577b87043f2a14c28b2caa.p8",
+    "timestamp": "2026-07-10T13:54:28.132Z",
+    "url": "http://127.0.0.1:8123/public/runtime/empty.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo]   not found",
+    "timestamp": "2026-07-10T13:54:28.132Z",
+    "url": "http://127.0.0.1:8123/public/runtime/empty.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] mount_embedded_cart: empty.p8 (27 chars) 82132befd97f5cbb11577b87043f2a14c28b2caa",
+    "timestamp": "2026-07-10T13:54:28.133Z",
+    "url": "http://127.0.0.1:8123/public/runtime/empty.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] splore_init",
+    "timestamp": "2026-07-10T13:54:28.134Z",
+    "url": "http://127.0.0.1:8123/public/runtime/empty.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] could not load favourites file: /user_data/favourites.txt",
+    "timestamp": "2026-07-10T13:54:28.134Z",
+    "url": "http://127.0.0.1:8123/public/runtime/empty.js"
+  },
+  {
+    "level": "log",
+    "message": "@@ run_cart() // lexaloffle_bbs_player: 0   pstate.param_str_pending: ",
+    "timestamp": "2026-07-10T13:54:28.143Z",
+    "url": "http://127.0.0.1:8123/public/runtime/empty.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] run_cart current_filename: empty.p8 running_filename: empty.p8 running_cart_lid: ",
+    "timestamp": "2026-07-10T13:54:28.143Z",
+    "url": "http://127.0.0.1:8123/public/runtime/empty.js"
+  },
+  {
+    "level": "log",
+    "message": "loading url_str: http://127.0.0.1:8123/public/carts/a.p8",
+    "timestamp": "2026-07-10T13:54:38.594Z",
+    "url": "http://127.0.0.1:8123/public/runtime/empty.js"
+  },
+  {
+    "level": "log",
+    "message": "@@ run_cart() // lexaloffle_bbs_player: 0   pstate.param_str_pending: ",
+    "timestamp": "2026-07-10T13:56:15.243Z",
+    "url": "http://127.0.0.1:8123/public/runtime/empty.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] run_cart current_filename: empty.p8 running_filename: empty.p8 running_cart_lid: ",
+    "timestamp": "2026-07-10T13:56:15.243Z",
+    "url": "http://127.0.0.1:8123/public/runtime/empty.js"
+  }
+]

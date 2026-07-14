@@ -1,0 +1,28 @@
+# Python and local tooling
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Node/build output
+node_modules/
+dist/
+coverage/
+.vite/
+
+# Local editor and OS files
+.DS_Store
+.idea/
+.vscode/
+
+# Local compiler/runtime scratch output
+*.tmp
+*.cart.tmp
+artifacts/local/
+experiments/local/
+
+# Sandboxed Git metadata (used when the host forbids a root .git directory)
+git-meta/

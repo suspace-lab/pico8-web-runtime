@@ -1,0 +1,601 @@
+# FINDINGS — PICO-8 v0.2.7 Web Runtime / Cart Payload
+
+> 研究日期：2026-07-10。除“开源路线候选”外，本文结论均来自本机正版 PICO-8
+> v0.2.7 的实际导出、字节差分、静态分析和浏览器实验。推断和未解决项会明确标注。
+
+## 结论先行
+
+已验证可以把 PICO-8 v0.2.7 的官方 Web 导出拆成：
+
+1. 一份卡带无关的 JS runtime；
+2. 一份所有样本逐字节相同的 WASM；
+3. 每张卡带一个固定 32 KiB 的 `_cartdat` payload。
+
+只替换 A 导出里的 `_cartdat` 为 B 的 payload，可以在不改 runtime/WASM 的情况下运行
+B。最终原型保存一份 241,703-byte runtime JS、一份 729,399-byte WASM，以及两份各
+32,768-byte cart；A/B 页面都经浏览器验证成功。
+
+没有验证成功“同一运行中 VM 内热换任意 `.p8`”。官方 shell 内确有 dropped-cart
+command 9，但直接 data URL、同源 HTTP URL，以及官方 `p8_drop_file` 的真实 FileReader
+路径三种调用都停在异步加载入口。当前可靠级别是：
+
+- **已成功：重建页面/VM，同时复用同一份 runtime 文件和独立 payload。**
+- **已成功：当前 VM 内 `Module.pico8Reset()` 重启。**
+- **未成功：不重建 VM 的 A → B 热切换。**
+
+因此 Web IDE 的近期推荐变为：路线 A 作为官方逐字节兼容 fallback；路线 B 已有可运行的
+独立编译器原型，可继续推进纯浏览器 Web IDE；ESP32/完全开源目标仍单独推进路线 C。
+
+## 阶段 0：环境与官方命令依据
+
+### 环境
+
+- macOS 26.5.1 (Build 25F80)
+- PICO-8 app：`/Applications/PICO-8.app`
+- CLI：`/Applications/PICO-8.app/Contents/MacOS/pico8`
+- 版本：0.2.7（`Info.plist` 和本机官方手册均为 0.2.7）
+- 本机手册：`/Users/qiaosu/Downloads/pico-8/pico-8_manual.txt`
+- 手册 SHA-256：`7d10b93e24010ec779d49d42a59a320d59f0a61a01d343c1ab1db4e6840e0d74`
+- 可复现环境记录：`artifacts/environment/`
+
+官方手册确认：
+
+```text
+pico8 [switches] [filename.p8]
+pico8 mygame.p8 -export "mygame.html"
+```
+
+`-export` 无界面执行 EXPORT 后退出；`EXPORT -W MYGAME.HTML` 生成 WASM + JS，且需要
+HTTP server。手册还明确支持最多 32 个 bundled carts，并允许卡带 Lua 内调用
+`LOAD("GAME2.P8")`，但这不等于宿主 JavaScript 热加载 API。
+
+沙箱内直接运行 exporter 以 exit 134 退出；授权正常访问本机 app 资源后 exit 0。
+
+## 阶段 1：差分样本与实际导出
+
+### 样本
+
+`samples/` 有 11 张 cart-version-41 文本卡带：
+
+- `empty.p8`
+- `constant_a.p8` / `constant_b.p8`：仅 `123456` ↔ `654321`
+- `sprite_a.p8` / `sprite_b.p8`：Lua 相同，仅 4 个 sprite 像素变化
+- `map_a.p8` / `map_b.p8`：仅一个 map cell 变化
+- `sfx_a.p8` / `sfx_b.p8`：仅一个 note 数据变化
+- `length_short.p8` / `length_long.p8`：Lua 长度显著不同
+
+所有样本带最小 label，原因是实际 exporter 对无 label 的 HTML 导出只输出
+`please capture a label first`，不生成文件。该失败和成功 smoke export 都保留在
+`exports/empty/smoke/`。
+
+### 导出
+
+`scripts/export_samples.sh` 对 11 张 cart 各执行两次：
+
+```text
+pico8 sample.p8 -export "sample.html"
+pico8 sample.p8 -export "-w sample.html"
+```
+
+共 22 次调用，全部 exit 0；每次的 `command.txt`、`stdout.log`、`stderr.log`、
+`exit-status.txt` 均保存在 `exports/<sample>/{default,wasm}/`。
+
+本研究没有保存足够严谨的性能计时 artifact，因此不报告单次编译数字。正式产品应另做
+冷/热进程、不同 cart 大小和并发条件下的 CLI latency benchmark；这里保存的证据只证明
+22 次导出全部成功，不把文件时间戳当作精确性能测量。
+
+## 阶段 2：导出文件结构与一致性
+
+### 每次实际生成的文件
+
+| 模式 | 文件 | 实测大小 |
+|---|---|---:|
+| default | `<name>.html` | 42,741–42,748 B（名称长度导致变化） |
+| default | `<name>.js` | 1,669,278–1,669,813 B |
+| `-W` | `<name>.html` | 与同 cart default HTML 逐字节相同 |
+| `-W` | `<name>.js` | 307,810–308,351 B |
+| `-W` | `<name>.wasm` | 固定 729,399 B |
+
+完整 size、SHA-256、MIME/file 类型清单：
+
+- `artifacts/inventory/export-inventory.json`
+- `artifacts/inventory/export-inventory.md`
+
+### Runtime 一致性
+
+- 11 份 WASM **逐字节相同**：
+  - size：729,399 B
+  - SHA-256：`bcaf84b38af47bf0a32e02f8455714a2ce6b0868d2c3c1be0ecf2a15512ab92b`
+- default JS 从首个 `var Module=` 起：
+  - 固定 1,603,171 B
+  - 11 份完全相同
+  - SHA-256：`534339e2f9761d2ebec854d32812024eede1dd0c3b8191ae668d0c8189ed9a07`
+- WASM JS 从 `var Module=` 起唯一 cart-specific 内容是
+  `var wasmBinaryFile="<sample basename>.wasm"`；把这一处统一替换为字面量
+  `var wasmBinaryFile="<name>.wasm"` 后，11 份 canonical runtime 均为 241,704 B，
+  SHA-256 `f901190958a1872d0b9c7302f8463b8df25e9bcff961f685ebb396176701f0c5`
+- 最终原型从 empty 导出提取的实际 runtime suffix：
+  - `public/runtime/runtime.js`
+  - size 241,703 B
+  - SHA-256 `9f870fb7c16ea27c328070761c6da28eff5493361494a04168506a26eb33b1dd`
+
+HTML 内嵌 player plate 和 label PNG；本批最小 label 一致。把所引用的 JS 文件名归一化
+后，11 份 HTML 相同。
+
+上述跨样本断言不是手工抽查：`scripts/compare_runtimes.py` 会对 11 份 default/WASM
+header、runtime、HTML 和 WASM 重新计算；完整逐样本结果在
+`artifacts/runtime-comparison.{json,md}`。二进制区间报告在 `artifacts/diffs/`，真正的
+unified text diff（`.p8`、HTML、逐行 hex 化的 export JS）在 `artifacts/text-diffs/`。
+
+## 阶段 3：Runtime / Cart Payload 边界
+
+### 精确语法
+
+所有 default/WASM JS 都从下面的结构开始：
+
+```js
+var _cartname=[`constant_a.p8`];
+var _cdpos=0; var iii=0; var ciii=0;
+var _cartdat=[
+  // 32768 个十进制 0..255 整数
+];
+
+var Module=...
+```
+
+不要依赖固定 JS offset：十进制数是 1–3 位，源码压缩与资源内容会改变文本长度。边界
+应按 `_cartdat=[` 和其后首个 `];` 解析。
+
+代表性 0-based offsets：
+
+| 样本 | `_cartdat` 声明 | values 区间 | `];` | `var Module` |
+|---|---:|---:|---:|---:|
+| empty | 65 | [79, 66103) | [66103, 66105) | 66107 |
+| constant_a/b | 70 | [84, 66181) | [66181, 66183) | 66185 |
+| length_short | 72 | [86, 66159) | [66159, 66161) | 66163 |
+| length_long | 71 | [85, 66638) | [66638, 66640) | 66642 |
+| sprite_a/b | 68 | [82, 66253) | [66253, 66255) | 66257 |
+
+同一卡带的 default/WASM JS 在 `var Module` 前逐字节相同。
+
+### Payload 格式
+
+已验证：
+
+- `_cartdat` 恰好 32,768 个 0..255 十进制整数。
+- 逐项转 byte 即得固定 32 KiB cart memory image。
+- 它不是 Base64、hex 字符串、WASM data segment，也不是变长容器。
+- runtime 明确读取 `_cartdat.length / 32768` 作为 cart 数，并顺序读取每个 byte；静态上
+  可表达多个连续 32 KiB block。
+- 未观察到 cart-wide checksum、内容相关 index 或随受控资源差分改变的长度字段。
+
+自动提取：
+
+```bash
+./scripts/extract_cart_payload.py exports/constant_a \
+  -o artifacts/constant_a-cart-payload.bin
+```
+
+脚本验证语法、byte 范围、32 KiB 对齐，生成二进制和带 JS offsets/SHA 的 manifest。
+全套 payload 位于 `artifacts/payloads/`。
+
+### 受控资源差分
+
+| 样本对 | 32 KiB payload 的唯一差异 |
+|---|---|
+| constant A/B | `0x430d..0x4312` 六字节 ASCII `123456` → `654321` |
+| sprite A/B | `0x00c1/0x00c2`、`0x0101/0x0102` 四字节 |
+| map A/B | `0x2007`: `01` → `02` |
+| sfx A/B | `0x3200`: `fc` → `eb` |
+| length short/long | 从代码区 `0x4300` 起；共 331 个 positional differing bytes |
+
+这给出实验证据：gfx 位于低地址、map 差分在 `0x2000` 区、SFX 差分在 `0x3200`
+区、代码从 `0x4300` 开始。逐对文本/二进制 diff 在 `artifacts/diffs/`。
+
+### Payload SHA-256
+
+```text
+empty         3eae44608f7012e0a392294c453e4b5c2eaf56917455daaf440e3c70782df752
+constant_a    dc4a058e67f13d8cf89e6846b5da19e51b013e7ba36677356d30d725d9e05bd6
+constant_b    34d7a6e4d4d72a96d7709024bfacdcd292732baaf7f05a8b691535d748599fdc
+sprite_a      5eb7a944b6a582991c27b7540e7532f8adb28dd4ca04e43fd01096741bbb97dd
+sprite_b      64f96bbbe953009f2bab45f05175bd1a596861c7f857ff5561d2374f41480e5c
+map_a         a9c906b5dc67805986af47241256a94b31b8fabfa8dbed25a0369cb0185a82a7
+map_b         5a4dff5a3a7fd4f9aa8889e3d7cb47c754fdb69ea3d2ee93a1d9b593be07fbe1
+sfx_a         c00a2568f46c3845738a1fbcf3156519d31a787420201da80240062ce0db9a73
+sfx_b         8c2f9552a0465df7f6d3ad5451f4f95f2d37ff5a07d2ecd0381d9eab400fb178
+length_short  75dd762a9617bb04d524c9a4c42a26664acc6c87a167f1484a9264101c4e623d
+length_long   547612324fe99f2e48cbf64a46e4271553ac22e098564198b3587a0583f2a985
+```
+
+### Lua 是文本、PXA 压缩数据，还是字节码？
+
+不是统一的 token/bytecode：
+
+- empty、constant、map、length_short 的 `__lua__` 在 `0x4300` 逐字节原样出现，随后
+  以 NUL 补齐。例如 constant 的六个数字直接是 ASCII 差分。
+- sprite、sfx、length_long 以 `00 70 78 61`（`\0pxa`）开头，后接两个 big-endian
+  16-bit 字段。FAKE-08 的 decoder 将它们解释为“解压后 Lua byte 数”和“包含 8-byte
+  header 的编码块 byte 数”；本研究已用官方导出逐字节验证该解释。
+
+| 样本 | 前 8 bytes | 源 Lua bytes | 非 NUL code block bytes |
+|---|---|---:|---:|
+| sprite | `00 70 78 61 00 58 00 58` | 88 | 88 |
+| sfx | `00 70 78 61 00 60 00 5a` | 96 | 90 |
+| length_long | `00 70 78 61 08 40 01 4c` | 2112 | 332 |
+
+`scripts/decompress_cart_code.py` 移植了 [FAKE-08 `source/cart.cpp`](https://github.com/jtothebell/fake-08/blob/814991a2571ad3970e386cef48f3b148aa1c27b9/source/cart.cpp#L82-L148) commit
+`814991a2571ad3970e386cef48f3b148aa1c27b9` 的 `pxa_decompress()`（该源码继续注明算法
+来自 Zepto8），实现 LSB-first bitstream、move-to-front literal、literal run 和
+back-reference。验证结果：
+
+- 11 个官方 v0.2.7 payload 全部成功还原；
+- 5 个为 PXA、6 个为 raw；
+- 每份解码结果都与对应 `samples/*.p8` 的 `__lua__` 段逐字节相同；
+- length_long 从 332-byte PXA block 还原为 2,112-byte Lua，SHA-256
+  `edddd397020c98657e7dda27a3f93abbe82f19334a98c43e12833570231ed585`。
+
+因此 PXA 的 header、两个长度字段和解压算法已从“高概率推断”升级为实验验证。自动报告：
+`artifacts/code/verification.{json,md}`；逐 cart Lua/manifest 在 `artifacts/code/`；测试为
+`tests/test_decompress_cart_code.py`。FAKE-08 对照记录在 `references/fake-08-analysis.md`。
+尚未解决的是官方 **PXA 压缩器**、选择 raw/PXA 的触发规则，以及完整预处理/token 规则。
+
+关键字搜索也体现了编码层次：cart-specific JS 本身是十进制数组，所以不含连续的
+`secret_value` 文本；转回 byte 后，A/B payload 都在 `0x4300` 命中 `secret_value`，并在
+`0x430d` 分别命中 `123456` / `654321`。完整正/负命中记录在
+`artifacts/search-results.{txt,json}`。
+
+## 阶段 4：Payload 替换实验
+
+`scripts/swap_cart_payload.py` 以 constant A 的 WASM 导出为 base，只替换 `_cartdat`
+values body 为 B：
+
+```bash
+./scripts/swap_cart_payload.py \
+  exports/constant_a exports/constant_b \
+  experiments/swapped-a-runtime-b-cart --mode wasm
+```
+
+manifest 证明：
+
+- 输出 payload SHA 与官方 B 相同：`34d7a6e...`。
+- A runtime suffix 与输出 runtime suffix 逐字节相同：
+  `8873f65991f3997c71c3a45cbaa7a2afc945f716d4b5f5e32db8c34f88a4850d`。
+- A 的 HTML、`_cartname`、WASM 都保留。
+- 不需要修 checksum、offset、index 或内部长度字段。
+
+浏览器日志显示 swapped export 挂载名仍是 `constant_a.p8`，但 content id 是
+`9e0018ed678d4f207cc687a29f25eda6501ea27b`；独立运行 B payload 时得到同一 content
+id。这是“运行了 B 内容”的独立动态证据。完整日志：
+`experiments/swapped-a-runtime-b-cart/browser-console.json`。
+
+## 阶段 5：Runtime 静态接口
+
+### WASM
+
+Node 原生 WebAssembly API 实测：
+
+- imports：56
+- exports：34
+- exports 只有 `_main`、malloc/free/memcpy/memset、mixer、时间/环境、stack 和 dynCall
+  等通用 Emscripten 接口。
+- 没有 named `load_cart`、`load`、`reset_vm`、`restart`。
+
+证据：
+
+- `artifacts/wasm-imports.txt`
+- `artifacts/wasm-exports.txt`
+- `artifacts/wasm-interface.json`
+- `artifacts/strings.txt`
+
+### JS
+
+- 有 `Module.ccall`，无 `cwrap`。
+- 有标准 FS/run/callMain API。
+- 有 `Module.pico8Reset()`；它设置 `codo_command=1`。
+- 浏览器验证 Restart 保持 URL/当前 B cart，并再次输出
+  `run_cart current_filename: b.p8`；新保存的日志中共有两条 run 记录。
+
+以 `public/runtime/runtime.js` 为基准的 0-based byte offsets：
+
+| 入口/机制 | offset | 证据与判断 |
+|---|---:|---|
+| `preRun()` | `0x134b3` | 读取 `Module.preRun` 队列；通用 Emscripten 生命周期，不是 cart loader |
+| `postRun()` | `0x136bc` | 读取 `Module.postRun` 队列；同上 |
+| `_cartdat.length/32768` | `0x14579` | runtime 取得 embedded cart 数量 |
+| 顺序读取 `_cartdat[_cdpos-1]` | `0x145b2` 附近 | payload byte 数据流进入 WASM |
+| `_cartname[ciii]` | `0x145fe` | 同步传入每个 embedded cart 文件名 |
+| `Module.pico8Reset` | `0x14686` | 设置 `codo_command=1` |
+| dropped-cart 字符串桥 | `0x153eb` | 将 `p8_dropped_cart` / name 分配并复制到 WASM heap |
+| `FS.staticInit()` | `0x38470` | Emscripten 虚拟文件系统初始化 |
+| `Module.ccall` | `0x3a51a` | 已导出；`cwrap` 未找到 |
+| `Module.callMain` | `0x3a87a` | 最终调用 WASM `_main` |
+| `onRuntimeInitialized` | `0x3abf1` | 通用宿主 hook，随后 `callMain` |
+
+HTML 自身是 player/input/audio shell，内嵌 label 图并只引用 cart-specific JS；cart bytes
+不在 HTML 或 WASM 中。JS 顶部的 `_cartname/_cartdat` 通过上表 `ASM_CONSTS` 数据流供
+WASM 读取。关键字、字符串和 offsets 的机器可读结果在 `artifacts/search-results.*`。
+
+格式化副本（原文件未覆盖）：`artifacts/formatted-runtime.js`。入口点详情：
+`artifacts/suspected-entrypoints.md`。
+
+### Dropped-cart command 9：静态存在、动态失败
+
+官方 HTML 定义：
+
+- `p8_dropped_cart`
+- `p8_dropped_cart_name`
+- FileReader data URL 完成后 `codo_command=9`
+
+runtime 将这两个字符串拷入 WASM；WASM strings 包含 `dropped.p8`、
+`loaded cartridge (%d chars)`、future version/code size 错误。这是很强的内部 loader
+证据。
+
+但是三次实际尝试都失败：
+
+1. 直接传入 FileReader 形状的 Base64 data URL；
+2. 同源 HTTP `.p8` URL；
+3. 通过官方 `p8_drop_file` 处理器传入真实浏览器 `File`，走完整 FileReader 路径。
+
+三种尝试的保存日志都只到 `loading url_str: ...`，没有 `loaded cartridge` / 新
+`run_cart`；真实 FileReader 实验还明确记录了 `File a.p8 (278 bytes)` 和
+`data:text/plain;base64,...`。随后 `pico8Reset()` 仍运行 `empty.p8`。完整证据在
+`experiments/hot-load-command-9/browser-console-file-drop-2026-07-12.json`，因此不把
+command 9 当作可用公开接口。
+失败文件、console、network 记录在 `experiments/hot-load-command-9/`。因此不把 command 9
+当作可用公开接口。
+
+## 阶段 6：动态播放器原型
+
+### 最终结构
+
+```text
+public/
+  index.html
+  bootstrap.js
+  manifest.json
+  README.md
+  runtime/
+    runtime.js       241,703 B（单份）
+    empty.wasm       729,399 B（单份）
+  carts/
+    a.cart            32,768 B
+    b.cart            32,768 B
+```
+
+`public/player.html` 也被保留，但它是失败 iframe 变体的未引用旧 shell；最终入口
+`public/index.html` 不会加载它，`manifest.json` 也把它列为 legacy unreferenced file。
+
+`bootstrap.js` 获取所选 32 KiB payload 与公共 runtime，在内存中按官方结构合成一个
+classic-script Blob，再让官方 player shell 启动。这样可以保持 exporter 的“header +
+runtime 同一 script compilation unit”行为，同时磁盘/网络上只存一份 runtime。
+
+换卡通过 `?cart=a` / `?cart=b` 重建顶层页面和 VM；它不是热切换。Restart 在当前页面
+内调用 `Module.pico8Reset()`。
+
+### 浏览器验证
+
+- A：`mount_embedded_cart: a.p8`，随后 `run_cart current_filename: a.p8`；画面显示
+  `-7616`（123456 在 PICO-8 16:16 数值范围中的 wrap）。
+- B：`mount_embedded_cart: b.p8`，随后 `run_cart current_filename: b.p8`；画面显示
+  `-1039`（654321 的 wrap）。
+- B audio bridge：WebAudio sample rate 48,000，buffer size 1,024。
+- in-app browser 的 shell AudioContext 报 `suspended`；音频回调链已建立，但未把“实际
+  可听到声音”作为已验证结论。
+- `codo_keys_init`、mouse/video handlers 完成初始化；本次 constant cart 不消费输入，
+  所以没有对具体按键效果做功能断言。
+- Restart 不导航，并再次运行 `b.p8`。
+- 最终 B 请求中，`b.cart` 返回 200，公共 `runtime.js` 和 `empty.wasm` 均返回 304；
+  runtime URL 没有随 cart 改变。
+
+证据：
+
+- `artifacts/screenshots/final-shared-runtime-cart-a-render.png`
+- `artifacts/screenshots/final-shared-runtime-cart-b-render.png`
+- `artifacts/screenshots/final-shared-runtime-cart-b-restart-render.png`
+- `artifacts/browser/prototype-cart-a.log`
+- `artifacts/browser/prototype-cart-b.log`
+- `artifacts/browser/prototype-cart-b-restart.log`
+- `artifacts/browser/prototype-network.log`
+- `artifacts/browser/verification.md`
+
+### 失败的 iframe 变体
+
+iframe 变体结构上也复用了公共文件，但 in-app browser 中 iframe WebAudio 一直 suspended，
+runtime 停在 sound init；顶层 shell 不受这一问题影响。失败版本保存在
+`experiments/iframe-shared-runtime/`。
+
+### 外部复杂卡带验证：Celeste Classic 2
+
+为避免结论只建立在几十字节的合成样本上，2026-07-11 从
+[EXOK/Celeste2](https://github.com/ExOK/Celeste2) commit
+`f3820ba29c04e63813815c898dac60b18a3a8bd5` 取得仓库标注为最终发布卡带的
+`celeste2.p8`。原文件 26,938 B、SHA-256
+`35b39f1b7ac84acc1cbda7b6892adf7cbfeba5b8642fa9deb135057515df449a`，通过 7 个
+`#include` 组成实际游戏代码。上游 revision 未见清晰顶层 license 文件，因此只作为本地
+兼容性 fixture，不作再分发结论。
+
+本机官方 PICO-8 v0.2.7 `-w` 导出 exit 0：
+
+- 32 KiB payload SHA-256：
+  `31cca2b11a656630960bd72d3de73a10b1cad217061dd3b833aa42de10d97d03`；
+- PXA encoded block 12,324 B，成功解压为 45,733 B include-expanded Lua；
+- 解压 Lua SHA-256：
+  `264adcac68e2e706b04f3f1e751d1a28e91068d3412f12be11eb231ecf53d5ba`；
+- WASM 与已有公共 WASM 逐字节相同；只归一化 `wasmBinaryFile` 后，JS runtime suffix
+  与 `public/runtime/runtime.js` 逐字节相同。
+
+共享-runtime player 浏览器实测成功：标题画面渲染，日志挂载
+`celeste2-web.p8 (45733 chars)` 并进入 `run_cart`；通过官方 `pico8_buttons` bridge 持续
+250 ms 发送 X 后，从标题切换到第一关场景。公共 `runtime.js` / `empty.wasm` 在首次验证
+请求中均返回 304。WebAudio 报 48 kHz / 1,024 buffer；未观察到 cart/runtime exception。
+
+完整导出命令、stdout/stderr、payload、decoded Lua、浏览器 console、截图和复现入口在
+`experiments/complex-cart-celeste2/`。这把“单份 runtime 能运行不同 cart”的验证范围从
+最小样本扩展到含 gfx/map/SFX/music、7 个 include 和 45K 展开 Lua 的真实复杂游戏；它仍
+属于重建页面/VM，不证明同 VM 热换。
+
+## 阶段 7：Web IDE 路线评估
+
+### 路线 A：官方 Runtime + 官方 CLI 导出（推荐近期落地）
+
+本研究已证明可行链路：
+
+```text
+.p8
+→ 本机正版 PICO-8 -export
+→ 提取 32 KiB _cartdat
+→ 公共 runtime.js/WASM + cart payload
+→ 浏览器运行
+```
+
+- 难度：低到中；核心脚本和播放器已有原型。
+- 延迟：这是额外 CLI 编译步骤；本研究未保存可靠 timing benchmark。产品化前应测冷/热
+  启动、不同 cart 大小和并发，并评估常驻进程与 payload cache。
+- 纯浏览器：播放阶段是；`.p8` → payload 生成阶段不是。
+- 安装要求：生成 payload 的机器必须有正版 PICO-8。
+- Tauri/Electron：很适合检测并调用用户已安装的 PICO-8；不要未经许可捆绑或分发
+  官方 runtime/CLI，具体分发方式需要单独做授权审查。
+- 风险：内部 JS 结构是 version-specific；升级 PICO-8 后必须重新跑 golden diffs、
+  payload swap 和浏览器测试。
+
+推荐把它作为 Web IDE 的第一个可交付运行链路。
+
+### 路线 B：官方 Runtime + 独立 `.p8` 编译器（已完成可行性里程碑）
+
+本轮新加入固定版本的 [Shrinko8](https://github.com/thisismypassport/shrinko8) MIT 源码，
+commit `5bf57274b35f0533413cd03b12204c8765d14372`。它已经提供正向 PXA 压缩、cart section
+解析、PICO-8 字符编码、`#include` 预处理、token 统计和 ROM writer。适配入口是
+`scripts/compile_p8.py`，明确不启动 PICO-8 CLI、不读取 `pico8.dat`。
+
+已验证：
+
+- cart memory map 和固定 32 KiB 容器正确；小代码可原样放到 `0x4300`。
+- 观察到的 80-byte 阈值或压缩更小时选择 PXA；输出固定 32768 bytes。
+- 11 个样本的资源区和解压后 Lua 与官方一致；8/11 个 payload 逐字节一致，另外 3 个仅
+  PXA 编码字节不同。
+- Celeste 2 的独立 payload 在官方共享 runtime 中真实启动，日志显示 `45718 chars`，并
+  通过 X 输入进入运行态；浏览器 console 没有 error/exception/rejection。
+- `scripts/compare_pxa.py` 对 `sprite_a/b`、`sfx_a/b` 和 `length_long` 做了编码流级比较：
+  `sfx_a/b` 的 PXA 字节完全一致；`sprite_a/b` 首个差异在 code block offset `66`、仅
+  4 字节不同；`length_long` 官方/独立编码长度为 `332/331`，首个差异在 offset `7`，
+  但五个样本的资源区和解压后代码 SHA-256 均一致。详见
+  `artifacts/pxa-comparison.{json,md}`。
+- `scripts/summarize_pxa_boundary.py` 将官方样本的 raw/PXA 证据收敛为：raw 最大
+  decoded code 为 `78`，PXA 最小为 `88`，因此只能证明边界落在 `[79,87]`；独立编译器
+  使用的 `80` 仍是显式启发式，不冒充官方已证实阈值。详见
+  `artifacts/pxa-boundary.{json,md}`。
+
+仍需继续：
+
+- 扩大 `.p8` section、版本、PICO-8 Lua 方言和 token/code-limit golden tests。
+- Shrinko8 的 PXA compressor 不追求与官方 exporter 逐字节相同；若产品依赖官方导出
+  hash，仍必须使用 CLI。
+- 官方导出会在 `#include` 边界插入三个换行；Shrinko8 当前保留普通单换行，语义验证已
+  证明等价，但不是字节级源码重现。
+- raw/PXA 选择规则的 80-byte 阈值来自当前 v0.2.7 样本，尚未由完整边界 sweep 证明。
+- dropped-cart 内部 parser 若能稳定调用，可能减少工作，但本次动态实验失败，接口也未
+  文档化，不能作为产品依赖。
+
+### 无官方 CLI 的浏览器入口（已完成本地服务端原型）
+
+`scripts/pico8_compile_server.py` 提供 `POST /api/compile`：浏览器提交 base64 编码的
+`.p8`/`#include` 文件，服务端临时写入后在进程内调用 Shrinko8-backed `compile_p8.py`，
+返回 32 KiB payload 和 manifest。它不启动 PICO-8、不读取 `pico8.dat`，也不把用户源码
+写回仓库。`public/compiler.html` 提供 sample/upload/compile/run 操作，并把 payload
+放入 sessionStorage 后加载 `public/index.html?cart=compiled`，因此复用了同一份
+`runtime/empty.wasm`，但每次 run 仍是新 VM 初始化。
+
+浏览器实测证据：`artifacts/browser/no-cli-compiler-browser-verification.json`。页面编译
+`constant_a.p8` 得到 32768 bytes、`official_cli_invoked=false`，随后 runtime 日志为
+`mount_embedded_cart: constant_a.p8 (77 chars)` 和
+`run_cart current_filename: constant_a.p8`。启动方式：
+`./scripts/run_browser_compiler.sh --port 8124`，然后访问
+`http://127.0.0.1:8124/public/compiler.html`。
+
+同一 API 还接受了 `external-carts/celeste2` 的 17 个 source/include 文件（195,731-byte
+JSON request），返回 PXA、45,718 decoded code bytes、payload SHA-256
+`00cbfa5a16c9abd4ed185af0b1625e8060d0f4a1a9feb56768d8fd7014b55501`，且
+`official_cli_invoked=false`。证据：`artifacts/browser/no-cli-compiler-celeste2-api-verification.json`。
+
+### 路线 C：完全开源兼容 Runtime（ESP32/长期独立路线）
+
+2026-07-10 一手仓库核验后的候选：
+
+- [FAKE-08](https://github.com/jtothebell/fake-08)：MIT，C++，支持 `.p8` / `.p8.png`，
+  目标是官方不支持的 homebrew 平台，项目仍活跃；兼容性不是 100%，且 README 明确
+  一些较新 PICO-8 特性未实现。适合做成熟 API/内存/渲染参考，不是现成 Web IDE runtime。
+- [tac08](https://github.com/0xcafed00d/tac08)：MIT、C++11 + SDL2、直接读文本 `.p8`，
+  结构较简单、适合嵌入/移植；但 synth/music/部分 memory API 明确缺失。
+- [PicoLove](https://github.com/picolove/picolove)：Zlib、LÖVE/LuaJIT，方便桌面/移动；
+  README 明确“不 memory compatible”、使用 floating point、旧 cart-version 限制，不适合
+  追求官方内存/数值兼容或 ESP32。
+- [PicoPico](https://github.com/DavidVentura/PicoPico)：直接以 ESP32 Wrover + 4 MB
+  PSRAM 为目标，C/z8lua，并有 Celeste/SFX/预编译 bytecode 实验；很适合 ESP32 专项参考，
+  但仓库也明确是学习/WIP 项目。
+- [yocto-8](https://github.com/yocto-8/yocto-8)：MIT、C++20、低动态内存、RP2350/PSRAM
+  方向；README 明确大多数 cart 仍需修改、音频和 Pico 文件系统尚无实现。适合嵌入式
+  架构与内存策略参考，而不是立即替换 Web runtime。
+
+判断：
+
+- 对当前 Web IDE，路线 B 已可用于无 CLI 的本地工具/服务端原型；路线 A 仍是官方逐字节
+  兼容的 fallback。纯浏览器编译器移植尚未完成。
+- 对 ESP32，官方浏览器 runtime/WASM 并不合适；应单独评估 PicoPico + yocto-8 的内存/
+  Lua 策略，并从 FAKE-08/tac08 借 API 和 cart parser。路线 C 对 ESP32 的长期价值高于继续
+  逆向官方 runtime。
+
+### 推荐顺序
+
+1. 近期 Web IDE：路线 B 可直接进入本地工具/服务端验证；路线 A 作为官方兼容 fallback，
+   二者共用 32 KiB payload cache 和播放器。
+2. 建立 PICO-8 版本升级 golden suite：11 个样本 + swap + A/B browser run。
+3. 若要求官方逐字节导出一致：继续验证 command 9/readAsync callback，或保留 CLI fallback；
+   独立编译器的 PXA round-trip 已经通过。
+4. ESP32：独立路线 C spike，不与 Web IDE runtime 复用目标绑死。
+
+## 最终十问
+
+1. **官方导出物包含哪些文件？** default 为 HTML+JS；`-W` 为相同 HTML + JS + WASM。
+2. **runtime 是否跨 cart 一致？** 是。default suffix 完全一致；WASM JS 只差 wasm
+   文件名；WASM 完全一致。
+3. **payload 在哪里？** 每个 JS 顶部 `_cartdat=[...]`，位于 `var Module=` 前。
+4. **payload 格式？** 32,768 个十进制 byte 的 JS 数组，即固定 32 KiB cart memory image。
+5. **能否自动提取？** 能，`scripts/extract_cart_payload.py` 已验证 11 张 cart。
+6. **能否替换？** 能；A runtime + B payload 浏览器运行成功，无额外修复字段。
+7. **有动态加载接口吗？** 有可靠 reset；有静态 command-9 loader 迹象，但本次热加载失败；
+   WASM 无 named cart loader export。
+8. **能否复用单份 runtime 跑不同 cart？** 能，最终原型已验证；当前通过页面/VM 重建，
+   不是同 VM 热切换。
+9. **`.p8` → payload 是否依赖官方编译器？** 不再是技术必需：Shrinko8 独立编译器已生成
+   32768-byte payload 并运行复杂 cart；若要求官方逐字节压缩结果，仍依赖官方 CLI。
+10. **Web IDE 最现实路线？** 无 CLI 的本地工具/服务端可走路线 B；路线 A 作为兼容
+   fallback；纯浏览器编译器仍需移植；ESP32/长期独立性走路线 C。
+
+## 当前限制与诚实边界
+
+### 已实验验证
+
+- 11 组官方 default/WASM exports。
+- runtime/WASM hashes 与 cart/runtime 边界。
+- 32 KiB payload 自动提取和受控资源 offsets。
+- payload 替换并浏览器运行。
+- 公共 runtime + A/B 独立 payload 原型。
+- Restart、画面、WebAudio 初始化参数、network cache 行为。
+- Shrinko8 独立编译器：11 个受控样本资源/解压代码验证，Celeste 2 独立 payload 浏览器
+  启动与 X 输入验证；证据在 `artifacts/independent-payloads/` 和
+  `experiments/complex-cart-celeste2/independent-player.json`、
+  `experiments/complex-cart-celeste2/independent-browser-verification.json`。
+
+### 高概率但未完全验证
+
+- command 9 的设计目的是加载 dropped `.p8`；静态证据很强，但本次调用没有完成。
+
+### 未解决
+
+- command 9 异步 callback 为什么没有完成。
+- 真正同一运行中 VM 内无页面重建的任意 cart 热切换。
+- 官方 raw/PXA 选择规则的完整边界 sweep、完整 token-limit 等价性和 PXA 逐字节匹配。
+- audible audio（in-app browser 的 shell context 报 suspended）。
+- 针对输入行为的可视化功能样本；只确认输入初始化路径无错误。
+- 官方 runtime 的再分发/产品嵌入许可边界；技术可行不等于授权可分发。

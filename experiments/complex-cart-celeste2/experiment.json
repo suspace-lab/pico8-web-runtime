@@ -1,0 +1,23 @@
+{
+  "cart_name": "celeste2-web.p8",
+  "decoded_code": {
+    "decoded_length": 45733,
+    "decoded_sha256": "264adcac68e2e706b04f3f1e751d1a28e91068d3412f12be11eb231ecf53d5ba",
+    "encoded_length": 12324,
+    "encoding": "pxa"
+  },
+  "files": {
+    "bootstrap_sha256": "545fc219986c9e5ae7516a225b577acb2e6bd13da2f0ee7b4888a5f32fd342a5",
+    "index_sha256": "1025a85bf7b781731643d1c7d32bff5e6272ee7c56583ea867dc78af8fe84359"
+  },
+  "official_export_exit_status": 0,
+  "payload_sha256": "31cca2b11a656630960bd72d3de73a10b1cad217061dd3b833aa42de10d97d03",
+  "payload_size": 32768,
+  "player": "experiments/complex-cart-celeste2/player/index.html",
+  "runtime_reused": true,
+  "runtime_sha256": "9f870fb7c16ea27c328070761c6da28eff5493361494a04168506a26eb33b1dd",
+  "source_cart": "external-carts/celeste2/celeste2-web.p8",
+  "source_repository_commit": "f3820ba29c04e63813815c898dac60b18a3a8bd5",
+  "wasm_reused": true,
+  "wasm_sha256": "bcaf84b38af47bf0a32e02f8455714a2ce6b0868d2c3c1be0ecf2a15512ab92b"
+}

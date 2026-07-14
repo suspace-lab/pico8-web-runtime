@@ -1,0 +1,13 @@
+{
+  "url": "http://127.0.0.1:8123/experiments/complex-cart-celeste2/player-independent/",
+  "status": "Celeste 2 running from independent compiler payload",
+  "payload_size": 32768,
+  "payload_sha256": "00cbfa5a16c9abd4ed185af0b1625e8060d0f4a1a9feb56768d8fd7014b55501",
+  "compiler": "scripts/compile_p8.py",
+  "official_cli_invoked": false,
+  "runtime_reused": true,
+  "play_started": true,
+  "x_input_sent": true,
+  "console_errors": [],
+  "runtime_log": "[14:33:58.087] payload ready: 32768 bytes; shared runtime URL requested\n[14:33:58.097] shared runtime loaded; click official play icon\n[14:34:01.128] runtime: [codo] mount_embedded_cart: celeste2-web.p8 (45718 chars) 3fee0f60d6c72b924e7d40d506ea7a93ddec4709\n[14:34:01.142] runtime: [codo] run_cart current_filename: celeste2-web.p8 running_filename: celeste2-web.p8 running_cart_lid: \nPICO-8 X held for 250ms\n"
+}

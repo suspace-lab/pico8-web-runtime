@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PICO-8 dynamic cart loader research prototype</title>
+  <style>
+    :root { color-scheme: dark; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: #12151d; color: #e9edf7; }
+    main { width: min(1120px, 100%); margin: 0 auto; padding: 24px; }
+    h1 { margin: 0 0 8px; font-size: 22px; }
+    p { color: #aeb8cc; line-height: 1.5; }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; }
+    button { border: 1px solid #53617b; border-radius: 7px; background: #253047; color: #fff; padding: 10px 14px; font: inherit; cursor: pointer; }
+    button:hover { background: #33415e; }
+    button:disabled { opacity: .45; cursor: wait; }
+    .layout { display: grid; grid-template-columns: minmax(420px, 760px) minmax(260px, 1fr); gap: 18px; align-items: start; }
+    .player-shell, .log-shell { border: 1px solid #303a50; border-radius: 10px; background: #090b10; overflow: hidden; }
+    iframe { display: block; width: 100%; height: 680px; border: 0; background: #202020; }
+    .log-title { padding: 10px 12px; border-bottom: 1px solid #303a50; color: #9fb1d3; }
+    #log { margin: 0; min-height: 300px; max-height: 680px; overflow: auto; padding: 12px; white-space: pre-wrap; color: #b9f5c8; font-size: 12px; line-height: 1.55; }
+    #status { color: #79d8ff; }
+    @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } iframe { height: 620px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>PICO-8 shared-runtime cart loader</h1>
+    <p>
+      One official empty-cart JS/WASM runtime is instantiated once. The buttons send raw
+      <code>.p8</code> files through the export player's built-in dropped-cart bridge.
+      <span id="status" data-testid="status">waiting for iframe</span>
+    </p>
+    <div class="controls" aria-label="Player controls">
+      <button id="start" data-testid="start">Start Runtime</button>
+      <button id="load-a" data-testid="load-a" disabled>Load Cart A</button>
+      <button id="load-b" data-testid="load-b" disabled>Load Cart B</button>
+      <button id="drop-a" data-testid="drop-a" disabled>Simulate File Drop A</button>
+      <button id="drop-b" data-testid="drop-b" disabled>Simulate File Drop B</button>
+      <button id="restart" data-testid="restart" disabled>Restart</button>
+    </div>
+    <div class="layout">
+      <div class="player-shell">
+        <iframe id="player" data-testid="player" title="PICO-8 player" src="runtime/empty.html"></iframe>
+      </div>
+      <section class="log-shell" aria-label="Prototype log">
+        <div class="log-title">Runtime log</div>
+        <pre id="log" data-testid="log"></pre>
+      </section>
+    </div>
+  </main>
+  <script>
+    const iframe = document.querySelector("#player");
+    const logElement = document.querySelector("#log");
+    const statusElement = document.querySelector("#status");
+    const controls = {
+      start: document.querySelector("#start"),
+      a: document.querySelector("#load-a"),
+      b: document.querySelector("#load-b"),
+      dropA: document.querySelector("#drop-a"),
+      dropB: document.querySelector("#drop-b"),
+      restart: document.querySelector("#restart"),
+    };
+    let runtimeModule = null;
+    let runtimeDocument = null;
+    let operation = Promise.resolve();
+
+    function log(message) {
+      const timestamp = new Date().toISOString().slice(11, 23);
+      logElement.textContent += `[${timestamp}] ${message}\n`;
+      logElement.scrollTop = logElement.scrollHeight;
+    }
+
+    function setBusy(busy) {
+      controls.start.disabled = busy;
+      controls.a.disabled = busy || !runtimeModule;
+      controls.b.disabled = busy || !runtimeModule;
+      controls.dropA.disabled = busy || !runtimeModule;
+      controls.dropB.disabled = busy || !runtimeModule;
+      controls.restart.disabled = busy || !runtimeModule;
+    }
+
+    function playerWindow() {
+      const win = iframe.contentWindow;
+      if (!win || !iframe.contentDocument) throw new Error("player iframe is not ready");
+      return win;
+    }
+
+    async function waitFor(predicate, description, timeoutMs = 12000) {
+      const deadline = performance.now() + timeoutMs;
+      while (performance.now() < deadline) {
+        if (predicate()) return;
+        await new Promise((resolve) => setTimeout(resolve, 40));
+      }
+      throw new Error(`timeout waiting for ${description}`);
+    }
+
+    function recordRuntimeIdentity(win) {
+      if (!runtimeModule) {
+        runtimeModule = win.Module;
+        runtimeDocument = iframe.contentDocument;
+        log("captured initial Module and iframe document identities");
+      }
+      const sameModule = win.Module === runtimeModule;
+      const sameDocument = iframe.contentDocument === runtimeDocument;
+      log(`same runtime instance: Module=${sameModule}, document=${sameDocument}`);
+      return sameModule && sameDocument;
+    }
+
+    async function startRuntime() {
+      const win = playerWindow();
+      if (!win.p8_is_running) {
+        const startButton = iframe.contentDocument.querySelector("#p8_start_button");
+        if (!startButton) throw new Error("official start button not found");
+        log("starting the official empty-cart runtime");
+        startButton.click();
+      }
+      await waitFor(() => win.Module && win.Module.calledRun, "Emscripten runtime initialization");
+      runtimeModule = runtimeModule || win.Module;
+      runtimeDocument = runtimeDocument || iframe.contentDocument;
+      statusElement.textContent = "runtime ready";
+      setBusy(false);
+      recordRuntimeIdentity(win);
+    }
+
+    async function cartTransport(url) {
+      const response = await fetch(url, { cache: "no-store" });
+      if (!response.ok) throw new Error(`fetch ${url}: HTTP ${response.status}`);
+      const bytes = new Uint8Array(await response.arrayBuffer());
+      let binary = "";
+      const chunkSize = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunkSize) {
+        binary += String.fromCharCode(...bytes.subarray(i, i + chunkSize));
+      }
+      return {
+        url: new URL(url, location.href).href,
+        dataUrl: `data:text/plain;base64,${btoa(binary)}`,
+        size: bytes.length,
+      };
+    }
+
+    function instrumentReadAsync(win) {
+      if (!win.Module || typeof win.Module.readAsync !== "function" || win.__readAsyncInstrumented) return;
+      const original = win.Module.readAsync;
+      win.Module.readAsync = function instrumentedReadAsync(url, onload, onerror) {
+        log(`Module.readAsync request: ${url}`);
+        return original.call(this, url, (buffer) => {
+          log(`Module.readAsync success: ${url} (${buffer.byteLength} bytes)`);
+          onload(buffer);
+        }, (...args) => {
+          log(`Module.readAsync error: ${url}`);
+          if (onerror) onerror(...args);
+        });
+      };
+      win.__readAsyncInstrumented = true;
+      log("instrumented Module.readAsync");
+    }
+
+    function instrumentRuntimeConsole(win) {
+      if (win.__runtimeConsoleInstrumented) return;
+      const original = win.console && win.console.log;
+      if (!original) return;
+      win.console.log = function instrumentedRuntimeConsole(...args) {
+        log(`iframe console.log: ${args.map(String).join(" ")}`);
+        return original.apply(this, args);
+      };
+      win.__runtimeConsoleInstrumented = true;
+      log("instrumented iframe console.log");
+    }
+
+    function waitForRuntimeLoad(win, filename, before, timeoutMs = 3500) {
+      return waitFor(() => {
+        const text = (win.__runtimeConsoleLog || []).join("\\n");
+        return text.includes(filename) &&
+          (text.includes("loaded cartridge") || text.includes("run_cart") ||
+           text.includes("current_filename"));
+      }, `runtime to report ${filename}`, timeoutMs).catch((error) => {
+        const after = (win.__runtimeConsoleLog || []).join("\\n");
+        throw new Error(`${error.message}; runtime console delta: ${after.slice(before.length)}`);
+      });
+    }
+
+    function instrumentRuntimeLogBuffer(win) {
+      if (win.__runtimeLogBufferInstrumented) return;
+      win.__runtimeConsoleLog = [];
+      const original = win.console && win.console.log;
+      if (original) {
+        win.console.log = function bufferedRuntimeConsole(...args) {
+          win.__runtimeConsoleLog.push(args.map(String).join(" "));
+          return original.apply(this, args);
+        };
+      }
+      win.__runtimeLogBufferInstrumented = true;
+    }
+
+    function makeFileDropEvent(file) {
+      const dataTransfer = typeof DataTransfer === "function" ? new DataTransfer() : null;
+      if (dataTransfer) {
+        dataTransfer.items.add(file);
+        return new DragEvent("drop", { bubbles: true, cancelable: true, dataTransfer });
+      }
+      return {
+        dataTransfer: { files: [file], getData: () => "" },
+        stopPropagation() {}, preventDefault() {}
+      };
+    }
+
+    async function simulateFileDrop(label, url, filename) {
+      await startRuntime();
+      const win = playerWindow();
+      instrumentReadAsync(win);
+      instrumentRuntimeLogBuffer(win);
+      const response = await fetch(url, { cache: "no-store" });
+      if (!response.ok) throw new Error(`fetch ${url}: HTTP ${response.status}`);
+      const blob = await response.blob();
+      const file = new File([blob], filename, { type: "text/plain" });
+      const before = (win.__runtimeConsoleLog || []).join("\\n");
+      log(`calling official p8_drop_file with File ${filename} (${file.size} bytes)`);
+      if (typeof win.p8_drop_file !== "function") throw new Error("official p8_drop_file is unavailable");
+      win.p8_drop_file(makeFileDropEvent(file));
+      await waitFor(() => win.codo_command === 0 || win.codo_command === 9, "FileReader to set dropped cart command", 2500);
+      await waitFor(() => win.codo_command === 0, "runtime to consume FileReader dropped-cart command", 5000);
+      await waitForRuntimeLoad(win, filename, before, 3500);
+      if (!recordRuntimeIdentity(win)) throw new Error("runtime or iframe was unexpectedly replaced");
+      statusElement.textContent = `Cart ${label} loaded by official FileReader drop`;
+      log(`Cart ${label} loaded by official p8_drop_file without iframe navigation or Module replacement`);
+    }
+
+    async function loadCart(label, url, filename) {
+      await startRuntime();
+      const win = playerWindow();
+      const cart = await cartTransport(url);
+      instrumentReadAsync(win);
+      instrumentRuntimeConsole(win);
+      instrumentRuntimeLogBuffer(win);
+      log(`issuing command 9 for Cart ${label}: ${filename} (${cart.size} source bytes)`);
+      // The built-in command ultimately enters Emscripten's async URL loader.
+      // An ordinary same-origin URL is deterministic here; the official drag/drop
+      // shell passes a FileReader data URL through the same variable.
+      win.p8_dropped_cart = cart.dataUrl;
+      win.p8_dropped_cart_name = filename;
+      win.codo_command = 9;
+      await waitFor(() => win.codo_command === 0, "runtime to consume dropped-cart command");
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+      const before = (win.__runtimeConsoleLog || []).join("\\n");
+      try {
+        await waitForRuntimeLoad(win, filename, before, 2500);
+        if (!recordRuntimeIdentity(win)) throw new Error("runtime or iframe was unexpectedly replaced");
+        statusElement.textContent = `Cart ${label} loaded in the existing runtime`;
+        log(`Cart ${label} reported a new run without iframe navigation or Module replacement`);
+      } catch (error) {
+        if (!recordRuntimeIdentity(win)) throw new Error("runtime or iframe was unexpectedly replaced");
+        throw error;
+      }
+    }
+
+    async function restartCart() {
+      await startRuntime();
+      const win = playerWindow();
+      if (!win.Module || typeof win.Module.pico8Reset !== "function") {
+        throw new Error("Module.pico8Reset is unavailable");
+      }
+      win.Module.pico8Reset();
+      log("Module.pico8Reset() issued (codo command 1)");
+      await new Promise((resolve) => setTimeout(resolve, 150));
+      recordRuntimeIdentity(win);
+      statusElement.textContent = "current cart restarted";
+    }
+
+    function enqueue(action) {
+      operation = operation.then(async () => {
+        setBusy(true);
+        try {
+          await action();
+        } catch (error) {
+          console.error(error);
+          statusElement.textContent = "error";
+          log(`ERROR: ${error.stack || error.message || error}`);
+        } finally {
+          setBusy(false);
+        }
+      });
+    }
+
+    controls.start.addEventListener("click", () => enqueue(startRuntime));
+    controls.a.addEventListener("click", () => enqueue(() => loadCart("A", "carts/a.p8", "a.p8")));
+    controls.b.addEventListener("click", () => enqueue(() => loadCart("B", "carts/b.p8", "b.p8")));
+    controls.dropA.addEventListener("click", () => enqueue(() => simulateFileDrop("A", "carts/a.p8", "a.p8")));
+    controls.dropB.addEventListener("click", () => enqueue(() => simulateFileDrop("B", "carts/b.p8", "b.p8")));
+    controls.restart.addEventListener("click", () => enqueue(restartCart));
+    iframe.addEventListener("load", () => {
+      statusElement.textContent = "iframe ready; start runtime";
+      controls.start.disabled = false;
+      log(`iframe loaded once: ${iframe.contentWindow.location.pathname}`);
+      iframe.contentWindow.addEventListener("error", (event) => log(`IFRAME ERROR: ${event.message}`));
+      iframe.contentWindow.addEventListener("unhandledrejection", (event) => log(`IFRAME REJECTION: ${event.reason}`));
+    });
+    window.addEventListener("error", (event) => log(`HOST ERROR: ${event.message}`));
+    window.addEventListener("unhandledrejection", (event) => log(`HOST REJECTION: ${event.reason}`));
+  </script>
+</body>
+</html>

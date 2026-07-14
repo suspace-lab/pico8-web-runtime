@@ -1,0 +1,4 @@
+EXPORT: -w constant_b.html
+constant_b.wasm
+constant_b.js
+constant_b.html

@@ -1,0 +1,9 @@
+A: exports/length_short/default/length_short.html (42748 bytes, sha256 cb1bc838087c669dde1f790cc19eec86290672f2f27e2da02244248c849c7a14)
+B: exports/length_long/default/length_long.html (42747 bytes, sha256 8ab3c5228f91fb7a5213fe4b7151d7ce6148c952863410746e04eefb34fad42a)
+identical: False
+common prefix: 25406 (0x633e)
+common suffix: 17337 (0x43b9)
+byte differences: 5
+differing intervals: 2
+  replace: A[25406:25410] B[25406:25410] (4 differing bytes)
+  a_only: A[25410:25411] B[25410:25410] (1 differing bytes)

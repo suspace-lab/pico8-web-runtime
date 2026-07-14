@@ -1,0 +1,12 @@
+A: exports/sprite_a/default/sprite_a.js (1669428 bytes, sha256 d809aa4b0ed5e4e2f2790c78780162d89c7499e9ea7787dac7d2897b0986e99a)
+B: exports/sprite_b/default/sprite_b.js (1669428 bytes, sha256 cb86c0354c3c1760a810157845024f56f9613be4cd05317406ee74459300aa23)
+identical: False
+common prefix: 23 (0x17)
+common suffix: 1668789 (0x1976b5)
+byte differences: 7
+differing intervals: 5
+  replace: A[23:24] B[23:24] (1 differing bytes)
+  replace: A[496:498] B[496:498] (2 differing bytes)
+  replace: A[501:502] B[501:502] (1 differing bytes)
+  replace: A[633:635] B[633:635] (2 differing bytes)
+  replace: A[638:639] B[638:639] (1 differing bytes)

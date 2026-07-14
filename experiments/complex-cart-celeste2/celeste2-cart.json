@@ -1,0 +1,22 @@
+{
+  "cart_block_aligned": true,
+  "cart_block_count": 1,
+  "cart_block_size": 32768,
+  "cart_names": [
+    "celeste2-web.p8"
+  ],
+  "offsets": {
+    "cartdat_close_end": 98331,
+    "cartdat_declaration": 72,
+    "cartdat_values_end": 98329,
+    "cartdat_values_start": 86,
+    "cartname_declaration": 0,
+    "runtime_start": 98333
+  },
+  "output": "/Users/qiaosu/codes/pico8-web-runtime/experiments/complex-cart-celeste2/celeste2.cart",
+  "payload_sha256": "31cca2b11a656630960bd72d3de73a10b1cad217061dd3b833aa42de10d97d03",
+  "payload_size": 32768,
+  "source_js": "/Users/qiaosu/codes/pico8-web-runtime/experiments/complex-cart-celeste2/export/celeste2.js",
+  "source_js_sha256": "357173c698e938f6f736a45370b086833d5b00237f1db7123002f9b269eb65e8",
+  "source_js_size": 340039
+}

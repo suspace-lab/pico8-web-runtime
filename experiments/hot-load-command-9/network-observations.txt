@@ -1,0 +1,25 @@
+Server: python3 -m http.server 8123 --bind 127.0.0.1
+Date: 2026-07-10, Asia/Shanghai
+
+Data-URL attempt:
+  GET /public/carts/a.p8 200  (host fetched source before forming the data URL)
+  No network request is expected for the data URL itself.
+
+Same-origin URL attempt:
+  GET /public/ 200
+  GET /public/runtime/empty.html 304
+  GET /public/runtime/empty.js 304
+  GET /public/runtime/empty.wasm 304
+  GET /public/carts/a.p8 200  (host validation fetch)
+
+The server observed no additional loader request after the runtime printed:
+  loading url_str: http://127.0.0.1:8123/public/carts/a.p8
+
+After Module.pico8Reset(), the browser console still reported:
+  run_cart current_filename: empty.p8 running_filename: empty.p8
+
+Follow-up real FileReader drop path (2026-07-12):
+  The host constructed a browser File from carts/a.p8 and invoked the official p8_drop_file
+  handler. FileReader produced data:text/plain;base64,... and the runtime logged loading
+  url_str, but no subsequent network request, loaded cartridge, mount_embedded_cart, or
+  run_cart current_filename: a.p8 appeared. The host timed out after 3.5 s.

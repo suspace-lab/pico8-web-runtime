@@ -1,0 +1,1 @@
+cd '/Users/qiaosu/codes/pico8-web-runtime/exports/constant_b/wasm' && '/Applications/PICO-8.app/Contents/MacOS/pico8' '/Users/qiaosu/codes/pico8-web-runtime/samples/constant_b.p8' -export '-w constant_b.html'

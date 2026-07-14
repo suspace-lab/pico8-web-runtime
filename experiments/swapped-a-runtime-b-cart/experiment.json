@@ -1,0 +1,44 @@
+{
+  "base_cart_names_retained": [
+    "constant_a.p8"
+  ],
+  "base_js": "/Users/qiaosu/codes/pico8-web-runtime/exports/constant_a/wasm/constant_a.js",
+  "base_offsets": {
+    "cartdat_close_end": 66183,
+    "cartdat_declaration": 70,
+    "cartdat_values_end": 66181,
+    "cartdat_values_start": 84,
+    "cartname_declaration": 0,
+    "runtime_start": 66185
+  },
+  "base_payload_sha256": "dc4a058e67f13d8cf89e6846b5da19e51b013e7ba36677356d30d725d9e05bd6",
+  "base_runtime_sha256": "8873f65991f3997c71c3a45cbaa7a2afc945f716d4b5f5e32db8c34f88a4850d",
+  "donor_cart_names": [
+    "constant_b.p8"
+  ],
+  "donor_js": "/Users/qiaosu/codes/pico8-web-runtime/exports/constant_b/wasm/constant_b.js",
+  "donor_offsets": {
+    "cartdat_close_end": 66183,
+    "cartdat_declaration": 70,
+    "cartdat_values_end": 66181,
+    "cartdat_values_start": 84,
+    "cartname_declaration": 0,
+    "runtime_start": 66185
+  },
+  "donor_payload_sha256": "34d7a6e4d4d72a96d7709024bfacdcd292732baaf7f05a8b691535d748599fdc",
+  "operation": "replace only bytes between _cartdat=[ and ]; in base JS",
+  "output_js": "/Users/qiaosu/codes/pico8-web-runtime/experiments/swapped-a-runtime-b-cart/constant_a.js",
+  "output_js_sha256": "c1634c5b8a40aff24c47e8c38fd64811714988d509eb22a834cb1267ffe11cdf",
+  "output_offsets": {
+    "cartdat_close_end": 66183,
+    "cartdat_declaration": 70,
+    "cartdat_values_end": 66181,
+    "cartdat_values_start": 84,
+    "cartname_declaration": 0,
+    "runtime_start": 66185
+  },
+  "output_payload_sha256": "34d7a6e4d4d72a96d7709024bfacdcd292732baaf7f05a8b691535d748599fdc",
+  "output_runtime_sha256": "8873f65991f3997c71c3a45cbaa7a2afc945f716d4b5f5e32db8c34f88a4850d",
+  "payload_size": 32768,
+  "runtime_unchanged": true
+}

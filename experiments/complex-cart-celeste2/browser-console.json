@@ -1,0 +1,362 @@
+[
+  {
+    "level": "log",
+    "message": "[codo] >codo_init",
+    "timestamp": "2026-07-11T03:16:56.530Z",
+    "url": "http://127.0.0.1:8123/experiments/complex-cart-celeste2/player/bootstrap.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] platform: Emscripten",
+    "timestamp": "2026-07-11T03:16:56.530Z",
+    "url": "http://127.0.0.1:8123/experiments/complex-cart-celeste2/player/bootstrap.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] codo_system_init",
+    "timestamp": "2026-07-11T03:16:56.530Z",
+    "url": "http://127.0.0.1:8123/experiments/complex-cart-celeste2/player/bootstrap.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] codo_reset_timer",
+    "timestamp": "2026-07-11T03:16:56.530Z",
+    "url": "http://127.0.0.1:8123/experiments/complex-cart-celeste2/player/bootstrap.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] codo_gui_init",
+    "timestamp": "2026-07-11T03:16:56.530Z",
+    "url": "http://127.0.0.1:8123/experiments/complex-cart-celeste2/player/bootstrap.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] codo_keys_init",
+    "timestamp": "2026-07-11T03:16:56.530Z",
+    "url": "http://127.0.0.1:8123/experiments/complex-cart-celeste2/player/bootstrap.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] codo_text_init",
+    "timestamp": "2026-07-11T03:16:56.530Z",
+    "url": "http://127.0.0.1:8123/experiments/complex-cart-celeste2/player/bootstrap.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] codo_video_init",
+    "timestamp": "2026-07-11T03:16:56.531Z",
+    "url": "http://127.0.0.1:8123/experiments/complex-cart-celeste2/player/bootstrap.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] codo_mouse_init",
+    "timestamp": "2026-07-11T03:16:56.531Z",
+    "url": "http://127.0.0.1:8123/experiments/complex-cart-celeste2/player/bootstrap.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] codo_joystick_init",
+    "timestamp": "2026-07-11T03:16:56.532Z",
+    "url": "http://127.0.0.1:8123/experiments/complex-cart-celeste2/player/bootstrap.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] <ok",
+    "timestamp": "2026-07-11T03:16:56.532Z",
+    "url": "http://127.0.0.1:8123/experiments/complex-cart-celeste2/player/bootstrap.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] codo_load_pod: data.pod ok ",
+    "timestamp": "2026-07-11T03:16:56.532Z",
+    "url": "http://127.0.0.1:8123/experiments/complex-cart-celeste2/player/bootstrap.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] codo_set_screen 128 128 8 100",
+    "timestamp": "2026-07-11T03:16:56.537Z",
+    "url": "http://127.0.0.1:8123/experiments/complex-cart-celeste2/player/bootstrap.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo]  desktop size: 0 0",
+    "timestamp": "2026-07-11T03:16:56.537Z",
+    "url": "http://127.0.0.1:8123/experiments/complex-cart-celeste2/player/bootstrap.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] ok",
+    "timestamp": "2026-07-11T03:16:56.537Z",
+    "url": "http://127.0.0.1:8123/experiments/complex-cart-celeste2/player/bootstrap.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] codo_sound_init mix_buffer_size: 1024",
+    "timestamp": "2026-07-11T03:16:56.537Z",
+    "url": "http://127.0.0.1:8123/experiments/complex-cart-celeste2/player/bootstrap.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] audio_init_webaudio audio_init",
+    "timestamp": "2026-07-11T03:16:56.537Z",
+    "url": "blob:http://127.0.0.1:8123/ab21b7aa-e901-4568-8252-eac80422a62b"
+  },
+  {
+    "level": "log",
+    "message": "[codo] audio_init_webaudio found pico8_audio_context",
+    "timestamp": "2026-07-11T03:16:56.537Z",
+    "url": "blob:http://127.0.0.1:8123/ab21b7aa-e901-4568-8252-eac80422a62b"
+  },
+  {
+    "level": "log",
+    "message": "[codo] audio_init_webaudio Sample Rate: 48000",
+    "timestamp": "2026-07-11T03:16:56.537Z",
+    "url": "blob:http://127.0.0.1:8123/ab21b7aa-e901-4568-8252-eac80422a62b"
+  },
+  {
+    "level": "log",
+    "message": "[codo] audio_init_webaudio Buffer Size: 1024",
+    "timestamp": "2026-07-11T03:16:56.537Z",
+    "url": "blob:http://127.0.0.1:8123/ab21b7aa-e901-4568-8252-eac80422a62b"
+  },
+  {
+    "level": "log",
+    "message": "warning: 2 FS.syncfs operations in flight at once, probably just doing extra work",
+    "timestamp": "2026-07-11T03:16:56.540Z",
+    "url": "blob:http://127.0.0.1:8123/ab21b7aa-e901-4568-8252-eac80422a62b"
+  },
+  {
+    "level": "log",
+    "message": "codo: mounted filesystem.\n",
+    "timestamp": "2026-07-11T03:16:56.546Z",
+    "url": "blob:http://127.0.0.1:8123/ab21b7aa-e901-4568-8252-eac80422a62b"
+  },
+  {
+    "level": "log",
+    "message": "[codo] loading embedded cartridge",
+    "timestamp": "2026-07-11T03:16:59.551Z",
+    "url": "http://127.0.0.1:8123/experiments/complex-cart-celeste2/player/bootstrap.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] prepare_loaded_cart: looking for sandboxed cart patch: /user_data/cstore/__5f72aa6aef7e977669d014763605328b6212ab96.p8",
+    "timestamp": "2026-07-11T03:16:59.557Z",
+    "url": "http://127.0.0.1:8123/experiments/complex-cart-celeste2/player/bootstrap.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo]   not found",
+    "timestamp": "2026-07-11T03:16:59.558Z",
+    "url": "http://127.0.0.1:8123/experiments/complex-cart-celeste2/player/bootstrap.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] mount_embedded_cart: celeste2-web.p8 (45733 chars) 5f72aa6aef7e977669d014763605328b6212ab96",
+    "timestamp": "2026-07-11T03:16:59.560Z",
+    "url": "http://127.0.0.1:8123/experiments/complex-cart-celeste2/player/bootstrap.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] splore_init",
+    "timestamp": "2026-07-11T03:16:59.568Z",
+    "url": "http://127.0.0.1:8123/experiments/complex-cart-celeste2/player/bootstrap.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] could not load favourites file: /user_data/favourites.txt",
+    "timestamp": "2026-07-11T03:16:59.569Z",
+    "url": "http://127.0.0.1:8123/experiments/complex-cart-celeste2/player/bootstrap.js"
+  },
+  {
+    "level": "log",
+    "message": "@@ run_cart() // lexaloffle_bbs_player: 0   pstate.param_str_pending: ",
+    "timestamp": "2026-07-11T03:16:59.571Z",
+    "url": "http://127.0.0.1:8123/experiments/complex-cart-celeste2/player/bootstrap.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] run_cart current_filename: celeste2-web.p8 running_filename: celeste2-web.p8 running_cart_lid: ",
+    "timestamp": "2026-07-11T03:16:59.572Z",
+    "url": "http://127.0.0.1:8123/experiments/complex-cart-celeste2/player/bootstrap.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] >codo_init",
+    "timestamp": "2026-07-11T03:19:32.460Z",
+    "url": "http://127.0.0.1:8123/experiments/complex-cart-celeste2/player/bootstrap.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] platform: Emscripten",
+    "timestamp": "2026-07-11T03:19:32.460Z",
+    "url": "http://127.0.0.1:8123/experiments/complex-cart-celeste2/player/bootstrap.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] codo_system_init",
+    "timestamp": "2026-07-11T03:19:32.460Z",
+    "url": "http://127.0.0.1:8123/experiments/complex-cart-celeste2/player/bootstrap.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] codo_reset_timer",
+    "timestamp": "2026-07-11T03:19:32.460Z",
+    "url": "http://127.0.0.1:8123/experiments/complex-cart-celeste2/player/bootstrap.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] codo_gui_init",
+    "timestamp": "2026-07-11T03:19:32.461Z",
+    "url": "http://127.0.0.1:8123/experiments/complex-cart-celeste2/player/bootstrap.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] codo_keys_init",
+    "timestamp": "2026-07-11T03:19:32.461Z",
+    "url": "http://127.0.0.1:8123/experiments/complex-cart-celeste2/player/bootstrap.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] codo_text_init",
+    "timestamp": "2026-07-11T03:19:32.461Z",
+    "url": "http://127.0.0.1:8123/experiments/complex-cart-celeste2/player/bootstrap.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] codo_video_init",
+    "timestamp": "2026-07-11T03:19:32.461Z",
+    "url": "http://127.0.0.1:8123/experiments/complex-cart-celeste2/player/bootstrap.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] codo_mouse_init",
+    "timestamp": "2026-07-11T03:19:32.461Z",
+    "url": "http://127.0.0.1:8123/experiments/complex-cart-celeste2/player/bootstrap.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] codo_joystick_init",
+    "timestamp": "2026-07-11T03:19:32.461Z",
+    "url": "http://127.0.0.1:8123/experiments/complex-cart-celeste2/player/bootstrap.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] <ok",
+    "timestamp": "2026-07-11T03:19:32.461Z",
+    "url": "http://127.0.0.1:8123/experiments/complex-cart-celeste2/player/bootstrap.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] codo_load_pod: data.pod ok ",
+    "timestamp": "2026-07-11T03:19:32.462Z",
+    "url": "http://127.0.0.1:8123/experiments/complex-cart-celeste2/player/bootstrap.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] codo_set_screen 128 128 8 100",
+    "timestamp": "2026-07-11T03:19:32.466Z",
+    "url": "http://127.0.0.1:8123/experiments/complex-cart-celeste2/player/bootstrap.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo]  desktop size: 0 0",
+    "timestamp": "2026-07-11T03:19:32.466Z",
+    "url": "http://127.0.0.1:8123/experiments/complex-cart-celeste2/player/bootstrap.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] ok",
+    "timestamp": "2026-07-11T03:19:32.466Z",
+    "url": "http://127.0.0.1:8123/experiments/complex-cart-celeste2/player/bootstrap.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] codo_sound_init mix_buffer_size: 1024",
+    "timestamp": "2026-07-11T03:19:32.468Z",
+    "url": "http://127.0.0.1:8123/experiments/complex-cart-celeste2/player/bootstrap.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] audio_init_webaudio audio_init",
+    "timestamp": "2026-07-11T03:19:32.468Z",
+    "url": "blob:http://127.0.0.1:8123/460d3991-6a13-40d5-82bf-484d909c4596"
+  },
+  {
+    "level": "log",
+    "message": "[codo] audio_init_webaudio found pico8_audio_context",
+    "timestamp": "2026-07-11T03:19:32.468Z",
+    "url": "blob:http://127.0.0.1:8123/460d3991-6a13-40d5-82bf-484d909c4596"
+  },
+  {
+    "level": "log",
+    "message": "[codo] audio_init_webaudio Sample Rate: 48000",
+    "timestamp": "2026-07-11T03:19:32.468Z",
+    "url": "blob:http://127.0.0.1:8123/460d3991-6a13-40d5-82bf-484d909c4596"
+  },
+  {
+    "level": "log",
+    "message": "[codo] audio_init_webaudio Buffer Size: 1024",
+    "timestamp": "2026-07-11T03:19:32.468Z",
+    "url": "blob:http://127.0.0.1:8123/460d3991-6a13-40d5-82bf-484d909c4596"
+  },
+  {
+    "level": "log",
+    "message": "warning: 2 FS.syncfs operations in flight at once, probably just doing extra work",
+    "timestamp": "2026-07-11T03:19:32.471Z",
+    "url": "blob:http://127.0.0.1:8123/460d3991-6a13-40d5-82bf-484d909c4596"
+  },
+  {
+    "level": "log",
+    "message": "codo: mounted filesystem.\n",
+    "timestamp": "2026-07-11T03:19:32.475Z",
+    "url": "blob:http://127.0.0.1:8123/460d3991-6a13-40d5-82bf-484d909c4596"
+  },
+  {
+    "level": "log",
+    "message": "[codo] loading embedded cartridge",
+    "timestamp": "2026-07-11T03:19:35.480Z",
+    "url": "http://127.0.0.1:8123/experiments/complex-cart-celeste2/player/bootstrap.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] prepare_loaded_cart: looking for sandboxed cart patch: /user_data/cstore/__5f72aa6aef7e977669d014763605328b6212ab96.p8",
+    "timestamp": "2026-07-11T03:19:35.487Z",
+    "url": "http://127.0.0.1:8123/experiments/complex-cart-celeste2/player/bootstrap.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo]   not found",
+    "timestamp": "2026-07-11T03:19:35.488Z",
+    "url": "http://127.0.0.1:8123/experiments/complex-cart-celeste2/player/bootstrap.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] mount_embedded_cart: celeste2-web.p8 (45733 chars) 5f72aa6aef7e977669d014763605328b6212ab96",
+    "timestamp": "2026-07-11T03:19:35.489Z",
+    "url": "http://127.0.0.1:8123/experiments/complex-cart-celeste2/player/bootstrap.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] splore_init",
+    "timestamp": "2026-07-11T03:19:35.497Z",
+    "url": "http://127.0.0.1:8123/experiments/complex-cart-celeste2/player/bootstrap.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] could not load favourites file: /user_data/favourites.txt",
+    "timestamp": "2026-07-11T03:19:35.497Z",
+    "url": "http://127.0.0.1:8123/experiments/complex-cart-celeste2/player/bootstrap.js"
+  },
+  {
+    "level": "log",
+    "message": "@@ run_cart() // lexaloffle_bbs_player: 0   pstate.param_str_pending: ",
+    "timestamp": "2026-07-11T03:19:35.498Z",
+    "url": "http://127.0.0.1:8123/experiments/complex-cart-celeste2/player/bootstrap.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] run_cart current_filename: celeste2-web.p8 running_filename: celeste2-web.p8 running_cart_lid: ",
+    "timestamp": "2026-07-11T03:19:35.498Z",
+    "url": "http://127.0.0.1:8123/experiments/complex-cart-celeste2/player/bootstrap.js"
+  }
+]

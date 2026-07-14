@@ -1,0 +1,34 @@
+{
+  "file_a": {
+    "path": "/Users/qiaosu/codes/pico8-web-runtime/artifacts/payloads/length_short-cart-payload.bin",
+    "size": 32768,
+    "sha256": "75dd762a9617bb04d524c9a4c42a26664acc6c87a167f1484a9264101c4e623d"
+  },
+  "file_b": {
+    "path": "/Users/qiaosu/codes/pico8-web-runtime/artifacts/payloads/length_long-cart-payload.bin",
+    "size": 32768,
+    "sha256": "547612324fe99f2e48cbf64a46e4271553ac22e098564198b3587a0583f2a985"
+  },
+  "identical": false,
+  "common_prefix": 17152,
+  "common_suffix": 15285,
+  "changed_core": {
+    "a_start": 17152,
+    "a_end": 17483,
+    "b_start": 17152,
+    "b_end": 17483
+  },
+  "byte_differences": 331,
+  "interval_count": 1,
+  "omitted_interval_count": 0,
+  "intervals": [
+    {
+      "kind": "replace",
+      "a_start": 17152,
+      "a_end": 17483,
+      "b_start": 17152,
+      "b_end": 17483,
+      "byte_differences": 331
+    }
+  ]
+}

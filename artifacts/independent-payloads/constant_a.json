@@ -1,0 +1,27 @@
+{
+  "code": {
+    "decoded_length": 77,
+    "decoded_sha256": "555d4d24b328f2e60d960bcc36fbe52572802953f01d0a03cb3cba9f2fba8a05",
+    "encoded_length": 77,
+    "encoding": "raw"
+  },
+  "compiler": "shrinko8",
+  "force_compress": false,
+  "official_cli_invoked": false,
+  "output": "artifacts/independent-payloads/constant_a.cart",
+  "payload_sha256": "dc4a058e67f13d8cf89e6846b5da19e51b013e7ba36677356d30d725d9e05bd6",
+  "payload_size": 32768,
+  "preprocessed_code_length": 77,
+  "resource_sha256": "57eee9fa94becff27929baa7de5b4f5fd75705abf73837141d75830059060c09",
+  "resource_size": 17152,
+  "selection": {
+    "encoding": "raw",
+    "forced_pxa_encoded_length": 77,
+    "inferred_from_v027_samples": true,
+    "observed_pxa_threshold": 80,
+    "rule": "force_pxa or code_length >= 80 or pxa_size < raw_size",
+    "unforced_encoded_length": 77
+  },
+  "shrinko8_commit": "5bf57274b35f0533413cd03b12204c8765d14372",
+  "source": "samples/constant_a.p8"
+}

@@ -1,0 +1,117 @@
+{
+  "compiler": "scripts/compile_p8.py",
+  "exact_payload_matches": 8,
+  "official_cli_invoked": false,
+  "rows": [
+    {
+      "first_diff": null,
+      "generated_code_encoding": "raw",
+      "generated_code_length": 27,
+      "generated_sha256": "3eae44608f7012e0a392294c453e4b5c2eaf56917455daaf440e3c70782df752",
+      "name": "empty",
+      "official_sha256": "3eae44608f7012e0a392294c453e4b5c2eaf56917455daaf440e3c70782df752",
+      "payload_exact_match": true
+    },
+    {
+      "first_diff": null,
+      "generated_code_encoding": "raw",
+      "generated_code_length": 77,
+      "generated_sha256": "dc4a058e67f13d8cf89e6846b5da19e51b013e7ba36677356d30d725d9e05bd6",
+      "name": "constant_a",
+      "official_sha256": "dc4a058e67f13d8cf89e6846b5da19e51b013e7ba36677356d30d725d9e05bd6",
+      "payload_exact_match": true
+    },
+    {
+      "first_diff": null,
+      "generated_code_encoding": "raw",
+      "generated_code_length": 77,
+      "generated_sha256": "34d7a6e4d4d72a96d7709024bfacdcd292732baaf7f05a8b691535d748599fdc",
+      "name": "constant_b",
+      "official_sha256": "34d7a6e4d4d72a96d7709024bfacdcd292732baaf7f05a8b691535d748599fdc",
+      "payload_exact_match": true
+    },
+    {
+      "first_diff": 17218,
+      "generated_code_encoding": "pxa",
+      "generated_code_length": 88,
+      "generated_sha256": "420999c63d112662085950fe22e685a9c1ec745c0b4898ad043bdeeaabff430f",
+      "name": "sprite_a",
+      "official_sha256": "5eb7a944b6a582991c27b7540e7532f8adb28dd4ca04e43fd01096741bbb97dd",
+      "payload_exact_match": false
+    },
+    {
+      "first_diff": 17218,
+      "generated_code_encoding": "pxa",
+      "generated_code_length": 88,
+      "generated_sha256": "93049f93182acedac3c4228f4f22535321858b7d1defe6a10c9da5e70056e3de",
+      "name": "sprite_b",
+      "official_sha256": "64f96bbbe953009f2bab45f05175bd1a596861c7f857ff5561d2374f41480e5c",
+      "payload_exact_match": false
+    },
+    {
+      "first_diff": null,
+      "generated_code_encoding": "raw",
+      "generated_code_length": 78,
+      "generated_sha256": "a9c906b5dc67805986af47241256a94b31b8fabfa8dbed25a0369cb0185a82a7",
+      "name": "map_a",
+      "official_sha256": "a9c906b5dc67805986af47241256a94b31b8fabfa8dbed25a0369cb0185a82a7",
+      "payload_exact_match": true
+    },
+    {
+      "first_diff": null,
+      "generated_code_encoding": "raw",
+      "generated_code_length": 78,
+      "generated_sha256": "5a4dff5a3a7fd4f9aa8889e3d7cb47c754fdb69ea3d2ee93a1d9b593be07fbe1",
+      "name": "map_b",
+      "official_sha256": "5a4dff5a3a7fd4f9aa8889e3d7cb47c754fdb69ea3d2ee93a1d9b593be07fbe1",
+      "payload_exact_match": true
+    },
+    {
+      "first_diff": null,
+      "generated_code_encoding": "pxa",
+      "generated_code_length": 96,
+      "generated_sha256": "c00a2568f46c3845738a1fbcf3156519d31a787420201da80240062ce0db9a73",
+      "name": "sfx_a",
+      "official_sha256": "c00a2568f46c3845738a1fbcf3156519d31a787420201da80240062ce0db9a73",
+      "payload_exact_match": true
+    },
+    {
+      "first_diff": null,
+      "generated_code_encoding": "pxa",
+      "generated_code_length": 96,
+      "generated_sha256": "8c2f9552a0465df7f6d3ad5451f4f95f2d37ff5a07d2ecd0381d9eab400fb178",
+      "name": "sfx_b",
+      "official_sha256": "8c2f9552a0465df7f6d3ad5451f4f95f2d37ff5a07d2ecd0381d9eab400fb178",
+      "payload_exact_match": true
+    },
+    {
+      "first_diff": null,
+      "generated_code_encoding": "raw",
+      "generated_code_length": 60,
+      "generated_sha256": "75dd762a9617bb04d524c9a4c42a26664acc6c87a167f1484a9264101c4e623d",
+      "name": "length_short",
+      "official_sha256": "75dd762a9617bb04d524c9a4c42a26664acc6c87a167f1484a9264101c4e623d",
+      "payload_exact_match": true
+    },
+    {
+      "first_diff": 17159,
+      "generated_code_encoding": "pxa",
+      "generated_code_length": 2112,
+      "generated_sha256": "e90d2140254bda69bd59823e84b18f231aea2df6b5551b4c56bb1a389579bb07",
+      "name": "length_long",
+      "official_sha256": "547612324fe99f2e48cbf64a46e4271553ac22e098564198b3587a0583f2a985",
+      "payload_exact_match": false
+    },
+    {
+      "generated_code_encoding": "pxa",
+      "generated_code_length": 45718,
+      "generated_sha256": "00cbfa5a16c9abd4ed185af0b1625e8060d0f4a1a9feb56768d8fd7014b55501",
+      "name": "celeste2",
+      "note": "Shrinko8 currently joins includes with one newline; official export evidence has three.",
+      "official_decoded_length": 45733,
+      "official_decoded_sha256": "264adcac68e2e706b04f3f1e751d1a28e91068d3412f12be11eb231ecf53d5ba"
+    }
+  ],
+  "sample_count": 11,
+  "shrinko8_commit": "5bf57274b35f0533413cd03b12204c8765d14372"
+}

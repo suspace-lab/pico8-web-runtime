@@ -1,0 +1,4 @@
+EXPORT: -w celeste2.html
+celeste2.wasm
+celeste2.js
+celeste2.html

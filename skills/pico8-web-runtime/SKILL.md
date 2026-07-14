@@ -1,0 +1,54 @@
+---
+name: pico8-web-runtime
+description: Use when developing or reviewing this repository's PICO-8 web compiler, shared official-export runtime, cart payload format, browser player, or Web IDE. It enforces evidence-backed compatibility tests, version pinning, safe cart handling, and explicit separation between semantic compatibility and byte-identical official export behavior.
+---
+
+# PICO-8 Web Runtime
+
+Use this skill for changes to the compiler, payload format, browser player, Web IDE, or
+compatibility fixtures in this repository.
+
+## Non-negotiable constraints
+
+- Do not invoke or redistribute an unlicensed PICO-8 installation. The independent compiler
+  path must use the pinned MIT Shrinko8 source and must report `official_cli_invoked: false`.
+- Treat the official runtime as versioned data. Record PICO-8 version, JS/WASM hashes, and the
+  source export in a manifest; never assume a runtime update is compatible without rerunning
+  the golden suite.
+- Keep semantic compatibility and official byte identity separate. A payload is acceptable for
+  the no-CLI path when resources and decoded code match and the official runtime runs it; do not
+  label a different PXA bitstream byte-exact.
+- A cart is untrusted input. Keep include paths inside a project root, enforce size limits, and
+  never interpolate an unsanitized filename into generated JavaScript.
+- The supported switching model is dispose/recreate VM while reusing cached runtime assets. Do
+  not make the failed command-9 same-VM loader a product dependency.
+
+## Change workflow
+
+1. Read `docs/ARCHITECTURE.md` and `FINDINGS.md` before changing format or runtime code.
+2. Add or update a fixture under `samples/` or `external-carts/`; include provenance and license
+   information for external carts.
+3. Run `./scripts/run_no_cli_all.sh`. If the official exporter is available, also run
+   `./scripts/run_all.sh` and regenerate the runtime manifest.
+4. For browser changes, serve over HTTP and exercise the real page. Capture console/network
+   evidence under `artifacts/browser/`; do not infer browser success from a Python unit test.
+5. Update `FINDINGS.md` for research conclusions and `docs/` for product/API behavior.
+6. Make a focused Git commit with the test command and compatibility scope in the message.
+
+## Compatibility gates
+
+- Payload size must be exactly `0x8000` bytes; resource bytes occupy `0x0000..0x42ff` and code
+  begins at `0x4300`.
+- Decode the resulting raw/PXA code block and compare its bytes to the expected preprocessed Lua.
+- For a runtime change, compare the WASM hash and canonical runtime hash before and after, then
+  run at least one visual/input fixture and one complex multi-file cart.
+- For a player change, verify `load`, `restart`, `dispose`, input bridge, console errors, and
+  audio initialization. Recreating the VM is expected; in-VM hot switching is not required.
+
+## Where to look
+
+- Compiler: `scripts/compile_p8.py`, `third_party/shrinko8/`
+- Browser compiler prototype: `scripts/pico8_compile_server.py`, `public/compiler.html`
+- Player prototype: `public/bootstrap.js`, `public/runtime/`, `public/carts/`
+- Evidence and limitations: `FINDINGS.md`, `artifacts/`, `experiments/`
+- Product decisions: `docs/ROADMAP.md`, `docs/ARCHITECTURE.md`

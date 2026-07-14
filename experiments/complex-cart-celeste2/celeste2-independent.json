@@ -1,0 +1,27 @@
+{
+  "code": {
+    "decoded_length": 45718,
+    "decoded_sha256": "caf9098701ef6797eed43c4bfa3dc359d26d012108d22296b6fc3309fe23fcf6",
+    "encoded_length": 11842,
+    "encoding": "pxa"
+  },
+  "compiler": "shrinko8",
+  "force_compress": false,
+  "official_cli_invoked": false,
+  "output": "experiments/complex-cart-celeste2/celeste2-independent.cart",
+  "payload_sha256": "00cbfa5a16c9abd4ed185af0b1625e8060d0f4a1a9feb56768d8fd7014b55501",
+  "payload_size": 32768,
+  "preprocessed_code_length": 45718,
+  "resource_sha256": "07c5c7e8a0d8b201f0ad3c9abc608517811b76c56a547ab5c710affbdcec2de1",
+  "resource_size": 17152,
+  "selection": {
+    "encoding": "pxa",
+    "forced_pxa_encoded_length": 11842,
+    "inferred_from_v027_samples": true,
+    "observed_pxa_threshold": 80,
+    "rule": "force_pxa or code_length >= 80 or pxa_size < raw_size",
+    "unforced_encoded_length": 11842
+  },
+  "shrinko8_commit": "5bf57274b35f0533413cd03b12204c8765d14372",
+  "source": "external-carts/celeste2/celeste2-web.p8"
+}

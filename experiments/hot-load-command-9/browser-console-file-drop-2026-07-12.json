@@ -1,0 +1,22 @@
+[
+  {
+    "level": "log",
+    "message": "calling official p8_drop_file with File a.p8 (278 bytes)",
+    "source": "host prototype"
+  },
+  {
+    "level": "log",
+    "message": "[codo] loading url_str: data:text/plain;base64,...",
+    "source": "runtime/empty.js"
+  },
+  {
+    "level": "error",
+    "message": "timeout waiting for runtime to report a.p8; runtime console delta: (empty)",
+    "source": "host prototype"
+  },
+  {
+    "level": "log",
+    "message": "same Module/document identity retained; no run_cart current_filename: a.p8",
+    "source": "host prototype"
+  }
+]

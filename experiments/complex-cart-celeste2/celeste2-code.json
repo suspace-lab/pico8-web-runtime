@@ -1,0 +1,32 @@
+{
+  "algorithm_reference": {
+    "commit": "814991a2571ad3970e386cef48f3b148aa1c27b9",
+    "path": "source/cart.cpp",
+    "project": "FAKE-08",
+    "upstream_credit": "Zepto8 src/pico8/code.cpp"
+  },
+  "back_references": 3999,
+  "cart_index": 0,
+  "cart_name": null,
+  "code_capacity": 15616,
+  "code_offset": 17152,
+  "consumed_bits": 98591,
+  "declared_decoded_length": 45733,
+  "decoded_length": 45733,
+  "decoded_sha256": "264adcac68e2e706b04f3f1e751d1a28e91068d3412f12be11eb231ecf53d5ba",
+  "encoded_length": 12324,
+  "encoded_limit_bits": 98592,
+  "encoding": "pxa",
+  "expected_length": null,
+  "expected_p8": null,
+  "expected_sha256": null,
+  "header_hex": "00707861b2a53024",
+  "literal_runs": 0,
+  "matches_expected_p8_lua": null,
+  "mtf_literals": 3276,
+  "output": "/Users/qiaosu/codes/pico8-web-runtime/experiments/complex-cart-celeste2/celeste2-decoded.lua",
+  "payload_sha256": "31cca2b11a656630960bd72d3de73a10b1cad217061dd3b833aa42de10d97d03",
+  "payload_size": 32768,
+  "source": "/Users/qiaosu/codes/pico8-web-runtime/experiments/complex-cart-celeste2/celeste2.cart",
+  "source_kind": "binary_payload"
+}

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PICO-8 shared runtime payload player</title>
+  <style>
+    :root { color-scheme: dark; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: #12151d; color: #e9edf7; }
+    main { width: min(1120px, 100%); margin: 0 auto; padding: 24px; }
+    h1 { margin: 0 0 8px; font-size: 22px; }
+    p { color: #aeb8cc; line-height: 1.5; }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; }
+    button { border: 1px solid #53617b; border-radius: 7px; background: #253047; color: #fff; padding: 10px 14px; font: inherit; cursor: pointer; }
+    button:hover { background: #33415e; }
+    button:disabled { opacity: .45; cursor: wait; }
+    .layout { display: grid; grid-template-columns: minmax(420px, 760px) minmax(260px, 1fr); gap: 18px; align-items: start; }
+    .player-shell, .log-shell { border: 1px solid #303a50; border-radius: 10px; background: #090b10; overflow: hidden; }
+    iframe { display: block; width: 100%; height: 680px; border: 0; background: #202020; }
+    .log-title { padding: 10px 12px; border-bottom: 1px solid #303a50; color: #9fb1d3; }
+    #log { margin: 0; min-height: 300px; max-height: 680px; overflow: auto; padding: 12px; white-space: pre-wrap; color: #b9f5c8; font-size: 12px; line-height: 1.55; }
+    #status { color: #79d8ff; }
+    @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } iframe { height: 620px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>PICO-8 shared-runtime payload player</h1>
+    <p>
+      Cart switches recreate the iframe/VM but load the same <code>runtime.js</code> and
+      <code>empty.wasm</code>. Only a 32 KiB <code>.cart</code> payload changes.
+      <span id="status" data-testid="status">choose a cart</span>
+    </p>
+    <div class="controls" aria-label="Player controls">
+      <button id="load-a" data-testid="load-a">Load Cart A</button>
+      <button id="load-b" data-testid="load-b">Load Cart B</button>
+      <button id="restart" data-testid="restart" disabled>Restart</button>
+    </div>
+    <div class="layout">
+      <div id="player-shell" class="player-shell" data-testid="player-shell"></div>
+      <section class="log-shell" aria-label="Prototype log">
+        <div class="log-title">Host log</div>
+        <pre id="log" data-testid="log"></pre>
+      </section>
+    </div>
+  </main>
+  <script>
+    const shell = document.querySelector("#player-shell");
+    const logElement = document.querySelector("#log");
+    const statusElement = document.querySelector("#status");
+    const buttons = {
+      a: document.querySelector("#load-a"),
+      b: document.querySelector("#load-b"),
+      restart: document.querySelector("#restart"),
+    };
+    let player = null;
+    let selectedCart = null;
+    let generation = 0;
+    let playerReady = false;
+    let runtimeReady = false;
+
+    function log(message) {
+      const timestamp = new Date().toISOString().slice(11, 23);
+      logElement.textContent += `[${timestamp}] ${message}\n`;
+      logElement.scrollTop = logElement.scrollHeight;
+    }
+
+    function setBusy(busy) {
+      buttons.a.disabled = busy;
+      buttons.b.disabled = busy;
+      buttons.restart.disabled = busy || !runtimeReady;
+    }
+
+    function createPlayer(cart) {
+      generation += 1;
+      const thisGeneration = generation;
+      selectedCart = cart;
+      playerReady = false;
+      runtimeReady = false;
+      const next = document.createElement("iframe");
+      next.dataset.testid = "player";
+      next.allow = "autoplay";
+      next.title = `PICO-8 Cart ${cart.toUpperCase()}`;
+      next.src = `player.html?cart=${cart}&generation=${thisGeneration}`;
+      next.addEventListener("load", () => {
+        if (thisGeneration !== generation) return;
+        log(`iframe generation ${thisGeneration} loaded for Cart ${cart.toUpperCase()}`);
+        playerReady = true;
+        statusElement.textContent = `Cart ${cart.toUpperCase()} selected; click the play icon`;
+        setBusy(false);
+      });
+      shell.replaceChildren(next);
+      player = next;
+      setBusy(false);
+      statusElement.textContent = `initializing Cart ${cart.toUpperCase()}`;
+      log(`created iframe generation ${thisGeneration}; shared runtime URLs unchanged`);
+    }
+
+    function loadCart(cart) {
+      setBusy(true);
+      createPlayer(cart);
+    }
+
+    buttons.a.addEventListener("click", () => loadCart("a"));
+    buttons.b.addEventListener("click", () => loadCart("b"));
+    buttons.restart.addEventListener("click", () => {
+      if (!player || !selectedCart) return;
+      const module = player.contentWindow.Module;
+      if (module && typeof module.pico8Reset === "function") {
+        module.pico8Reset();
+        statusElement.textContent = `restarted Cart ${selectedCart.toUpperCase()}`;
+        log(`Module.pico8Reset() issued in generation ${generation}`);
+      } else {
+        log("ERROR: Module.pico8Reset unavailable");
+      }
+    });
+
+    window.addEventListener("message", (event) => {
+      if (event.origin !== location.origin || event.source !== player?.contentWindow) return;
+      const message = event.data;
+      if (!message || message.source !== "pico8-runtime-prototype") return;
+      log(`${message.event}: cart=${message.cart}${message.payloadBytes ? ` bytes=${message.payloadBytes}` : ""}${message.audioContextState ? ` shell-audio=${message.audioContextState}` : ""}${message.runtimeOwnsAudio ? " runtime-audio-fallback=true" : ""}${typeof message.hasCanvas === "boolean" ? ` canvas=${message.hasCanvas}` : ""}${message.message ? ` ${message.message}` : ""}`);
+      if (message.event === "runtime-initialized") {
+        runtimeReady = true;
+        statusElement.textContent = `Cart ${message.cart.toUpperCase()} runtime initialized`;
+        setBusy(false);
+      }
+      if (message.event === "runtime-log" && /run_cart current_filename:/.test(message.message || "")) {
+        statusElement.textContent = `Cart ${message.cart.toUpperCase()} running (shared runtime)`;
+      }
+      if (message.event === "error") {
+        statusElement.textContent = "error";
+        setBusy(false);
+      }
+    });
+    window.addEventListener("error", (event) => log(`HOST ERROR: ${event.message}`));
+    window.addEventListener("unhandledrejection", (event) => log(`HOST REJECTION: ${event.reason}`));
+  </script>
+</body>
+</html>

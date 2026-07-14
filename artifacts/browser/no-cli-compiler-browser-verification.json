@@ -1,0 +1,23 @@
+{
+  "url": "http://127.0.0.1:8124/public/compiler.html",
+  "source": "samples/constant_a.p8",
+  "compile": {
+    "status": "compiled constant_a.p8: 32768 bytes",
+    "compiler": "shrinko8",
+    "official_cli_invoked": false,
+    "payload_sha256": "dc4a058e67f13d8cf89e6846b5da19e51b013e7ba36677356d30d725d9e05bd6",
+    "encoding": "raw",
+    "decoded_code_length": 77
+  },
+  "run": {
+    "iframe_url": "http://127.0.0.1:8124/public/index.html?cart=compiled",
+    "status": "Cart constant_a.p8 running",
+    "runtime_log": [
+      "mount_embedded_cart: constant_a.p8 (77 chars)",
+      "run_cart current_filename: constant_a.p8 running_filename: constant_a.p8"
+    ],
+    "runtime_asset": "runtime/empty.wasm reused from public/runtime/",
+    "vm_model": "fresh VM initialization; not same-VM hot switch"
+  },
+  "errors": []
+}

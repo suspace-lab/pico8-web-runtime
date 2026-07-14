@@ -1,0 +1,78 @@
+{
+  "independent_compiler_threshold": 80,
+  "interpretation": "Current official exports bracket the transition between 78 and 88 decoded bytes; the independent compiler's 80-byte choice is an explicit compatibility heuristic, not a proven official cutoff.",
+  "observed_official_gap": [
+    79,
+    87
+  ],
+  "observed_official_pxa_min_code_length": 88,
+  "observed_official_raw_max_code_length": 78,
+  "official_samples": [
+    {
+      "cart": "constant_a",
+      "decoded_length": 77,
+      "encoded_length": 77,
+      "encoding": "raw"
+    },
+    {
+      "cart": "constant_b",
+      "decoded_length": 77,
+      "encoded_length": 77,
+      "encoding": "raw"
+    },
+    {
+      "cart": "empty",
+      "decoded_length": 27,
+      "encoded_length": 27,
+      "encoding": "raw"
+    },
+    {
+      "cart": "length_long",
+      "decoded_length": 2112,
+      "encoded_length": 332,
+      "encoding": "pxa"
+    },
+    {
+      "cart": "length_short",
+      "decoded_length": 60,
+      "encoded_length": 60,
+      "encoding": "raw"
+    },
+    {
+      "cart": "map_a",
+      "decoded_length": 78,
+      "encoded_length": 78,
+      "encoding": "raw"
+    },
+    {
+      "cart": "map_b",
+      "decoded_length": 78,
+      "encoded_length": 78,
+      "encoding": "raw"
+    },
+    {
+      "cart": "sfx_a",
+      "decoded_length": 96,
+      "encoded_length": 90,
+      "encoding": "pxa"
+    },
+    {
+      "cart": "sfx_b",
+      "decoded_length": 96,
+      "encoded_length": 90,
+      "encoding": "pxa"
+    },
+    {
+      "cart": "sprite_a",
+      "decoded_length": 88,
+      "encoded_length": 88,
+      "encoding": "pxa"
+    },
+    {
+      "cart": "sprite_b",
+      "decoded_length": 88,
+      "encoded_length": 88,
+      "encoding": "pxa"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+A: exports/sprite_a/default/sprite_a.html (42744 bytes, sha256 8b2329b1d8ff5486fed6c3ecc26589ed6309d052ee9e93d1313b3cd8301b8e72)
+B: exports/sprite_b/default/sprite_b.html (42744 bytes, sha256 b35e921b5b72871ecde602901a2b497c49f73b7221ef6ce0dcacbfd134b5ad1c)
+identical: False
+common prefix: 25406 (0x633e)
+common suffix: 17337 (0x43b9)
+byte differences: 1
+differing intervals: 1
+  replace: A[25406:25407] B[25406:25407] (1 differing bytes)

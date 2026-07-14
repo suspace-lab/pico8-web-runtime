@@ -1,0 +1,30 @@
+267-
+268:        pico8 [switches] [filename.p8]
+269-
+--
+280-        -x filename             execute a PICO-8 cart headless and then quit (experimental!)
+281:        -export param_str       run EXPORT command in headless mode and exit (see notes under export)
+282-        -p param_str            pass a parameter string to the specified cartridge
+--
+799-
+800:    To generate a stand-alone html player (mygame.html, mygame.js):
+801-
+--
+820-
+821:    Use -w to export as .wasm + .js:
+822-
+--
+875-----------------------------------------------------------------------------------------------------
+876:    Exporting Multiple Cartridges
+877-----------------------------------------------------------------------------------------------------
+--
+883-
+884:    During runtime, the extra carts can be accessed as if they were local files:
+885-
+--
+894-
+895:    Use the -export switch when launching PICO-8 to run the exporter in headless mode. File paths 
+896-    are relative to the current directory rather than the PICO-8 file system.
+897-
+898:    Parameters to the EXPORT command are passed along as a single (lowercase) string:
+899-

@@ -1,0 +1,265 @@
+# PICO-8 Web Runtime Research
+
+本目录用实际导出和浏览器实验研究：能否把本人正版 PICO-8 的官方
+HTML/JavaScript/WebAssembly 导出拆成可复用的浏览器 runtime 与独立 cart payload，
+并把它用于动态卡带播放器和后续 Web IDE。
+
+研究不绕过 PICO-8 的购买、授权或 DRM，不从零实现 Lua 解释器，也不把技术可行性等同于
+官方 runtime 的再分发许可。完整证据、十项问题的逐条回答和 Web IDE 路线评估见
+[`FINDINGS.md`](FINDINGS.md)。
+
+## 已验证结论
+
+PICO-8 v0.2.7 的本批官方 Web 导出可以拆成：
+
+1. 一份跨卡带一致的 JavaScript runtime；
+2. 一份 11 个样本逐字节相同的 WASM；
+3. 每张卡带一个固定 32 KiB 的 `_cartdat` byte payload。
+
+只替换 A 导出中的 `_cartdat` 为 B 的 payload，浏览器会运行 B 内容，而 A 的 runtime、
+WASM、HTML 和卡带名保持不变。`public/` 中的最小原型进一步把两个 32 KiB cart 与单份
+JS/WASM 分开保存并运行。
+
+当前原型的换卡级别是“重建页面/VM，但复用同一 URL 的公共 runtime 文件”；当前 VM
+可以通过 `Module.pico8Reset()` 重启。尚未完成不重建 VM 的任意卡带热切换。
+
+本轮已新增独立编译链：固定版本的 MIT Shrinko8 直接把 `.p8`（含 `#include`、资源段和
+PXA/raw code）写成 32768-byte cart，不调用 PICO-8 CLI 或 `pico8.dat`。11 个受控样本的
+资源区和解压后 Lua 全部与官方 payload 一致；Celeste 2 的 45K 展开 Lua 也已通过独立
+PXA 解压验证，并在共享官方 runtime 中启动、响应 X 输入。生成结果和 manifest 位于
+`artifacts/independent-payloads/`。
+
+## 实验环境
+
+- 操作系统：macOS 26.5.1 (Build 25F80)
+- PICO-8 app：`/Applications/PICO-8.app`
+- CLI：`/Applications/PICO-8.app/Contents/MacOS/pico8`
+- PICO-8 版本：0.2.7（本机 `Info.plist` 和官方手册一致）
+- 官方手册：`/Users/qiaosu/Downloads/pico-8/pico-8_manual.txt`
+- 手册 SHA-256：`7d10b93e24010ec779d49d42a59a320d59f0a61a01d343c1ab1db4e6840e0d74`
+- Python：3.14；Node.js：26；另使用系统 `file`、`shasum`、`strings`、`cmp`、`xxd`
+- 本机没有 `wasm-objdump`/`wasm2wat`/`wasm-tools`；WASM 接口由 Node 原生
+  `WebAssembly.Module.imports/exports` 读取，没有安装全局依赖
+
+完整环境探测和手册命令依据在 `artifacts/environment/`。
+
+本机官方手册确认的 CLI 形式是：
+
+```text
+pico8 [switches] [filename.p8]
+pico8 mygame.p8 -export "mygame.html"
+```
+
+本研究的实际导出命令为：
+
+```text
+/Applications/PICO-8.app/Contents/MacOS/pico8 sample.p8 -export "sample.html"
+/Applications/PICO-8.app/Contents/MacOS/pico8 sample.p8 -export "-w sample.html"
+```
+
+每次命令、stdout、stderr 和 exit status 都保存在
+`exports/<sample>/{default,wasm}/`。22 次正式导出全部 exit 0。
+
+## 差分样本
+
+`samples/` 包含 11 张 cart-version-41 文本卡带：
+
+- `empty.p8`：只清屏；
+- `constant_a.p8` / `constant_b.p8`：只改 `123456` 为 `654321`；
+- `sprite_a.p8` / `sprite_b.p8`：Lua 相同，只改四个 sprite 像素；
+- `map_a.p8` / `map_b.p8`：只改一个 map cell；
+- `sfx_a.p8` / `sfx_b.p8`：只改一个 note；
+- `length_short.p8` / `length_long.p8`：Lua 长度显著不同。
+
+每个样本有最小 label，因为实际 exporter 对没有 label 的 HTML 导出会提示
+`please capture a label first`。这个发现的 smoke 记录保存在 `exports/empty/smoke/`。
+
+## 目录
+
+```text
+samples/       11 张最小差分 .p8 卡带
+exports/       官方 default/WASM 导出物，以及每次导出的命令和输出
+scripts/       环境探测、导出、清单、差分、提取、替换和原型构建脚本
+artifacts/     hashes、offsets、payload、strings、WASM 接口、日志和截图
+experiments/   成功的 payload swap 与保留的失败热加载/iframe 实验
+public/        复用单份 runtime.js/WASM 的双卡带播放器
+external-carts/ 固定来源与哈希的外部复杂卡带研究 fixture
+references/    FAKE-08 等外部实现的版本固定对照记录
+tests/         解压与格式验证测试
+```
+
+## 一条命令复现
+
+前提是当前机器安装了正版 PICO-8，或通过 `PICO8_BIN` 指定其 CLI：
+
+```bash
+./scripts/run_all.sh
+```
+
+这会依次：
+
+1. 收集环境信息；
+2. 用官方 CLI 重导出全部 11 个样本的 default 和 WASM 版本；
+3. 构建共享 runtime 原型；
+4. 生成文件清单、32 KiB payload、解压 Lua、受控 diff、strings 和 WASM 接口清单；
+5. 生成 A-runtime/B-cart 替换实验。
+
+脚本更新目录内的派生文件但不删除现有文件。若 PICO-8 不在默认位置：
+
+```bash
+PICO8_BIN=/path/to/pico8 ./scripts/run_all.sh
+```
+
+如果已有官方导出物、只想验证无 CLI 路线，不会启动 PICO-8：
+
+```bash
+./scripts/run_no_cli_all.sh
+```
+
+它覆盖解码、独立编译、复杂卡带、PXA 编码比较、边界报告和 Python 语法检查。
+
+浏览器验证是交互步骤，不由 `run_all.sh` 假装完成。重建后启动静态服务器：
+
+```bash
+python3 -m http.server 8123 --bind 127.0.0.1
+```
+
+然后打开：
+
+```text
+http://127.0.0.1:8123/public/?cart=a
+```
+
+选择 A/B 后点击官方三角形 Play；`Restart` 调用当前 VM 的
+`Module.pico8Reset()`。必须通过 HTTP 运行，不能依赖 `file://`。
+
+## 可单独运行的实验
+
+只刷新分析结果：
+
+```bash
+./scripts/analyze_exports.sh
+```
+
+从任一导出目录自动提取 cart：
+
+```bash
+./scripts/extract_cart_payload.py exports/constant_a \
+  -o artifacts/constant_a-cart-payload.bin
+```
+
+从 payload 或官方 export JS 解码 Lua，并与原 `.p8` 验证：
+
+```bash
+./scripts/decompress_cart_code.py \
+  artifacts/payloads/length_long-cart-payload.bin \
+  -o artifacts/code/length_long.lua \
+  --expected-p8 samples/length_long.p8
+```
+
+生成 A runtime + B payload 的替换导出：
+
+```bash
+./scripts/swap_cart_payload.py \
+  exports/constant_a exports/constant_b \
+  experiments/swapped-a-runtime-b-cart --mode wasm
+```
+
+重建最小播放器：
+
+```bash
+./scripts/build_prototype.py
+```
+
+重跑 Celeste Classic 2 复杂卡带实验：
+
+```bash
+./scripts/run_complex_cart_experiment.sh
+```
+
+不调用 PICO-8 CLI，生成受控样本和 Celeste 2 的独立 payload：
+
+```bash
+python3 scripts/verify_independent_compiler.py
+python3 scripts/build_independent_celeste2_player.py
+```
+
+主要通用脚本：
+
+- `inspect_exports.py`：递归列文件大小、SHA-256 和 `file` 类型；
+- `binary_diff.py`：公共前/后缀、差异 byte 数、连续差异区间；
+- `text_diff.py`：生成真正的 unified diff；export JS 会先转成逐行 hex cart 视图；
+- `extract_strings.py`：可打印字符串和指定关键字搜索；
+- `extract_cart_payload.py`：解析 `_cartdat`，验证 32 KiB 对齐并写 manifest；
+- `decompress_cart_code.py`：解码 raw、legacy `:c:\0` 与 PXA code block；
+- `summarize_code_verification.py`：汇总逐 cart Lua/source 一致性；
+- `compare_runtimes.py`：跨全部样本验证 runtime/HTML/WASM 归一化一致性；
+- `inspect_wasm.mjs`：用 Node 原生 API 列 WASM imports/exports；
+- `format_runtime.py`：生成格式化副本，不覆盖官方导出；
+- `compare_pxa.py`：对官方与独立编译 payload 做 decoded/wire 两层比较；
+- `summarize_pxa_boundary.py`：汇总当前官方样本 raw/PXA 边界区间；
+- `pico8_compile_server.py`：无官方 CLI 的本地 JSON 编译 API；
+- `run_no_cli_all.sh`：运行无 CLI 编译、PXA 和静态验证套件；
+- `swap_cart_payload.py`：只替换 `_cartdat` values body 并记录前后 hashes。
+- `compile_p8.py`：用固定 Shrinko8 版本把 `.p8` 编译成 32 KiB raw/PXA cart，不启动官方 CLI；
+- `verify_independent_compiler.py`：对照 11 个官方 payload，并验证 Celeste 2 include 展开。
+
+## 关键产物
+
+- 完整结论：`FINDINGS.md`
+- 全量文件清单：`artifacts/inventory/export-inventory.{json,md}`
+- 跨卡带 runtime 报告：`artifacts/runtime-comparison.{json,md}`
+- 11 个二进制 payload：`artifacts/payloads/`
+- 11 个解码 Lua、manifest 与汇总验证：`artifacts/code/`
+- FAKE-08 源码对照与采用边界：`references/fake-08-analysis.md`
+- 五组二进制差分：`artifacts/diffs/`
+- 五组 unified text diff：`artifacts/text-diffs/`
+- 格式化 runtime：`artifacts/formatted-runtime.js`
+- WASM imports/exports：`artifacts/wasm-{imports,exports}.txt`
+- 疑似入口与调用关系：`artifacts/suspected-entrypoints.md`
+- 成功替换实验：`experiments/swapped-a-runtime-b-cart/`
+- Celeste 2 复杂卡带导出/解压/共享 runtime 实验：`experiments/complex-cart-celeste2/`
+- 独立编译器产物：`artifacts/independent-payloads/`；独立编译 Celeste 2 播放页：
+  `experiments/complex-cart-celeste2/player-independent/`
+- 固定第三方源码和许可证：`third_party/SHRINKO8.md`、`third_party/shrinko8/`
+- 热加载失败证据：`experiments/hot-load-command-9/`
+- 无官方 CLI 浏览器编译入口：`public/compiler.html` + `scripts/pico8_compile_server.py`
+- 浏览器日志与网络证据：`artifacts/browser/`
+- 浏览器编译验证：`artifacts/browser/no-cli-compiler-browser-verification.json`
+- 复杂 Celeste 2 编译 API 验证：`artifacts/browser/no-cli-compiler-celeste2-api-verification.json`
+- PXA 编码级比较：`artifacts/pxa-comparison.md`；raw/PXA 边界证据：`artifacts/pxa-boundary.md`
+- 浏览器截图：`artifacts/screenshots/final-shared-runtime-cart-{a,b}-render.png`
+- 独立编译 Celeste 2 浏览器证据：`experiments/complex-cart-celeste2/independent-browser-verification.json`
+- 独立编译 Celeste 2 运行截图：`artifacts/screenshots/complex-cart-celeste2-independent-level.jpg`
+- Restart 双 run 日志/截图：`artifacts/browser/prototype-cart-b-restart.log`、
+  `artifacts/screenshots/final-shared-runtime-cart-b-restart-render.png`
+
+## 当前建议与限制
+
+Web IDE 现在有两条可执行路线：
+
+1. 近期生产路线仍可用正版 PICO-8 CLI，获得官方逐字节 payload；
+2. 无 CLI 路线已有独立 `.p8 → 32KiB payload` 编译器原型，适合作为本地工具或服务端
+   backend 接入同一播放器。
+
+无 CLI 浏览器入口已具备可运行的本地服务端原型：
+
+```bash
+./scripts/run_browser_compiler.sh --port 8124
+# 浏览器打开 http://127.0.0.1:8124/public/compiler.html
+```
+
+页面可编译示例或上传 `.p8`/include 文件，再把返回 payload 放入共享播放器运行。该入口
+不调用官方 CLI；浏览器验证已记录 `official_cli_invoked=false`、32768-byte payload、
+`mount_embedded_cart` 和 `run_cart current_filename`。它目前是本地服务端/Worker 前端
+原型，不是纯浏览器 Python 编译器；纯浏览器版本仍需要 Pyodide 或 TypeScript 移植。
+
+独立编译器已经覆盖 PXA 压缩、资源段、PICO-8 字符编码和 `#include`。但它的目标是
+runtime 可接受的语义兼容，不承诺 PXA 字节流与官方完全相同；raw/PXA 的 80-byte 选择阈值
+目前是基于 v0.2.7 样本的显式推断。正式产品仍需扩大边界 golden tests，并审查 Shrinko8
+及官方 runtime 的许可证/再分发边界。Tauri/Electron 可在两条路线之间提供 fallback；
+纯浏览器编译器还需要把这套 Python 适配层移植到 Web Worker/Pyodide 或 TypeScript。
+
+尚未验证：同 VM 任意换卡、command 9 异步 loader 的成功调用、可听音频、消费输入的功能
+样本，以及官方 runtime 的产品再分发许可。PICO-8 升级后必须重跑全套 golden diff、
+payload swap 和浏览器验证。

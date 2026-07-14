@@ -1,0 +1,1 @@
+cd '/Users/qiaosu/codes/pico8-web-runtime/experiments/complex-cart-celeste2/export' && '/Applications/PICO-8.app/Contents/MacOS/pico8' '/Users/qiaosu/codes/pico8-web-runtime/external-carts/celeste2/celeste2-web.p8' -export '-w celeste2.html'

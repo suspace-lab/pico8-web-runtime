@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "${ROOT}"
+
+python3 -m unittest -v tests/test_decompress_cart_code.py tests/test_compile_p8.py
+python3 scripts/verify_independent_compiler.py
+python3 scripts/build_independent_celeste2_player.py
+python3 scripts/compare_pxa.py \
+  --pair sprite_a artifacts/payloads/sprite_a-cart-payload.bin artifacts/independent-payloads/sprite_a.cart \
+  --pair sprite_b artifacts/payloads/sprite_b-cart-payload.bin artifacts/independent-payloads/sprite_b.cart \
+  --pair sfx_a artifacts/payloads/sfx_a-cart-payload.bin artifacts/independent-payloads/sfx_a.cart \
+  --pair sfx_b artifacts/payloads/sfx_b-cart-payload.bin artifacts/independent-payloads/sfx_b.cart \
+  --pair length_long artifacts/payloads/length_long-cart-payload.bin artifacts/independent-payloads/length_long.cart \
+  --json artifacts/pxa-comparison.json --markdown artifacts/pxa-comparison.md
+python3 scripts/summarize_pxa_boundary.py \
+  --json artifacts/pxa-boundary.json --markdown artifacts/pxa-boundary.md
+python3 -m py_compile scripts/*.py
+
+echo "No-CLI compiler, PXA comparison, and static verification completed."
+echo "For browser API/UI: ./scripts/run_browser_compiler.sh --port 8124"

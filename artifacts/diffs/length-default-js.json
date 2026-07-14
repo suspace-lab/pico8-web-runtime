@@ -1,0 +1,1410 @@
+{
+  "file_a": {
+    "path": "/Users/qiaosu/codes/pico8-web-runtime/exports/length_short/default/length_short.js",
+    "size": 1669334,
+    "sha256": "207b89a40ba88e7d86dbc383974361deff2a7105786cfeecad60cf3fdc47df1d"
+  },
+  "file_b": {
+    "path": "/Users/qiaosu/codes/pico8-web-runtime/exports/length_long/default/length_long.js",
+    "size": 1669813,
+    "sha256": "3cb6bbbc1c8a78f78805f10d9264a25ce0e565e12b7c803c91b6875b6a0ccb0b"
+  },
+  "identical": false,
+  "common_prefix": 23,
+  "common_suffix": 1633804,
+  "changed_core": {
+    "a_start": 23,
+    "a_end": 35530,
+    "b_start": 23,
+    "b_end": 36009
+  },
+  "byte_differences": 35805,
+  "interval_count": 173,
+  "omitted_interval_count": 0,
+  "intervals": [
+    {
+      "kind": "replace",
+      "a_start": 23,
+      "a_end": 53,
+      "b_start": 23,
+      "b_end": 53,
+      "byte_differences": 30
+    },
+    {
+      "kind": "replace",
+      "a_start": 55,
+      "a_end": 65,
+      "b_start": 55,
+      "b_end": 65,
+      "byte_differences": 10
+    },
+    {
+      "kind": "replace",
+      "a_start": 67,
+      "a_end": 25227,
+      "b_start": 67,
+      "b_end": 25227,
+      "byte_differences": 25160
+    },
+    {
+      "kind": "replace",
+      "a_start": 25228,
+      "a_end": 25239,
+      "b_start": 25228,
+      "b_end": 25239,
+      "byte_differences": 11
+    },
+    {
+      "kind": "replace",
+      "a_start": 25240,
+      "a_end": 25251,
+      "b_start": 25240,
+      "b_end": 25251,
+      "byte_differences": 11
+    },
+    {
+      "kind": "replace",
+      "a_start": 25252,
+      "a_end": 25263,
+      "b_start": 25252,
+      "b_end": 25263,
+      "byte_differences": 11
+    },
+    {
+      "kind": "replace",
+      "a_start": 25264,
+      "a_end": 25275,
+      "b_start": 25264,
+      "b_end": 25275,
+      "byte_differences": 11
+    },
+    {
+      "kind": "replace",
+      "a_start": 25276,
+      "a_end": 25287,
+      "b_start": 25276,
+      "b_end": 25287,
+      "byte_differences": 11
+    },
+    {
+      "kind": "replace",
+      "a_start": 25288,
+      "a_end": 25299,
+      "b_start": 25288,
+      "b_end": 25299,
+      "byte_differences": 11
+    },
+    {
+      "kind": "replace",
+      "a_start": 25300,
+      "a_end": 25311,
+      "b_start": 25300,
+      "b_end": 25311,
+      "byte_differences": 11
+    },
+    {
+      "kind": "replace",
+      "a_start": 25312,
+      "a_end": 25323,
+      "b_start": 25312,
+      "b_end": 25323,
+      "byte_differences": 11
+    },
+    {
+      "kind": "replace",
+      "a_start": 25324,
+      "a_end": 25335,
+      "b_start": 25324,
+      "b_end": 25335,
+      "byte_differences": 11
+    },
+    {
+      "kind": "replace",
+      "a_start": 25336,
+      "a_end": 25347,
+      "b_start": 25336,
+      "b_end": 25347,
+      "byte_differences": 11
+    },
+    {
+      "kind": "replace",
+      "a_start": 25348,
+      "a_end": 25359,
+      "b_start": 25348,
+      "b_end": 25359,
+      "byte_differences": 11
+    },
+    {
+      "kind": "replace",
+      "a_start": 25360,
+      "a_end": 25371,
+      "b_start": 25360,
+      "b_end": 25371,
+      "byte_differences": 11
+    },
+    {
+      "kind": "replace",
+      "a_start": 25372,
+      "a_end": 25383,
+      "b_start": 25372,
+      "b_end": 25383,
+      "byte_differences": 11
+    },
+    {
+      "kind": "replace",
+      "a_start": 25384,
+      "a_end": 25395,
+      "b_start": 25384,
+      "b_end": 25395,
+      "byte_differences": 11
+    },
+    {
+      "kind": "replace",
+      "a_start": 25396,
+      "a_end": 25407,
+      "b_start": 25396,
+      "b_end": 25407,
+      "byte_differences": 11
+    },
+    {
+      "kind": "replace",
+      "a_start": 25408,
+      "a_end": 25419,
+      "b_start": 25408,
+      "b_end": 25419,
+      "byte_differences": 11
+    },
+    {
+      "kind": "replace",
+      "a_start": 25420,
+      "a_end": 25431,
+      "b_start": 25420,
+      "b_end": 25431,
+      "byte_differences": 11
+    },
+    {
+      "kind": "replace",
+      "a_start": 25432,
+      "a_end": 25443,
+      "b_start": 25432,
+      "b_end": 25443,
+      "byte_differences": 11
+    },
+    {
+      "kind": "replace",
+      "a_start": 25444,
+      "a_end": 25455,
+      "b_start": 25444,
+      "b_end": 25455,
+      "byte_differences": 11
+    },
+    {
+      "kind": "replace",
+      "a_start": 25456,
+      "a_end": 25467,
+      "b_start": 25456,
+      "b_end": 25467,
+      "byte_differences": 11
+    },
+    {
+      "kind": "replace",
+      "a_start": 25468,
+      "a_end": 25479,
+      "b_start": 25468,
+      "b_end": 25479,
+      "byte_differences": 11
+    },
+    {
+      "kind": "replace",
+      "a_start": 25480,
+      "a_end": 25491,
+      "b_start": 25480,
+      "b_end": 25491,
+      "byte_differences": 11
+    },
+    {
+      "kind": "replace",
+      "a_start": 25492,
+      "a_end": 25503,
+      "b_start": 25492,
+      "b_end": 25503,
+      "byte_differences": 11
+    },
+    {
+      "kind": "replace",
+      "a_start": 25504,
+      "a_end": 25515,
+      "b_start": 25504,
+      "b_end": 25515,
+      "byte_differences": 11
+    },
+    {
+      "kind": "replace",
+      "a_start": 25516,
+      "a_end": 25527,
+      "b_start": 25516,
+      "b_end": 25527,
+      "byte_differences": 11
+    },
+    {
+      "kind": "replace",
+      "a_start": 25528,
+      "a_end": 25539,
+      "b_start": 25528,
+      "b_end": 25539,
+      "byte_differences": 11
+    },
+    {
+      "kind": "replace",
+      "a_start": 25540,
+      "a_end": 25551,
+      "b_start": 25540,
+      "b_end": 25551,
+      "byte_differences": 11
+    },
+    {
+      "kind": "replace",
+      "a_start": 25552,
+      "a_end": 25563,
+      "b_start": 25552,
+      "b_end": 25563,
+      "byte_differences": 11
+    },
+    {
+      "kind": "replace",
+      "a_start": 25564,
+      "a_end": 25575,
+      "b_start": 25564,
+      "b_end": 25575,
+      "byte_differences": 11
+    },
+    {
+      "kind": "replace",
+      "a_start": 25576,
+      "a_end": 25587,
+      "b_start": 25576,
+      "b_end": 25587,
+      "byte_differences": 11
+    },
+    {
+      "kind": "replace",
+      "a_start": 25588,
+      "a_end": 25599,
+      "b_start": 25588,
+      "b_end": 25599,
+      "byte_differences": 11
+    },
+    {
+      "kind": "replace",
+      "a_start": 25600,
+      "a_end": 25611,
+      "b_start": 25600,
+      "b_end": 25611,
+      "byte_differences": 11
+    },
+    {
+      "kind": "replace",
+      "a_start": 25612,
+      "a_end": 25623,
+      "b_start": 25612,
+      "b_end": 25623,
+      "byte_differences": 11
+    },
+    {
+      "kind": "replace",
+      "a_start": 25624,
+      "a_end": 25635,
+      "b_start": 25624,
+      "b_end": 25635,
+      "byte_differences": 11
+    },
+    {
+      "kind": "replace",
+      "a_start": 25636,
+      "a_end": 25647,
+      "b_start": 25636,
+      "b_end": 25647,
+      "byte_differences": 11
+    },
+    {
+      "kind": "replace",
+      "a_start": 25648,
+      "a_end": 25659,
+      "b_start": 25648,
+      "b_end": 25659,
+      "byte_differences": 11
+    },
+    {
+      "kind": "replace",
+      "a_start": 25660,
+      "a_end": 25671,
+      "b_start": 25660,
+      "b_end": 25671,
+      "byte_differences": 11
+    },
+    {
+      "kind": "replace",
+      "a_start": 25672,
+      "a_end": 25683,
+      "b_start": 25672,
+      "b_end": 25683,
+      "byte_differences": 11
+    },
+    {
+      "kind": "replace",
+      "a_start": 25684,
+      "a_end": 25695,
+      "b_start": 25684,
+      "b_end": 25695,
+      "byte_differences": 11
+    },
+    {
+      "kind": "replace",
+      "a_start": 25696,
+      "a_end": 25707,
+      "b_start": 25696,
+      "b_end": 25707,
+      "byte_differences": 11
+    },
+    {
+      "kind": "replace",
+      "a_start": 25708,
+      "a_end": 25719,
+      "b_start": 25708,
+      "b_end": 25719,
+      "byte_differences": 11
+    },
+    {
+      "kind": "replace",
+      "a_start": 25720,
+      "a_end": 25731,
+      "b_start": 25720,
+      "b_end": 25731,
+      "byte_differences": 11
+    },
+    {
+      "kind": "replace",
+      "a_start": 25732,
+      "a_end": 25743,
+      "b_start": 25732,
+      "b_end": 25743,
+      "byte_differences": 11
+    },
+    {
+      "kind": "replace",
+      "a_start": 25744,
+      "a_end": 25755,
+      "b_start": 25744,
+      "b_end": 25755,
+      "byte_differences": 11
+    },
+    {
+      "kind": "replace",
+      "a_start": 25756,
+      "a_end": 25767,
+      "b_start": 25756,
+      "b_end": 25767,
+      "byte_differences": 11
+    },
+    {
+      "kind": "replace",
+      "a_start": 25768,
+      "a_end": 25779,
+      "b_start": 25768,
+      "b_end": 25779,
+      "byte_differences": 11
+    },
+    {
+      "kind": "replace",
+      "a_start": 25780,
+      "a_end": 25791,
+      "b_start": 25780,
+      "b_end": 25791,
+      "byte_differences": 11
+    },
+    {
+      "kind": "replace",
+      "a_start": 25792,
+      "a_end": 25803,
+      "b_start": 25792,
+      "b_end": 25803,
+      "byte_differences": 11
+    },
+    {
+      "kind": "replace",
+      "a_start": 25804,
+      "a_end": 25815,
+      "b_start": 25804,
+      "b_end": 25815,
+      "byte_differences": 11
+    },
+    {
+      "kind": "replace",
+      "a_start": 25816,
+      "a_end": 25827,
+      "b_start": 25816,
+      "b_end": 25827,
+      "byte_differences": 11
+    },
+    {
+      "kind": "replace",
+      "a_start": 25828,
+      "a_end": 25839,
+      "b_start": 25828,
+      "b_end": 25839,
+      "byte_differences": 11
+    },
+    {
+      "kind": "replace",
+      "a_start": 25840,
+      "a_end": 25851,
+      "b_start": 25840,
+      "b_end": 25851,
+      "byte_differences": 11
+    },
+    {
+      "kind": "replace",
+      "a_start": 25852,
+      "a_end": 25863,
+      "b_start": 25852,
+      "b_end": 25863,
+      "byte_differences": 11
+    },
+    {
+      "kind": "replace",
+      "a_start": 25864,
+      "a_end": 25875,
+      "b_start": 25864,
+      "b_end": 25875,
+      "byte_differences": 11
+    },
+    {
+      "kind": "replace",
+      "a_start": 25876,
+      "a_end": 25887,
+      "b_start": 25876,
+      "b_end": 25887,
+      "byte_differences": 11
+    },
+    {
+      "kind": "replace",
+      "a_start": 25888,
+      "a_end": 25899,
+      "b_start": 25888,
+      "b_end": 25899,
+      "byte_differences": 11
+    },
+    {
+      "kind": "replace",
+      "a_start": 25900,
+      "a_end": 25911,
+      "b_start": 25900,
+      "b_end": 25911,
+      "byte_differences": 11
+    },
+    {
+      "kind": "replace",
+      "a_start": 25912,
+      "a_end": 25923,
+      "b_start": 25912,
+      "b_end": 25923,
+      "byte_differences": 11
+    },
+    {
+      "kind": "replace",
+      "a_start": 25924,
+      "a_end": 25935,
+      "b_start": 25924,
+      "b_end": 25935,
+      "byte_differences": 11
+    },
+    {
+      "kind": "replace",
+      "a_start": 25936,
+      "a_end": 25947,
+      "b_start": 25936,
+      "b_end": 25947,
+      "byte_differences": 11
+    },
+    {
+      "kind": "replace",
+      "a_start": 25948,
+      "a_end": 25959,
+      "b_start": 25948,
+      "b_end": 25959,
+      "byte_differences": 11
+    },
+    {
+      "kind": "replace",
+      "a_start": 25960,
+      "a_end": 25971,
+      "b_start": 25960,
+      "b_end": 25971,
+      "byte_differences": 11
+    },
+    {
+      "kind": "replace",
+      "a_start": 25972,
+      "a_end": 25983,
+      "b_start": 25972,
+      "b_end": 25983,
+      "byte_differences": 11
+    },
+    {
+      "kind": "replace",
+      "a_start": 25984,
+      "a_end": 34782,
+      "b_start": 25984,
+      "b_end": 34782,
+      "byte_differences": 8798
+    },
+    {
+      "kind": "replace",
+      "a_start": 34783,
+      "a_end": 34788,
+      "b_start": 34783,
+      "b_end": 34788,
+      "byte_differences": 5
+    },
+    {
+      "kind": "replace",
+      "a_start": 34789,
+      "a_end": 34795,
+      "b_start": 34789,
+      "b_end": 34795,
+      "byte_differences": 6
+    },
+    {
+      "kind": "replace",
+      "a_start": 34796,
+      "a_end": 34802,
+      "b_start": 34796,
+      "b_end": 34802,
+      "byte_differences": 6
+    },
+    {
+      "kind": "replace",
+      "a_start": 34803,
+      "a_end": 34813,
+      "b_start": 34803,
+      "b_end": 34813,
+      "byte_differences": 10
+    },
+    {
+      "kind": "replace",
+      "a_start": 34815,
+      "a_end": 34817,
+      "b_start": 34815,
+      "b_end": 34817,
+      "byte_differences": 2
+    },
+    {
+      "kind": "replace",
+      "a_start": 34818,
+      "a_end": 34821,
+      "b_start": 34818,
+      "b_end": 34821,
+      "byte_differences": 3
+    },
+    {
+      "kind": "replace",
+      "a_start": 34822,
+      "a_end": 34826,
+      "b_start": 34822,
+      "b_end": 34826,
+      "byte_differences": 4
+    },
+    {
+      "kind": "replace",
+      "a_start": 34827,
+      "a_end": 34835,
+      "b_start": 34827,
+      "b_end": 34835,
+      "byte_differences": 8
+    },
+    {
+      "kind": "replace",
+      "a_start": 34836,
+      "a_end": 34837,
+      "b_start": 34836,
+      "b_end": 34837,
+      "byte_differences": 1
+    },
+    {
+      "kind": "replace",
+      "a_start": 34838,
+      "a_end": 34840,
+      "b_start": 34838,
+      "b_end": 34840,
+      "byte_differences": 2
+    },
+    {
+      "kind": "replace",
+      "a_start": 34841,
+      "a_end": 34843,
+      "b_start": 34841,
+      "b_end": 34843,
+      "byte_differences": 2
+    },
+    {
+      "kind": "replace",
+      "a_start": 34845,
+      "a_end": 34859,
+      "b_start": 34845,
+      "b_end": 34859,
+      "byte_differences": 14
+    },
+    {
+      "kind": "replace",
+      "a_start": 34860,
+      "a_end": 34866,
+      "b_start": 34860,
+      "b_end": 34866,
+      "byte_differences": 6
+    },
+    {
+      "kind": "replace",
+      "a_start": 34867,
+      "a_end": 34870,
+      "b_start": 34867,
+      "b_end": 34870,
+      "byte_differences": 3
+    },
+    {
+      "kind": "replace",
+      "a_start": 34871,
+      "a_end": 34874,
+      "b_start": 34871,
+      "b_end": 34874,
+      "byte_differences": 3
+    },
+    {
+      "kind": "replace",
+      "a_start": 34875,
+      "a_end": 34918,
+      "b_start": 34875,
+      "b_end": 34918,
+      "byte_differences": 43
+    },
+    {
+      "kind": "replace",
+      "a_start": 34919,
+      "a_end": 34941,
+      "b_start": 34919,
+      "b_end": 34941,
+      "byte_differences": 22
+    },
+    {
+      "kind": "replace",
+      "a_start": 34942,
+      "a_end": 34948,
+      "b_start": 34942,
+      "b_end": 34948,
+      "byte_differences": 6
+    },
+    {
+      "kind": "replace",
+      "a_start": 34949,
+      "a_end": 34951,
+      "b_start": 34949,
+      "b_end": 34951,
+      "byte_differences": 2
+    },
+    {
+      "kind": "replace",
+      "a_start": 34952,
+      "a_end": 34963,
+      "b_start": 34952,
+      "b_end": 34963,
+      "byte_differences": 11
+    },
+    {
+      "kind": "replace",
+      "a_start": 34964,
+      "a_end": 34966,
+      "b_start": 34964,
+      "b_end": 34966,
+      "byte_differences": 2
+    },
+    {
+      "kind": "replace",
+      "a_start": 34967,
+      "a_end": 34969,
+      "b_start": 34967,
+      "b_end": 34969,
+      "byte_differences": 2
+    },
+    {
+      "kind": "replace",
+      "a_start": 34970,
+      "a_end": 34983,
+      "b_start": 34970,
+      "b_end": 34983,
+      "byte_differences": 13
+    },
+    {
+      "kind": "replace",
+      "a_start": 34985,
+      "a_end": 34987,
+      "b_start": 34985,
+      "b_end": 34987,
+      "byte_differences": 2
+    },
+    {
+      "kind": "replace",
+      "a_start": 34988,
+      "a_end": 34991,
+      "b_start": 34988,
+      "b_end": 34991,
+      "byte_differences": 3
+    },
+    {
+      "kind": "replace",
+      "a_start": 34992,
+      "a_end": 34995,
+      "b_start": 34992,
+      "b_end": 34995,
+      "byte_differences": 3
+    },
+    {
+      "kind": "replace",
+      "a_start": 34996,
+      "a_end": 34999,
+      "b_start": 34996,
+      "b_end": 34999,
+      "byte_differences": 3
+    },
+    {
+      "kind": "replace",
+      "a_start": 35000,
+      "a_end": 35002,
+      "b_start": 35000,
+      "b_end": 35002,
+      "byte_differences": 2
+    },
+    {
+      "kind": "replace",
+      "a_start": 35004,
+      "a_end": 35007,
+      "b_start": 35004,
+      "b_end": 35007,
+      "byte_differences": 3
+    },
+    {
+      "kind": "replace",
+      "a_start": 35008,
+      "a_end": 35011,
+      "b_start": 35008,
+      "b_end": 35011,
+      "byte_differences": 3
+    },
+    {
+      "kind": "replace",
+      "a_start": 35012,
+      "a_end": 35014,
+      "b_start": 35012,
+      "b_end": 35014,
+      "byte_differences": 2
+    },
+    {
+      "kind": "replace",
+      "a_start": 35016,
+      "a_end": 35019,
+      "b_start": 35016,
+      "b_end": 35019,
+      "byte_differences": 3
+    },
+    {
+      "kind": "replace",
+      "a_start": 35020,
+      "a_end": 35023,
+      "b_start": 35020,
+      "b_end": 35023,
+      "byte_differences": 3
+    },
+    {
+      "kind": "replace",
+      "a_start": 35024,
+      "a_end": 35033,
+      "b_start": 35024,
+      "b_end": 35033,
+      "byte_differences": 9
+    },
+    {
+      "kind": "replace",
+      "a_start": 35034,
+      "a_end": 35042,
+      "b_start": 35034,
+      "b_end": 35042,
+      "byte_differences": 8
+    },
+    {
+      "kind": "replace",
+      "a_start": 35044,
+      "a_end": 35048,
+      "b_start": 35044,
+      "b_end": 35048,
+      "byte_differences": 4
+    },
+    {
+      "kind": "replace",
+      "a_start": 35050,
+      "a_end": 35053,
+      "b_start": 35050,
+      "b_end": 35053,
+      "byte_differences": 3
+    },
+    {
+      "kind": "replace",
+      "a_start": 35054,
+      "a_end": 35057,
+      "b_start": 35054,
+      "b_end": 35057,
+      "byte_differences": 3
+    },
+    {
+      "kind": "replace",
+      "a_start": 35058,
+      "a_end": 35061,
+      "b_start": 35058,
+      "b_end": 35061,
+      "byte_differences": 3
+    },
+    {
+      "kind": "replace",
+      "a_start": 35062,
+      "a_end": 35065,
+      "b_start": 35062,
+      "b_end": 35065,
+      "byte_differences": 3
+    },
+    {
+      "kind": "replace",
+      "a_start": 35066,
+      "a_end": 35083,
+      "b_start": 35066,
+      "b_end": 35083,
+      "byte_differences": 17
+    },
+    {
+      "kind": "replace",
+      "a_start": 35084,
+      "a_end": 35105,
+      "b_start": 35084,
+      "b_end": 35105,
+      "byte_differences": 21
+    },
+    {
+      "kind": "replace",
+      "a_start": 35106,
+      "a_end": 35109,
+      "b_start": 35106,
+      "b_end": 35109,
+      "byte_differences": 3
+    },
+    {
+      "kind": "replace",
+      "a_start": 35110,
+      "a_end": 35113,
+      "b_start": 35110,
+      "b_end": 35113,
+      "byte_differences": 3
+    },
+    {
+      "kind": "replace",
+      "a_start": 35114,
+      "a_end": 35117,
+      "b_start": 35114,
+      "b_end": 35117,
+      "byte_differences": 3
+    },
+    {
+      "kind": "replace",
+      "a_start": 35118,
+      "a_end": 35121,
+      "b_start": 35118,
+      "b_end": 35121,
+      "byte_differences": 3
+    },
+    {
+      "kind": "replace",
+      "a_start": 35122,
+      "a_end": 35127,
+      "b_start": 35122,
+      "b_end": 35127,
+      "byte_differences": 5
+    },
+    {
+      "kind": "replace",
+      "a_start": 35128,
+      "a_end": 35131,
+      "b_start": 35128,
+      "b_end": 35131,
+      "byte_differences": 3
+    },
+    {
+      "kind": "replace",
+      "a_start": 35132,
+      "a_end": 35135,
+      "b_start": 35132,
+      "b_end": 35135,
+      "byte_differences": 3
+    },
+    {
+      "kind": "replace",
+      "a_start": 35136,
+      "a_end": 35139,
+      "b_start": 35136,
+      "b_end": 35139,
+      "byte_differences": 3
+    },
+    {
+      "kind": "replace",
+      "a_start": 35140,
+      "a_end": 35143,
+      "b_start": 35140,
+      "b_end": 35143,
+      "byte_differences": 3
+    },
+    {
+      "kind": "replace",
+      "a_start": 35144,
+      "a_end": 35149,
+      "b_start": 35144,
+      "b_end": 35149,
+      "byte_differences": 5
+    },
+    {
+      "kind": "replace",
+      "a_start": 35150,
+      "a_end": 35153,
+      "b_start": 35150,
+      "b_end": 35153,
+      "byte_differences": 3
+    },
+    {
+      "kind": "replace",
+      "a_start": 35154,
+      "a_end": 35157,
+      "b_start": 35154,
+      "b_end": 35157,
+      "byte_differences": 3
+    },
+    {
+      "kind": "replace",
+      "a_start": 35158,
+      "a_end": 35161,
+      "b_start": 35158,
+      "b_end": 35161,
+      "byte_differences": 3
+    },
+    {
+      "kind": "replace",
+      "a_start": 35162,
+      "a_end": 35167,
+      "b_start": 35162,
+      "b_end": 35167,
+      "byte_differences": 5
+    },
+    {
+      "kind": "replace",
+      "a_start": 35168,
+      "a_end": 35170,
+      "b_start": 35168,
+      "b_end": 35170,
+      "byte_differences": 2
+    },
+    {
+      "kind": "replace",
+      "a_start": 35172,
+      "a_end": 35175,
+      "b_start": 35172,
+      "b_end": 35175,
+      "byte_differences": 3
+    },
+    {
+      "kind": "replace",
+      "a_start": 35176,
+      "a_end": 35179,
+      "b_start": 35176,
+      "b_end": 35179,
+      "byte_differences": 3
+    },
+    {
+      "kind": "replace",
+      "a_start": 35180,
+      "a_end": 35183,
+      "b_start": 35180,
+      "b_end": 35183,
+      "byte_differences": 3
+    },
+    {
+      "kind": "replace",
+      "a_start": 35184,
+      "a_end": 35205,
+      "b_start": 35184,
+      "b_end": 35205,
+      "byte_differences": 21
+    },
+    {
+      "kind": "replace",
+      "a_start": 35206,
+      "a_end": 35209,
+      "b_start": 35206,
+      "b_end": 35209,
+      "byte_differences": 3
+    },
+    {
+      "kind": "replace",
+      "a_start": 35210,
+      "a_end": 35213,
+      "b_start": 35210,
+      "b_end": 35213,
+      "byte_differences": 3
+    },
+    {
+      "kind": "replace",
+      "a_start": 35214,
+      "a_end": 35227,
+      "b_start": 35214,
+      "b_end": 35227,
+      "byte_differences": 13
+    },
+    {
+      "kind": "replace",
+      "a_start": 35228,
+      "a_end": 35231,
+      "b_start": 35228,
+      "b_end": 35231,
+      "byte_differences": 3
+    },
+    {
+      "kind": "replace",
+      "a_start": 35232,
+      "a_end": 35235,
+      "b_start": 35232,
+      "b_end": 35235,
+      "byte_differences": 3
+    },
+    {
+      "kind": "replace",
+      "a_start": 35236,
+      "a_end": 35239,
+      "b_start": 35236,
+      "b_end": 35239,
+      "byte_differences": 3
+    },
+    {
+      "kind": "replace",
+      "a_start": 35240,
+      "a_end": 35243,
+      "b_start": 35240,
+      "b_end": 35243,
+      "byte_differences": 3
+    },
+    {
+      "kind": "replace",
+      "a_start": 35244,
+      "a_end": 35265,
+      "b_start": 35244,
+      "b_end": 35265,
+      "byte_differences": 21
+    },
+    {
+      "kind": "replace",
+      "a_start": 35266,
+      "a_end": 35269,
+      "b_start": 35266,
+      "b_end": 35269,
+      "byte_differences": 3
+    },
+    {
+      "kind": "replace",
+      "a_start": 35270,
+      "a_end": 35273,
+      "b_start": 35270,
+      "b_end": 35273,
+      "byte_differences": 3
+    },
+    {
+      "kind": "replace",
+      "a_start": 35274,
+      "a_end": 35277,
+      "b_start": 35274,
+      "b_end": 35277,
+      "byte_differences": 3
+    },
+    {
+      "kind": "replace",
+      "a_start": 35278,
+      "a_end": 35281,
+      "b_start": 35278,
+      "b_end": 35281,
+      "byte_differences": 3
+    },
+    {
+      "kind": "replace",
+      "a_start": 35282,
+      "a_end": 35303,
+      "b_start": 35282,
+      "b_end": 35303,
+      "byte_differences": 21
+    },
+    {
+      "kind": "replace",
+      "a_start": 35304,
+      "a_end": 35307,
+      "b_start": 35304,
+      "b_end": 35307,
+      "byte_differences": 3
+    },
+    {
+      "kind": "replace",
+      "a_start": 35308,
+      "a_end": 35311,
+      "b_start": 35308,
+      "b_end": 35311,
+      "byte_differences": 3
+    },
+    {
+      "kind": "replace",
+      "a_start": 35312,
+      "a_end": 35315,
+      "b_start": 35312,
+      "b_end": 35315,
+      "byte_differences": 3
+    },
+    {
+      "kind": "replace",
+      "a_start": 35316,
+      "a_end": 35319,
+      "b_start": 35316,
+      "b_end": 35319,
+      "byte_differences": 3
+    },
+    {
+      "kind": "replace",
+      "a_start": 35320,
+      "a_end": 35341,
+      "b_start": 35320,
+      "b_end": 35341,
+      "byte_differences": 21
+    },
+    {
+      "kind": "replace",
+      "a_start": 35342,
+      "a_end": 35345,
+      "b_start": 35342,
+      "b_end": 35345,
+      "byte_differences": 3
+    },
+    {
+      "kind": "replace",
+      "a_start": 35346,
+      "a_end": 35349,
+      "b_start": 35346,
+      "b_end": 35349,
+      "byte_differences": 3
+    },
+    {
+      "kind": "replace",
+      "a_start": 35350,
+      "a_end": 35353,
+      "b_start": 35350,
+      "b_end": 35353,
+      "byte_differences": 3
+    },
+    {
+      "kind": "replace",
+      "a_start": 35354,
+      "a_end": 35357,
+      "b_start": 35354,
+      "b_end": 35357,
+      "byte_differences": 3
+    },
+    {
+      "kind": "replace",
+      "a_start": 35358,
+      "a_end": 35379,
+      "b_start": 35358,
+      "b_end": 35379,
+      "byte_differences": 21
+    },
+    {
+      "kind": "replace",
+      "a_start": 35380,
+      "a_end": 35398,
+      "b_start": 35380,
+      "b_end": 35398,
+      "byte_differences": 18
+    },
+    {
+      "kind": "replace",
+      "a_start": 35399,
+      "a_end": 35402,
+      "b_start": 35399,
+      "b_end": 35402,
+      "byte_differences": 3
+    },
+    {
+      "kind": "replace",
+      "a_start": 35403,
+      "a_end": 35406,
+      "b_start": 35403,
+      "b_end": 35406,
+      "byte_differences": 3
+    },
+    {
+      "kind": "replace",
+      "a_start": 35407,
+      "a_end": 35410,
+      "b_start": 35407,
+      "b_end": 35410,
+      "byte_differences": 3
+    },
+    {
+      "kind": "replace",
+      "a_start": 35411,
+      "a_end": 35414,
+      "b_start": 35411,
+      "b_end": 35414,
+      "byte_differences": 3
+    },
+    {
+      "kind": "replace",
+      "a_start": 35415,
+      "a_end": 35436,
+      "b_start": 35415,
+      "b_end": 35436,
+      "byte_differences": 21
+    },
+    {
+      "kind": "replace",
+      "a_start": 35437,
+      "a_end": 35440,
+      "b_start": 35437,
+      "b_end": 35440,
+      "byte_differences": 3
+    },
+    {
+      "kind": "replace",
+      "a_start": 35441,
+      "a_end": 35444,
+      "b_start": 35441,
+      "b_end": 35444,
+      "byte_differences": 3
+    },
+    {
+      "kind": "replace",
+      "a_start": 35445,
+      "a_end": 35448,
+      "b_start": 35445,
+      "b_end": 35448,
+      "byte_differences": 3
+    },
+    {
+      "kind": "replace",
+      "a_start": 35449,
+      "a_end": 35452,
+      "b_start": 35449,
+      "b_end": 35452,
+      "byte_differences": 3
+    },
+    {
+      "kind": "replace",
+      "a_start": 35453,
+      "a_end": 35474,
+      "b_start": 35453,
+      "b_end": 35474,
+      "byte_differences": 21
+    },
+    {
+      "kind": "replace",
+      "a_start": 35475,
+      "a_end": 35478,
+      "b_start": 35475,
+      "b_end": 35478,
+      "byte_differences": 3
+    },
+    {
+      "kind": "replace",
+      "a_start": 35479,
+      "a_end": 35482,
+      "b_start": 35479,
+      "b_end": 35482,
+      "byte_differences": 3
+    },
+    {
+      "kind": "replace",
+      "a_start": 35483,
+      "a_end": 35486,
+      "b_start": 35483,
+      "b_end": 35486,
+      "byte_differences": 3
+    },
+    {
+      "kind": "replace",
+      "a_start": 35487,
+      "a_end": 35490,
+      "b_start": 35487,
+      "b_end": 35490,
+      "byte_differences": 3
+    },
+    {
+      "kind": "replace",
+      "a_start": 35491,
+      "a_end": 35512,
+      "b_start": 35491,
+      "b_end": 35512,
+      "byte_differences": 21
+    },
+    {
+      "kind": "replace",
+      "a_start": 35513,
+      "a_end": 35516,
+      "b_start": 35513,
+      "b_end": 35516,
+      "byte_differences": 3
+    },
+    {
+      "kind": "replace",
+      "a_start": 35517,
+      "a_end": 35520,
+      "b_start": 35517,
+      "b_end": 35520,
+      "byte_differences": 3
+    },
+    {
+      "kind": "replace",
+      "a_start": 35521,
+      "a_end": 35524,
+      "b_start": 35521,
+      "b_end": 35524,
+      "byte_differences": 3
+    },
+    {
+      "kind": "replace",
+      "a_start": 35525,
+      "a_end": 35528,
+      "b_start": 35525,
+      "b_end": 35528,
+      "byte_differences": 3
+    },
+    {
+      "kind": "replace",
+      "a_start": 35529,
+      "a_end": 35530,
+      "b_start": 35529,
+      "b_end": 35530,
+      "byte_differences": 1
+    },
+    {
+      "kind": "b_only",
+      "a_start": 35530,
+      "a_end": 35530,
+      "b_start": 35530,
+      "b_end": 36009,
+      "byte_differences": 479
+    }
+  ]
+}

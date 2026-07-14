@@ -1,0 +1,182 @@
+[
+  {
+    "level": "log",
+    "message": "[codo] >codo_init",
+    "timestamp": "2026-07-10T13:48:06.457Z",
+    "url": "http://127.0.0.1:8123/experiments/swapped-a-runtime-b-cart/constant_a.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] platform: Emscripten",
+    "timestamp": "2026-07-10T13:48:06.457Z",
+    "url": "http://127.0.0.1:8123/experiments/swapped-a-runtime-b-cart/constant_a.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] codo_system_init",
+    "timestamp": "2026-07-10T13:48:06.457Z",
+    "url": "http://127.0.0.1:8123/experiments/swapped-a-runtime-b-cart/constant_a.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] codo_reset_timer",
+    "timestamp": "2026-07-10T13:48:06.457Z",
+    "url": "http://127.0.0.1:8123/experiments/swapped-a-runtime-b-cart/constant_a.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] codo_gui_init",
+    "timestamp": "2026-07-10T13:48:06.457Z",
+    "url": "http://127.0.0.1:8123/experiments/swapped-a-runtime-b-cart/constant_a.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] codo_keys_init",
+    "timestamp": "2026-07-10T13:48:06.457Z",
+    "url": "http://127.0.0.1:8123/experiments/swapped-a-runtime-b-cart/constant_a.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] codo_text_init",
+    "timestamp": "2026-07-10T13:48:06.457Z",
+    "url": "http://127.0.0.1:8123/experiments/swapped-a-runtime-b-cart/constant_a.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] codo_video_init",
+    "timestamp": "2026-07-10T13:48:06.457Z",
+    "url": "http://127.0.0.1:8123/experiments/swapped-a-runtime-b-cart/constant_a.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] codo_mouse_init",
+    "timestamp": "2026-07-10T13:48:06.457Z",
+    "url": "http://127.0.0.1:8123/experiments/swapped-a-runtime-b-cart/constant_a.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] codo_joystick_init",
+    "timestamp": "2026-07-10T13:48:06.457Z",
+    "url": "http://127.0.0.1:8123/experiments/swapped-a-runtime-b-cart/constant_a.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] <ok",
+    "timestamp": "2026-07-10T13:48:06.457Z",
+    "url": "http://127.0.0.1:8123/experiments/swapped-a-runtime-b-cart/constant_a.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] codo_load_pod: data.pod ok ",
+    "timestamp": "2026-07-10T13:48:06.458Z",
+    "url": "http://127.0.0.1:8123/experiments/swapped-a-runtime-b-cart/constant_a.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] codo_set_screen 128 128 8 100",
+    "timestamp": "2026-07-10T13:48:06.464Z",
+    "url": "http://127.0.0.1:8123/experiments/swapped-a-runtime-b-cart/constant_a.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo]  desktop size: 0 0",
+    "timestamp": "2026-07-10T13:48:06.464Z",
+    "url": "http://127.0.0.1:8123/experiments/swapped-a-runtime-b-cart/constant_a.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] ok",
+    "timestamp": "2026-07-10T13:48:06.464Z",
+    "url": "http://127.0.0.1:8123/experiments/swapped-a-runtime-b-cart/constant_a.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] codo_sound_init mix_buffer_size: 1024",
+    "timestamp": "2026-07-10T13:48:06.465Z",
+    "url": "http://127.0.0.1:8123/experiments/swapped-a-runtime-b-cart/constant_a.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] audio_init_webaudio audio_init",
+    "timestamp": "2026-07-10T13:48:06.465Z",
+    "url": "http://127.0.0.1:8123/experiments/swapped-a-runtime-b-cart/constant_a.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] audio_init_webaudio found pico8_audio_context",
+    "timestamp": "2026-07-10T13:48:06.465Z",
+    "url": "http://127.0.0.1:8123/experiments/swapped-a-runtime-b-cart/constant_a.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] audio_init_webaudio Sample Rate: 48000",
+    "timestamp": "2026-07-10T13:48:06.466Z",
+    "url": "http://127.0.0.1:8123/experiments/swapped-a-runtime-b-cart/constant_a.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] audio_init_webaudio Buffer Size: 1024",
+    "timestamp": "2026-07-10T13:48:06.466Z",
+    "url": "http://127.0.0.1:8123/experiments/swapped-a-runtime-b-cart/constant_a.js"
+  },
+  {
+    "level": "log",
+    "message": "warning: 2 FS.syncfs operations in flight at once, probably just doing extra work",
+    "timestamp": "2026-07-10T13:48:06.469Z",
+    "url": "http://127.0.0.1:8123/experiments/swapped-a-runtime-b-cart/constant_a.js"
+  },
+  {
+    "level": "log",
+    "message": "codo: mounted filesystem.\n",
+    "timestamp": "2026-07-10T13:48:06.507Z",
+    "url": "http://127.0.0.1:8123/experiments/swapped-a-runtime-b-cart/constant_a.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] loading embedded cartridge",
+    "timestamp": "2026-07-10T13:48:09.484Z",
+    "url": "http://127.0.0.1:8123/experiments/swapped-a-runtime-b-cart/constant_a.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] prepare_loaded_cart: looking for sandboxed cart patch: /user_data/cstore/__9e0018ed678d4f207cc687a29f25eda6501ea27b.p8",
+    "timestamp": "2026-07-10T13:48:09.489Z",
+    "url": "http://127.0.0.1:8123/experiments/swapped-a-runtime-b-cart/constant_a.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo]   not found",
+    "timestamp": "2026-07-10T13:48:09.489Z",
+    "url": "http://127.0.0.1:8123/experiments/swapped-a-runtime-b-cart/constant_a.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] mount_embedded_cart: constant_a.p8 (77 chars) 9e0018ed678d4f207cc687a29f25eda6501ea27b",
+    "timestamp": "2026-07-10T13:48:09.493Z",
+    "url": "http://127.0.0.1:8123/experiments/swapped-a-runtime-b-cart/constant_a.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] splore_init",
+    "timestamp": "2026-07-10T13:48:09.494Z",
+    "url": "http://127.0.0.1:8123/experiments/swapped-a-runtime-b-cart/constant_a.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] could not load favourites file: /user_data/favourites.txt",
+    "timestamp": "2026-07-10T13:48:09.494Z",
+    "url": "http://127.0.0.1:8123/experiments/swapped-a-runtime-b-cart/constant_a.js"
+  },
+  {
+    "level": "log",
+    "message": "@@ run_cart() // lexaloffle_bbs_player: 0   pstate.param_str_pending: ",
+    "timestamp": "2026-07-10T13:48:09.499Z",
+    "url": "http://127.0.0.1:8123/experiments/swapped-a-runtime-b-cart/constant_a.js"
+  },
+  {
+    "level": "log",
+    "message": "[codo] run_cart current_filename: constant_a.p8 running_filename: constant_a.p8 running_cart_lid: ",
+    "timestamp": "2026-07-10T13:48:09.500Z",
+    "url": "http://127.0.0.1:8123/experiments/swapped-a-runtime-b-cart/constant_a.js"
+  }
+]

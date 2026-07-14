@@ -1,0 +1,10 @@
+A: exports/sfx_a/wasm/sfx_a.js (307911 bytes, sha256 d76e1d5c4befb0090b920b4cbffa54548ab4d2e008737ac0fdb723f752b8556a)
+B: exports/sfx_b/wasm/sfx_b.js (307911 bytes, sha256 67600814197f9f1f540833b4e1a3987a8ebd55736b7fc67cec7bfcc5793ab1ea)
+identical: False
+common prefix: 20 (0x14)
+common suffix: 160834 (0x27442)
+byte differences: 4
+differing intervals: 3
+  replace: A[20:21] B[20:21] (1 differing bytes)
+  replace: A[25987:25989] B[25987:25989] (2 differing bytes)
+  replace: A[147076:147077] B[147076:147077] (1 differing bytes)
