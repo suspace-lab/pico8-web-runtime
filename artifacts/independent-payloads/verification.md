@@ -18,3 +18,4 @@
 | length_short | True | raw / 60 B | None |
 | length_long | False | pxa / 2112 B | 17159 |
 | celeste2 | n/a | pxa / 45718 B | n/a |
+| music_resource | n/a | pxa / 230 B | n/a |

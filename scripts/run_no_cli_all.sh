@@ -41,7 +41,12 @@ python3 scripts/compile_p8.py experiments/player-runtime-smoke/save_persistence.
 python3 scripts/compile_p8.py experiments/player-runtime-smoke/save_persistence_fresh.p8 \
   --output artifacts/independent-payloads/save_persistence_fresh.cart \
   --manifest artifacts/independent-payloads/save_persistence_fresh.json >/dev/null
-python3 -m unittest -v tests/test_decompress_cart_code.py tests/test_compile_p8.py tests/test_browser_compiler_assets.py tests/test_multicart.py tests/test_pxa_boundary_sweep.py
+python3 scripts/compile_p8.py samples/music_resource.p8 \
+  --output artifacts/independent-payloads/music_resource.cart \
+  --manifest artifacts/independent-payloads/music_resource.json >/dev/null
+python3 scripts/compile_p8.py samples/music_resource.p8 \
+  --output public/carts/music_resource.cart >/dev/null
+python3 -m unittest -v tests/test_decompress_cart_code.py tests/test_compile_p8.py tests/test_browser_compiler_assets.py tests/test_multicart.py tests/test_pxa_boundary_sweep.py tests/test_music_fixture.py
 node scripts/cart_format_check.mjs
 png_check_tmp="$(mktemp -d)"
 trap 'rm -rf "${png_check_tmp}"' EXIT

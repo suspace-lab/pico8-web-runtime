@@ -55,6 +55,10 @@ because the second fresh VM did not always repeat the print callback in the embe
 - the PWA service worker caches the same-origin player/compiler shell and Shrinko8 archive. Pyodide
   itself is still a CDN dependency on the first compiler start, so this is offline-capable after
   those CDN assets are cached, not a fully self-contained air-gapped compiler;
+- `public/music-resource-smoke.html` is a compatibility page backed by the no-CLI sample cart in
+  `public/carts/music_resource.cart`. It checks the official runtime's
+  `peek(0x3100..0x3103)` and `stat(57)` logs; it does not assert audible output and is not a
+  source-to-official-PXA golden test;
 - archive merging/version upgrades, collaboration and a native Tauri shell remain deferred;
 - official byte-for-byte PXA compatibility is not promised. Use the official CLI fallback when
   that exactness is a product requirement.

@@ -1,6 +1,6 @@
 {
   "bootstrap": "cart payload globals followed by one extracted official v0.2.7 runtime suffix",
-  "cart_count": 2,
+  "cart_count": 3,
   "cart_transport": "one extracted 32768-byte _cartdat block per .cart file",
   "entrypoint": "public/index.html",
   "files": [
@@ -39,6 +39,12 @@
       "sha256": "34d7a6e4d4d72a96d7709024bfacdcd292732baaf7f05a8b691535d748599fdc",
       "size": 32768,
       "source": "exports/constant_b/wasm/constant_b.js"
+    },
+    {
+      "path": "public/carts/music_resource.cart",
+      "sha256": "40ccaf48033c5f97a4fdb64efcea1a9afac64c7f1ce04a3fb27d174aa6a31837",
+      "size": 32768,
+      "source": "scripts/compile_p8.py samples/music_resource.p8 (no CLI)"
     }
   ],
   "legacy_unreferenced_files": [

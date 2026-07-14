@@ -9,6 +9,11 @@
       "path": "carts/b.cart",
       "sha256": "34d7a6e4d4d72a96d7709024bfacdcd292732baaf7f05a8b691535d748599fdc",
       "size": 32768
+    },
+    {
+      "path": "carts/music_resource.cart",
+      "sha256": "40ccaf48033c5f97a4fdb64efcea1a9afac64c7f1ce04a3fb27d174aa6a31837",
+      "size": 32768
     }
   ],
   "compiler_archive": {
@@ -50,6 +55,11 @@
     {
       "path": "carts/b.cart",
       "sha256": "34d7a6e4d4d72a96d7709024bfacdcd292732baaf7f05a8b691535d748599fdc",
+      "size": 32768
+    },
+    {
+      "path": "carts/music_resource.cart",
+      "sha256": "40ccaf48033c5f97a4fdb64efcea1a9afac64c7f1ce04a3fb27d174aa6a31837",
       "size": 32768
     },
     {
@@ -119,13 +129,18 @@
     },
     {
       "path": "manifest.json",
-      "sha256": "2de5a44b2c249dbed9c6f1131a30819a3263f767c913bdd06f09523f42acb0aa",
-      "size": 1673
+      "sha256": "b14a648b34a2a3bb8166405b2627932e9e9f9e17cf810959d529e8919a26aa8f",
+      "size": 1916
     },
     {
       "path": "multicart-sdk-smoke.html",
       "sha256": "565921598f4cb2c116e4f5307ec97f8202e738f9bca7b099641bb208442c1647",
       "size": 3031
+    },
+    {
+      "path": "music-resource-smoke.html",
+      "sha256": "c5e89cb1dd33ec72181bfa241ecd6afdc1fe56cf90511e50579d4432f6df8eb3",
+      "size": 3386
     },
     {
       "path": "p8-png-smoke.html",
@@ -194,8 +209,8 @@
     },
     {
       "path": "service-worker.js",
-      "sha256": "07d2c1dc3b224f2c07b6d9e072d11667a4781514182c23ddb5f0acd37212416b",
-      "size": 1340
+      "sha256": "a4516a686d68de9cfd013bd0de26d9ecda7b9f39ffef271939cd0800ba059493",
+      "size": 1398
     }
   ],
   "official_cli_invoked": false,

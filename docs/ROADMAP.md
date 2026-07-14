@@ -67,8 +67,10 @@ PICO-8 characters, token/code limits, multicart loading, save data, SFX/music, a
 When PICO-8 is present, generate golden payloads locally; CI validates committed fixtures and
 semantic decode results.
 
-Current browser evidence covers host-setButtons input and `cartdata()` persistence for v0.2.7;
-audible WebAudio remains policy-dependent and music still lacks a deterministic golden fixture.
+Current browser evidence covers host-setButtons input, `cartdata()` persistence, and an independent
+`__music__` resource fixture that reaches the official runtime and reports `stat(57)=true` for v0.2.7;
+audible WebAudio remains policy-dependent and the new music fixture still lacks an official exporter
+golden payload.
 Gate: every supported PICO-8/runtime version has a manifest and a repeatable compatibility report.
 
 ### M4 — Code-first IDE (first slice complete)

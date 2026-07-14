@@ -65,11 +65,26 @@ def main() -> int:
         "note": "Shrinko8 currently joins includes with one newline; official export evidence has three.",
     })
 
+    music_source = ROOT / "samples" / "music_resource.p8"
+    music_output = out_dir / "music_resource.cart"
+    music_manifest = out_dir / "music_resource.json"
+    music = compile_p8(music_source, music_output, music_manifest)
+    music_payload = music_output.read_bytes()
+    rows.append({
+        "name": "music_resource",
+        "generated_sha256": sha256(music_payload),
+        "generated_code_encoding": music["code"]["encoding"],
+        "generated_code_length": music["code"]["decoded_length"],
+        "music_bytes": list(music_payload[0x3100:0x3104]),
+        "note": "Independent music resource fixture; official browser runtime verification is recorded separately.",
+    })
+
     report = {
         "compiler": "scripts/compile_p8.py",
         "shrinko8_commit": celeste["shrinko8_commit"],
         "official_cli_invoked": False,
         "sample_count": len(SAMPLES),
+        "independent_fixture_count": 1,
         "exact_payload_matches": exact,
         "rows": rows,
     }

@@ -618,7 +618,7 @@ info 字节，并出现 `Asset changed — Run uses the edited payload` 和 dirt
 `scripts/build_compatibility_report.py` 生成 `artifacts/compatibility/compatibility-report.*`：
 11 个官方金样全部资源区和解码 Lua 通过，8/11 wire payload 字节完全一致；runtime_smoke
 与 Celeste 2 无官方金样，因此只报告独立编译结果和 Celeste 2 解码语义 fixture。报告把
-music 和 audible audio 保留为待补门禁；输入与 cartdata persistence 已有独立浏览器证据，
+音乐资源 transport 作为已通过的语义门禁，把可听 WebAudio 和官方 exporter 金样保留为待补门禁；输入与 cartdata persistence 已有独立浏览器证据，
 但尚未做跨 runtime 版本 sweep。
 
 `public/service-worker.js`、`public/pwa-manifest.json` 和 `scripts/build_release.py` 已形成
@@ -713,6 +713,20 @@ Shrinko8 payload，`public/input-visual-smoke.html` 记录了按钮从 `0` 到 `
 `AudioContext.state: suspended`、`sampleRate:48000`，且没有 `audio` 事件。由此只能确认官方
 shell 的音频初始化和唤醒入口可调用；当前 in-app browser 环境仍受 autoplay policy 限制，
 不能把 audible audio 写成通过。证据见 `artifacts/browser/audio-gesture-verification.json`。
+
+#### 音乐资源 transport 门禁
+
+`samples/music_resource.p8` 只提供一个最小 `__music__` 资源和运行时探针。
+`scripts/compile_p8.py` 在无 CLI 路径下生成固定 32768 字节 payload；其
+`0x3100..0x3103` 为 `[146, 180, 214, 120]`（十六进制 `92 b4 d6 78`）。
+`public/music-resource-smoke.html` 在真实浏览器中加载该 payload 后，官方 runtime 输出
+`MUSIC_BYTES:146,180,214,120` 与 `MUSIC_STAT57:true`，且 `run_cart current_filename`
+出现、无 runtime 错误。证据保存在 `artifacts/browser/music-resource-verification.json`，
+并由 `tests/test_music_fixture.py` 复核 payload 长度、资源偏移和解压代码。
+这条门禁证明的是 `__music__` 数据到官方 runtime 内存及 `stat(57)` 的语义路径；没有把
+浏览器 `AudioContext` 的 suspended 状态写成可听音频通过，也没有声称与官方 exporter 的
+PXA/music wire bytes 逐字节相同。页面实际从 `public/carts/music_resource.cart` 同源加载；
+独立编译 artifact 仅用于审计，发布 manifest 和 service worker 都已覆盖这份 32 KiB cart。
 
 #### 动态输入失败的最小化定位
 
@@ -813,6 +827,8 @@ localStorage fallback。存储层对文件名、文件数、UTF-8 源码大小�
   `artifacts/browser/p8-png-verification.json`、`artifacts/compatibility/`、`artifacts/release/`。
 - `Pico8Player` 的宿主 pause/resume 生命周期、音频唤醒请求和 sound toggle 命令；证据在
   `artifacts/browser/player-controls-verification.json`。
+- 独立 `__music__` 资源 transport 与官方 runtime `stat(57)` 证据；证据在
+  `artifacts/browser/music-resource-verification.json`。
 - command-9 格式差分实验：raw `.p8` 与合法 `.p8.png` 均在同一 Module/document 下失败，
   证据在 `artifacts/browser/command-9-format-differential-verification.json`。
 
@@ -826,7 +842,8 @@ localStorage fallback。存储层对文件名、文件数、UTF-8 源码大小�
   之间的单一格式问题。
 - 真正同一运行中 VM 内无页面重建的任意 cart 热切换。
 - 官方 raw/PXA 选择规则的完整边界 sweep、完整 token-limit 等价性和 PXA 逐字节匹配。
-- audible audio（in-app browser 的 shell context 报 suspended）。
+- audible audio（in-app browser 的 shell context 报 suspended）；音乐资源 transport 已有
+  独立语义 smoke，但仍缺官方 exporter 金样和可重复的真实波形断言。
 - 原始 `animated_input` 仍可作为“类型错误”回归样本保留，但动态输入能力已由
   `animated_fixed` 和四个最小对照样本验证通过，见
   `artifacts/browser/input-visual-differential-verification.json`。另外，本机对一个新鲜的

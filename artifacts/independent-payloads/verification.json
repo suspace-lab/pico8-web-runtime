@@ -1,6 +1,7 @@
 {
   "compiler": "scripts/compile_p8.py",
   "exact_payload_matches": 8,
+  "independent_fixture_count": 1,
   "official_cli_invoked": false,
   "rows": [
     {
@@ -110,6 +111,19 @@
       "note": "Shrinko8 currently joins includes with one newline; official export evidence has three.",
       "official_decoded_length": 45733,
       "official_decoded_sha256": "264adcac68e2e706b04f3f1e751d1a28e91068d3412f12be11eb231ecf53d5ba"
+    },
+    {
+      "generated_code_encoding": "pxa",
+      "generated_code_length": 230,
+      "generated_sha256": "40ccaf48033c5f97a4fdb64efcea1a9afac64c7f1ce04a3fb27d174aa6a31837",
+      "music_bytes": [
+        146,
+        180,
+        214,
+        120
+      ],
+      "name": "music_resource",
+      "note": "Independent music resource fixture; official browser runtime verification is recorded separately."
     }
   ],
   "sample_count": 11,

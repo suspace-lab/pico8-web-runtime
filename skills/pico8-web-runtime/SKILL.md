@@ -78,7 +78,10 @@ compatibility fixtures in this repository.
   the first VM's `SAVE_VALUE:0`/`SAVE_SET:42` plus the second VM's `SAVE_VALUE:42` from the iframe
   shell log. For audio, run `public/audio-gesture-smoke.html`; treat `AudioContext.state` as
   browser-policy dependent even when the SDK invokes the shell wake-up path synchronously from
-  a user gesture.
+  a user gesture. For music/resource changes, run `public/music-resource-smoke.html` in a local
+  development server and require both the expected `peek(0x3100..0x3103)` bytes and
+  `stat(57)=true`; this is a resource-transport gate, not an audible-waveform or official-PXA
+  byte-identity gate.
 
 ## Where to look
 
@@ -88,6 +91,8 @@ compatibility fixtures in this repository.
   `scripts/build_browser_compiler_assets.py`
 - Player API: `public/player-sdk.js`, `docs/PLAYER_API.md`, `public/bootstrap.js`,
   `public/runtime/`, `public/carts/`
+- Music/resource browser gate: `public/music-resource-smoke.html`,
+  `artifacts/browser/music-resource-verification.json`, `samples/music_resource.p8`
 - IDE persistence/archive: `public/project-store.js`, `public/ide-persistence-smoke.html`,
   `docs/IDE.md`
 - Evidence and limitations: `FINDINGS.md`, `artifacts/`, `experiments/`

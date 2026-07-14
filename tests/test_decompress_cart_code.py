@@ -15,15 +15,18 @@ from decompress_cart_code import (  # noqa: E402
     extract_p8_lua,
 )
 
+OFFICIAL_SAMPLES = (
+    "empty", "constant_a", "constant_b", "sprite_a", "sprite_b", "map_a",
+    "map_b", "sfx_a", "sfx_b", "length_short", "length_long",
+)
+
 
 class CartCodeDecompressionTests(unittest.TestCase):
     def test_all_official_sample_payloads_match_source_lua(self) -> None:
         payload_dir = ROOT / "artifacts" / "payloads"
-        samples = sorted((ROOT / "samples").glob("*.p8"))
-        self.assertEqual(11, len(samples))
-
         encodings: dict[str, int] = {}
-        for sample in samples:
+        for name in OFFICIAL_SAMPLES:
+            sample = ROOT / "samples" / f"{name}.p8"
             with self.subTest(sample=sample.stem):
                 payload = (payload_dir / f"{sample.stem}-cart-payload.bin").read_bytes()
                 decoded, metadata = decode_code_block(payload)

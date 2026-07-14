@@ -9,13 +9,13 @@
     "input_audio_save": "host-setButtons input and cartdata persistence pass; audible WebAudio remains browser-policy dependent; see artifacts/browser/input-visual-differential-verification.json, artifacts/browser/save-persistence-verification.json, and artifacts/browser/audio-gesture-verification.json",
     "map_lower_32_rows": "covered by map_a/map_b",
     "multicart": "two fixed blocks packed and visible through loadCarts()",
-    "music": "not yet backed by an official golden fixture",
+    "music": "music_resource compiles and runs through the official runtime with payload-byte and stat(57) log evidence; official exporter golden payload remains unavailable",
     "sfx": "covered by sfx_a/sfx_b",
     "token_and_code_length": "covered by length_short/length_long; PXA boundary remains heuristic"
   },
   "limitations": [
     "Official PXA byte identity is not promised; decoded Lua and resource equality are the semantic gates.",
-    "Music and audible WebAudio still need deterministic golden fixtures across runtime versions; input and cartdata persistence are covered by browser evidence but not yet version-swept."
+    "Music resource transport is covered by the v0.2.7 semantic fixture; official exporter music/PXA golden bytes, audible waveform assertions, and cross-runtime-version sweeps remain pending."
   ],
   "official_cli_invoked": false,
   "resource_bytes": 17152,
@@ -304,6 +304,29 @@
       },
       "resource_sha256": "57eee9fa94becff27929baa7de5b4f5fd75705abf73837141d75830059060c09",
       "source": "experiments/player-runtime-smoke/runtime_smoke.p8",
+      "wire_byte_exact": null
+    },
+    {
+      "code_bytes": 230,
+      "code_encoding": "pxa",
+      "code_sha256": "aeef86bfc06d4805d1d09f2a7851624f4722070514394fdce6885d1c4e3f02a0",
+      "decoded_code_match": null,
+      "name": "music_resource",
+      "official_cli_invoked": false,
+      "official_payload_available": false,
+      "payload_bytes": 32768,
+      "payload_sha256": "40ccaf48033c5f97a4fdb64efcea1a9afac64c7f1ce04a3fb27d174aa6a31837",
+      "resource_match": null,
+      "resource_nonzero_bytes": {
+        "flags": 0,
+        "gfx": 0,
+        "map": 0,
+        "music": 252,
+        "sfx": 64
+      },
+      "resource_sha256": "5ce91cec34eebb376dcf47a6c5fce8a7e37deb32152e360f5ffa75694c95121d",
+      "semantic_fixture": "public/music-resource-smoke.html",
+      "source": "samples/music_resource.p8",
       "wire_byte_exact": null
     },
     {

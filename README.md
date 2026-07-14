@@ -36,6 +36,14 @@ PXA/raw code）写成 32768-byte cart，不调用 PICO-8 CLI 或 `pico8.dat`。1
 PXA 解压验证，并在共享官方 runtime 中启动、响应 X 输入。生成结果和 manifest 位于
 `artifacts/independent-payloads/`。
 
+本轮还加入了 `samples/music_resource.p8` 与 `public/music-resource-smoke.html`：在不调用
+官方 CLI 的情况下，独立编译器生成的 `__music__` 字节为 `92 b4 d6 78`，浏览器中官方
+runtime 读到相同的 `peek(0x3100..0x3103)`，并报告 `stat(57)=true`。这证明资源传输和
+runtime 的音乐状态路径已接通；它不是可听波形或官方 PXA 逐字节一致性的证明。该页面是
+开发兼容性 smoke；发布版本把同一份无 CLI 生成的 payload 放在
+`public/carts/music_resource.cart`，并通过 manifest/service worker 做同源加载和 provenance
+校验。独立编译 artifact 仍保存在 `artifacts/independent-payloads/` 供审计。
+
 ## 实验环境
 
 - 操作系统：macOS 26.5.1 (Build 25F80)
@@ -284,6 +292,8 @@ python3 scripts/build_independent_celeste2_player.py
 - IDE 编译并运行证据：`artifacts/browser/ide-verification.json`
 - 浏览器日志与网络证据：`artifacts/browser/`
 - 浏览器编译验证：`artifacts/browser/no-cli-compiler-browser-verification.json`
+- 音乐资源兼容性验证：`public/music-resource-smoke.html`、
+  `artifacts/browser/music-resource-verification.json`
 - 复杂 Celeste 2 编译 API 验证：`artifacts/browser/no-cli-compiler-celeste2-api-verification.json`
 - PXA 编码级比较：`artifacts/pxa-comparison.md`；官方 raw/PXA 边界证据：`artifacts/pxa-boundary.md`；
   独立编译器边界扫描：`artifacts/pxa-boundary-sweep.md`

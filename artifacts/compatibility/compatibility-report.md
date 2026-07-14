@@ -16,6 +16,7 @@ Compiler: `pinned Shrinko8` at `5bf57274b35f0533413cd03b12204c8765d14372`; `offi
 | `length_short` | 32768 | `raw` | yes | yes | yes |
 | `length_long` | 32768 | `pxa` | yes | yes | no |
 | `runtime_smoke` | 32768 | `pxa` | pending | pending | pending |
+| `music_resource` | 32768 | `pxa` | pending | pending | pending |
 | `celeste2` | 32768 | `pxa` | pending | yes | pending |
 
 ## Feature gates
@@ -24,7 +25,7 @@ Compiler: `pinned Shrinko8` at `5bf57274b35f0533413cd03b12204c8765d14372`; `offi
 - **map_lower_32_rows**: covered by map_a/map_b
 - **flags_and_labels**: label section present in all controlled carts; resource bytes inspected
 - **sfx**: covered by sfx_a/sfx_b
-- **music**: not yet backed by an official golden fixture
+- **music**: music_resource compiles and runs through the official runtime with payload-byte and stat(57) log evidence; official exporter golden payload remains unavailable
 - **includes**: Celeste 2 include expansion compiles and runs semantically
 - **token_and_code_length**: covered by length_short/length_long; PXA boundary remains heuristic
 - **input_audio_save**: host-setButtons input and cartdata persistence pass; audible WebAudio remains browser-policy dependent; see artifacts/browser/input-visual-differential-verification.json, artifacts/browser/save-persistence-verification.json, and artifacts/browser/audio-gesture-verification.json
@@ -33,4 +34,4 @@ Compiler: `pinned Shrinko8` at `5bf57274b35f0533413cd03b12204c8765d14372`; `offi
 ## Limitations
 
 - Official PXA byte identity is not promised; decoded Lua and resource equality are the semantic gates.
-- Music and audible WebAudio still need deterministic golden fixtures across runtime versions; input and cartdata persistence are covered by browser evidence but not yet version-swept.
+- Music resource transport is covered by the v0.2.7 semantic fixture; official exporter music/PXA golden bytes, audible waveform assertions, and cross-runtime-version sweeps remain pending.

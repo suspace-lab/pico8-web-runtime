@@ -83,6 +83,10 @@ def build_report(output_dir: Path) -> dict[str, object]:
         ))
     runtime_source = ROOT / "experiments" / "player-runtime-smoke" / "runtime_smoke.p8"
     rows.append(inspect_cart("runtime_smoke", runtime_source, None, generated_dir))
+    music_source = ROOT / "samples" / "music_resource.p8"
+    music_row = inspect_cart("music_resource", music_source, None, generated_dir)
+    music_row["semantic_fixture"] = "public/music-resource-smoke.html"
+    rows.append(music_row)
     celeste_source = ROOT / "external-carts" / "celeste2" / "celeste2-web.p8"
     celeste_row = inspect_cart("celeste2", celeste_source, None, generated_dir)
     generated_code, _ = decode_code_block(generated_dir.joinpath("celeste2.cart").read_bytes())
@@ -104,7 +108,7 @@ def build_report(output_dir: Path) -> dict[str, object]:
             "map_lower_32_rows": "covered by map_a/map_b",
             "flags_and_labels": "label section present in all controlled carts; resource bytes inspected",
             "sfx": "covered by sfx_a/sfx_b",
-            "music": "not yet backed by an official golden fixture",
+            "music": "music_resource compiles and runs through the official runtime with payload-byte and stat(57) log evidence; official exporter golden payload remains unavailable",
             "includes": "Celeste 2 include expansion compiles and runs semantically",
             "token_and_code_length": "covered by length_short/length_long; PXA boundary remains heuristic",
             "input_audio_save": "host-setButtons input and cartdata persistence pass; audible WebAudio remains browser-policy dependent; see artifacts/browser/input-visual-differential-verification.json, artifacts/browser/save-persistence-verification.json, and artifacts/browser/audio-gesture-verification.json",
@@ -112,7 +116,7 @@ def build_report(output_dir: Path) -> dict[str, object]:
         },
         "limitations": [
             "Official PXA byte identity is not promised; decoded Lua and resource equality are the semantic gates.",
-            "Music and audible WebAudio still need deterministic golden fixtures across runtime versions; input and cartdata persistence are covered by browser evidence but not yet version-swept.",
+            "Music resource transport is covered by the v0.2.7 semantic fixture; official exporter music/PXA golden bytes, audible waveform assertions, and cross-runtime-version sweeps remain pending.",
         ],
     }
     return report
