@@ -69,6 +69,11 @@ complex-cart smoke test.
 current instance. `dispose()` removes the iframe, closes audio resources where available, revokes
 Blob URLs, and detaches listeners. Same-VM hot switching is intentionally not part of this API.
 
+The current implementation is `public/player-sdk.js`; `public/player-sdk-smoke.html` verifies
+load, start, restart, runtime event forwarding, and iframe disposal. The shell adds an instance
+query to the dynamically injected `bootstrap.js` so browser caches cannot resurrect an older
+bridge while the large runtime/WASM assets remain cacheable.
+
 ## Compatibility policy
 
 Every runtime asset has a PICO-8 version and SHA-256. Semantic compiler compatibility means:

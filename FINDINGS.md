@@ -520,6 +520,20 @@ Pyodide Worker，在浏览器内直接返回 payload；`public/compiler-smoke.ht
 该实现仍从固定 CDN 加载 Pyodide；编译器归档本身已由项目托管。完全离线发行还需要把
 Pyodide runtime 与其标准包一起纳入发布构建。
 
+### Player SDK 生命周期
+
+`public/player-sdk.js` 将共享 runtime shell 封装为 `Pico8Player`，提供 `load`、`start`、
+`restart`、`setButtons` 和 `dispose`。`load` 为每次卡带创建新的 iframe/VM，并直接把
+32 KiB payload 交给同源 shell；runtime 通过带 instance 参数的 `bootstrap.js` 向宿主转发
+`loaded`、`running`、`restarted`、`log` 和 `error` 事件。
+
+真实浏览器 smoke 已验证：加载 `constant_b.p8`、收到 `running`，调用 `restart` 后再次
+收到 `running`，调用 `dispose` 后 iframe 数量为 0。证据：
+`artifacts/browser/player-sdk-verification.json`。
+
+这确立了产品级换卡语义：销毁旧 VM、复用同一份 runtime.js/WASM URL；不依赖失败的同 VM
+command-9 热加载接口。
+
 ### 本地服务端调试适配器
 
 `scripts/pico8_compile_server.py` 提供 `POST /api/compile`：浏览器提交 base64 编码的

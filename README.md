@@ -227,6 +227,7 @@ python3 scripts/build_independent_celeste2_player.py
 - 无官方 CLI 浏览器编译入口：`public/compiler.html` + `scripts/pico8_compile_server.py`
 - 纯浏览器编译入口：`public/compiler.html` + `public/compiler-worker.js` +
   `public/compiler-client.js`；复杂卡带 smoke：`public/compiler-smoke.html`
+- Player SDK：`public/player-sdk.js`；生命周期 smoke：`public/player-sdk-smoke.html`
 - 浏览器日志与网络证据：`artifacts/browser/`
 - 浏览器编译验证：`artifacts/browser/no-cli-compiler-browser-verification.json`
 - 复杂 Celeste 2 编译 API 验证：`artifacts/browser/no-cli-compiler-celeste2-api-verification.json`

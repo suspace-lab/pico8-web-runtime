@@ -49,6 +49,9 @@ compatibility fixtures in this repository.
 
 - Compiler: `scripts/compile_p8.py`, `third_party/shrinko8/`
 - Browser compiler prototype: `scripts/pico8_compile_server.py`, `public/compiler.html`
-- Player prototype: `public/bootstrap.js`, `public/runtime/`, `public/carts/`
+- Browser compiler Worker: `public/compiler-worker.js`, `public/compiler-client.js`,
+  `scripts/build_browser_compiler_assets.py`
+- Player API: `public/player-sdk.js`, `docs/PLAYER_API.md`, `public/bootstrap.js`,
+  `public/runtime/`, `public/carts/`
 - Evidence and limitations: `FINDINGS.md`, `artifacts/`, `experiments/`
 - Product decisions: `docs/ROADMAP.md`, `docs/ARCHITECTURE.md`

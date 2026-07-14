@@ -1,8 +1,36 @@
 (async function bootstrapSelectedCart() {
   const params = new URLSearchParams(location.search);
   const cart = params.get("cart") || "a";
+  const instanceId = params.get("instance") || "";
   const logElement = document.querySelector("#prototype-log");
   const statusElement = document.querySelector("#prototype-status");
+
+  function notifyParent(event, data = {}) {
+    if (window.parent === window || !instanceId) return;
+    window.parent.postMessage({ type: "pico8-player-event", instance: instanceId, event, ...data }, location.origin);
+  }
+  window.__pico8NotifyParent = notifyParent;
+
+  function waitForPayloadMessage() {
+    return new Promise((resolve, reject) => {
+      const timeout = setTimeout(() => {
+        window.removeEventListener("message", onMessage);
+        reject(new Error("timed out waiting for player payload"));
+      }, 10000);
+      function onMessage(event) {
+        if (event.origin !== location.origin || event.source !== window.parent) return;
+        const message = event.data;
+        if (!message || message.type !== "pico8-payload" || message.instance !== instanceId) return;
+        clearTimeout(timeout);
+        window.removeEventListener("message", onMessage);
+        const bytes = message.payload instanceof ArrayBuffer
+          ? new Uint8Array(message.payload)
+          : new Uint8Array(message.payload?.buffer || message.payload || []);
+        resolve({ bytes, filename: message.filename || "compiled.p8" });
+      }
+      window.addEventListener("message", onMessage);
+    });
+  }
 
   function log(message) {
     const timestamp = new Date().toISOString().slice(11, 23);
@@ -10,6 +38,7 @@
       logElement.textContent += `[${timestamp}] ${message}\n`;
       logElement.scrollTop = logElement.scrollHeight;
     }
+    notifyParent("log", { message });
   }
 
   if (!/^(?:[ab]|compiled)$/.test(cart)) {
@@ -26,11 +55,17 @@
     let bytes;
     let cartFilename;
     if (cart === "compiled") {
-      const encoded = sessionStorage.getItem("pico8-compiled-cart");
-      if (!encoded) throw new Error("no compiled payload in sessionStorage");
-      const binary = atob(encoded);
-      bytes = Uint8Array.from(binary, character => character.charCodeAt(0));
-      cartFilename = sessionStorage.getItem("pico8-compiled-cart-name") || "compiled.p8";
+      const pending = window.__pico8PendingPayload || (params.get("transport") === "message" ? await waitForPayloadMessage() : null);
+      if (pending) {
+        bytes = pending.bytes || new Uint8Array(pending.payload || []);
+        cartFilename = pending.filename || "compiled.p8";
+      } else {
+        const encoded = sessionStorage.getItem("pico8-compiled-cart");
+        if (!encoded) throw new Error("no compiled payload in sessionStorage");
+        const binary = atob(encoded);
+        bytes = Uint8Array.from(binary, character => character.charCodeAt(0));
+        cartFilename = sessionStorage.getItem("pico8-compiled-cart-name") || "compiled.p8";
+      }
     } else {
       const response = await fetch(`carts/${cart}.cart`, { cache: "no-store" });
       if (!response.ok) throw new Error(`payload HTTP ${response.status}`);
@@ -65,6 +100,7 @@
       log(`runtime: ${message}`);
       if (/run_cart current_filename:/.test(message) && statusElement) {
         statusElement.textContent = `Cart ${cartFilename} running`;
+        notifyParent("running", { filename: cartFilename });
       }
     };
     moduleConfig.printErr = (...values) => {
@@ -92,5 +128,22 @@
     console.error(error);
     log(`ERROR ${error.stack || error.message || String(error)}`);
     if (statusElement) statusElement.textContent = "load error";
+    notifyParent("error", { message: error.stack || error.message || String(error) });
   }
 })();
+
+// Host-side Player SDK commands. This is deliberately a small bridge around the
+// documented shell controls; it does not depend on an undocumented WASM export.
+window.addEventListener("message", event => {
+  if (event.origin !== location.origin || event.source !== window.parent) return;
+  const message = event.data;
+  if (!message || message.type !== "pico8-player-command" || message.instance !== new URLSearchParams(location.search).get("instance")) return;
+  if (message.command === "restart" && window.Module && typeof Module.pico8Reset === "function") {
+    Module.pico8Reset();
+    window.__pico8NotifyParent?.("restarted");
+  } else if (message.command === "start" && typeof window.p8_run_cart === "function") {
+    window.p8_run_cart();
+  } else if (message.command === "buttons" && Array.isArray(message.buttons) && Array.isArray(window.pico8_buttons)) {
+    window.pico8_buttons[0] = Number(message.buttons[0]) || 0;
+  }
+});

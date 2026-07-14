@@ -1,0 +1,41 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>PICO-8 Player SDK smoke</title>
+<style>
+  body { margin: 0; background: #11151d; color: #e9edf7; font: 14px ui-monospace, monospace; }
+  #status, #log { margin: 16px; white-space: pre-wrap; }
+  #player { width: 100%; height: 720px; }
+</style>
+<div id="status">starting…</div>
+<pre id="log"></pre>
+<button id="restart" data-testid="restart-player">Restart</button>
+<button id="dispose" data-testid="dispose-player">Dispose</button>
+<div id="player"></div>
+<script type="module">
+  import { BrowserCompiler } from "./compiler-client.js";
+  import { Pico8Player } from "./player-sdk.js";
+
+  const status = document.querySelector("#status");
+  const log = document.querySelector("#log");
+  const write = value => { log.textContent += `${value}\n`; };
+  const player = new Pico8Player("#player");
+  player.addEventListener("loaded", event => write(`loaded ${event.detail.filename}`));
+  player.addEventListener("running", event => { status.textContent = `running ${event.detail.filename}`; write("running event received"); });
+  player.addEventListener("error", event => { status.textContent = "player error"; write(event.detail.message); });
+  player.addEventListener("restarted", () => write("restarted event received"));
+  document.querySelector("#restart").addEventListener("click", () => player.restart());
+  document.querySelector("#dispose").addEventListener("click", () => { player.dispose(); status.textContent = "disposed"; });
+
+  try {
+    const compiler = new BrowserCompiler("./compiler-worker.js");
+    await compiler.ready;
+    const source = await (await fetch("../samples/constant_b.p8", { cache: "no-store" })).arrayBuffer();
+    const compiled = await compiler.compile({ "constant_b.p8": source }, "constant_b.p8");
+    await player.load(compiled.payload, { filename: compiled.filename });
+    player.start();
+    status.textContent = "player started; waiting for runtime event";
+  } catch (error) {
+    status.textContent = "smoke failed";
+    write(error.stack || String(error));
+  }
+</script>

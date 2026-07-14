@@ -630,7 +630,8 @@
 
 		}
 		e.type = "application/javascript";
-		e.src = "bootstrap.js";
+		var runtimeInstance = new URLSearchParams(location.search).get("instance") || "direct";
+		e.src = "bootstrap.js?instance=" + encodeURIComponent(runtimeInstance);
 		e.id = "e_script";
 		
 		document.body.appendChild(e); // load and run
@@ -1143,4 +1144,3 @@ canvas{
 
 </div> <!-- body_0 -->
 </body></html>
-
