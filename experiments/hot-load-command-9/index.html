@@ -38,6 +38,7 @@
       <button id="load-b" data-testid="load-b" disabled>Load Cart B</button>
       <button id="drop-a" data-testid="drop-a" disabled>Simulate File Drop A</button>
       <button id="drop-b" data-testid="drop-b" disabled>Simulate File Drop B</button>
+      <button id="drop-png" data-testid="drop-png" disabled>Simulate File Drop PNG</button>
       <button id="restart" data-testid="restart" disabled>Restart</button>
     </div>
     <div class="layout">
@@ -60,6 +61,7 @@
       b: document.querySelector("#load-b"),
       dropA: document.querySelector("#drop-a"),
       dropB: document.querySelector("#drop-b"),
+      dropPng: document.querySelector("#drop-png"),
       restart: document.querySelector("#restart"),
     };
     let runtimeModule = null;
@@ -78,6 +80,7 @@
       controls.b.disabled = busy || !runtimeModule;
       controls.dropA.disabled = busy || !runtimeModule;
       controls.dropB.disabled = busy || !runtimeModule;
+      controls.dropPng.disabled = busy || !runtimeModule;
       controls.restart.disabled = busy || !runtimeModule;
     }
 
@@ -234,6 +237,7 @@
       instrumentReadAsync(win);
       instrumentRuntimeConsole(win);
       instrumentRuntimeLogBuffer(win);
+      const before = (win.__runtimeConsoleLog || []).join("\\n");
       log(`issuing command 9 for Cart ${label}: ${filename} (${cart.size} source bytes)`);
       // The built-in command ultimately enters Emscripten's async URL loader.
       // An ordinary same-origin URL is deterministic here; the official drag/drop
@@ -243,7 +247,6 @@
       win.codo_command = 9;
       await waitFor(() => win.codo_command === 0, "runtime to consume dropped-cart command");
       await new Promise((resolve) => setTimeout(resolve, 1000));
-      const before = (win.__runtimeConsoleLog || []).join("\\n");
       try {
         await waitForRuntimeLoad(win, filename, before, 2500);
         if (!recordRuntimeIdentity(win)) throw new Error("runtime or iframe was unexpectedly replaced");
@@ -288,6 +291,7 @@
     controls.b.addEventListener("click", () => enqueue(() => loadCart("B", "carts/b.p8", "b.p8")));
     controls.dropA.addEventListener("click", () => enqueue(() => simulateFileDrop("A", "carts/a.p8", "a.p8")));
     controls.dropB.addEventListener("click", () => enqueue(() => simulateFileDrop("B", "carts/b.p8", "b.p8")));
+    controls.dropPng.addEventListener("click", () => enqueue(() => simulateFileDrop("PNG", "../../third_party/shrinko8/test_compare/genend.p8.png", "genend.p8.png")));
     controls.restart.addEventListener("click", () => enqueue(restartCart));
     iframe.addEventListener("load", () => {
       statusElement.textContent = "iframe ready; start runtime";

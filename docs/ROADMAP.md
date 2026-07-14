@@ -93,6 +93,9 @@ hardening, a fully self-contained Pyodide bundle, and optional Tauri packaging.
 ## Explicitly deferred
 
 - Same-VM arbitrary cart hot switching through undocumented command 9.
+- The command-9 format differential is now a recorded negative gate: both raw `.p8` and a valid
+  `.p8.png` reached the official drop bridge but failed to report a new cart in v0.2.7. Keep this
+  as a diagnostic experiment, not a product dependency.
 - Official PXA bitstream reproduction unless a real compatibility failure requires it.
 - A TypeScript/Rust compiler rewrite before Pyodide startup and bundle size are measured.
 - A cloud collaboration backend before the local-first editor and project model are stable.

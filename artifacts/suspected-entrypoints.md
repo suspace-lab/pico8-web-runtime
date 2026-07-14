@@ -35,12 +35,12 @@ shell offsets 8,778 onward). Its FileReader paths set `codo_command = 9` at offs
 - `could not load: future version`
 - `could not load: code size > 64k`
 
-This is strong static evidence for an internal dynamic loader. Two browser attempts passed an
-official FileReader-shaped data URL and a same-origin HTTP URL, and neither completed. The saved
-HTTP console reaches `loading url_str: ...`; reset still ran `empty.p8`. The data-URL attempt has
-a screenshot and operation notes but no complete saved runtime console, so no exact final-log
-claim is made for that attempt. Command 9 is therefore not claimed as a working public API in
-this environment. Evidence is under `experiments/hot-load-command-9/`.
+This is strong static evidence for an internal dynamic loader. The browser matrix now covers a
+direct data URL/raw `.p8` path and a real `FileReader` drop of a valid 160×205 RGBA `.p8.png`;
+both preserve the same Module/document and stop after `loading url_str`/a timeout without a new
+`run_cart` or `current_filename`. Command 9 is therefore not claimed as a working public API in
+this environment. Evidence is under `experiments/hot-load-command-9/` and summarized in
+`artifacts/browser/command-9-format-differential-verification.json`.
 
 ## Practical startup interface used by the prototype
 

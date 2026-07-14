@@ -342,8 +342,15 @@ runtime 将这两个字符串拷入 WASM；WASM strings 包含 `dropped.p8`、
 `data:text/plain;base64,...`。随后 `pico8Reset()` 仍运行 `empty.p8`。完整证据在
 `experiments/hot-load-command-9/browser-console-file-drop-2026-07-12.json`，因此不把
 command 9 当作可用公开接口。
-失败文件、console、network 记录在 `experiments/hot-load-command-9/`。因此不把 command 9
-当作可用公开接口。
+随后对一个真实的 `genend.p8.png`（9,266 B、160×205 RGBA）重复了同一实验：官方
+`p8_drop_file` 仍只消费到 `codo_command=9`，没有新的 `run_cart` 或文件名。两种
+payload 表示的对照矩阵见 `artifacts/browser/command-9-format-differential-verification.json`；
+PNG 原始日志见 `experiments/hot-load-command-9/browser-console-png-file-drop-2026-07-15.json`。
+因此“失败只是因为传入 raw `.p8` 文本”的解释已被排除，但 command 9 的异步 callback
+内部原因仍未定位。
+原始失败文件、console、network 记录在 `experiments/hot-load-command-9/`；两种格式的
+差分摘要见 `artifacts/browser/command-9-format-differential-verification.json`。因此不把
+command 9 当作可用公开接口。
 
 ## 阶段 6：动态播放器原型
 
@@ -494,6 +501,9 @@ commit `5bf57274b35f0533413cd03b12204c8765d14372`。它已经提供正向 PXA �
 - 官方导出会在 `#include` 边界插入三个换行；Shrinko8 当前保留普通单换行，语义验证已
   证明等价，但不是字节级源码重现。
 - raw/PXA 选择规则的 80-byte 阈值来自当前 v0.2.7 样本，尚未由完整边界 sweep 证明。
+- `scripts/sweep_pxa_boundary.py` 现在对独立编译器的 76..90-byte 区间做了可重复扫描，
+  输出 `artifacts/pxa-boundary-sweep.{json,md}`。它只说明 Shrinko8 在这个区间如何选择
+  raw/PXA，不能缩小官方 `[79,87]` 区间，也不改变“官方逐字节导出仍需 CLI/继续逆向”的结论。
 - dropped-cart 内部 parser 若能稳定调用，可能减少工作，但本次动态实验失败，接口也未
   文档化，不能作为产品依赖。
 
@@ -802,6 +812,8 @@ localStorage fallback。存储层对文件名、文件数、UTF-8 源码大小�
   `artifacts/browser/p8-png-verification.json`、`artifacts/compatibility/`、`artifacts/release/`。
 - `Pico8Player` 的宿主 pause/resume 生命周期、音频唤醒请求和 sound toggle 命令；证据在
   `artifacts/browser/player-controls-verification.json`。
+- command-9 格式差分实验：raw `.p8` 与合法 `.p8.png` 均在同一 Module/document 下失败，
+  证据在 `artifacts/browser/command-9-format-differential-verification.json`。
 
 ### 高概率但未完全验证
 
@@ -809,7 +821,8 @@ localStorage fallback。存储层对文件名、文件数、UTF-8 源码大小�
 
 ### 未解决
 
-- command 9 异步 callback 为什么没有完成。
+- command 9 异步 callback 为什么没有完成；目前已证明这不是 raw `.p8` 与 `.p8.png` 表示
+  之间的单一格式问题。
 - 真正同一运行中 VM 内无页面重建的任意 cart 热切换。
 - 官方 raw/PXA 选择规则的完整边界 sweep、完整 token-limit 等价性和 PXA 逐字节匹配。
 - audible audio（in-app browser 的 shell context 报 suspended）。

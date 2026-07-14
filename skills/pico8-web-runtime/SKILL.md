@@ -31,6 +31,9 @@ compatibility fixtures in this repository.
   with an optional payload-only base64 cart. It is not a ZIP or a source-recovery format.
 - The supported switching model is dispose/recreate VM while reusing cached runtime assets. Do
   not make the failed command-9 same-VM loader a product dependency.
+- The command-9 negative gate covers two representations: a raw `.p8` source and a valid
+  `.p8.png` passed through the official `p8_drop_file` handler. Do not reinterpret the visible
+  `loading url_str` log as a successful load without a new `run_cart/current_filename` record.
 
 ## Change workflow
 
@@ -51,6 +54,9 @@ compatibility fixtures in this repository.
 - Payload size must be exactly `0x8000` bytes; resource bytes occupy `0x0000..0x42ff` and code
   begins at `0x4300`.
 - Decode the resulting raw/PXA code block and compare its bytes to the expected preprocessed Lua.
+- When changing raw/PXA selection, run `scripts/summarize_pxa_boundary.py` for official evidence
+  and `scripts/sweep_pxa_boundary.py` for the independent heuristic; never label the latter an
+  official threshold.
 - For a runtime change, compare the WASM hash and canonical runtime hash before and after, then
   run at least one visual/input fixture and one complex multi-file cart.
 - For a player change, verify `load`, `restart`, `dispose`, input bridge, console errors, and
@@ -85,4 +91,6 @@ compatibility fixtures in this repository.
 - IDE persistence/archive: `public/project-store.js`, `public/ide-persistence-smoke.html`,
   `docs/IDE.md`
 - Evidence and limitations: `FINDINGS.md`, `artifacts/`, `experiments/`
+- PXA boundary evidence: `scripts/summarize_pxa_boundary.py`, `scripts/sweep_pxa_boundary.py`,
+  `artifacts/pxa-boundary*.{json,md}`
 - Product decisions: `docs/ROADMAP.md`, `docs/ARCHITECTURE.md`

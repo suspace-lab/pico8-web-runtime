@@ -1,0 +1,26 @@
+{
+  "run_id": "command-9-png-20260715",
+  "page": "experiments/hot-load-command-9/index.html",
+  "runtime": "official PICO-8 v0.2.7 empty-cart export",
+  "fixture": {
+    "path": "third_party/shrinko8/test_compare/genend.p8.png",
+    "name": "genend.p8.png",
+    "size_bytes": 9266,
+    "sha256": "bd293153abb2ce4b1a1825865b3c16762ed44d3eff5edbbc4a2d0c885297f848",
+    "format": "PNG 160x205, 8-bit RGBA"
+  },
+  "transport": "official p8_drop_file -> FileReader.readAsDataURL -> p8_dropped_cart -> codo_command=9",
+  "status": "failed",
+  "evidence": [
+    "same runtime instance: Module=true, document=true",
+    "calling official p8_drop_file with File genend.p8.png (9266 bytes)",
+    "timeout waiting for runtime to report genend.p8.png; runtime console delta: (empty)",
+    "no loaded cartridge, mount_embedded_cart, run_cart, or current_filename: genend.p8.png record"
+  ],
+  "conclusion": "A valid PICO-8 PNG drop fails through the v0.2.7 command-9 bridge in the same VM, just like a raw .p8 drop. The visible loading/url log is not a successful reload contract.",
+  "official_cli_invoked": false,
+  "limits": [
+    "One valid PNG fixture and one official v0.2.7 browser export were tested.",
+    "This does not prove that every PICO-8 version or shell integration has identical command-9 behavior."
+  ]
+}

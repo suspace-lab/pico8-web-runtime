@@ -41,7 +41,7 @@ python3 scripts/compile_p8.py experiments/player-runtime-smoke/save_persistence.
 python3 scripts/compile_p8.py experiments/player-runtime-smoke/save_persistence_fresh.p8 \
   --output artifacts/independent-payloads/save_persistence_fresh.cart \
   --manifest artifacts/independent-payloads/save_persistence_fresh.json >/dev/null
-python3 -m unittest -v tests/test_decompress_cart_code.py tests/test_compile_p8.py tests/test_browser_compiler_assets.py tests/test_multicart.py
+python3 -m unittest -v tests/test_decompress_cart_code.py tests/test_compile_p8.py tests/test_browser_compiler_assets.py tests/test_multicart.py tests/test_pxa_boundary_sweep.py
 node scripts/cart_format_check.mjs
 png_check_tmp="$(mktemp -d)"
 trap 'rm -rf "${png_check_tmp}"' EXIT
@@ -63,6 +63,8 @@ python3 scripts/compare_pxa.py \
   --json artifacts/pxa-comparison.json --markdown artifacts/pxa-comparison.md
 python3 scripts/summarize_pxa_boundary.py \
   --json artifacts/pxa-boundary.json --markdown artifacts/pxa-boundary.md
+python3 scripts/sweep_pxa_boundary.py \
+  --json artifacts/pxa-boundary-sweep.json --markdown artifacts/pxa-boundary-sweep.md
 python3 -m py_compile scripts/*.py
 for javascript in public/bootstrap.js public/player-sdk.js public/compiler-client.js public/compiler-worker.js public/cart-format.js public/p8-png.js public/project-store.js public/ide.js scripts/cart_format_check.mjs; do
   node --check "${javascript}"

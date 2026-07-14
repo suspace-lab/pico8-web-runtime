@@ -26,6 +26,9 @@ SFX info 字节），并导出 `.cart` 或 160×205 的 `.p8.png`。这类资源
 
 当前原型的换卡级别是“重建页面/VM，但复用同一 URL 的公共 runtime 文件”；当前 VM
 可以通过 `Module.pico8Reset()` 重启。尚未完成不重建 VM 的任意卡带热切换。
+官方 command-9 drop bridge 已做格式差分：raw `.p8` 和真实合法 `.p8.png` 都能到达
+`p8_drop_file`/`codo_command=9`，但都没有产生新的 `run_cart`；这条失败证据不再归因于
+源码格式，见 `artifacts/browser/command-9-format-differential-verification.json`。
 
 本轮已新增独立编译链：固定版本的 MIT Shrinko8 直接把 `.p8`（含 `#include`、资源段和
 PXA/raw code）写成 32768-byte cart，不调用 PICO-8 CLI 或 `pico8.dat`。11 个受控样本的
@@ -213,6 +216,8 @@ python3 scripts/build_independent_celeste2_player.py
 - `format_runtime.py`：生成格式化副本，不覆盖官方导出；
 - `compare_pxa.py`：对官方与独立编译 payload 做 decoded/wire 两层比较；
 - `summarize_pxa_boundary.py`：汇总当前官方样本 raw/PXA 边界区间；
+- `sweep_pxa_boundary.py`：扫描独立编译器在官方边界区间附近的 raw/PXA 选择（不伪装成
+  官方 cutoff）；
 - `pico8_compile_server.py`：无官方 CLI 的本地 JSON 编译 API；
 - `build_browser_compiler_assets.py`：打包浏览器 Pyodide Worker 所需的固定编译器归档；
 - `run_no_cli_all.sh`：运行无 CLI 编译、PXA 和静态验证套件；
@@ -280,7 +285,8 @@ python3 scripts/build_independent_celeste2_player.py
 - 浏览器日志与网络证据：`artifacts/browser/`
 - 浏览器编译验证：`artifacts/browser/no-cli-compiler-browser-verification.json`
 - 复杂 Celeste 2 编译 API 验证：`artifacts/browser/no-cli-compiler-celeste2-api-verification.json`
-- PXA 编码级比较：`artifacts/pxa-comparison.md`；raw/PXA 边界证据：`artifacts/pxa-boundary.md`
+- PXA 编码级比较：`artifacts/pxa-comparison.md`；官方 raw/PXA 边界证据：`artifacts/pxa-boundary.md`；
+  独立编译器边界扫描：`artifacts/pxa-boundary-sweep.md`
 - 浏览器截图：`artifacts/screenshots/final-shared-runtime-cart-{a,b}-render.png`
 - 独立编译 Celeste 2 浏览器证据：`experiments/complex-cart-celeste2/independent-browser-verification.json`
 - 独立编译 Celeste 2 运行截图：`artifacts/screenshots/complex-cart-celeste2-independent-level.jpg`

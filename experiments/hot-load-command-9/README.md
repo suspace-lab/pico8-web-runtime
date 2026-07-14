@@ -38,3 +38,22 @@ drop bridge, but the v0.2.7 export shell does not expose a browser-callable succ
 path for a raw `.p8` source cart. This is stronger evidence than the earlier direct-variable
 experiment and is why the shared-runtime prototype uses payload replacement plus a fresh
 runtime initialization instead of claiming hot reload.
+
+## Follow-up: valid `.p8.png` drop
+
+On 2026-07-15 the same page also loaded the real `third_party/shrinko8/test_compare/genend.p8.png`
+fixture (9,266 bytes, 160x205 RGBA) and passed it through the official `p8_drop_file` handler.
+The page recorded:
+
+```text
+same runtime instance: Module=true, document=true
+calling official p8_drop_file with File genend.p8.png (9266 bytes)
+ERROR: timeout waiting for runtime to report genend.p8.png; runtime console delta:
+```
+
+No `loaded cartridge`, `mount_embedded_cart`, `run_cart`, or `current_filename: genend.p8.png`
+appeared. This rules out the narrower explanation that the earlier failure was caused only by
+passing raw Lua source: both a `.p8` source and a valid PICO-8 PNG fail at the same command-9
+boundary in this official v0.2.7 export. Machine-readable evidence is in
+`browser-console-png-file-drop-2026-07-15.json` and
+`../../artifacts/browser/command-9-format-differential-verification.json`.
