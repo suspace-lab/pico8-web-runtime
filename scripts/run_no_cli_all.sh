@@ -5,6 +5,12 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "${ROOT}"
 
 python3 scripts/build_browser_compiler_assets.py
+python3 scripts/compile_p8.py experiments/player-runtime-smoke/animated_input.p8 \
+  --output artifacts/independent-payloads/animated_input.cart \
+  --manifest artifacts/independent-payloads/animated_input.json >/dev/null
+python3 scripts/compile_p8.py experiments/player-runtime-smoke/raw_input.p8 \
+  --output artifacts/independent-payloads/raw_input.cart \
+  --manifest artifacts/independent-payloads/raw_input.json >/dev/null
 python3 -m unittest -v tests/test_decompress_cart_code.py tests/test_compile_p8.py tests/test_browser_compiler_assets.py tests/test_multicart.py
 node scripts/cart_format_check.mjs
 png_check_tmp="$(mktemp -d)"
@@ -28,7 +34,7 @@ python3 scripts/compare_pxa.py \
 python3 scripts/summarize_pxa_boundary.py \
   --json artifacts/pxa-boundary.json --markdown artifacts/pxa-boundary.md
 python3 -m py_compile scripts/*.py
-for javascript in public/bootstrap.js public/player-sdk.js public/compiler-client.js public/compiler-worker.js public/cart-format.js public/p8-png.js public/ide.js scripts/cart_format_check.mjs; do
+for javascript in public/bootstrap.js public/player-sdk.js public/compiler-client.js public/compiler-worker.js public/cart-format.js public/p8-png.js public/project-store.js public/ide.js scripts/cart_format_check.mjs; do
   node --check "${javascript}"
 done
 git diff --check

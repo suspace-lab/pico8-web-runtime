@@ -1,0 +1,14 @@
+{
+  "status": "ok",
+  "storage": {
+    "backend": "IndexedDB+localStorage-migration",
+    "schema": "pico8-web-runtime.project",
+    "version": 1,
+    "maxFiles": 64,
+    "maxFileBytes": 2097152,
+    "maxPayloadBytes": 32768
+  },
+  "restored": { "active": "main.p8", "files": ["main.p8", "lib.p8"] },
+  "archive": { "payloadBytes": 32768, "payloadFilename": "smoke.p8", "schema": "pico8-web-runtime.project", "version": 1 },
+  "official_cli_invoked": false
+}

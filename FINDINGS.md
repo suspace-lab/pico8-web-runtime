@@ -586,9 +586,9 @@ payload → Pico8Player 新 iframe VM。IDE 的浏览器 smoke 记录了：
 - runtime 日志包含 `mount_embedded_cart: main.p8 (75 chars)` 与
   `run_cart current_filename: main.p8`。
 
-证据：`artifacts/browser/ide-verification.json`。当前存储是 localStorage、编辑器是原生
-textarea；这刻意先验证产品边界，CodeMirror/Monaco、IndexedDB、debounced compile、项目
-归档和完全离线 Pyodide 发行仍未冒充已经完成。
+证据：`artifacts/browser/ide-verification.json`。编辑器仍是原生 textarea，但项目存储已经
+升级为 IndexedDB + localStorage 迁移/fallback，且有可审计 JSON 项目归档；CodeMirror/Monaco、
+debounced compile 和完全离线 Pyodide 发行仍未冒充已经完成。
 
 ### M5 首个资源与发布切片
 
@@ -653,6 +653,32 @@ WebAudio 为 48 kHz、1024 sample buffer；没有持续的真实用户音频 res
 证据：`artifacts/browser/input-audio-persistence-verification.json`。这意味着当前 SDK 可
 安全承诺 shell 级按钮注入、音频初始化和新 VM 生命周期；Lua 输入消费、WebAudio audible
 播放和跨 VM save persistence 仍必须进入 M3 golden suite 后才能进入产品兼容矩阵。
+
+补充的动态输入 fixture `experiments/player-runtime-smoke/animated_input.p8` 使用独立
+Shrinko8 payload，`public/input-visual-smoke.html` 记录了按钮从 `0` 到 `2` 再回到 `0` 的
+宿主 bridge 变化。该次真实浏览器运行中，iframe 的 `Browser.mainLoop` 为
+`method:rAF/timingMode:1/currentFrameNumber:318/hasFunc:true`，iframe 自己的
+`requestAnimationFrame` 也有 `1278` 次调度、`1274` 次回调；但 `pico8_state.frame_number`
+一直是 `4`，动态画面 hash 不变，也没有 `INPUT_RIGHT`。较小的 raw-code fixture
+`experiments/player-runtime-smoke/raw_input.p8` 则把 `frame_number` 从 `22` 推进到 `136`，
+同时确认 `pico8_buttons[0]` 从 `0` 到 `2` 再回到 `0`，但 `btn(1)` 依赖的画面仍不变。
+因此当前结论更精确地说是：宿主循环和按钮传输在工作，Lua 回调/输入消费仍是 partial，
+不能把 `pico8_buttons[0]=2` 当成游戏行为通过。完整字段见
+`artifacts/browser/input-visual-verification.json` 和
+`artifacts/browser/input-visual-raw-verification.json`。
+
+### IDE 项目持久化与归档（M6 首个切片）
+
+`public/project-store.js` 已把 IDE 的项目模型从单一 localStorage 记录升级为 IndexedDB
+`pico8-web-runtime.ide/projects/default`，首次读取会迁移旧 key，IndexedDB 不可用时仍有
+localStorage fallback。存储层对文件名、文件数、UTF-8 源码大小和 32768-byte payload 做
+边界校验；没有调用官方 CLI。
+
+`public/ide.html` 增加 Import/Export project。归档是可审计 JSON：schema
+`pico8-web-runtime.project` v1，包含 `{files, active}` 和可选的单个 base64 payload 元数据。
+它不是 `.p8`、`.p8.png` 或 ZIP，不会从 payload 伪造 Lua 源码；资源编辑后的 payload 可以被
+保留并在导入后直接 Run/export。`public/ide-persistence-smoke.html` 覆盖 IndexedDB 读写和
+归档 payload/source round-trip；后续仍需做归档合并、版本升级和更强的 UI/并发测试。
 
 ### 路线 C：完全开源兼容 Runtime（ESP32/长期独立路线）
 
@@ -740,6 +766,11 @@ WebAudio 为 48 kHz、1024 sample buffer；没有持续的真实用户音频 res
 - 真正同一运行中 VM 内无页面重建的任意 cart 热切换。
 - 官方 raw/PXA 选择规则的完整边界 sweep、完整 token-limit 等价性和 PXA 逐字节匹配。
 - audible audio（in-app browser 的 shell context 报 suspended）。
-- 针对输入行为的可视化功能样本；只确认输入初始化路径无错误。
-- `.p8` 源码到资源文本的反向序列化、完全离线 Pyodide 包和 shareable project archive。
+- 针对输入行为的可视化功能样本；当前动态 fixture 仍为 partial，见
+  `artifacts/browser/input-visual-verification.json` 和
+  `artifacts/browser/input-visual-raw-verification.json`。另外，本机对一个新鲜的
+  PICO-8 v0.2.7 导出命令曾观察到退出码 `134` 且 stdout/stderr 为空；这只是当前 CLI
+  环境边界，不能当作浏览器 runtime 结论。历史已提交的官方导出仍有正式的 exit-status=0
+  记录。
+- `.p8` 源码到资源文本的反向序列化、完全离线 Pyodide 包、归档合并/升级和云协作。
 - 官方 runtime 的再分发/产品嵌入许可边界；技术可行不等于授权可分发。

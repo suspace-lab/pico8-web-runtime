@@ -1,0 +1,27 @@
+{
+  "code": {
+    "decoded_length": 33,
+    "decoded_sha256": "b9b8e6a3411f76f09e5e5c4325a7faaff81678153dbf4c5b5e1ecf7cb689110b",
+    "encoded_length": 33,
+    "encoding": "raw"
+  },
+  "compiler": "shrinko8",
+  "force_compress": false,
+  "official_cli_invoked": false,
+  "output": "artifacts/independent-payloads/raw_input.cart",
+  "payload_sha256": "0c01cf14876af01cea9547b2fd2b567008c4c2ea888079214a339f2466a6e2e0",
+  "payload_size": 32768,
+  "preprocessed_code_length": 33,
+  "resource_sha256": "57eee9fa94becff27929baa7de5b4f5fd75705abf73837141d75830059060c09",
+  "resource_size": 17152,
+  "selection": {
+    "encoding": "raw",
+    "forced_pxa_encoded_length": 45,
+    "inferred_from_v027_samples": true,
+    "observed_pxa_threshold": 80,
+    "rule": "force_pxa or code_length >= 80 or pxa_size < raw_size",
+    "unforced_encoded_length": 33
+  },
+  "shrinko8_commit": "5bf57274b35f0533413cd03b12204c8765d14372",
+  "source": "experiments/player-runtime-smoke/raw_input.p8"
+}

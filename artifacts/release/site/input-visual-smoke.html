@@ -1,0 +1,179 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>PICO-8 input visual smoke</title>
+<style>
+  body { margin: 0; background: #11151d; color: #e9edf7; font: 14px ui-monospace, monospace; }
+  #status, #log { margin: 16px; white-space: pre-wrap; }
+  #player { width: 100%; height: 720px; }
+</style>
+<div id="status">starting…</div>
+<pre id="log"></pre>
+<button id="start" type="button">Run visual input smoke (user gesture)</button>
+<div id="player"></div>
+<script type="module">
+  import { Pico8Player } from "./player-sdk.js";
+
+  const status = document.querySelector("#status");
+  const logElement = document.querySelector("#log");
+  const startButton = document.querySelector("#start");
+  const player = new Pico8Player("#player");
+  const fixture = new URLSearchParams(location.search).get("fixture") === "raw_input" ? "raw_input" : "animated_input";
+  const fixtureFilename = `${fixture}.p8`;
+  const keyboardMode = new URLSearchParams(location.search).get("input") === "keyboard";
+  const events = [];
+  player.addEventListener("running", event => events.push({ type: "running", detail: event.detail }));
+  player.addEventListener("log", event => events.push({ type: "log", message: event.detail.message || "" }));
+  player.addEventListener("error", event => events.push({ type: "error", message: event.detail.message || "" }));
+
+  const sleep = milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds));
+  async function waitForRunning(timeoutMs = 20000) {
+    const deadline = Date.now() + timeoutMs;
+    while (Date.now() < deadline) {
+      if (events.some(event => event.type === "running")) return true;
+      await sleep(100);
+    }
+    return false;
+  }
+  function canvasProbe(iframe) {
+    const canvas = iframe?.contentDocument?.querySelector("canvas");
+    if (!canvas) return { present: false };
+    const context = canvas.getContext("2d");
+    if (!context) return { present: true, context: false };
+    const image = context.getImageData(0, 0, canvas.width, canvas.height).data;
+    let hash = 2166136261;
+    let nonBlack = 0;
+    for (let index = 0; index < image.length; index += 4) {
+      hash ^= image[index]; hash = Math.imul(hash, 16777619);
+      hash ^= image[index + 1]; hash = Math.imul(hash, 16777619);
+      hash ^= image[index + 2]; hash = Math.imul(hash, 16777619);
+      if (image[index] || image[index + 1] || image[index + 2]) nonBlack += 1;
+    }
+    return { present: true, width: canvas.width, height: canvas.height, hash: hash >>> 0, nonBlack };
+  }
+  function stateProbe(frame) {
+    const state = frame?.pico8_state;
+    return state ? {
+      frame_number: state.frame_number,
+      paused: state.is_paused,
+      has_focus: state.has_focus,
+      sound_volume: state.sound_volume,
+    } : null;
+  }
+
+  async function runSmoke() {
+    startButton.disabled = true;
+    try {
+      const payload = await (await fetch(`../artifacts/independent-payloads/${fixture}.cart`, { cache: "no-store" })).arrayBuffer();
+      await player.load(payload, { filename: fixtureFilename });
+      const frame = player.iframe?.contentWindow;
+      if (frame && !frame.__inputSmokeRafProbe) {
+        const originalRaf = frame.requestAnimationFrame.bind(frame);
+        frame.__inputSmokeRafProbe = { scheduled: 0, callbacks: 0 };
+        frame.requestAnimationFrame = callback => {
+          frame.__inputSmokeRafProbe.scheduled += 1;
+          return originalRaf(timestamp => {
+            frame.__inputSmokeRafProbe.callbacks += 1;
+            callback(timestamp);
+          });
+        };
+      }
+      player.start();
+      const running = await waitForRunning();
+      const iframe = player.iframe;
+      const shellClickTarget = iframe?.contentDocument?.querySelector("#p8_container");
+      shellClickTarget?.click();
+      if (typeof frame?.p8_create_audio_context === "function") frame.p8_create_audio_context();
+      const focusTarget = iframe?.contentDocument?.querySelector("#codo_textarea");
+      focusTarget?.focus();
+      let resumeAttempt = null;
+      try {
+        if (typeof frame?.Module?.resumeMainLoop === "function") {
+          frame.Module.resumeMainLoop();
+          resumeAttempt = "called";
+        }
+      } catch (error) {
+        resumeAttempt = `error:${error.message || String(error)}`;
+      }
+      await sleep(250);
+      const before = { buttons: frame?.pico8_buttons?.[0], state: stateProbe(frame), canvas: canvasProbe(iframe) };
+      let iframeRafCount = 0;
+      let iframeTimerCount = 0;
+      const iframeRafStart = frame?.requestAnimationFrame;
+      if (typeof iframeRafStart === "function") {
+        frame.requestAnimationFrame(() => { iframeRafCount += 1; });
+      }
+      if (typeof frame?.setTimeout === "function") {
+        frame.setTimeout(() => { iframeTimerCount += 1; }, 0);
+      }
+      let buttonHoldTimer = null;
+      if (!keyboardMode) {
+        player.setButtons(0x2);
+        buttonHoldTimer = setInterval(() => player.setButtons(0x2), 16);
+      }
+      await sleep(350);
+      const pressed = { buttons: frame?.pico8_buttons?.[0], state: stateProbe(frame), canvas: canvasProbe(iframe) };
+      if (buttonHoldTimer) clearInterval(buttonHoldTimer);
+      if (!keyboardMode) player.setButtons(0);
+      await sleep(350);
+      const released = { buttons: frame?.pico8_buttons?.[0], state: stateProbe(frame), canvas: canvasProbe(iframe) };
+      await sleep(1200);
+      const settled = { buttons: frame?.pico8_buttons?.[0], state: stateProbe(frame), canvas: canvasProbe(iframe) };
+      const moduleProbe = frame?.Module ? {
+        keys: Object.keys(frame.Module).filter(key => /pico8|Browser|main|pause|resume/i.test(key)).slice(0, 80),
+        hasBrowser: Boolean(frame.Module.Browser),
+        mainLoop: frame.Module.Browser?.mainLoop ? {
+          method: frame.Module.Browser.mainLoop.method,
+          timingMode: frame.Module.Browser.mainLoop.timingMode,
+          timingValue: frame.Module.Browser.mainLoop.timingValue,
+          currentFrameNumber: frame.Module.Browser.mainLoop.currentFrameNumber,
+          hasFunc: Boolean(frame.Module.Browser.mainLoop.func),
+          scheduler: typeof frame.Module.Browser.mainLoop.scheduler,
+        } : null,
+      } : null;
+      const browserProbe = frame?.Browser?.mainLoop ? {
+        method: frame.Browser.mainLoop.method,
+        timingMode: frame.Browser.mainLoop.timingMode,
+        timingValue: frame.Browser.mainLoop.timingValue,
+        currentFrameNumber: frame.Browser.mainLoop.currentFrameNumber,
+        hasFunc: Boolean(frame.Browser.mainLoop.func),
+        scheduler: typeof frame.Browser.mainLoop.scheduler,
+        currentlyRunningMainloop: frame.Browser.mainLoop.currentlyRunningMainloop,
+      } : null;
+      const frameAdvanced = Number(settled.state?.frame_number) > Number(before.state?.frame_number);
+      const inputBehavior = pressed.canvas.hash !== before.canvas.hash || events.some(event => event.type === "log" && event.message.includes("INPUT_RIGHT"));
+      const result = {
+        status: running && before.canvas.present && pressed.canvas.present && frameAdvanced && inputBehavior ? "ok" : "partial",
+        fixture,
+        running,
+        before,
+        pressed,
+        released,
+        settled,
+        iframeRafCount,
+        iframeTimerCount,
+        moduleProbe,
+        browserProbe,
+        rafProbe: frame?.__inputSmokeRafProbe || null,
+        resumeAttempt,
+        frame_advanced: frameAdvanced,
+        input_behavior: inputBehavior,
+        input_transport: keyboardMode ? "browser-keyboard" : "host-setButtons",
+        input_log_seen: events.some(event => event.type === "log" && event.message.includes("INPUT_RIGHT")),
+        official_cli_invoked: false,
+      };
+      window.__inputVisualSmokeResult = result;
+      logElement.textContent = JSON.stringify(result, null, 2);
+      status.textContent = `smoke ${result.status}`;
+    } catch (error) {
+      const result = { status: "error", message: error.stack || String(error) };
+      window.__inputVisualSmokeResult = result;
+      logElement.textContent = result.message;
+      status.textContent = "smoke error";
+    } finally {
+      startButton.disabled = false;
+    }
+  }
+
+  status.textContent = "ready — click Run visual input smoke";
+  startButton.addEventListener("click", () => { void runSmoke(); }, { once: true });
+</script>

@@ -62,18 +62,20 @@ Gate: every supported PICO-8/runtime version has a manifest and a repeatable com
 
 Add a file tree, editor, local project storage, worker compile, diagnostics, run/restart controls,
 runtime log, and import/export of `.p8` projects. The first slice is in `public/ide.html`; it uses
-a native textarea and localStorage. CodeMirror/Monaco, IndexedDB, debounce and token counters are
-follow-up hardening.
+a native textarea. IndexedDB persistence, localStorage migration/fallback, and a bounded JSON
+`*.p8proj.json` archive (source files plus optional payload-only cart) are now implemented.
+CodeMirror/Monaco, debounce and token counters remain follow-up hardening.
 
-Gate: compile and one-click Run have passed in `artifacts/browser/ide-verification.json`; persistence
-and include-specific UI tests remain next.
+Gate: compile and one-click Run have passed in `artifacts/browser/ide-verification.json`; IndexedDB
+read/write and JSON archive round-trip have passed in `artifacts/browser/ide-persistence-verification.json`.
+Include-specific UI tests and concurrent-edit hardening remain next.
 
 ### M5 — Asset editors and distribution (first slice complete)
 
 Sprite/map/flags/music/SFX editing, SFX info-byte editing, payload-level `.cart` export,
 payload-only `.p8.png` import/export, PWA shell caching, a static release copier, and runtime
-provenance checks are now present. The next slices are shareable project archives, IndexedDB and
-editor hardening, a fully self-contained Pyodide bundle, and optional Tauri packaging.
+provenance checks are now present. The next slices are archive merging/version upgrades, editor
+hardening, a fully self-contained Pyodide bundle, and optional Tauri packaging.
 
 ## Explicitly deferred
 

@@ -26,6 +26,9 @@ compatibility fixtures in this repository.
 - `.p8.png` is a payload container, not a source archive: use `public/p8-png.js` and
   `scripts/p8_png_check.py` to validate the pinned 160×205 RGBA8 low-bit-lane format. It can
   round-trip 0x8000 payload bytes, but it cannot recover `.p8` source text or the PNG label/trailer.
+- IDE project persistence uses `public/project-store.js`: IndexedDB is canonical, the legacy
+  localStorage key is migration/fallback only, and `*.p8proj.json` is a bounded source archive
+  with an optional payload-only base64 cart. It is not a ZIP or a source-recovery format.
 - The supported switching model is dispose/recreate VM while reusing cached runtime assets. Do
   not make the failed command-9 same-VM loader a product dependency.
 
@@ -64,5 +67,7 @@ compatibility fixtures in this repository.
   `scripts/build_browser_compiler_assets.py`
 - Player API: `public/player-sdk.js`, `docs/PLAYER_API.md`, `public/bootstrap.js`,
   `public/runtime/`, `public/carts/`
+- IDE persistence/archive: `public/project-store.js`, `public/ide-persistence-smoke.html`,
+  `docs/IDE.md`
 - Evidence and limitations: `FINDINGS.md`, `artifacts/`, `experiments/`
 - Product decisions: `docs/ROADMAP.md`, `docs/ARCHITECTURE.md`

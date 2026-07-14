@@ -1,0 +1,37 @@
+{
+  "status": "partial",
+  "fixture": "experiments/player-runtime-smoke/animated_input.p8",
+  "payload": "artifacts/independent-payloads/animated_input.cart",
+  "running": true,
+  "before": {
+    "buttons": 0,
+    "pico8_state": { "frame_number": 4, "is_paused": 0, "has_focus": 1, "sound_volume": 192 },
+    "canvas": { "width": 128, "height": 128, "hash": 541656978, "nonBlack": 1091 }
+  },
+  "pressed": {
+    "buttons": 2,
+    "pico8_state": { "frame_number": 4, "is_paused": 0, "has_focus": 1, "sound_volume": 192 },
+    "canvas": { "width": 128, "height": 128, "hash": 541656978, "nonBlack": 1091 }
+  },
+  "released": {
+    "buttons": 0,
+    "pico8_state": { "frame_number": 4, "is_paused": 0, "has_focus": 1, "sound_volume": 192 },
+    "canvas": { "width": 128, "height": 128, "hash": 541656978, "nonBlack": 1091 }
+  },
+  "browser_main_loop": {
+    "method": "rAF",
+    "timingMode": 1,
+    "timingValue": 1,
+    "currentFrameNumber": 319,
+    "hasFunc": true,
+    "scheduler": "function",
+    "currentlyRunningMainloop": 1
+  },
+  "iframe_raf_probe": { "scheduled": 1278, "callbacks": 1274 },
+  "frame_advanced": false,
+  "input_behavior": false,
+  "input_transport": "host-setButtons",
+  "input_log_seen": false,
+  "official_cli_invoked": false,
+  "interpretation": "The host main loop and iframe requestAnimationFrame are active, and the host bridge exposes buttons 0 then 2 then 0. This run did not show advancing Lua frame state or btn(1) consumption in the dynamic visual fixture. This is a compatibility partial, not proof that the host bridge alone is broken."
+}

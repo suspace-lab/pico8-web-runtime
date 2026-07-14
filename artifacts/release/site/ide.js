@@ -4,6 +4,13 @@ import { BrowserCompiler } from "./compiler-client.js";
 import { Pico8Player } from "./player-sdk.js";
 import { decodeP8Png, encodeP8Png } from "./p8-png.js";
 import {
+  loadProject,
+  makeProjectArchive,
+  projectStorageInfo,
+  readProjectArchive,
+  saveProject,
+} from "./project-store.js";
+import {
   PALETTE,
   readFlag,
   readMapCell,
@@ -62,6 +69,9 @@ const elements = {
   assetDirty: document.querySelector("#asset-dirty-mark"),
   exportCart: document.querySelector("#export-cart"),
   exportPng: document.querySelector("#export-png"),
+  exportProject: document.querySelector("#export-project"),
+  importProject: document.querySelector("#import-project"),
+  projectInput: document.querySelector("#project-input"),
 };
 
 function initialProject() {
@@ -88,7 +98,10 @@ const state = {
 };
 
 function persist() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify({ files: state.files, active: state.active }));
+  // Keep the old key as a recovery/migration path, then write the canonical
+  // project record to IndexedDB without blocking editing or compilation.
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ files: state.files, active: state.active })); } catch {}
+  void saveProject({ files: state.files, active: state.active }).catch(error => console.warn("project persistence failed", error));
 }
 
 function setStatus(message, error = false) {
@@ -130,7 +143,7 @@ function selectFile(name) {
 
 function setBusy(busy) {
   state.busy = busy;
-  for (const button of [elements.compile, elements.run, document.querySelector("#new-file"), document.querySelector("#import-file")]) button.disabled = busy;
+  for (const button of [elements.compile, elements.run, elements.exportProject, elements.importProject, document.querySelector("#new-file"), document.querySelector("#import-file")]) button.disabled = busy;
 }
 
 function showDiagnostic(text, error = false) {
@@ -382,6 +395,62 @@ async function exportPng() {
   }
 }
 
+function downloadBlob(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  link.click();
+  URL.revokeObjectURL(url);
+  return filename;
+}
+
+function exportProject() {
+  try {
+    sourceBytes();
+    const blob = makeProjectArchive({ files: state.files, active: state.active }, {
+      payload: state.lastCompile?.payload,
+      payloadFilename: state.lastCompile?.filename,
+      payloadSource: state.importedPayload ? "p8.png" : state.assetDirty ? "resource-edit" : "compiled",
+    });
+    const filename = downloadBlob(blob, `${state.active.replace(/\.p8$/i, "") || "project"}.p8proj.json`);
+    setStatus(`Exported project archive ${filename}`);
+  } catch (error) {
+    setStatus(`Project export failed: ${error.message}`, true);
+  }
+}
+
+async function importProject(file) {
+  if (!file) return;
+  try {
+    const result = await readProjectArchive(file);
+    state.files = result.project.files;
+    state.active = result.project.active;
+    state.dirty = false;
+    state.lastCompile = result.payload ? {
+      payload: result.payload,
+      filename: result.payloadFilename || `${state.active}.p8`,
+      manifest: { source_format: "p8proj.json", official_cli_invoked: false, payload_size: result.payload.byteLength },
+    } : null;
+    state.importedPayload = Boolean(result.payload);
+    state.assetDirty = false;
+    elements.active.textContent = state.active;
+    elements.source.value = state.files[state.active];
+    elements.dirty.textContent = "";
+    elements.assetDirty.textContent = "";
+    renderFiles();
+    renderAssets();
+    persist();
+    if (result.payload) showDiagnostic("Project archive restored source files and a payload-only cart; source/PXA provenance is preserved as metadata only.");
+    else showDiagnostic("Project archive restored source files; compile before Run.");
+    setStatus(`Imported project ${file.name}`);
+  } catch (error) {
+    setStatus(`Project import failed: ${error.message}`, true);
+  } finally {
+    if (elements.projectInput) elements.projectInput.value = "";
+  }
+}
+
 async function ensureCompiler() {
   if (!state.compiler) state.compiler = new BrowserCompiler("compiler-worker.js");
   return state.compiler.ready;
@@ -523,6 +592,9 @@ document.querySelector("#file-input").addEventListener("change", event => import
 document.querySelector("#export-file").addEventListener("click", exportFile);
 elements.exportCart.addEventListener("click", exportCart);
 elements.exportPng.addEventListener("click", () => { void exportPng(); });
+elements.exportProject.addEventListener("click", exportProject);
+elements.importProject.addEventListener("click", () => elements.projectInput.click());
+elements.projectInput.addEventListener("change", event => { void importProject(event.target.files[0]); });
 elements.assetKind.addEventListener("change", renderAssets);
 elements.assetIndex.addEventListener("input", renderAssets);
 elements.assetColor.addEventListener("change", renderAssets);
@@ -556,5 +628,18 @@ window.__pico8Ide = {
   state,
   compile,
   run,
+  exportProject,
+  importProject,
+  storageInfo: projectStorageInfo,
   snapshot: () => ({ active: state.active, source: state.files[state.active], compiled: Boolean(state.lastCompile), status: elements.status.textContent }),
 };
+
+// Hydrate IndexedDB after the first paint.  The synchronous localStorage read
+// above keeps the IDE usable during migration and provides an offline fallback.
+void loadProject().then(project => {
+  if (!project) return;
+  state.files = project.files;
+  state.active = project.active;
+  selectFile(state.active);
+  setStatus(`Project restored from ${projectStorageInfo().backend}`);
+}).catch(error => console.warn("project hydration failed", error));

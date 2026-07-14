@@ -1,8 +1,8 @@
 "use strict";
 
-const CACHE_NAME = "pico8-web-runtime-shell-v3";
+const CACHE_NAME = "pico8-web-runtime-shell-v4";
 const LOCAL_ASSETS = [
-  "ide.html", "ide.css", "ide.js", "ide.js?v=resource-sections", "p8-png.js", "cart-format.js", "pwa-manifest.json",
+  "ide.html", "ide.css", "ide.js", "ide.js?v=project-archive-1", "project-store.js", "ide-persistence-smoke.html", "p8-png.js", "cart-format.js", "pwa-manifest.json",
   "compiler-worker.js", "compiler-client.js", "compiler/shrinko8-runtime.zip",
   "runtime/runtime.js", "runtime/empty.wasm", "bootstrap.js", "player-sdk.js", "index.html",
   "carts/a.cart", "carts/b.cart",

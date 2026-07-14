@@ -15,6 +15,9 @@
       <button id="import-file" type="button">Import .p8 / .p8.png</button>
       <input id="file-input" type="file" accept=".p8,.p8.png,image/png,text/plain" hidden>
       <button id="export-file" type="button">Export .p8</button>
+      <button id="import-project" type="button">Import project</button>
+      <input id="project-input" type="file" accept=".p8proj.json,application/json" hidden>
+      <button id="export-project" type="button">Export project</button>
       <button id="compile" class="primary" type="button">Compile</button>
       <button id="run" class="primary" type="button">Run</button>
       <button id="restart" type="button" disabled>Restart</button>
@@ -28,7 +31,7 @@
     <aside class="files-panel">
       <h2>Project</h2>
       <div id="file-list" role="listbox" aria-label="Project files"></div>
-      <p class="hint">Files stay in this browser's local storage. Compilation never calls the official CLI.</p>
+      <p class="hint">Files are persisted in IndexedDB with a localStorage fallback. Project archives are inspectable JSON; compilation never calls the official CLI.</p>
     </aside>
     <section class="editor-panel">
       <div class="panel-title"><span id="active-file">main.p8</span><span id="dirty-mark"></span></div>
@@ -59,4 +62,4 @@
     </section>
   </section>
 </main>
-<script type="module" src="ide.js?v=resource-sections"></script>
+<script type="module" src="ide.js?v=project-archive-1"></script>

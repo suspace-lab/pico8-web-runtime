@@ -247,7 +247,8 @@ python3 scripts/build_independent_celeste2_player.py
 - Player SDK：`public/player-sdk.js`；生命周期 smoke：`public/player-sdk-smoke.html`
 - 多卡带容器：`scripts/pack_multicart.py`、`Pico8Player.loadCarts()`；浏览器 smoke：
   `public/multicart-sdk-smoke.html`
-- 代码优先 Web IDE：`public/ide.html`、`public/ide.js`、`docs/IDE.md`
+- 代码优先 Web IDE：`public/ide.html`、`public/ide.js`、`public/project-store.js`、`docs/IDE.md`；
+  IndexedDB/localStorage 迁移与 `*.p8proj.json` 项目归档 smoke：`public/ide-persistence-smoke.html`
 - Cart 资源格式与编辑器：`public/cart-format.js`、`public/cart-format-smoke.html`；IDE 的
   Sprite/Map/Flags/Music/SFX 面板支持直接 payload 编辑与 `.cart` 导出；
 - `.p8.png` payload 容器：`public/p8-png.js`、`public/p8-png-smoke.html` 和
@@ -262,6 +263,9 @@ python3 scripts/build_independent_celeste2_player.py
   `artifacts/browser/player-controls-verification.json`
 - 输入/音频/持久化兼容性边界：`public/input-audio-persistence-smoke.html`、
   `artifacts/browser/input-audio-persistence-verification.json`
+- 输入视觉差分诊断：`public/input-visual-smoke.html`（`animated_input` 与 `raw_input`），
+  `artifacts/browser/input-visual-verification.json`、
+  `artifacts/browser/input-visual-raw-verification.json`
 - IDE 编译并运行证据：`artifacts/browser/ide-verification.json`
 - 浏览器日志与网络证据：`artifacts/browser/`
 - 浏览器编译验证：`artifacts/browser/no-cli-compiler-browser-verification.json`

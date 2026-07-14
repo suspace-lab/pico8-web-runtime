@@ -23,7 +23,8 @@ and loads the immutable runtime suffix; it must never patch arbitrary runtime of
   pinned Shrinko8/Pyodide compiler adapter.
 - `public/player-sdk.js` + `public/bootstrap.js`: runtime asset manifest, iframe lifecycle,
   payload injection and structured signals.
-- `public/ide.html`, `public/ide.js`, `public/ide.css`: code-first editor and direct
+- `public/ide.html`, `public/ide.js`, `public/ide.css`, `public/project-store.js`: code-first
+  editor, IndexedDB/localStorage project store, bounded JSON project archive, and direct
   sprite/map/flags/music/SFX resource editor.
 - `scripts/`, `exports/`, `artifacts/`, `experiments/`: reproducible investigation evidence and
   release inputs, not application dependencies.
@@ -85,6 +86,16 @@ multi-cart shape observed in the official export: `_cartname=[...]` plus contigu
 `public/multicart-sdk-smoke.html` probes the resulting runtime globals and verifies two blocks
 are visible before the first cart starts. This is a multi-cart payload transport check, not a
 claim that arbitrary same-VM `load()`/`reload()` hot switching has been solved.
+
+## Project persistence and archive
+
+The IDE writes `{files, active}` to IndexedDB store `pico8-web-runtime.ide/projects` under the
+`default` key. The legacy localStorage record is migrated on first read and remains a fallback.
+`project-store.js` validates names, file counts, UTF-8 source size, and the fixed 32 KiB payload
+size. The archive schema is `pico8-web-runtime.project` v1; its optional payload is base64 and is
+explicitly payload-only, so an imported `.p8.png` cannot silently become recoverable Lua source.
+`public/ide-persistence-smoke.html` exercises IndexedDB and archive round-trips without invoking
+the official CLI.
 
 ## Resource editor boundary
 

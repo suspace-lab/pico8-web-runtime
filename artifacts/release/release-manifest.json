@@ -78,19 +78,24 @@
       "size": 5617
     },
     {
+      "path": "ide-persistence-smoke.html",
+      "sha256": "5a43d872215997c7462c375b73af430b58354d842a9161f4a13ce59ef15b62b6",
+      "size": 2236
+    },
+    {
       "path": "ide.css",
       "sha256": "0c25c8e859528cf72bb54b0b2c0595dd693726e1bd9981ecda63c28a9d9beb2b",
       "size": 3913
     },
     {
       "path": "ide.html",
-      "sha256": "97cf007ae3b0b0c6ea309ba322dd6bd680f0991b96aa1a33eb5cb224270eb4bd",
-      "size": 3673
+      "sha256": "9d964d7a221d1897b9cbb36e4a0491f3dfa0b5fb5d9e581bf2adfde6d3c83241",
+      "size": 3966
     },
     {
       "path": "ide.js",
-      "sha256": "3ae660cbf6b2be66d1e9a8d875768972e69b0ac2acbedba69a88866ceca0098f",
-      "size": 23589
+      "sha256": "6657d57fe5adedd66725702a6b1d9885a34ff2ce753d1e784adb9d1dcbb10d8f",
+      "size": 27145
     },
     {
       "path": "index.html",
@@ -101,6 +106,11 @@
       "path": "input-audio-persistence-smoke.html",
       "sha256": "e139508e7c0f5fa1295c1b26838d170f4b0ab4a98601a297ea4483e5e259b271",
       "size": 4883
+    },
+    {
+      "path": "input-visual-smoke.html",
+      "sha256": "da42827314ede7101aee03b4e4b6a4297d6d2bf56e523609430629446712b209",
+      "size": 8307
     },
     {
       "path": "manifest.json",
@@ -153,6 +163,11 @@
       "size": 42745
     },
     {
+      "path": "project-store.js",
+      "sha256": "afface5d37d9304d7df46df65546e2b5ddfd0c6c4356fb064094998a2f25f907",
+      "size": 7257
+    },
+    {
       "path": "pwa-manifest.json",
       "sha256": "d5c4cf38264917ae08f84c6bbc47d9ef592b68f7b39e3f18238d6b40bb169439",
       "size": 277
@@ -169,8 +184,8 @@
     },
     {
       "path": "service-worker.js",
-      "sha256": "eaf662a8f1aa0f0f2852d4cc7d5f5610424cf3d31617085bf9b9dc270f0190d4",
-      "size": 1290
+      "sha256": "07d2c1dc3b224f2c07b6d9e072d11667a4781514182c23ddb5f0acd37212416b",
+      "size": 1340
     }
   ],
   "official_cli_invoked": false,
