@@ -1,0 +1,16 @@
+{
+  "status": "ok",
+  "pyodide": "0.26.2",
+  "pyodide_mode": "local",
+  "stale_include_rejected": true,
+  "stale_include_error": "throw(\"cannot open included cart at: {inc_path}\")",
+  "first_payload_size": 32768,
+  "recovered_payload_size": 32768,
+  "concurrent_filenames": [
+    "a.p8",
+    "b.p8"
+  ],
+  "official_cli_invoked": false,
+  "url": "http://127.0.0.1:8132/public/compiler-state-smoke.html?smoke=overnight&v=2",
+  "notes": "Browser evidence: a missing include after a prior valid include was rejected, the worker recovered on the next valid request, and two concurrent requests returned their own filenames."
+}

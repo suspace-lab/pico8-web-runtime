@@ -25,7 +25,9 @@ the official Lua `LOAD()` path.
 Git history, repository license/third-party notices, reproducible no-CLI/build-release commands,
 an offline service-worker shell, a release provenance manifest, and a versioned runtime manifest.
 Research exports remain immutable evidence; product code currently lives under `public/` while
-the package split is intentionally deferred until the APIs stabilize.
+the package split is intentionally deferred until the APIs stabilize. Static release builds are
+now followed by `scripts/check_release.py`, which rechecks copied file hashes, 32 KiB carts,
+no-CLI provenance, and service-worker precache markers.
 
 ### M1 — Pure-browser compiler (complete prototype)
 
@@ -88,9 +90,15 @@ a native textarea. IndexedDB persistence, localStorage migration/fallback, and a
 `*.p8proj.json` archive (source files plus optional payload-only cart) are now implemented.
 CodeMirror/Monaco, debounce and token counters remain follow-up hardening.
 
+The browser worker now serializes compile requests and clears its Pyodide workspace before each
+request, so an omitted `#include` cannot resolve against a previous project's stale file. The
+state-isolation smoke also compiles an include, deliberately omits it, recovers, and sends two
+concurrent requests; evidence is `artifacts/browser/compiler-state-verification.json`.
+
 Gate: compile and one-click Run have passed in `artifacts/browser/ide-verification.json`; IndexedDB
 read/write and JSON archive round-trip have passed in `artifacts/browser/ide-persistence-verification.json`.
-Include-specific UI tests and concurrent-edit hardening remain next.
+Include-specific UI coverage, editor debounce/token counters, and richer concurrent-edit UX remain
+next; compiler-side request isolation is now covered.
 
 ### M5 — Asset editors and distribution (first slice complete)
 

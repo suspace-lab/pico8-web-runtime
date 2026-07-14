@@ -53,7 +53,7 @@ python3 scripts/compile_p8.py samples/multicart_load_main.p8 \
 python3 scripts/compile_p8.py samples/multicart_load_data.p8 \
   --output artifacts/independent-payloads/multicart_load_data.cart \
   --manifest artifacts/independent-payloads/multicart_load_data.json >/dev/null
-python3 -m unittest -v tests/test_decompress_cart_code.py tests/test_compile_p8.py tests/test_browser_compiler_assets.py tests/test_multicart.py tests/test_pxa_boundary_sweep.py tests/test_music_fixture.py tests/test_player_surface.py
+python3 -m unittest -v tests/test_decompress_cart_code.py tests/test_compile_p8.py tests/test_browser_compiler_assets.py tests/test_multicart.py tests/test_pxa_boundary_sweep.py tests/test_music_fixture.py tests/test_player_surface.py tests/test_worker_hardening.py
 node scripts/cart_format_check.mjs
 png_check_tmp="$(mktemp -d)"
 trap 'rm -rf "${png_check_tmp}"' EXIT
@@ -98,6 +98,7 @@ python3 scripts/pack_multicart.py \
   --output artifacts/multicart/load-main-data.cartpack \
   --manifest artifacts/multicart/load-main-data.manifest.json
 python3 scripts/build_release.py
+python3 scripts/check_release.py
 
 echo "No-CLI compiler, compatibility, release provenance, and static verification completed."
 echo "For browser API/UI: ./scripts/run_browser_compiler.sh --port 8124"

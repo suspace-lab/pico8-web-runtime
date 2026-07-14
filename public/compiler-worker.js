@@ -13,6 +13,7 @@ importScripts(`${PYODIDE_INDEX}pyodide.js`);
 
 let pyodide;
 let ready;
+let compileQueue = Promise.resolve();
 
 function send(message, transfer = []) {
   self.postMessage(message, transfer);
@@ -69,7 +70,16 @@ async function compile(request) {
   if (names.length === 0 || names.length > 256) throw new Error("source file count must be 1..256");
 
   const root = "/workspace";
-  try { pyodide.FS.mkdir(root); } catch (_) { /* already exists */ }
+  // A worker is long-lived, so a fixed workspace must be cleared before every
+  // request.  Otherwise an include omitted by the next project could resolve
+  // against a stale file left behind by an earlier compile.  Keep this inside
+  // the worker rather than relying on the UI to serialize or sanitize projects.
+  await pyodide.runPythonAsync(`
+import shutil
+from pathlib import Path
+shutil.rmtree("${root}", ignore_errors=True)
+Path("${root}").mkdir(parents=True, exist_ok=True)
+`);
   const written = [];
   let total = 0;
   for (const rawName of names) {
@@ -113,12 +123,22 @@ json.dumps(_browser_manifest, sort_keys=True)
   }, [payload.buffer]);
 }
 
+function enqueueCompile(request) {
+  // BrowserCompiler may issue multiple requests while the user is editing.
+  // Serializing them makes workspace cleanup and Pyodide FS mutations atomic
+  // from the caller's point of view, while allowing a failed request to leave
+  // the queue usable for subsequent compiles.
+  compileQueue = compileQueue
+    .then(() => compile(request))
+    .catch(error => send({
+      type: "error",
+      id: request?.id,
+      error: error?.stack || String(error),
+    }));
+}
+
 self.onmessage = event => {
   const request = event.data;
   if (!request || request.type !== "compile") return;
-  compile(request).catch(error => send({
-    type: "error",
-    id: request.id,
-    error: error?.stack || String(error),
-  }));
+  enqueueCompile(request);
 };

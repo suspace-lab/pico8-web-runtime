@@ -118,9 +118,14 @@
       "size": 1589
     },
     {
+      "path": "compiler-state-smoke.html",
+      "sha256": "a920cd14a02e5301403419345942e8b903e102433aef5f7473f776bdddc07577",
+      "size": 2829
+    },
+    {
       "path": "compiler-worker.js",
-      "sha256": "19f0c02982faa1a7c1fb41889b6e6c2b542697fb95737a5e0c8f8423abf04527",
-      "size": 4574
+      "sha256": "c3812024796d1507aa4f48d270ee2cfa9a1d27ce53fc669fc8686fcd453d4a86",
+      "size": 5436
     },
     {
       "path": "compiler.html",
@@ -254,8 +259,8 @@
     },
     {
       "path": "service-worker.js",
-      "sha256": "c0eddd72f7b25343cd88c51fd473f6d55abf1189760e1c0af3ee032b025e2687",
-      "size": 1750
+      "sha256": "dab5f925c5d5cd5f5a2d65694992296573f28100fc8dba832b0c02caee3fa7a2",
+      "size": 1779
     }
   ],
   "official_cli_invoked": false,

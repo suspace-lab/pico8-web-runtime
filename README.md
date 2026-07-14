@@ -54,6 +54,13 @@ runtime 的音乐状态路径已接通；它不是可听波形或官方 PXA 逐�
 `public/carts/music_resource.cart`，并通过 manifest/service worker 做同源加载和 provenance
 校验。独立编译 artifact 仍保存在 `artifacts/independent-payloads/` 供审计。
 
+浏览器编译 Worker 现在对请求串行化，并在每个请求前清空 Pyodide `/workspace`；因此一个
+项目不能意外复用上一个项目遗留的 include 文件。`public/compiler-state-smoke.html` 已在
+本地 Pyodide 中验证“有效 include → 缺失 include 必须失败 → 下一次有效编译恢复”，并同时
+验证两个并发请求各自返回正确文件名；证据为
+`artifacts/browser/compiler-state-verification.json`。这项门禁只证明 Worker 状态隔离和
+请求关联，不把它误写成完整 IDE 协同编辑解决方案。
+
 ## 实验环境
 
 - 操作系统：macOS 26.5.1 (Build 25F80)
@@ -157,6 +164,12 @@ PICO8_BIN=/path/to/pico8 ./scripts/run_all.sh
 它覆盖解码、独立编译、复杂卡带、PXA 编码比较、边界报告、兼容性矩阵、cart 资源偏移
 检查和 Python/JavaScript 语法检查。兼容性报告在 `artifacts/compatibility/`。
 
+浏览器编译状态隔离 smoke：
+
+```text
+http://127.0.0.1:8123/public/compiler-state-smoke.html
+```
+
 构建带来源校验的静态发布目录（不调用官方 CLI）：
 
 ```bash
@@ -166,6 +179,8 @@ python3 scripts/build_release.py
 输出在 `artifacts/release/site/`，并写出 `release-manifest.json`。PWA service worker 缓存
 同源 runtime、WASM、compiler archive、固定版本 Pyodide 核心和 IDE 壳，因此发布站点可以
 在首次启动时不访问 CDN；`compiler-worker.js?pyodide=cdn` 只保留为显式诊断 fallback。
+发布后可独立运行 `python3 scripts/check_release.py`，逐文件复核 release manifest 的
+size/SHA-256、32 KiB cart、无 CLI provenance 和 service-worker precache 标记。
 
 浏览器验证是交互步骤，不由 `run_all.sh` 假装完成。重建后启动静态服务器：
 

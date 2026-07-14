@@ -32,6 +32,7 @@ class PlayerSurfaceTests(unittest.TestCase):
             '"compiler.html"',
             '"compiler-smoke.html"',
             '"compiler-performance-smoke.html"',
+            '"compiler-state-smoke.html"',
             '"multicart-load-smoke.html"',
             'compiler/pyodide/0.26.2/pyodide.js',
             'compiler/pyodide/0.26.2/pyodide.asm.wasm',
@@ -41,6 +42,7 @@ class PlayerSurfaceTests(unittest.TestCase):
 
     def test_bundled_load_smoke_is_pinned_as_same_vm_positive_boundary(self) -> None:
         smoke = (ROOT / "public" / "multicart-load-smoke.html").read_text(encoding="utf-8")
+        service_worker = (ROOT / "public" / "service-worker.js").read_text(encoding="utf-8")
         evidence = (ROOT / "artifacts" / "browser" / "multicart-load-verification.json").read_text(encoding="utf-8")
         official_evidence = (ROOT / "artifacts" / "browser" / "multicart-load-official-verification.json").read_text(encoding="utf-8")
         for marker in ("loadCarts", "same_document", "same_module", "multicart_load_data.p8"):
@@ -49,6 +51,29 @@ class PlayerSurfaceTests(unittest.TestCase):
             self.assertIn(marker, evidence)
             self.assertIn(marker, official_evidence)
         self.assertIn('"payload_origin": "official_cli_export"', official_evidence)
+        self.assertIn('pico8-web-runtime-shell-v12', service_worker)
+
+    def test_compiler_state_smoke_covers_stale_includes_and_queued_requests(self) -> None:
+        smoke = (ROOT / "public" / "compiler-state-smoke.html").read_text(encoding="utf-8")
+        worker = (ROOT / "public" / "compiler-worker.js").read_text(encoding="utf-8")
+        evidence = json.loads((ROOT / "artifacts" / "browser" / "compiler-state-verification.json").read_text(encoding="utf-8"))
+        for marker in (
+            "stale_include_rejected",
+            "Promise.all",
+            "compiler-worker.js?smoke=state",
+            "lib.lua",
+        ):
+            self.assertIn(marker, smoke)
+        for marker in (
+            "let compileQueue = Promise.resolve()",
+            "shutil.rmtree(\"${root}\", ignore_errors=True)",
+            "function enqueueCompile(request)",
+        ):
+            self.assertIn(marker, worker)
+        self.assertEqual("ok", evidence["status"])
+        self.assertTrue(evidence["stale_include_rejected"])
+        self.assertEqual(["a.p8", "b.p8"], evidence["concurrent_filenames"])
+        self.assertFalse(evidence["official_cli_invoked"])
 
 
 if __name__ == "__main__":

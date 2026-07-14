@@ -835,6 +835,33 @@ Run/export。`mergeProjects()` 已通过 `rename`、`replace`、`keep` 三种显
 source files，并返回冲突和重命名审计列表。真实浏览器 smoke 已验证 v2 round-trip、v1 migration、
 rename/replace merge、IndexedDB 读写；证据见 `artifacts/browser/ide-persistence-verification.json`。
 
+### 编译 Worker 状态隔离与并发门禁
+
+长生命周期 Web Worker 原先会把每次请求的源文件写到同一个 Pyodide `/workspace`，如果前一
+个项目有 `#include lib.lua`，后一个项目可能错误地命中遗留文件。现已在每次编译前用
+Pyodide `shutil.rmtree("/workspace")` 清理并重建目录，并用 `compileQueue` 串行化请求；失败
+请求仍按原始 `id` 返回，队列可以继续服务后续请求。
+
+`public/compiler-state-smoke.html` 的真实浏览器结果为：
+
+- 首次带 `lib.lua` 的 include 编译得到 32768-byte payload；
+- 下一次省略 `lib.lua` 时明确失败，错误为 `cannot open included cart at: /workspace/lib.lua`；
+- 再次带回 `lib.lua` 能恢复到 32768-byte payload；
+- 两个并发请求分别返回 `a.p8`、`b.p8`，且均标记 `official_cli_invoked: false`。
+
+证据：`artifacts/browser/compiler-state-verification.json`；静态门禁为
+`tests/test_worker_hardening.py` 与 `tests/test_player_surface.py`。这解决的是编译器状态
+隔离，不等同于 IDE 的协同编辑冲突解决。
+
+### 发布包一致性门禁
+
+`scripts/build_release.py` 会把 `public/` 复制到 `artifacts/release/site/` 并生成逐文件
+size/SHA-256 manifest；新增的 `scripts/check_release.py` 会在发布后重新读取该 manifest，
+校验所有文件、32 KiB cart、`official_cli_invoked: false`，以及 service worker 的 v12
+缓存和 `compiler-state-smoke.html` precache 标记。当前本机运行结果为 48 个文件、`status:
+ok`。因此此次 Worker 改动没有只停留在开发目录，离线发布副本也经过同样的 provenance
+门禁。
+
 ### 路线 C：完全开源兼容 Runtime（ESP32/长期独立路线）
 
 2026-07-10 一手仓库核验后的候选：
