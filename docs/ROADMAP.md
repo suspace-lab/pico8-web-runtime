@@ -89,8 +89,9 @@ Include-specific UI tests and concurrent-edit hardening remain next.
 
 Sprite/map/flags/music/SFX editing, SFX info-byte editing, payload-level `.cart` export,
 payload-only `.p8.png` import/export, PWA shell caching, a static release copier, and runtime
-provenance checks are now present. The next slices are archive merging/version upgrades, editor
-hardening, a fully self-contained Pyodide bundle, and optional Tauri packaging.
+provenance checks are now present. Archive v1→v2 migration and explicit source-file merge policies
+are also implemented and browser-tested. The next slices are editor hardening, a fully
+self-contained Pyodide bundle, and optional Tauri packaging.
 
 ## Explicitly deferred
 

@@ -6,7 +6,8 @@
 // payload is base64 so imported/edited resource carts can round-trip too.
 
 export const PROJECT_SCHEMA = "pico8-web-runtime.project";
-export const PROJECT_VERSION = 1;
+export const PROJECT_VERSION = 2;
+export const SUPPORTED_PROJECT_VERSIONS = Object.freeze([1, PROJECT_VERSION]);
 export const DEFAULT_PROJECT_KEY = "default";
 
 const DB_NAME = "pico8-web-runtime.ide";
@@ -148,6 +149,7 @@ export function makeProjectArchive(value, options = {}) {
   const archive = {
     schema: PROJECT_SCHEMA,
     version: PROJECT_VERSION,
+    archiveType: "full-project",
     exportedAt: new Date().toISOString(),
     files: project.files,
     active: project.active,
@@ -167,7 +169,7 @@ export async function readProjectArchive(file) {
   const text = await file.text();
   let archive;
   try { archive = JSON.parse(text); } catch { throw new Error("project archive is not valid JSON"); }
-  if (archive?.schema !== PROJECT_SCHEMA || archive?.version !== PROJECT_VERSION) throw new Error("unsupported project archive schema");
+  if (archive?.schema !== PROJECT_SCHEMA || !SUPPORTED_PROJECT_VERSIONS.includes(archive?.version)) throw new Error("unsupported project archive schema");
   const project = normalizeProject(archive);
   let payload = null;
   let payloadFilename = null;
@@ -176,7 +178,59 @@ export async function readProjectArchive(file) {
     payload = base64ToBytes(archive.payload.data);
     payloadFilename = safeName(archive.payload.filename || "compiled.p8");
   }
-  return { project, payload, payloadFilename, payloadSource: archive.payload?.source || null };
+  return {
+    project,
+    payload,
+    payloadFilename,
+    payloadSource: archive.payload?.source || null,
+    archiveVersion: archive.version,
+    migratedFromVersion: archive.version === PROJECT_VERSION ? null : archive.version,
+  };
+}
+
+function uniqueImportedName(name, files) {
+  const match = /^(.*?)(\.[^.]*)?$/.exec(name);
+  const stem = match?.[1] || name;
+  const extension = match?.[2] || "";
+  let index = 1;
+  let candidate = `${stem}.imported${extension}`;
+  while (Object.hasOwn(files, candidate)) candidate = `${stem}.imported${index++}${extension}`;
+  return candidate;
+}
+
+/**
+ * Merge source files from an imported project into the current project.
+ *
+ * `conflict` is one of `rename` (default), `replace`, or `keep`.
+ * The result is normalized and includes an audit list of collisions/renames.
+ */
+export function mergeProjects(baseValue, incomingValue, options = {}) {
+  const base = normalizeProject(baseValue);
+  const incoming = normalizeProject(incomingValue);
+  const conflict = options.conflict || "rename";
+  if (!["rename", "replace", "keep"].includes(conflict)) throw new Error("unsupported project merge conflict policy");
+  const files = { ...base.files };
+  const conflicts = [];
+  const renames = [];
+  for (const [name, source] of Object.entries(incoming.files)) {
+    if (!Object.hasOwn(files, name)) {
+      files[name] = source;
+      continue;
+    }
+    if (files[name] === source) continue;
+    conflicts.push(name);
+    if (conflict === "replace") {
+      files[name] = source;
+    } else if (conflict === "rename") {
+      const importedName = uniqueImportedName(name, files);
+      files[importedName] = source;
+      renames.push({ from: name, to: importedName });
+    }
+  }
+  const active = options.active === "incoming" && Object.hasOwn(files, incoming.active)
+    ? incoming.active
+    : base.active;
+  return { project: normalizeProject({ files, active }), conflicts, renames, conflict };
 }
 
 export function projectStorageInfo() {

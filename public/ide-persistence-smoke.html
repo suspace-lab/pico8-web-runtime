@@ -11,6 +11,7 @@
   import {
     loadProject,
     makeProjectArchive,
+    mergeProjects,
     projectStorageInfo,
     readProjectArchive,
     saveProject,
@@ -30,15 +31,36 @@
   try {
     const archive = makeProjectArchive(project, { payload, payloadFilename: "smoke.p8", payloadSource: "smoke" });
     const roundTrip = await readProjectArchive(new File([archive], "smoke.p8proj.json", { type: "application/json" }));
+    const legacyArchive = new File([JSON.stringify({
+      schema: "pico8-web-runtime.project",
+      version: 1,
+      files: project.files,
+      active: project.active,
+      payload: null,
+    })], "legacy-v1.p8proj.json", { type: "application/json" });
+    const migrated = await readProjectArchive(legacyArchive);
+    const baseProject = { active: "main.p8", files: { "main.p8": "base", "shared.p8": "same" } };
+    const incomingProject = { active: "main.p8", files: { "main.p8": "incoming", "shared.p8": "same", "extra.p8": "extra" } };
+    const renamed = mergeProjects(baseProject, incomingProject, { conflict: "rename" });
+    const replaced = mergeProjects(baseProject, incomingProject, { conflict: "replace" });
     await saveProject(project, testKey);
     const restored = await loadProject(testKey);
     const result = {
       status: restored?.active === project.active && Object.keys(restored.files).length === 2
         && roundTrip.payload?.byteLength === 0x8000
-        && roundTrip.project.files["lib.p8"] === project.files["lib.p8"] ? "ok" : "partial",
+        && roundTrip.archiveVersion === 2
+        && roundTrip.migratedFromVersion === null
+        && migrated.archiveVersion === 1
+        && migrated.migratedFromVersion === 1
+        && renamed.conflicts.length === 1
+        && renamed.renames[0]?.to === "main.imported.p8"
+        && renamed.project.files["extra.p8"] === "extra"
+        && replaced.project.files["main.p8"] === "incoming" ? "ok" : "partial",
       storage: projectStorageInfo(),
       restored: { active: restored?.active, files: Object.keys(restored?.files || {}) },
-      archive: { payloadBytes: roundTrip.payload?.byteLength || 0, payloadFilename: roundTrip.payloadFilename, schema: "pico8-web-runtime.project", version: 1 },
+      archive: { payloadBytes: roundTrip.payload?.byteLength || 0, payloadFilename: roundTrip.payloadFilename, schema: "pico8-web-runtime.project", version: roundTrip.archiveVersion, migratedFromVersion: roundTrip.migratedFromVersion },
+      migration: { legacyVersion: migrated.archiveVersion, migratedFromVersion: migrated.migratedFromVersion },
+      merge: { renamed, replaced: { conflicts: replaced.conflicts, files: Object.keys(replaced.project.files).sort() } },
       official_cli_invoked: false,
     };
     window.__idePersistenceSmokeResult = result;

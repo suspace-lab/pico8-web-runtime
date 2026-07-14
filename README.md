@@ -24,6 +24,10 @@ IDE 现在还可以在编译后的 payload 上编辑 packed sprite/map、flags�
 SFX info 字节），并导出 `.cart` 或 160×205 的 `.p8.png`。这类资源编辑不会伪装成对
 `.p8` 源码的反向编译；`.p8.png` 只恢复 32 KiB payload，不能恢复源文本。
 
+项目归档现在使用 `pico8-web-runtime.project` v2；旧 v1 归档仍可导入并明确记录迁移来源。
+IDE 支持替换导入，以及 `rename`/incoming-wins/current-wins 三种文件冲突合并策略，合并结果
+会返回冲突和重命名审计信息。
+
 当前原型的换卡级别是“重建页面/VM，但复用同一 URL 的公共 runtime 文件”；当前 VM
 可以通过 `Module.pico8Reset()` 重启。尚未完成不重建 VM 的任意卡带热切换。
 官方 command-9 drop bridge 已做格式差分：raw `.p8` 和真实合法 `.p8.png` 都能到达

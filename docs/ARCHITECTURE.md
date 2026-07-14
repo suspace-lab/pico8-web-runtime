@@ -92,10 +92,12 @@ claim that arbitrary same-VM `load()`/`reload()` hot switching has been solved.
 The IDE writes `{files, active}` to IndexedDB store `pico8-web-runtime.ide/projects` under the
 `default` key. The legacy localStorage record is migrated on first read and remains a fallback.
 `project-store.js` validates names, file counts, UTF-8 source size, and the fixed 32 KiB payload
-size. The archive schema is `pico8-web-runtime.project` v1; its optional payload is base64 and is
-explicitly payload-only, so an imported `.p8.png` cannot silently become recoverable Lua source.
-`public/ide-persistence-smoke.html` exercises IndexedDB and archive round-trips without invoking
-the official CLI.
+size. The current archive schema is `pico8-web-runtime.project` v2; its optional payload is base64
+and explicitly payload-only, so an imported `.p8.png` cannot silently become recoverable Lua source.
+`readProjectArchive()` accepts v1 and reports the migration boundary. `mergeProjects()` provides
+explicit `rename`, `replace`, and `keep` conflict policies with an audit list of collisions and
+renames. `public/ide-persistence-smoke.html` exercises IndexedDB, v1→v2 migration, archive
+round-trips, and source merge behavior without invoking the official CLI.
 
 ## Resource editor boundary
 

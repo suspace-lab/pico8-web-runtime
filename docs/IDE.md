@@ -21,8 +21,11 @@ never writes source back to the repository. The editor stores source files in th
 `pico8-web-runtime.ide` IndexedDB database under `projects/default`; the legacy
 `pico8-web-runtime.ide.project.v1` localStorage record is a migration/fallback path. Use Export
 project for a portable `*.p8proj.json` archive. This is an explicit JSON schema
-(`pico8-web-runtime.project` v1): it carries source files and, when available, one optional
-32 KiB payload as base64. It is not a `.p8`, `.p8.png`, ZIP, or a source-recovery mechanism.
+(`pico8-web-runtime.project` v2): it carries source files and, when available, one optional
+32 KiB payload as base64. v1 archives remain importable and are reported as migrated to the
+current model. Import mode can replace the current project, merge with incoming-wins or
+current-wins semantics, or rename conflicting files as `*.imported.p8`. It is not a `.p8`,
+`.p8.png`, ZIP, or a source-recovery mechanism.
 `public/project-store.js` enforces bounded filenames/files and uses localStorage when IndexedDB
 is unavailable.
 After compiling, the Cart resources panel can inspect/edit packed sprite pixels, map cells, flags,
@@ -59,6 +62,7 @@ because the second fresh VM did not always repeat the print callback in the embe
   `public/carts/music_resource.cart`. It checks the official runtime's
   `peek(0x3100..0x3103)` and `stat(57)` logs; it does not assert audible output and is not a
   source-to-official-PXA golden test;
-- archive merging/version upgrades, collaboration and a native Tauri shell remain deferred;
+- archive v1→v2 migration and explicit file-conflict merge modes are implemented; collaboration
+  and a native Tauri shell remain deferred;
 - official byte-for-byte PXA compatibility is not promised. Use the official CLI fallback when
   that exactness is a product requirement.

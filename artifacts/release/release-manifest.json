@@ -94,8 +94,8 @@
     },
     {
       "path": "ide-persistence-smoke.html",
-      "sha256": "5a43d872215997c7462c375b73af430b58354d842a9161f4a13ce59ef15b62b6",
-      "size": 2236
+      "sha256": "267f0ae916b19aedcc052f0227631aafb254e8b6f815b02e612570a98a45fb2e",
+      "size": 3611
     },
     {
       "path": "ide.css",
@@ -104,13 +104,13 @@
     },
     {
       "path": "ide.html",
-      "sha256": "9d964d7a221d1897b9cbb36e4a0491f3dfa0b5fb5d9e581bf2adfde6d3c83241",
-      "size": 3966
+      "sha256": "4a6aeaad8bbe1b357633267d674c3cfaf4a171cc464c2f6dd22fce037f48fe2a",
+      "size": 4359
     },
     {
       "path": "ide.js",
-      "sha256": "6657d57fe5adedd66725702a6b1d9885a34ff2ce753d1e784adb9d1dcbb10d8f",
-      "size": 27145
+      "sha256": "b7b11f0cc56ee047e8e0f8bb179a1f08041492bde2ddeb1778a650eb1408d8aa",
+      "size": 28270
     },
     {
       "path": "index.html",
@@ -184,8 +184,8 @@
     },
     {
       "path": "project-store.js",
-      "sha256": "afface5d37d9304d7df46df65546e2b5ddfd0c6c4356fb064094998a2f25f907",
-      "size": 7257
+      "sha256": "d8c96a64753d6f13a4d0f29f83dd489cabed96c74879ce878db2fac31dc69f30",
+      "size": 9230
     },
     {
       "path": "pwa-manifest.json",
@@ -209,7 +209,7 @@
     },
     {
       "path": "service-worker.js",
-      "sha256": "a4516a686d68de9cfd013bd0de26d9ecda7b9f39ffef271939cd0800ba059493",
+      "sha256": "891b9b8610469224f89d0519d5f27a785a5c8b1211c8e9a1577a1c4c311063b3",
       "size": 1398
     }
   ],

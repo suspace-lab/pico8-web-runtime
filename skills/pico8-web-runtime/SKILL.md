@@ -82,6 +82,9 @@ compatibility fixtures in this repository.
   development server and require both the expected `peek(0x3100..0x3103)` bytes and
   `stat(57)=true`; this is a resource-transport gate, not an audible-waveform or official-PXA
   byte-identity gate.
+- For project archive changes, run `public/ide-persistence-smoke.html`; require current-schema
+  v2 round-trip, explicit v1 migration evidence, and all intentional merge policies. A merge must
+  return an audit list of collisions/renames; never silently overwrite conflicting source files.
 
 ## Where to look
 
@@ -95,6 +98,8 @@ compatibility fixtures in this repository.
   `artifacts/browser/music-resource-verification.json`, `samples/music_resource.p8`
 - IDE persistence/archive: `public/project-store.js`, `public/ide-persistence-smoke.html`,
   `docs/IDE.md`
+- Archive compatibility API: `mergeProjects()` in `public/project-store.js`; schema notes and
+  migration evidence are in `docs/ARCHITECTURE.md` and `artifacts/browser/ide-persistence-verification.json`
 - Evidence and limitations: `FINDINGS.md`, `artifacts/`, `experiments/`
 - PXA boundary evidence: `scripts/summarize_pxa_boundary.py`, `scripts/sweep_pxa_boundary.py`,
   `artifacts/pxa-boundary*.{json,md}`

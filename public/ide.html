@@ -17,6 +17,14 @@
       <button id="export-file" type="button">Export .p8</button>
       <button id="import-project" type="button">Import project</button>
       <input id="project-input" type="file" accept=".p8proj.json,application/json" hidden>
+      <label for="project-import-mode">Import mode
+        <select id="project-import-mode">
+          <option value="replace">Replace current</option>
+          <option value="merge-rename">Merge, rename conflicts</option>
+          <option value="merge-replace">Merge, incoming wins</option>
+          <option value="merge-keep">Merge, keep current</option>
+        </select>
+      </label>
       <button id="export-project" type="button">Export project</button>
       <button id="compile" class="primary" type="button">Compile</button>
       <button id="run" class="primary" type="button">Run</button>
@@ -62,4 +70,4 @@
     </section>
   </section>
 </main>
-<script type="module" src="ide.js?v=project-archive-1"></script>
+<script type="module" src="ide.js?v=project-archive-2"></script>

@@ -746,11 +746,13 @@ PXA/music wire bytes 逐字节相同。页面实际从 `public/carts/music_resou
 localStorage fallback。存储层对文件名、文件数、UTF-8 源码大小和 32768-byte payload 做
 边界校验；没有调用官方 CLI。
 
-`public/ide.html` 增加 Import/Export project。归档是可审计 JSON：schema
-`pico8-web-runtime.project` v1，包含 `{files, active}` 和可选的单个 base64 payload 元数据。
-它不是 `.p8`、`.p8.png` 或 ZIP，不会从 payload 伪造 Lua 源码；资源编辑后的 payload 可以被
-保留并在导入后直接 Run/export。`public/ide-persistence-smoke.html` 覆盖 IndexedDB 读写和
-归档 payload/source round-trip；后续仍需做归档合并、版本升级和更强的 UI/并发测试。
+`public/ide.html` 增加 Import/Export project。当前归档是可审计 JSON：schema
+`pico8-web-runtime.project` v2，包含 `{files, active}` 和可选的单个 base64 payload 元数据；
+`readProjectArchive()` 仍接受 v1 并明确返回 `migratedFromVersion: 1`。它不是 `.p8`、`.p8.png`
+或 ZIP，不会从 payload 伪造 Lua 源码；资源编辑后的 payload 可以被保留并在导入后直接
+Run/export。`mergeProjects()` 已通过 `rename`、`replace`、`keep` 三种显式冲突策略合并
+source files，并返回冲突和重命名审计列表。真实浏览器 smoke 已验证 v2 round-trip、v1 migration、
+rename/replace merge、IndexedDB 读写；证据见 `artifacts/browser/ide-persistence-verification.json`。
 
 ### 路线 C：完全开源兼容 Runtime（ESP32/长期独立路线）
 

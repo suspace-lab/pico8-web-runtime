@@ -6,6 +6,7 @@ import { decodeP8Png, encodeP8Png } from "./p8-png.js";
 import {
   loadProject,
   makeProjectArchive,
+  mergeProjects,
   projectStorageInfo,
   readProjectArchive,
   saveProject,
@@ -72,6 +73,7 @@ const elements = {
   exportProject: document.querySelector("#export-project"),
   importProject: document.querySelector("#import-project"),
   projectInput: document.querySelector("#project-input"),
+  projectImportMode: document.querySelector("#project-import-mode"),
 };
 
 function initialProject() {
@@ -424,15 +426,20 @@ async function importProject(file) {
   if (!file) return;
   try {
     const result = await readProjectArchive(file);
-    state.files = result.project.files;
-    state.active = result.project.active;
+    const mode = elements.projectImportMode?.value || "replace";
+    const mergeMode = mode.startsWith("merge-");
+    const conflict = mode === "merge-replace" ? "replace" : mode === "merge-keep" ? "keep" : "rename";
+    const merged = mergeMode ? mergeProjects({ files: state.files, active: state.active }, result.project, { conflict }) : null;
+    state.files = merged?.project.files || result.project.files;
+    state.active = merged?.project.active || result.project.active;
     state.dirty = false;
-    state.lastCompile = result.payload ? {
-      payload: result.payload,
-      filename: result.payloadFilename || `${state.active}.p8`,
-      manifest: { source_format: "p8proj.json", official_cli_invoked: false, payload_size: result.payload.byteLength },
+    const payload = result.payload || (mergeMode ? state.lastCompile?.payload : null);
+    state.lastCompile = payload ? {
+      payload,
+      filename: result.payloadFilename || state.lastCompile?.filename || `${state.active}.p8`,
+      manifest: { source_format: "p8proj.json", official_cli_invoked: false, payload_size: payload.byteLength },
     } : null;
-    state.importedPayload = Boolean(result.payload);
+    state.importedPayload = Boolean(result.payload) || (mergeMode && state.importedPayload);
     state.assetDirty = false;
     elements.active.textContent = state.active;
     elements.source.value = state.files[state.active];
@@ -442,8 +449,11 @@ async function importProject(file) {
     renderAssets();
     persist();
     if (result.payload) showDiagnostic("Project archive restored source files and a payload-only cart; source/PXA provenance is preserved as metadata only.");
+    else if (mergeMode && state.lastCompile) showDiagnostic("Project archive merged source files; the current compiled payload was retained because the incoming archive had none.");
     else showDiagnostic("Project archive restored source files; compile before Run.");
-    setStatus(`Imported project ${file.name}`);
+    const migration = result.migratedFromVersion ? ` (migrated v${result.migratedFromVersion}→v${result.archiveVersion + 1})` : "";
+    const mergeSummary = merged?.conflicts.length ? `; ${merged.conflicts.length} conflict(s), ${merged.renames.length} renamed` : "";
+    setStatus(`Imported project ${file.name}${migration}${mergeMode ? ` [${conflict}]${mergeSummary}` : ""}`);
   } catch (error) {
     setStatus(`Project import failed: ${error.message}`, true);
   } finally {
