@@ -1,0 +1,24 @@
+name: verify-no-cli
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  no-cli:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Run no-CLI compatibility suite
+        run: ./scripts/run_no_cli_all.sh
+      - name: Verify release provenance
+        run: python3 scripts/build_release.py --output artifacts/ci-release
+

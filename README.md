@@ -20,6 +20,9 @@ PICO-8 v0.2.7 的本批官方 Web 导出可以拆成：
 WASM、HTML 和卡带名保持不变。`public/` 中的最小原型进一步把两个 32 KiB cart 与单份
 JS/WASM 分开保存并运行。
 
+IDE 现在还可以在编译后的 payload 上编辑 packed sprite/map，并导出 `.cart`；这类资源
+编辑不会伪装成对 `.p8` 源码的反向编译。
+
 当前原型的换卡级别是“重建页面/VM，但复用同一 URL 的公共 runtime 文件”；当前 VM
 可以通过 `Module.pico8Reset()` 重启。尚未完成不重建 VM 的任意卡带热切换。
 
@@ -116,7 +119,18 @@ PICO8_BIN=/path/to/pico8 ./scripts/run_all.sh
 ./scripts/run_no_cli_all.sh
 ```
 
-它覆盖解码、独立编译、复杂卡带、PXA 编码比较、边界报告和 Python 语法检查。
+它覆盖解码、独立编译、复杂卡带、PXA 编码比较、边界报告、兼容性矩阵、cart 资源偏移
+检查和 Python/JavaScript 语法检查。兼容性报告在 `artifacts/compatibility/`。
+
+构建带来源校验的静态发布目录（不调用官方 CLI）：
+
+```bash
+python3 scripts/build_release.py
+```
+
+输出在 `artifacts/release/site/`，并写出 `release-manifest.json`。PWA service worker 缓存
+同源 runtime、WASM、compiler archive 和 IDE 壳；Pyodide CDN 仍是首次编译的外部依赖，
+因此“离线”需要先缓存该 CDN 资源。
 
 浏览器验证是交互步骤，不由 `run_all.sh` 假装完成。重建后启动静态服务器：
 
@@ -201,6 +215,8 @@ python3 scripts/build_independent_celeste2_player.py
 - `pico8_compile_server.py`：无官方 CLI 的本地 JSON 编译 API；
 - `build_browser_compiler_assets.py`：打包浏览器 Pyodide Worker 所需的固定编译器归档；
 - `run_no_cli_all.sh`：运行无 CLI 编译、PXA 和静态验证套件；
+- `build_compatibility_report.py`：生成官方金样与独立编译器的语义/字节级兼容矩阵；
+- `build_release.py`：校验 runtime/cart/compiler hash 并复制静态发布目录；
 - `swap_cart_payload.py`：只替换 `_cartdat` values body 并记录前后 hashes。
 - `compile_p8.py`：用固定 Shrinko8 版本把 `.p8` 编译成 32 KiB raw/PXA cart，不启动官方 CLI；
 - `verify_independent_compiler.py`：对照 11 个官方 payload，并验证 Celeste 2 include 展开。
@@ -231,6 +247,11 @@ python3 scripts/build_independent_celeste2_player.py
 - 多卡带容器：`scripts/pack_multicart.py`、`Pico8Player.loadCarts()`；浏览器 smoke：
   `public/multicart-sdk-smoke.html`
 - 代码优先 Web IDE：`public/ide.html`、`public/ide.js`、`docs/IDE.md`
+- Cart 资源格式与编辑器：`public/cart-format.js`、`public/cart-format-smoke.html`；IDE 的
+  Sprite/Map 面板支持直接 payload 编辑与 `.cart` 导出；
+- 兼容性矩阵：`artifacts/compatibility/compatibility-report.{json,md}`；
+- 离线/发布：`public/service-worker.js`、`public/pwa-manifest.json`、
+  `artifacts/release/release-manifest.json`；
 - Player 双 VM 启动证据：`public/player-start-reload-smoke.html`、
   `artifacts/browser/player-start-reload-verification.json`
 - 输入/音频/持久化兼容性边界：`public/input-audio-persistence-smoke.html`、

@@ -20,9 +20,10 @@ does not require same-VM hot switching.
 
 ### M0 — Engineering foundation
 
-Git history, repository license/third-party notices, a reproducible build command, CI, and a
-versioned runtime manifest. Research exports remain immutable evidence; product code lives under
-`apps/` and `packages/`.
+Git history, repository license/third-party notices, reproducible no-CLI/build-release commands,
+an offline service-worker shell, a release provenance manifest, and a versioned runtime manifest.
+Research exports remain immutable evidence; product code currently lives under `public/` while
+the package split is intentionally deferred until the APIs stabilize.
 
 ### M1 — Pure-browser compiler (complete prototype)
 
@@ -63,11 +64,11 @@ follow-up hardening.
 Gate: compile and one-click Run have passed in `artifacts/browser/ide-verification.json`; persistence
 and include-specific UI tests remain next.
 
-### M5 — Asset editors and distribution
+### M5 — Asset editors and distribution (in progress)
 
-Add sprite/palette/flag editing, then map editing, then SFX/music editing. Add `.p8.png` support,
-PWA/offline packaging, optional Tauri packaging, shareable project archives, and documented
-runtime provenance/licensing.
+Sprite/map editing, a PWA manifest/service worker, a static release copier, and runtime provenance
+checks are now present. The next slices are palette/flag/SFX/music editing, `.p8.png` support,
+shareable project archives, and optional Tauri packaging.
 
 ## Explicitly deferred
 

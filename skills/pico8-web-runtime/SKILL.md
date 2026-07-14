@@ -20,6 +20,9 @@ compatibility fixtures in this repository.
   label a different PXA bitstream byte-exact.
 - A cart is untrusted input. Keep include paths inside a project root, enforce size limits, and
   never interpolate an unsanitized filename into generated JavaScript.
+- Direct resource editing must use `public/cart-format.js`'s explicit offsets and fixed-size
+  validation. Distinguish payload-level `.cart` edits from source-level `.p8` export; never claim
+  that a raw-memory mutation was round-tripped back into Lua/resource text.
 - The supported switching model is dispose/recreate VM while reusing cached runtime assets. Do
   not make the failed command-9 same-VM loader a product dependency.
 
@@ -32,8 +35,10 @@ compatibility fixtures in this repository.
    `./scripts/run_all.sh` and regenerate the runtime manifest.
 4. For browser changes, serve over HTTP and exercise the real page. Capture console/network
    evidence under `artifacts/browser/`; do not infer browser success from a Python unit test.
-5. Update `FINDINGS.md` for research conclusions and `docs/` for product/API behavior.
-6. Make a focused Git commit with the test command and compatibility scope in the message.
+5. Run `python3 scripts/build_compatibility_report.py` for compiler/fixture changes and
+   `python3 scripts/build_release.py` when runtime, manifest, or offline-shell files change.
+6. Update `FINDINGS.md` for research conclusions and `docs/` for product/API behavior.
+7. Make a focused Git commit with the test command and compatibility scope in the message.
 
 ## Compatibility gates
 

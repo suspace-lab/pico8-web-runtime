@@ -587,8 +587,32 @@ payload → Pico8Player 新 iframe VM。IDE 的浏览器 smoke 记录了：
   `run_cart current_filename: main.p8`。
 
 证据：`artifacts/browser/ide-verification.json`。当前存储是 localStorage、编辑器是原生
-textarea；这刻意先验证产品边界，CodeMirror/Monaco、IndexedDB、debounced compile、资源
-编辑器和离线 Pyodide 发行不冒充已经完成。
+textarea；这刻意先验证产品边界，CodeMirror/Monaco、IndexedDB、debounced compile、
+`.p8.png`、SFX/music editor 和完全离线 Pyodide 发行仍不冒充已经完成。
+
+### M5 首个资源与发布切片
+
+`public/cart-format.js` 将已验证的 32 KiB payload 内存图暴露为有边界检查的浏览器模块：
+sprite packed nibble 位于 `0x0000..0x1fff`，map 下半部位于 `0x2000..0x2fff`，上半部
+按 PICO-8 共享内存规则映射到 `0x1000..0x1fff`，并同时记录 flags/music/SFX 区域常量。
+`scripts/cart_format_check.mjs` 和 `public/cart-format-smoke.html` 已验证 nibble 写入、
+map 写入、上半部偏移和固定 32768-byte summary。
+
+IDE 的 Cart resources 面板已在真实浏览器编译后验证：编译前导出按钮禁用；编译后可见
+resource summary；点击 sprite canvas 后出现 `Asset changed — Run uses the edited payload`
+和 dirty 标记。`.cart` 导出携带直接 payload 修改，`.p8` 导出仍只携带源文本；当前仅
+提供 sprite 与 16×16 map 视口，尚未实现 palette/flag/SFX/music 的完整编辑器。
+
+`scripts/build_compatibility_report.py` 生成 `artifacts/compatibility/compatibility-report.*`：
+11 个官方金样全部资源区和解码 Lua 通过，8/11 wire payload 字节完全一致；runtime_smoke
+与 Celeste 2 无官方金样，因此只报告独立编译结果和 Celeste 2 解码语义 fixture。报告把
+music、输入、音频、save persistence 标为待补门禁，不把缺失证据写成通过。
+
+`public/service-worker.js`、`public/pwa-manifest.json` 和 `scripts/build_release.py` 已形成
+静态发布切片。`artifacts/release/release-manifest.json` 对官方 v0.2.7 runtime、WASM、
+cart 和 Shrinko8 archive 做 hash/size provenance 校验；service worker 缓存同源壳和编译器
+归档，但 Pyodide CDN 仍是首次编译外部依赖，所以这是“缓存后可离线”，不是空中隔离的完整
+Pyodide 发布。
 
 ### 重建 VM 的运行态信号
 
@@ -642,7 +666,8 @@ WebAudio 为 48 kHz、1024 sample buffer；没有持续的真实用户音频 res
 
 1. 近期 Web IDE：路线 B 可直接进入本地工具/服务端验证；路线 A 作为官方兼容 fallback，
    二者共用 32 KiB payload cache 和播放器。
-2. 建立 PICO-8 版本升级 golden suite：11 个样本 + swap + A/B browser run。
+2. 建立 PICO-8 版本升级 golden suite：兼容性矩阵已自动化，下一步补 music/input/audio/save
+   的官方金样与可视化断言，再加入 swap + A/B browser run。
 3. 若要求官方逐字节导出一致：继续验证 command 9/readAsync callback，或保留 CLI fallback；
    独立编译器的 PXA round-trip 已经通过。
 4. ESP32：独立路线 C spike，不与 Web IDE runtime 复用目标绑死。
@@ -679,6 +704,9 @@ WebAudio 为 48 kHz、1024 sample buffer；没有持续的真实用户音频 res
   启动与 X 输入验证；证据在 `artifacts/independent-payloads/` 和
   `experiments/complex-cart-celeste2/independent-player.json`、
   `experiments/complex-cart-celeste2/independent-browser-verification.json`。
+- IDE sprite/map payload editor、cart-format offsets、service-worker shell 和 release
+  provenance hash checks；证据在 `public/cart-format-smoke.html`、
+  `artifacts/compatibility/`、`artifacts/release/`。
 
 ### 高概率但未完全验证
 
@@ -691,4 +719,6 @@ WebAudio 为 48 kHz、1024 sample buffer；没有持续的真实用户音频 res
 - 官方 raw/PXA 选择规则的完整边界 sweep、完整 token-limit 等价性和 PXA 逐字节匹配。
 - audible audio（in-app browser 的 shell context 报 suspended）。
 - 针对输入行为的可视化功能样本；只确认输入初始化路径无错误。
+- 完整的 music/flag/SFX 编辑器、`.p8.png` round-trip、完全离线 Pyodide 包和 shareable
+  project archive。
 - 官方 runtime 的再分发/产品嵌入许可边界；技术可行不等于授权可分发。

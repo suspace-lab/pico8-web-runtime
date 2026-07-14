@@ -6,7 +6,9 @@ cd "${ROOT}"
 
 python3 scripts/build_browser_compiler_assets.py
 python3 -m unittest -v tests/test_decompress_cart_code.py tests/test_compile_p8.py tests/test_browser_compiler_assets.py tests/test_multicart.py
+node scripts/cart_format_check.mjs
 python3 scripts/verify_independent_compiler.py
+python3 scripts/build_compatibility_report.py
 python3 scripts/build_independent_celeste2_player.py
 python3 scripts/compare_pxa.py \
   --pair sprite_a artifacts/payloads/sprite_a-cart-payload.bin artifacts/independent-payloads/sprite_a.cart \
@@ -18,7 +20,7 @@ python3 scripts/compare_pxa.py \
 python3 scripts/summarize_pxa_boundary.py \
   --json artifacts/pxa-boundary.json --markdown artifacts/pxa-boundary.md
 python3 -m py_compile scripts/*.py
-for javascript in public/bootstrap.js public/player-sdk.js public/compiler-client.js public/compiler-worker.js public/ide.js; do
+for javascript in public/bootstrap.js public/player-sdk.js public/compiler-client.js public/compiler-worker.js public/cart-format.js public/ide.js scripts/cart_format_check.mjs; do
   node --check "${javascript}"
 done
 git diff --check
@@ -27,6 +29,7 @@ python3 scripts/pack_multicart.py \
   data.p8=artifacts/payloads/constant_b-cart-payload.bin \
   --output artifacts/multicart/constant-ab.cartpack \
   --manifest artifacts/multicart/constant-ab.manifest.json
+python3 scripts/build_release.py
 
-echo "No-CLI compiler, PXA comparison, and static verification completed."
+echo "No-CLI compiler, compatibility, release provenance, and static verification completed."
 echo "For browser API/UI: ./scripts/run_browser_compiler.sh --port 8124"

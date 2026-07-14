@@ -1,0 +1,43 @@
+# Shared-runtime payload player
+
+Serve the repository root over HTTP, then open `/public/`:
+
+```bash
+python3 -m http.server 8123 --bind 127.0.0.1
+```
+
+The working prototype uses VM/page reinitialization while keeping cart data separate:
+
+- `runtime/runtime.js` is the cart-independent suffix extracted at `var Module=` from one
+  official PICO-8 v0.2.7 WASM export.
+- `runtime/empty.wasm` is the one shared official WASM companion.
+- `carts/a.cart` and `carts/b.cart` are only 32 KiB `_cartdat` payload blocks.
+- `bootstrap.js` installs the selected payload before loading the common runtime.
+- Load Cart A/B changes only the query string and recreates the page/VM; runtime URLs do not
+  change and are browser-cacheable.
+
+After choosing a cart, click the official triangular play icon. Restart uses
+`Module.pico8Reset()` without reloading the page.
+
+For the code-first editor, serve the same root and open `/public/ide.html`. It keeps `.p8`
+source in localStorage, compiles it in `compiler-worker.js` without the official CLI, and feeds
+the resulting payload to `player-sdk.js`. The IDE uses a fresh iframe for each Run and reuses the
+same runtime URLs. See `../docs/IDE.md` for the lifecycle and current compatibility limits.
+
+The Cart resources panel edits packed sprite pixels and map cells after compilation and can export
+the resulting fixed-size `.cart`. This is a payload-level edit; Export `.p8` remains source-only.
+`ide.html` registers `service-worker.js`, which caches the same-origin player/compiler shell for
+repeat offline use. Build a verified static copy with `python3 scripts/build_release.py`.
+
+Embed the lifecycle API directly with `import { Pico8Player } from "./player-sdk.js"`; the API
+supports `load`, `loadCarts`, `start`, `restart`, `setButtons`, `dispose`, plus `started` and
+runtime `running` events. Same-VM arbitrary cart switching is intentionally not promised.
+
+This is runtime-file reuse with VM reinitialization, not an in-VM hot switch. Failed in-VM and
+iframe experiments are preserved under `experiments/`.
+
+`player.html` is an unreferenced shell retained from the failed iframe variant; the selected
+prototype entry point is only `index.html`.
+
+From the repository root, run `./scripts/build_prototype.py` after re-exporting samples to refresh
+the derived assets and `manifest.json`.

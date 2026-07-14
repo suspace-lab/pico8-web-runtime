@@ -24,8 +24,8 @@
     },
     {
       "path": "public/index.html",
-      "sha256": "2f70adb0faf2e6f9a52e6ef871b33612018b69f91849779339a19fce19651ea5",
-      "size": 44347,
+      "sha256": "7ab272b36af3843b93e042fd014c15e33afb5ceacc07d743a895c0da087aad1e",
+      "size": 44484,
       "source": "exports/empty/wasm/empty.html"
     },
     {

@@ -16,14 +16,17 @@ The payload is a complete fixed-size memory image. Resource bytes occupy `0x0000
 the raw or PXA code block starts at `0x4300`. The player generates only the cart-specific header
 and loads the immutable runtime suffix; it must never patch arbitrary runtime offsets.
 
-## Planned packages
+## Current repository boundaries
 
-- `packages/cart-format`: payload validation, PXA decode, manifests, and multi-cart packing.
-- `packages/compiler-worker`: browser Worker protocol and compiler implementation.
-- `packages/player`: runtime asset manifest, iframe lifecycle, input/audio bridge, and events.
-- `apps/web`: IDE shell and user-facing routes.
-- `research/` or existing `scripts/`, `exports/`, `artifacts/`, `experiments/`: reproducible
-  investigation evidence, not application dependencies.
+- `public/cart-format.js`: browser-side fixed-size payload validation and resource offsets.
+- `public/compiler-worker.js` + `public/compiler-client.js`: browser Worker protocol and
+  pinned Shrinko8/Pyodide compiler adapter.
+- `public/player-sdk.js` + `public/bootstrap.js`: runtime asset manifest, iframe lifecycle,
+  payload injection and structured signals.
+- `public/ide.html`, `public/ide.js`, `public/ide.css`: code-first editor and direct sprite/map
+  resource editor.
+- `scripts/`, `exports/`, `artifacts/`, `experiments/`: reproducible investigation evidence and
+  release inputs, not application dependencies.
 
 ## Compiler protocol
 
@@ -65,9 +68,12 @@ complex-cart smoke test.
 ## Player lifecycle
 
 `load(payload)` disposes the previous VM, creates a new isolated runtime instance, and emits
-`loading`, `running`, `runtime-error`, or `stopped`. `restart()` calls the known reset path for the
-current instance. `dispose()` removes the iframe, closes audio resources where available, revokes
-Blob URLs, and detaches listeners. Same-VM hot switching is intentionally not part of this API.
+`loading`, `started`, `running`, `log`, `error`, or `disposed` as applicable. `started` is the
+bridge-level result of `p8_run_cart()`/`p8_is_running`; `running` is the runtime's own print marker
+and is not guaranteed to repeat on every embedded browser VM. `restart()` calls the known reset
+path for the current instance. `dispose()` navigates the old iframe to `about:blank`, removes it,
+revokes Blob URLs, and detaches listeners. Same-VM hot switching is intentionally not part of this
+API.
 
 The current implementation is `public/player-sdk.js`; `public/player-sdk-smoke.html` verifies
 load, start, restart, runtime event forwarding, and iframe disposal. The shell adds an instance
@@ -79,6 +85,14 @@ multi-cart shape observed in the official export: `_cartname=[...]` plus contigu
 `public/multicart-sdk-smoke.html` probes the resulting runtime globals and verifies two blocks
 are visible before the first cart starts. This is a multi-cart payload transport check, not a
 claim that arbitrary same-VM `load()`/`reload()` hot switching has been solved.
+
+## Resource editor boundary
+
+`cart-format.js` operates on a copied or validated 32 KiB payload. Sprite pixels use packed
+nibbles at `0x0000..0x1fff`; map rows 0–31 use `0x2000..0x2fff`, while rows 32–63 intentionally
+share the upper half of sprite memory at `0x1000..0x1fff`. The IDE's first editor slice shows an
+8×8 sprite or a 16×16 map viewport and exports the edited raw `.cart`; it does not rewrite `.p8`
+source sections. Flags, music and SFX offsets are exposed for the next asset-editor slice.
 
 ## Compatibility policy
 

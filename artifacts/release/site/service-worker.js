@@ -1,0 +1,28 @@
+"use strict";
+
+const CACHE_NAME = "pico8-web-runtime-shell-v1";
+const LOCAL_ASSETS = [
+  "ide.html", "ide.css", "ide.js", "cart-format.js", "pwa-manifest.json",
+  "compiler-worker.js", "compiler-client.js", "compiler/shrinko8-runtime.zip",
+  "runtime/runtime.js", "runtime/empty.wasm", "bootstrap.js", "index.html",
+  "carts/a.cart", "carts/b.cart",
+];
+
+self.addEventListener("install", event => {
+  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(LOCAL_ASSETS)).then(() => self.skipWaiting()));
+});
+
+self.addEventListener("activate", event => {
+  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key)))).then(() => self.clients.claim()));
+});
+
+self.addEventListener("fetch", event => {
+  const request = event.request;
+  if (request.method !== "GET" || new URL(request.url).origin !== self.location.origin) return;
+  event.respondWith(caches.match(request).then(cached => cached || fetch(request).then(response => {
+    const copy = response.clone();
+    caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+    return response;
+  }).catch(() => request.mode === "navigate" ? caches.match("ide.html") : Response.error())));
+});
+

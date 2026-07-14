@@ -1,0 +1,178 @@
+{
+  "cart_files": [
+    {
+      "path": "carts/a.cart",
+      "sha256": "dc4a058e67f13d8cf89e6846b5da19e51b013e7ba36677356d30d725d9e05bd6",
+      "size": 32768
+    },
+    {
+      "path": "carts/b.cart",
+      "sha256": "34d7a6e4d4d72a96d7709024bfacdcd292732baaf7f05a8b691535d748599fdc",
+      "size": 32768
+    }
+  ],
+  "compiler_archive": {
+    "path": "compiler/shrinko8-runtime.zip",
+    "sha256": "66367d4f1044c11e06e0e305b030772bb309cf73ef1a788f06dd24c64c7eb511",
+    "size": 145249
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "74f785645329c65c356bb796f0e899656605bce3138b8ec7ce48e7c4312c54fd",
+      "size": 2322
+    },
+    {
+      "path": "bootstrap.js",
+      "sha256": "895d801c080519076274d6270b6092d4bd5e30daeb83478c0236f1823b9d150c",
+      "size": 8746
+    },
+    {
+      "path": "cart-format-smoke.html",
+      "sha256": "2aaa653b9601f9972a097ce9e9680f963142f5502401fbe128e263c44ffd164c",
+      "size": 1355
+    },
+    {
+      "path": "cart-format.js",
+      "sha256": "583c027a563fde30d1863ecdc45fc7e0244a86cba72d732686e452d61b5e4291",
+      "size": 5068
+    },
+    {
+      "path": "carts/a.cart",
+      "sha256": "dc4a058e67f13d8cf89e6846b5da19e51b013e7ba36677356d30d725d9e05bd6",
+      "size": 32768
+    },
+    {
+      "path": "carts/b.cart",
+      "sha256": "34d7a6e4d4d72a96d7709024bfacdcd292732baaf7f05a8b691535d748599fdc",
+      "size": 32768
+    },
+    {
+      "path": "compiler/manifest.json",
+      "sha256": "83ca387bcd54d989e98166d9d3fc0d253d85051b8daecdea40000af13969bad7",
+      "size": 1772
+    },
+    {
+      "path": "compiler/shrinko8-runtime.zip",
+      "sha256": "66367d4f1044c11e06e0e305b030772bb309cf73ef1a788f06dd24c64c7eb511",
+      "size": 145249
+    },
+    {
+      "path": "compiler-client.js",
+      "sha256": "66fdde4ef3400162b1edfd8b1f7004d1b4fc5523abc5d9a4f4fe31e2bc8af21b",
+      "size": 1937
+    },
+    {
+      "path": "compiler-smoke.html",
+      "sha256": "960d7965fbee22ac8e0da1d7a126465f96bfb140776b0f22769d9dc3e006457e",
+      "size": 1451
+    },
+    {
+      "path": "compiler-worker.js",
+      "sha256": "a311bf6728a71b3235da9e85072b8898451f23a8e253323c20759ff2118b339f",
+      "size": 4281
+    },
+    {
+      "path": "compiler.html",
+      "sha256": "6a26e4cbd5b884f7591c139d0c86a1f66f1ade2a608ef0613a090621bc0f5480",
+      "size": 5617
+    },
+    {
+      "path": "ide.css",
+      "sha256": "0c25c8e859528cf72bb54b0b2c0595dd693726e1bd9981ecda63c28a9d9beb2b",
+      "size": 3913
+    },
+    {
+      "path": "ide.html",
+      "sha256": "c40b9465abcd3f9fdf44f2e8cba3b3e93f28e72ab1ddb6b785c7eb63c69053f9",
+      "size": 2902
+    },
+    {
+      "path": "ide.js",
+      "sha256": "3da73256ec4b4ddb9f75b59a96e66b5a1f3576c1085b9c0b943cd38eed6f4b87",
+      "size": 13621
+    },
+    {
+      "path": "index.html",
+      "sha256": "7ab272b36af3843b93e042fd014c15e33afb5ceacc07d743a895c0da087aad1e",
+      "size": 44484
+    },
+    {
+      "path": "input-audio-persistence-smoke.html",
+      "sha256": "e139508e7c0f5fa1295c1b26838d170f4b0ab4a98601a297ea4483e5e259b271",
+      "size": 4883
+    },
+    {
+      "path": "manifest.json",
+      "sha256": "041dff0b2e9b03985d2ce78a064311863d142a12b05fe368b0c2e06e2ce1b9c2",
+      "size": 1672
+    },
+    {
+      "path": "multicart-sdk-smoke.html",
+      "sha256": "565921598f4cb2c116e4f5307ec97f8202e738f9bca7b099641bb208442c1647",
+      "size": 3031
+    },
+    {
+      "path": "player-load-reload-smoke.html",
+      "sha256": "1a6bf383cb71583b63285a45b49b157a2a9058d42d9e36e6ec4221ec2b19f7d0",
+      "size": 2209
+    },
+    {
+      "path": "player-sdk-smoke.html",
+      "sha256": "cb1b1a7d13992350421dccb1013ee038cce2c01a189965a356a7708bbd062482",
+      "size": 2058
+    },
+    {
+      "path": "player-sdk.js",
+      "sha256": "964e50dcc5318d21a9de4fbe7c2c3fcbd0a0c5dd5560b01d990478ec818bf6fd",
+      "size": 7178
+    },
+    {
+      "path": "player-start-reload-smoke.html",
+      "sha256": "fe4bebdafae2c6a6666fb703af2ab944bb7cc2233697a4d61fe96e4182bf1cb3",
+      "size": 2743
+    },
+    {
+      "path": "player.html",
+      "sha256": "bbb1f9eaf97be2c888789dbaf587bfce1fe70be6cab282352fb937d76f56179a",
+      "size": 42745
+    },
+    {
+      "path": "pwa-manifest.json",
+      "sha256": "d5c4cf38264917ae08f84c6bbc47d9ef592b68f7b39e3f18238d6b40bb169439",
+      "size": 277
+    },
+    {
+      "path": "runtime/empty.wasm",
+      "sha256": "bcaf84b38af47bf0a32e02f8455714a2ce6b0868d2c3c1be0ecf2a15512ab92b",
+      "size": 729399
+    },
+    {
+      "path": "runtime/runtime.js",
+      "sha256": "9f870fb7c16ea27c328070761c6da28eff5493361494a04168506a26eb33b1dd",
+      "size": 241703
+    },
+    {
+      "path": "service-worker.js",
+      "sha256": "8e181394bd9e614bc6e034664e01b47df7ec438abf3b02ecd1e05c1a4d150fd0",
+      "size": 1231
+    }
+  ],
+  "official_cli_invoked": false,
+  "official_runtime_version": "PICO-8 v0.2.7",
+  "offline_scope": "player shell and compiler archive are same-origin cached; Pyodide CDN remains an external first-run dependency",
+  "release_format": 1,
+  "runtime_files": [
+    {
+      "path": "runtime/empty.wasm",
+      "sha256": "bcaf84b38af47bf0a32e02f8455714a2ce6b0868d2c3c1be0ecf2a15512ab92b",
+      "size": 729399
+    },
+    {
+      "path": "runtime/runtime.js",
+      "sha256": "9f870fb7c16ea27c328070761c6da28eff5493361494a04168506a26eb33b1dd",
+      "size": 241703
+    }
+  ],
+  "source_manifest": "public/manifest.json"
+}

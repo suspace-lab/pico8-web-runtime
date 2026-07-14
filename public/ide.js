@@ -2,6 +2,14 @@
 
 import { BrowserCompiler } from "./compiler-client.js";
 import { Pico8Player } from "./player-sdk.js";
+import {
+  PALETTE,
+  readMapCell,
+  readSpritePixel,
+  resourceSummary,
+  writeMapCell,
+  writeSpritePixel,
+} from "./cart-format.js";
 
 const STORAGE_KEY = "pico8-web-runtime.ide.project.v1";
 const DEFAULT_SOURCE = `pico-8 cartridge // http://www.pico-8.com
@@ -27,6 +35,15 @@ const elements = {
   compile: document.querySelector("#compile"),
   run: document.querySelector("#run"),
   restart: document.querySelector("#restart"),
+  assetKind: document.querySelector("#asset-kind"),
+  assetIndex: document.querySelector("#asset-index"),
+  assetIndexLabel: document.querySelector("#asset-index-label"),
+  assetColor: document.querySelector("#asset-color"),
+  assetColorLabel: document.querySelector("#asset-color-label"),
+  assetCanvas: document.querySelector("#asset-canvas"),
+  assetSummary: document.querySelector("#asset-summary"),
+  assetDirty: document.querySelector("#asset-dirty-mark"),
+  exportCart: document.querySelector("#export-cart"),
 };
 
 function initialProject() {
@@ -47,6 +64,7 @@ const state = {
   compiler: null,
   player: null,
   lastCompile: null,
+  assetDirty: false,
   busy: false,
 };
 
@@ -76,10 +94,15 @@ function selectFile(name) {
   if (!Object.hasOwn(state.files, name)) return;
   state.active = name;
   state.dirty = false;
+  state.lastCompile = null;
+  state.assetDirty = false;
   elements.active.textContent = name;
   elements.source.value = state.files[name];
   elements.dirty.textContent = "";
+  elements.assetDirty.textContent = "";
+  elements.exportCart.disabled = true;
   renderFiles();
+  renderAssets();
   persist();
 }
 
@@ -99,6 +122,94 @@ function sourceBytes() {
   return new TextEncoder().encode(elements.source.value);
 }
 
+function selectedNumber() {
+  const value = Number(elements.assetIndex.value);
+  return Number.isInteger(value) ? value : 0;
+}
+
+function drawSprite(payload) {
+  const ctx = elements.assetCanvas.getContext("2d");
+  const sprite = selectedNumber();
+  const spriteX = (sprite & 15) * 8;
+  const spriteY = (sprite >> 4) * 8;
+  ctx.clearRect(0, 0, 128, 128);
+  for (let y = 0; y < 8; y += 1) for (let x = 0; x < 8; x += 1) {
+    ctx.fillStyle = PALETTE[readSpritePixel(payload, spriteX + x, spriteY + y)];
+    ctx.fillRect(x * 16, y * 16, 16, 16);
+  }
+  ctx.strokeStyle = "rgba(255,255,255,.15)";
+  for (let n = 0; n <= 8; n += 1) {
+    ctx.beginPath(); ctx.moveTo(n * 16, 0); ctx.lineTo(n * 16, 128); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0, n * 16); ctx.lineTo(128, n * 16); ctx.stroke();
+  }
+}
+
+function drawMap(payload) {
+  const ctx = elements.assetCanvas.getContext("2d");
+  const tile = selectedNumber() & 0xff;
+  ctx.clearRect(0, 0, 128, 128);
+  for (let y = 0; y < 16; y += 1) for (let x = 0; x < 16; x += 1) {
+    const value = readMapCell(payload, x, y);
+    ctx.fillStyle = PALETTE[(value + (value >> 4)) & 15];
+    ctx.fillRect(x * 8, y * 8, 8, 8);
+    if (value === tile) { ctx.strokeStyle = "#fff"; ctx.strokeRect(x * 8 + 1, y * 8 + 1, 6, 6); }
+  }
+  ctx.strokeStyle = "rgba(255,255,255,.18)";
+  for (let n = 0; n <= 16; n += 1) {
+    ctx.beginPath(); ctx.moveTo(n * 8, 0); ctx.lineTo(n * 8, 128); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0, n * 8); ctx.lineTo(128, n * 8); ctx.stroke();
+  }
+}
+
+function renderAssets() {
+  const compiled = state.lastCompile;
+  const ctx = elements.assetCanvas.getContext("2d");
+  if (!compiled) {
+    elements.assetSummary.textContent = "Compile a cart to inspect resources.";
+    elements.exportCart.disabled = true;
+    ctx.clearRect(0, 0, 128, 128);
+    return;
+  }
+  elements.exportCart.disabled = false;
+  const summary = resourceSummary(compiled.payload);
+  elements.assetSummary.textContent = `${JSON.stringify(summary, null, 2)}\n` +
+    (state.assetDirty ? "Direct resource edits are included in the next Run/export." : "Resource view is read-only until you click the canvas.");
+  const kind = elements.assetKind.value;
+  elements.assetIndexLabel.firstChild.textContent = kind === "sprite" ? "Sprite " : "Map tile ";
+  elements.assetColorLabel.hidden = kind !== "sprite";
+  if (kind === "sprite") drawSprite(compiled.payload); else drawMap(compiled.payload);
+}
+
+function editAsset(event) {
+  if (!state.lastCompile || state.busy) return;
+  const rect = elements.assetCanvas.getBoundingClientRect();
+  const x = Math.max(0, Math.min(127, Math.floor((event.clientX - rect.left) * 128 / rect.width)));
+  const y = Math.max(0, Math.min(127, Math.floor((event.clientY - rect.top) * 128 / rect.height)));
+  if (elements.assetKind.value === "sprite") {
+    const sprite = selectedNumber();
+    writeSpritePixel(state.lastCompile.payload, (sprite & 15) * 8 + Math.floor(x / 16), (sprite >> 4) * 8 + Math.floor(y / 16), Number(elements.assetColor.value));
+  } else {
+    writeMapCell(state.lastCompile.payload, x >> 3, y >> 3, selectedNumber());
+  }
+  state.assetDirty = true;
+  elements.assetDirty.textContent = "●";
+  setStatus("Asset changed — Run uses the edited payload");
+  renderAssets();
+  window.__pico8Ide.lastCompile = state.lastCompile;
+}
+
+function exportCart() {
+  if (!state.lastCompile) return setStatus("Compile a cart before exporting", true);
+  const blob = new Blob([state.lastCompile.payload], { type: "application/octet-stream" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `${state.lastCompile.filename.replace(/\.p8$/i, "")}.cart`;
+  link.click();
+  URL.revokeObjectURL(url);
+  setStatus(`Exported ${link.download}`);
+}
+
 async function ensureCompiler() {
   if (!state.compiler) state.compiler = new BrowserCompiler("compiler-worker.js");
   return state.compiler.ready;
@@ -116,6 +227,7 @@ async function compile() {
       state.active,
     );
     state.lastCompile = { payload: new Uint8Array(result.payload), manifest: result.manifest, filename: result.filename };
+    state.assetDirty = false;
     showDiagnostic(JSON.stringify({
       official_cli_invoked: result.official_cli_invoked,
       code_encoding: result.manifest.code?.encoding,
@@ -126,6 +238,7 @@ async function compile() {
     }, null, 2));
     setStatus(`Compiled ${result.filename} — ${result.payload.byteLength} byte payload`);
     window.__pico8Ide.lastCompile = state.lastCompile;
+    renderAssets();
     return state.lastCompile;
   } catch (error) {
     showDiagnostic(error.stack || String(error), true);
@@ -138,9 +251,12 @@ async function compile() {
 
 async function run() {
   if (state.busy) return;
-  setBusy(true);
+  let ownsBusy = false;
   try {
     const compiled = state.lastCompile || await compile();
+    if (!compiled) return;
+    setBusy(true);
+    ownsBusy = true;
     if (!state.player) state.player = new Pico8Player(elements.player, { shellUrl: "index.html" });
     setStatus("Creating a fresh PICO-8 VM…");
     await state.player.load(compiled.payload, { filename: compiled.filename });
@@ -151,7 +267,7 @@ async function run() {
     showDiagnostic(error.stack || String(error), true);
     setStatus("Run failed", true);
   } finally {
-    setBusy(false);
+    if (ownsBusy) setBusy(false);
   }
 }
 
@@ -189,13 +305,24 @@ function exportFile() {
 elements.source.addEventListener("input", () => {
   state.files[state.active] = elements.source.value;
   state.dirty = true;
+  state.lastCompile = null;
+  state.assetDirty = false;
   elements.dirty.textContent = "●";
+  elements.assetDirty.textContent = "";
+  elements.exportCart.disabled = true;
+  renderAssets();
+  setStatus("Source changed — compile required");
   persist();
 });
 document.querySelector("#new-file").addEventListener("click", addFile);
 document.querySelector("#import-file").addEventListener("click", () => document.querySelector("#file-input").click());
 document.querySelector("#file-input").addEventListener("change", event => importFile(event.target.files[0]));
 document.querySelector("#export-file").addEventListener("click", exportFile);
+elements.exportCart.addEventListener("click", exportCart);
+elements.assetKind.addEventListener("change", renderAssets);
+elements.assetIndex.addEventListener("input", renderAssets);
+elements.assetColor.addEventListener("change", renderAssets);
+elements.assetCanvas.addEventListener("click", editAsset);
 elements.compile.addEventListener("click", () => compile().catch(() => {}));
 elements.run.addEventListener("click", () => run());
 elements.restart.addEventListener("click", () => {
@@ -203,10 +330,18 @@ elements.restart.addEventListener("click", () => {
 });
 
 renderFiles();
+for (const [index, colour] of PALETTE.entries()) {
+  const option = document.createElement("option");
+  option.value = String(index);
+  option.textContent = `${index}: ${colour}`;
+  option.style.backgroundColor = colour;
+  elements.assetColor.append(option);
+}
 selectFile(state.active);
 state.compiler = new BrowserCompiler("compiler-worker.js");
 state.compiler.ready.then(info => setStatus(`Browser compiler ready (Pyodide ${info.pyodide})`)).catch(error => setStatus(`Compiler unavailable: ${error.message}`, true));
 state.player = new Pico8Player(elements.player, { shellUrl: "index.html" });
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("service-worker.js", { scope: "./" }).catch(error => console.warn("offline shell unavailable", error));
 for (const [type, handler] of [["started", event => setStatus(`VM started (${event.detail.filename})`)], ["running", event => setStatus(`Running ${event.detail.filename}`)], ["log", event => { elements.log.textContent = `${elements.log.textContent}${event.detail.message}\n`.slice(-6000); }], ["error", event => setStatus(event.detail.message, true)]]) state.player.addEventListener(type, handler);
 
 window.__pico8Ide = {

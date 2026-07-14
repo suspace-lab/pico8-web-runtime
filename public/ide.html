@@ -3,6 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PICO-8 Web IDE prototype</title>
 <link rel="stylesheet" href="ide.css">
+<link rel="manifest" href="pwa-manifest.json">
 <main class="ide-shell">
   <header class="ide-header">
     <div>
@@ -32,6 +33,17 @@
     <section class="editor-panel">
       <div class="panel-title"><span id="active-file">main.p8</span><span id="dirty-mark"></span></div>
       <textarea id="source" spellcheck="false" aria-label="PICO-8 source"></textarea>
+      <section class="asset-editor" aria-label="Cart resources">
+        <div class="panel-title"><span>Cart resources</span><span id="asset-dirty-mark"></span></div>
+        <div class="asset-toolbar">
+          <label>View <select id="asset-kind"><option value="sprite">Sprite</option><option value="map">Map</option></select></label>
+          <label id="asset-index-label">Sprite <input id="asset-index" type="number" min="0" max="255" value="0"></label>
+          <label id="asset-color-label">Colour <select id="asset-color"></select></label>
+          <button id="export-cart" type="button" disabled>Export .cart</button>
+        </div>
+        <canvas id="asset-canvas" width="128" height="128" aria-label="Editable cart resource"></canvas>
+        <pre id="asset-summary" aria-live="polite">Compile a cart to inspect resources.</pre>
+      </section>
       <pre id="diagnostics" aria-live="polite"></pre>
     </section>
     <section class="preview-panel">

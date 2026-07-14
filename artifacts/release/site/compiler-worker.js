@@ -1,0 +1,114 @@
+"use strict";
+
+// The worker keeps Python and the compiler off the UI thread.  Pyodide is loaded
+// from a pinned URL for this first browser milestone; the compiler archive is a
+// repository asset and can be self-hosted with the rest of the application.
+const PYODIDE_VERSION = "0.26.2";
+const PYODIDE_INDEX = `https://cdn.jsdelivr.net/pyodide/v${PYODIDE_VERSION}/full/`;
+importScripts(`${PYODIDE_INDEX}pyodide.js`);
+
+let pyodide;
+let ready;
+
+function send(message, transfer = []) {
+  self.postMessage(message, transfer);
+}
+
+function safeName(name) {
+  if (typeof name !== "string" || !name || name.length > 256) {
+    throw new Error(`invalid source filename: ${String(name)}`);
+  }
+  const normalized = name.replaceAll("\\", "/");
+  if (normalized.startsWith("/") || normalized.split("/").includes("..")) {
+    throw new Error(`unsafe source filename: ${name}`);
+  }
+  if (normalized.split("/").some(part => !part || part === ".")) {
+    throw new Error(`invalid source filename: ${name}`);
+  }
+  return normalized;
+}
+
+async function init() {
+  send({ type: "progress", value: 10, message: "loading Pyodide" });
+  pyodide = await loadPyodide({ indexURL: PYODIDE_INDEX, fullStdLib: false });
+  send({ type: "progress", value: 45, message: "loading compiler archive" });
+  const response = await fetch("compiler/shrinko8-runtime.zip", { cache: "no-store" });
+  if (!response.ok) throw new Error(`compiler archive HTTP ${response.status}`);
+  try { pyodide.FS.mkdir("/compiler"); } catch (_) { /* already exists */ }
+  await pyodide.unpackArchive(await response.arrayBuffer(), "zip", { extractDir: "/compiler" });
+  await pyodide.runPythonAsync(`
+import sys
+if "/compiler/scripts" not in sys.path:
+    sys.path.insert(0, "/compiler/scripts")
+from compile_p8 import compile_p8
+`);
+  send({ type: "ready", pyodide: PYODIDE_VERSION, value: 100 });
+}
+
+ready = init().catch(error => {
+  send({ type: "error", error: error?.stack || String(error) });
+  throw error;
+});
+
+async function compile(request) {
+  await ready;
+  if (!request || typeof request !== "object") throw new Error("compile request must be an object");
+  const files = request.files;
+  if (!files || typeof files !== "object") throw new Error("compile request needs files");
+  const names = Object.keys(files);
+  if (names.length === 0 || names.length > 256) throw new Error("source file count must be 1..256");
+
+  const root = "/workspace";
+  try { pyodide.FS.mkdir(root); } catch (_) { /* already exists */ }
+  const written = [];
+  let total = 0;
+  for (const rawName of names) {
+    const name = safeName(rawName);
+    const bytes = new Uint8Array(files[rawName]);
+    if (bytes.byteLength > 2 * 1024 * 1024) throw new Error(`${name} exceeds 2 MiB`);
+    total += bytes.byteLength;
+    if (total > 8 * 1024 * 1024) throw new Error("project exceeds 8 MiB");
+    const path = `${root}/${name}`;
+    const parent = path.slice(0, path.lastIndexOf("/"));
+    if (parent !== root) pyodide.FS.mkdirTree(parent);
+    pyodide.FS.writeFile(path, bytes);
+    written.push({ name, path });
+  }
+
+  const main = safeName(request.main || names.find(name => name.toLowerCase().endsWith(".p8")) || "");
+  if (!written.some(file => file.name === main)) throw new Error(`main file not found: ${main}`);
+  const output = `${root}/compiled.cart`;
+  pyodide.globals.set("_browser_source", `${root}/${main}`);
+  pyodide.globals.set("_browser_output", output);
+  pyodide.globals.set("_browser_force_compress", Boolean(request.forceCompress));
+  const manifest = await pyodide.runPythonAsync(`
+import json
+from pathlib import Path
+_browser_manifest = compile_p8(
+    Path(_browser_source),
+    Path(_browser_output),
+    force_compress=_browser_force_compress,
+)
+json.dumps(_browser_manifest, sort_keys=True)
+`);
+  const payload = pyodide.FS.readFile(output);
+  const manifestObject = JSON.parse(manifest);
+  send({
+    type: "result",
+    id: request.id,
+    filename: main.split("/").pop(),
+    payload,
+    manifest: manifestObject,
+    official_cli_invoked: false,
+  }, [payload.buffer]);
+}
+
+self.onmessage = event => {
+  const request = event.data;
+  if (!request || request.type !== "compile") return;
+  compile(request).catch(error => send({
+    type: "error",
+    id: request.id,
+    error: error?.stack || String(error),
+  }));
+};

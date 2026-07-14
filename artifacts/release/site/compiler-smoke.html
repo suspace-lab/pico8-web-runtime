@@ -1,0 +1,36 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>PICO-8 browser compiler smoke</title>
+<pre id="result">starting…</pre>
+<script type="module">
+  import { BrowserCompiler } from "./compiler-client.js";
+
+  const result = document.querySelector("#result");
+  const fixtureFiles = [
+    "celeste2.p8", "gamestate.lua", "input.lua", "main.lua", "object.lua",
+    "objects.lua", "player.lua", "px9_decomp.lua",
+  ];
+  const compiler = new BrowserCompiler("./compiler-worker.js");
+  try {
+    await compiler.ready;
+    const files = {};
+    for (const name of fixtureFiles) {
+      const response = await fetch(`../external-carts/celeste2/source/${name}`, { cache: "no-store" });
+      if (!response.ok) throw new Error(`${name}: HTTP ${response.status}`);
+      files[name] = await response.arrayBuffer();
+    }
+    const compiled = await compiler.compile(files, "celeste2.p8");
+    result.textContent = JSON.stringify({
+      status: "ok",
+      compiler: compiled.manifest.compiler,
+      official_cli_invoked: compiled.official_cli_invoked,
+      filename: compiled.filename,
+      payload_size: compiled.payload.byteLength,
+      payload_sha256: compiled.manifest.payload_sha256,
+      decoded_code_length: compiled.manifest.code.decoded_length,
+      encoding: compiled.manifest.code.encoding,
+    }, null, 2);
+  } catch (error) {
+    result.textContent = JSON.stringify({ status: "error", error: error.stack || String(error) }, null, 2);
+  }
+</script>
