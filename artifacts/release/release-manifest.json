@@ -109,8 +109,8 @@
     },
     {
       "path": "input-visual-smoke.html",
-      "sha256": "272b862642c760af3237d785678cb8ac09af693a5a325d694b6935cdaf0eb1b8",
-      "size": 8398
+      "sha256": "93cc14cf8dd3dc00d83f355e5f4a20a7799c73c0e89779fafa4b9a1a16d9da1d",
+      "size": 8419
     },
     {
       "path": "manifest.json",

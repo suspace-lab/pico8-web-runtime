@@ -58,10 +58,11 @@ compatibility fixtures in this repository.
   host pause/resume must be distinguished from the asynchronously reported PICO-8 state, and
   WebAudio must be reported as browser-policy dependent. Recreating the VM is expected; in-VM
   hot switching is not required.
-- For input changes, run both `raw_input.p8` and `raw_input_update.p8`. The latter is the current
-  passing host-setButtons contract (`btn(1)` sampled in `_update`); the former remains a known
-  `_draw`-sampling compatibility partial. Record browser evidence rather than treating a changed
-  `pico8_buttons[0]` global as proof of Lua behavior.
+- For input changes, run `raw_input.p8`, `raw_input_update.p8`, and `raw_input_draw_if.p8`.
+  The latter two are passing host-setButtons contracts (`btn(1)` sampled in `_update` and in a
+  semantically valid `_draw` branch). The first is intentionally a type-coercion diagnostic:
+  `btn(1)` returns a boolean and must not be passed directly to numeric `cls`. Record browser
+  evidence rather than treating a changed `pico8_buttons[0]` global as proof of Lua behavior.
 
 ## Where to look
 

@@ -38,5 +38,5 @@
   "input_transport": "host-setButtons",
   "input_log_seen": false,
   "official_cli_invoked": false,
-  "interpretation": "The smaller raw-code fixture proves that the dynamic shell main loop advances (frame 22 to 136) and that pico8_buttons[0] changes from 0 to 2 and back. The canvas and btn(1)-dependent behavior did not change, so Lua input consumption remains a compatibility partial under this run."
+  "interpretation": "The smaller raw-code fixture proves that the dynamic shell main loop advances (frame 22 to 136) and that pico8_buttons[0] changes from 0 to 2 and back. Its canvas stays black because it passes the boolean returned by btn(1) directly to numeric cls(); the semantically valid raw_input_draw_if fixture is the input behavior control."
 }

@@ -14,6 +14,9 @@ python3 scripts/compile_p8.py experiments/player-runtime-smoke/raw_input.p8 \
 python3 scripts/compile_p8.py experiments/player-runtime-smoke/raw_input_update.p8 \
   --output artifacts/independent-payloads/raw_input_update.cart \
   --manifest artifacts/independent-payloads/raw_input_update.json >/dev/null
+python3 scripts/compile_p8.py experiments/player-runtime-smoke/raw_input_draw_if.p8 \
+  --output artifacts/independent-payloads/raw_input_draw_if.cart \
+  --manifest artifacts/independent-payloads/raw_input_draw_if.json >/dev/null
 python3 scripts/compile_p8.py experiments/player-runtime-smoke/raw_color.p8 \
   --output artifacts/independent-payloads/raw_color.cart \
   --manifest artifacts/independent-payloads/raw_color.json >/dev/null

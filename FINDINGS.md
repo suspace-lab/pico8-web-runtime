@@ -651,8 +651,9 @@ WebAudio 为 48 kHz、1024 sample buffer；没有持续的真实用户音频 res
 有 `p8_is_running=true` 和 `#e_script`，却没有再次观察到 runtime/save print 事件。
 
 证据：`artifacts/browser/input-audio-persistence-verification.json`。这意味着当前 SDK 可
-安全承诺 shell 级按钮注入、音频初始化和新 VM 生命周期；Lua 输入消费、WebAudio audible
-播放和跨 VM save persistence 仍必须进入 M3 golden suite 后才能进入产品兼容矩阵。
+安全承诺 shell 级按钮注入、音频初始化和新 VM 生命周期；Lua 输入消费已有 `_update` 与
+语义正确 `_draw` 的最小通过证据，但 WebAudio audible 播放和跨 VM save persistence 仍
+必须进入 M3 golden suite 后才能进入产品兼容矩阵。
 
 补充的动态输入 fixture `experiments/player-runtime-smoke/animated_input.p8` 使用独立
 Shrinko8 payload，`public/input-visual-smoke.html` 记录了按钮从 `0` 到 `2` 再回到 `0` 的
@@ -662,8 +663,8 @@ Shrinko8 payload，`public/input-visual-smoke.html` 记录了按钮从 `0` 到 `
 一直是 `4`，动态画面 hash 不变，也没有 `INPUT_RIGHT`。较小的 raw-code fixture
 `experiments/player-runtime-smoke/raw_input.p8` 则把 `frame_number` 从 `22` 推进到 `136`，
 同时确认 `pico8_buttons[0]` 从 `0` 到 `2` 再回到 `0`，但 `btn(1)` 依赖的画面仍不变。
-因此当前结论更精确地说是：宿主循环和按钮传输在工作，Lua 回调/输入消费仍是 partial，
-不能把 `pico8_buttons[0]=2` 当成游戏行为通过。完整字段见
+这个样本把布尔值直接传给需要数值参数的 `cls()`，因此不能用于判断 `btn()` 是否被消费；
+完整字段见
 `artifacts/browser/input-visual-verification.json` 和
 `artifacts/browser/input-visual-raw-verification.json`。
 
@@ -673,9 +674,11 @@ Shrinko8 payload，`public/input-visual-smoke.html` 记录了按钮从 `0` 到 `
 `nonBlack:0→16384→0`，状态为 `ok`，证据见
 `artifacts/browser/input-visual-update-verification.json`。同时，`raw_color.p8` 的无输入
 基线直接绘制 `cls(8)`，确认 payload 执行和画布探针本身正常。当前最小、可复现的输入结论是：
-输入桥和官方 runtime 的 `_update` 采样路径已验证；`_draw` 中直接读取 `btn(1)` 的失败仍未
-解释，不能因此宣称所有 Lua 回调位置都兼容。浏览器驱动的 iframe 键盘实验因焦点目标在
-跨文档切换时变化而被驱动拒绝，未作为输入通过证据。该无输入基线的完整浏览器结果保存在
+输入桥和官方 runtime 在 `_update` 与语义正确的 `_draw` 路径都已验证。后者见
+`experiments/player-runtime-smoke/raw_input_draw_if.p8` 与
+`artifacts/browser/input-visual-draw-if-verification.json`；`btn(1)` 为真时画布变为
+`cls(8)`，释放后回到黑色。浏览器驱动的 iframe 键盘实验因焦点目标在跨文档切换时变化而被
+驱动拒绝，未作为输入通过证据。该无输入基线的完整浏览器结果保存在
 `artifacts/browser/input-visual-color-verification.json`；其状态为 `partial` 是因为 smoke
 故意要求输入产生视觉变化，而不是因为 payload 或绘制失败。
 
@@ -778,9 +781,9 @@ localStorage fallback。存储层对文件名、文件数、UTF-8 源码大小�
 - 真正同一运行中 VM 内无页面重建的任意 cart 热切换。
 - 官方 raw/PXA 选择规则的完整边界 sweep、完整 token-limit 等价性和 PXA 逐字节匹配。
 - audible audio（in-app browser 的 shell context 报 suspended）。
-- 针对输入行为的可视化功能样本；当前动态 fixture 仍为 partial，见
-  `artifacts/browser/input-visual-verification.json` 和
-  `artifacts/browser/input-visual-raw-verification.json`。另外，本机对一个新鲜的
+- animated 动态 fixture 仍为 partial，原因尚未单独定位；最小、语义正确的输入控制已经
+  通过，见 `artifacts/browser/input-visual-update-verification.json` 和
+  `artifacts/browser/input-visual-draw-if-verification.json`。另外，本机对一个新鲜的
   PICO-8 v0.2.7 导出命令曾观察到退出码 `134` 且 stdout/stderr 为空；这只是当前 CLI
   环境边界，不能当作浏览器 runtime 结论。历史已提交的官方导出仍有正式的 exit-status=0
   记录。

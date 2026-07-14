@@ -48,10 +48,10 @@ The pause smoke is green through the host-loop fallback; the PICO-8 state field 
 that run because the runtime reports it asynchronously. See
 `artifacts/browser/input-audio-persistence-verification.json`.
 The lifecycle control follow-up is recorded in `artifacts/browser/player-controls-verification.json`.
-The minimal input control now passes when `btn(1)` is sampled from `_update` in
-`artifacts/browser/input-visual-update-verification.json`; direct `_draw` sampling remains
-explicitly partial and needs a runtime-level explanation before being promoted to a broad input
-compatibility claim.
+The minimal input controls now pass when `btn(1)` is sampled from `_update` and from a semantic
+`_draw` branch; see `artifacts/browser/input-visual-update-verification.json` and
+`artifacts/browser/input-visual-draw-if-verification.json`. The raw `cls(btn(1))` probe is kept
+only as a Lua type-coercion diagnostic.
 
 ### M3 — Compatibility suite
 
