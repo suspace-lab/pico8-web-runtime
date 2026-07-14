@@ -8,7 +8,8 @@ The current browser API is exported by `public/player-sdk.js`.
   import { Pico8Player } from "./player-sdk.js";
   const player = new Pico8Player("#player", { shellUrl: "index.html" });
   await player.load(payloadBytes, { filename: "game.p8" });
-  player.addEventListener("running", event => console.log(event.detail.filename));
+  player.addEventListener("started", event => console.log("shell started", event.detail.filename));
+  player.addEventListener("running", event => console.log("runtime reported", event.detail.filename));
   player.start();
 </script>
 ```
@@ -29,7 +30,11 @@ Methods:
 - `setButtons(bitfield)`: set player-one PICO-8 button bits.
 - `dispose()`: remove the iframe and listeners; call before discarding the instance.
 
-`loaded` includes `cartCount` and `cartNames` for multicarts. Events currently forwarded from the
-shell are `loaded`, `running`, `restarted`, `log`, and `error`. The SDK intentionally does not
+`loaded` includes `cartCount` and `cartNames` for multicarts. Events currently exposed are
+`loaded`, `started`, `running`, `restarted`, `disposed`, `log`, and `error`. `started` is emitted
+after the shell's `p8_run_cart()` call returns and includes a boolean `running` shell flag;
+`running` is emitted when the shell's runtime print callback observes
+`run_cart current_filename`. The two signals are separate because repeated fresh VMs can expose
+the shell flag without repeating that print callback in an embedded browser. The SDK intentionally does not
 expose arbitrary Emscripten or undocumented WASM functions. Same-VM cart hot switching is not
 part of the contract; switching still means disposing and creating a fresh VM.

@@ -47,6 +47,13 @@
     const timestamp = new Date().toISOString().slice(11, 23);
     if (logElement) {
       logElement.textContent += `[${timestamp}] ${message}\n`;
+      // Runtime diagnostics can be very chatty (especially on large carts).
+      // Keep the in-page trace bounded so a long-running IDE session does not
+      // turn the DOM into an unbounded log buffer.
+      const maxLogChars = 16384;
+      if (logElement.textContent.length > maxLogChars) {
+        logElement.textContent = logElement.textContent.slice(-maxLogChars);
+      }
       logElement.scrollTop = logElement.scrollHeight;
     }
     notifyParent("log", { message });
@@ -163,8 +170,18 @@ window.addEventListener("message", event => {
   if (message.command === "restart" && window.Module && typeof Module.pico8Reset === "function") {
     Module.pico8Reset();
     window.__pico8NotifyParent?.("restarted");
-  } else if (message.command === "start" && typeof window.p8_run_cart === "function") {
-    window.p8_run_cart();
+  } else if (message.command === "start") {
+    const deadline = Date.now() + 10000;
+    const startWhenReady = () => {
+      if (typeof window.p8_run_cart === "function") {
+        window.p8_run_cart();
+      } else if (Date.now() < deadline) {
+        setTimeout(startWhenReady, 25);
+      } else {
+        window.__pico8NotifyParent?.("error", { message: "p8_run_cart did not become ready" });
+      }
+    };
+    startWhenReady();
   } else if (message.command === "buttons" && Array.isArray(message.buttons) && Array.isArray(window.pico8_buttons)) {
     window.pico8_buttons[0] = Number(message.buttons[0]) || 0;
   }

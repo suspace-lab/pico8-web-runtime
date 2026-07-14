@@ -75,12 +75,17 @@ export class Pico8Player extends EventTarget {
     iframe.title = options.title || "PICO-8 player";
     iframe.className = options.className || "pico8-player-frame";
     iframe.setAttribute("allow", "autoplay; gamepad; fullscreen");
-    iframe.src = `${this.shellUrl}?cart=compiled&transport=message&instance=${encodeURIComponent(id)}`;
-    this.container.replaceChildren(iframe);
-    this.iframe = iframe;
-    this.instance = { id, filename, carts };
+    const shellUrl = `${this.shellUrl}?cart=compiled&transport=message&instance=${encodeURIComponent(id)}`;
     await new Promise((resolve, reject) => {
       iframe.addEventListener("load", () => {
+        // Appending an iframe can expose an initial about:blank load.  Do not
+        // resolve the lifecycle promise until the requested shell document is
+        // the document that actually finished loading.
+        const frameDocument = iframe.contentDocument;
+        if (iframe.contentWindow?.location?.href !== new URL(shellUrl, location.href).href
+            || !frameDocument
+            || frameDocument.readyState !== "complete"
+            || frameDocument.title !== "PICO-8 Cartridge") return;
         // Direct same-origin handoff avoids a postMessage race before bootstrap.js
         // is injected by the official shell. The message path remains available for
         // future cross-frame shells.
@@ -88,7 +93,11 @@ export class Pico8Player extends EventTarget {
         resolve();
       }, { once: true });
       iframe.addEventListener("error", () => reject(new Error("PICO-8 player iframe failed to load")), { once: true });
+      iframe.src = shellUrl;
+      this.container.replaceChildren(iframe);
     });
+    this.iframe = iframe;
+    this.instance = { id, filename, carts };
     this._emit("loaded", {
       filename,
       payloadSize: carts.reduce((total, cart) => total + cart.bytes.byteLength, 0),
@@ -100,11 +109,38 @@ export class Pico8Player extends EventTarget {
 
   start() {
     if (!this.iframe?.contentWindow) throw new Error("player is not loaded");
-    if (typeof this.iframe.contentWindow.p8_run_cart === "function") {
-      this.iframe.contentWindow.p8_run_cart();
-    } else {
-      this.iframe.contentWindow.postMessage({ type: "pico8-player-command", command: "start", instance: this.instance.id }, location.origin);
-    }
+    const iframe = this.iframe;
+    const instanceId = this.instance.id;
+    const deadline = Date.now() + 10000;
+    const startWhenReady = () => {
+      if (this.iframe !== iframe || !iframe.contentWindow) return;
+      if (typeof iframe.contentWindow.p8_run_cart === "function") {
+        // Reassert the handoff immediately before boot.  Some embedded webviews
+        // replace the frame's global object during shell initialization; keeping
+        // the payload here makes repeated load/dispose cycles deterministic.
+        iframe.contentWindow.__pico8PendingPayload = {
+          carts: this.instance.carts,
+          bytes: this.instance.carts[0].bytes,
+          filename: this.instance.filename,
+        };
+        iframe.contentWindow.p8_run_cart();
+        this._emit("started", {
+          filename: this.instance.filename,
+          running: Boolean(iframe.contentWindow.p8_is_running),
+        });
+        return;
+      }
+      if (Date.now() < deadline) {
+        setTimeout(startWhenReady, 25);
+        return;
+      }
+      iframe.contentWindow.postMessage({
+        type: "pico8-player-command",
+        command: "start",
+        instance: instanceId,
+      }, location.origin);
+    };
+    startWhenReady();
     return this;
   }
 
@@ -120,7 +156,14 @@ export class Pico8Player extends EventTarget {
   }
 
   dispose(options = {}) {
-    if (this.iframe) this.iframe.remove();
+    if (this.iframe) {
+      // Removing a DOM node is not a reliable teardown boundary for an
+      // Emscripten/WebAudio runtime. Navigate the old document away first so
+      // its main loop, workers, and audio graph can be collected before the
+      // next cart is loaded.
+      try { this.iframe.src = "about:blank"; } catch {}
+      this.iframe.remove();
+    }
     this.iframe = null;
     this.instance = null;
     if (!options.keepListener) window.removeEventListener("message", this._messageHandler);

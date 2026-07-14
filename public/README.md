@@ -19,6 +19,15 @@ The working prototype uses VM/page reinitialization while keeping cart data sepa
 After choosing a cart, click the official triangular play icon. Restart uses
 `Module.pico8Reset()` without reloading the page.
 
+For the code-first editor, serve the same root and open `/public/ide.html`. It keeps `.p8`
+source in localStorage, compiles it in `compiler-worker.js` without the official CLI, and feeds
+the resulting payload to `player-sdk.js`. The IDE uses a fresh iframe for each Run and reuses the
+same runtime URLs. See `../docs/IDE.md` for the lifecycle and current compatibility limits.
+
+Embed the lifecycle API directly with `import { Pico8Player } from "./player-sdk.js"`; the API
+supports `load`, `loadCarts`, `start`, `restart`, `setButtons`, `dispose`, plus `started` and
+runtime `running` events. Same-VM arbitrary cart switching is intentionally not promised.
+
 This is runtime-file reuse with VM reinitialization, not an in-VM hot switch. Failed in-VM and
 iframe experiments are preserved under `experiments/`.
 

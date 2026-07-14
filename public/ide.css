@@ -1,0 +1,32 @@
+:root { color-scheme: dark; font-family: ui-sans-serif, system-ui, sans-serif; background:#10141b; color:#e7edf6; }
+* { box-sizing:border-box; }
+body { margin:0; min-height:100vh; background:radial-gradient(circle at top,#1a2632,#10141b 55%); }
+.ide-shell { max-width:1500px; margin:0 auto; padding:20px; }
+.ide-header { display:flex; justify-content:space-between; gap:20px; align-items:flex-start; }
+h1 { margin:0; font-size:24px; letter-spacing:.02em; }
+.ide-header p { margin:6px 0 0; color:#9eacbf; }
+.toolbar { display:flex; flex-wrap:wrap; gap:8px; justify-content:flex-end; }
+button { border:1px solid #3e5067; background:#1b2735; color:#e7edf6; border-radius:6px; padding:8px 11px; cursor:pointer; }
+button:hover { border-color:#79d8ff; }
+button:disabled { cursor:wait; opacity:.5; }
+button.primary { background:#1b5c78; border-color:#53c4ef; }
+.statusbar { display:flex; justify-content:space-between; gap:12px; margin:16px 0 10px; padding:9px 12px; border:1px solid #28394d; background:#131e2a; border-radius:7px; color:#9fe1ff; }
+#project-meta { color:#9eacbf; }
+.ide-grid { display:grid; grid-template-columns:180px minmax(360px,1fr) minmax(360px,1fr); gap:12px; min-height:650px; }
+.files-panel,.editor-panel,.preview-panel { border:1px solid #28394d; background:rgba(14,20,28,.9); border-radius:8px; overflow:hidden; min-width:0; }
+.files-panel { padding:12px; }
+h2 { font-size:13px; text-transform:uppercase; letter-spacing:.12em; color:#9eacbf; margin:0 0 10px; }
+#file-list { display:grid; gap:4px; }
+.file-item { width:100%; text-align:left; border:0; border-radius:4px; padding:8px; background:transparent; }
+.file-item.active { background:#234762; color:#fff; }
+.hint { color:#77879c; font-size:12px; line-height:1.45; }
+.editor-panel,.preview-panel { display:flex; flex-direction:column; }
+.panel-title { padding:9px 12px; border-bottom:1px solid #28394d; color:#b8c7d9; display:flex; justify-content:space-between; }
+#dirty-mark { color:#ffcf6d; }
+#source { flex:1; min-height:520px; width:100%; resize:none; border:0; outline:0; padding:14px; background:#0c1118; color:#e7edf6; font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace; tab-size:2; }
+#diagnostics { margin:0; max-height:145px; overflow:auto; padding:10px 12px; border-top:1px solid #28394d; color:#9fe1b2; white-space:pre-wrap; font-size:11px; }
+.player-host { padding:12px; min-height:430px; display:flex; align-items:center; justify-content:center; background:#080b10; }
+.player-host iframe { width:100%; max-width:600px; aspect-ratio:1/1; border:0; background:#000; }
+#runtime-log { margin:0 12px 12px; max-height:130px; overflow:auto; color:#9eacbf; white-space:pre-wrap; font-size:11px; }
+@media (max-width: 980px) { .ide-header { flex-direction:column; } .toolbar { justify-content:flex-start; } .ide-grid { grid-template-columns:150px 1fr; } .preview-panel { grid-column:1/-1; } }
+@media (max-width: 620px) { .ide-shell { padding:10px; } .ide-grid { grid-template-columns:1fr; } .files-panel { min-height:0; } .preview-panel { grid-column:auto; } }

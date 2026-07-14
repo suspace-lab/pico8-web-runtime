@@ -18,6 +18,10 @@ python3 scripts/compare_pxa.py \
 python3 scripts/summarize_pxa_boundary.py \
   --json artifacts/pxa-boundary.json --markdown artifacts/pxa-boundary.md
 python3 -m py_compile scripts/*.py
+for javascript in public/bootstrap.js public/player-sdk.js public/compiler-client.js public/compiler-worker.js public/ide.js; do
+  node --check "${javascript}"
+done
+git diff --check
 python3 scripts/pack_multicart.py \
   main.p8=artifacts/payloads/constant_a-cart-payload.bin \
   data.p8=artifacts/payloads/constant_b-cart-payload.bin \

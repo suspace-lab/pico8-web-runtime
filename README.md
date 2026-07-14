@@ -230,6 +230,12 @@ python3 scripts/build_independent_celeste2_player.py
 - Player SDK：`public/player-sdk.js`；生命周期 smoke：`public/player-sdk-smoke.html`
 - 多卡带容器：`scripts/pack_multicart.py`、`Pico8Player.loadCarts()`；浏览器 smoke：
   `public/multicart-sdk-smoke.html`
+- 代码优先 Web IDE：`public/ide.html`、`public/ide.js`、`docs/IDE.md`
+- Player 双 VM 启动证据：`public/player-start-reload-smoke.html`、
+  `artifacts/browser/player-start-reload-verification.json`
+- 输入/音频/持久化兼容性边界：`public/input-audio-persistence-smoke.html`、
+  `artifacts/browser/input-audio-persistence-verification.json`
+- IDE 编译并运行证据：`artifacts/browser/ide-verification.json`
 - 浏览器日志与网络证据：`artifacts/browser/`
 - 浏览器编译验证：`artifacts/browser/no-cli-compiler-browser-verification.json`
 - 复杂 Celeste 2 编译 API 验证：`artifacts/browser/no-cli-compiler-celeste2-api-verification.json`
@@ -263,6 +269,17 @@ python3 -m http.server 8123 --bind 127.0.0.1
 Shrinko8 编译器归档由项目自行托管。浏览器验证已记录 `official_cli_invoked=false`、
 32768-byte payload、`mount_embedded_cart` 和 `run_cart current_filename`。
 
+代码优先 IDE 入口：
+
+```bash
+python3 -m http.server 8126 --bind 127.0.0.1
+# 浏览器打开 http://127.0.0.1:8126/public/ide.html
+```
+
+IDE 使用原生 textarea、localStorage、BrowserCompiler Worker 和 Pico8Player；Compile 明确
+显示 `official_cli_invoked=false`，Run 会创建新 VM 并复用公共 runtime URL。产品化时再替换
+编辑器和存储层，不改变编译/播放器边界。详见 [`docs/IDE.md`](docs/IDE.md)。
+
 本地服务端仍可用于调试或 Tauri 后端：
 
 ```bash
@@ -273,8 +290,9 @@ Shrinko8 编译器归档由项目自行托管。浏览器验证已记录 `offici
 runtime 可接受的语义兼容，不承诺 PXA 字节流与官方完全相同；raw/PXA 的 80-byte 选择阈值
 目前是基于 v0.2.7 样本的显式推断。正式产品仍需扩大边界 golden tests，并审查 Shrinko8
 及官方 runtime 的许可证/再分发边界。Tauri/Electron 可在两条路线之间提供 fallback；
-纯浏览器编译器还需要把这套 Python 适配层移植到 Web Worker/Pyodide 或 TypeScript。
+纯浏览器 Worker 已完成原型，但仍从固定 CDN 加载 Pyodide，完全离线发行需要把 Pyodide
+runtime 一并打包。
 
-尚未验证：同 VM 任意换卡、command 9 异步 loader 的成功调用、可听音频、消费输入的功能
-样本，以及官方 runtime 的产品再分发许可。PICO-8 升级后必须重跑全套 golden diff、
-payload swap 和浏览器验证。
+尚未验证：同 VM 任意换卡、command 9 异步 loader 的成功调用、自动化环境下的可听音频、
+输入驱动 Lua 与 save persistence 的完整兼容性，以及官方 runtime 的产品再分发许可。
+PICO-8 升级后必须重跑全套 golden diff、payload swap 和浏览器验证。

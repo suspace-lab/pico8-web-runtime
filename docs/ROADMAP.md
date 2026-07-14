@@ -11,9 +11,10 @@ does not require same-VM hot switching.
 
 - Official PICO-8 v0.2.7 JS/WASM runtime and 32 KiB payload boundary are experimentally verified.
 - Shrinko8-backed Python compiler produces runnable payloads without the official CLI.
-- A local HTTP compiler prototype and a two-cart shared-runtime player exist.
-- The repository was research-first; Git, package management, CI, and a public Player API are
-  still to be added.
+- A local HTTP compiler prototype, a pure-browser Worker compiler and a two-cart shared-runtime
+  player exist.
+- Git history, a versioned runtime manifest, a public Player API and a code-first IDE prototype
+  are now present; package/CI hardening remains product work.
 
 ## Milestones and exit criteria
 
@@ -23,23 +24,25 @@ Git history, repository license/third-party notices, a reproducible build comman
 versioned runtime manifest. Research exports remain immutable evidence; product code lives under
 `apps/` and `packages/`.
 
-### M1 — Pure-browser compiler
+### M1 — Pure-browser compiler (complete prototype)
 
 Run the pinned Shrinko8 compiler in a Web Worker through Pyodide. Accept a project file tree,
 resolve safe `#include` paths, return a 32 KiB `Uint8Array`, and expose source diagnostics. The
 worker must work without the Python HTTP service after its assets have been cached.
 
 Gate: compile the controlled samples and Celeste 2 in the browser, with no official CLI call,
-and run the resulting cart in the player.
+and run the resulting cart in the player. Evidence: `artifacts/browser/no-cli-compiler-pyodide-verification.json`
+and `artifacts/browser/no-cli-compiler-celeste2-api-verification.json`.
 
-### M2 — Player SDK
+### M2 — Player SDK (complete prototype)
 
 Replace the page-specific bootstrap with a lifecycle API: `load`, `restart`, `pause`, `dispose`,
 button injection, volume control, and structured runtime/error events. Use a disposable iframe or
 equivalent VM boundary and reuse the same runtime/WASM URLs.
 
-Gate: repeated load/dispose cycles, keyboard/gamepad/touch input, audio-context initialization,
-Restart, and the complex-cart browser fixture all pass without uncaught errors.
+Gate: repeated load/dispose cycles, Restart, multicart transport and complex-cart execution pass.
+Input delivery and audible audio remain explicit compatibility gates; see
+`artifacts/browser/input-audio-persistence-verification.json`.
 
 ### M3 — Compatibility suite
 
@@ -50,14 +53,15 @@ semantic decode results.
 
 Gate: every supported PICO-8/runtime version has a manifest and a repeatable compatibility report.
 
-### M4 — Code-first IDE
+### M4 — Code-first IDE (first slice complete)
 
-Add a file tree, CodeMirror/Monaco editor, IndexedDB project storage, debounced worker compile,
-diagnostics, run/restart controls, runtime log, and import/export of `.p8` projects. Add token,
-character, and compressed-size indicators.
+Add a file tree, editor, local project storage, worker compile, diagnostics, run/restart controls,
+runtime log, and import/export of `.p8` projects. The first slice is in `public/ide.html`; it uses
+a native textarea and localStorage. CodeMirror/Monaco, IndexedDB, debounce and token counters are
+follow-up hardening.
 
-Gate: close/reopen retains the project, includes compile correctly, and one-click Run starts a
-fresh VM using the shared runtime.
+Gate: compile and one-click Run have passed in `artifacts/browser/ide-verification.json`; persistence
+and include-specific UI tests remain next.
 
 ### M5 — Asset editors and distribution
 

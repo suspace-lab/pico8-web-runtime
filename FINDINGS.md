@@ -525,7 +525,8 @@ Pyodide runtime 与其标准包一起纳入发布构建。
 `public/player-sdk.js` 将共享 runtime shell 封装为 `Pico8Player`，提供 `load`、`start`、
 `restart`、`setButtons` 和 `dispose`。`load` 为每次卡带创建新的 iframe/VM，并直接把
 32 KiB payload 交给同源 shell；runtime 通过带 instance 参数的 `bootstrap.js` 向宿主转发
-`loaded`、`running`、`restarted`、`log` 和 `error` 事件。
+`loaded`、`running`、`restarted`、`log` 和 `error` 事件；SDK 另外提供 shell 级
+`started` 与 `disposed` 生命周期事件。
 
 真实浏览器 smoke 已验证：加载 `constant_b.p8`、收到 `running`，调用 `restart` 后再次
 收到 `running`，调用 `dispose` 后 iframe 数量为 0。证据：
@@ -573,6 +574,43 @@ JSON request），返回 PXA、45,718 decoded code bytes、payload SHA-256
 `00cbfa5a16c9abd4ed185af0b1625e8060d0f4a1a9feb56768d8fd7014b55501`，且
 `official_cli_invoked=false`。证据：`artifacts/browser/no-cli-compiler-celeste2-api-verification.json`。
 
+### 代码优先 Web IDE（M4 首个切片）
+
+`public/ide.html`、`public/ide.js` 和 `public/ide.css` 已把编译器与播放器接成一个可操作的
+本地闭环：文件树和 textarea → localStorage 项目 → BrowserCompiler Worker → 32768-byte
+payload → Pico8Player 新 iframe VM。IDE 的浏览器 smoke 记录了：
+
+- `official_cli_invoked=false`；
+- `main.p8` 的 raw code 为 75 bytes，输出为 32768 bytes；
+- 页面状态为 `Running main.p8`；
+- runtime 日志包含 `mount_embedded_cart: main.p8 (75 chars)` 与
+  `run_cart current_filename: main.p8`。
+
+证据：`artifacts/browser/ide-verification.json`。当前存储是 localStorage、编辑器是原生
+textarea；这刻意先验证产品边界，CodeMirror/Monaco、IndexedDB、debounced compile、资源
+编辑器和离线 Pyodide 发行不冒充已经完成。
+
+### 重建 VM 的运行态信号
+
+`Pico8Player.start()` 现在暴露两个不同层级的信号：`started` 表示调用 shell 的
+`p8_run_cart()` 后 `p8_is_running` 为真；`running` 表示官方 runtime 的 `Module.print` 回调
+输出 `run_cart current_filename`。双 VM smoke 中，第一次和第二次 iframe 都有
+`started/running=true` 的 shell 状态；第二次 iframe 的 runtime print 事件仍可能不重复，
+因此 IDE 不能只用 `running` 作为唯一启动判据。证据：
+`artifacts/browser/player-start-reload-verification.json`。
+
+### 输入、音频和持久化边界
+
+`public/input-audio-persistence-smoke.html` 是独立的兼容性门槛，不把偶然成功写成产品
+承诺。浏览器实测确认：同源 bridge 将 `pico8_buttons[0]` 置为 `2`，官方 shell 初始化
+WebAudio 为 48 kHz、1024 sample buffer；没有持续的真实用户音频 resume 时，AudioContext
+保持 `suspended`。第一 VM 能看到 `SAVE_VALUE:0`，但测试卡的 `INPUT_RIGHT` 未出现；第二 VM
+有 `p8_is_running=true` 和 `#e_script`，却没有再次观察到 runtime/save print 事件。
+
+证据：`artifacts/browser/input-audio-persistence-verification.json`。这意味着当前 SDK 可
+安全承诺 shell 级按钮注入、音频初始化和新 VM 生命周期；Lua 输入消费、WebAudio audible
+播放和跨 VM save persistence 仍必须进入 M3 golden suite 后才能进入产品兼容矩阵。
+
 ### 路线 C：完全开源兼容 Runtime（ESP32/长期独立路线）
 
 2026-07-10 一手仓库核验后的候选：
@@ -594,8 +632,8 @@ JSON request），返回 PXA、45,718 decoded code bytes、payload SHA-256
 
 判断：
 
-- 对当前 Web IDE，路线 B 已可用于无 CLI 的本地工具/服务端原型；路线 A 仍是官方逐字节
-  兼容的 fallback。纯浏览器编译器移植尚未完成。
+- 对当前 Web IDE，路线 B 已可用于无 CLI 的本地工具/服务端原型，且纯浏览器 Worker 已
+  通过 Pyodide 完成首个可运行切片；路线 A 仍是官方逐字节兼容的 fallback。
 - 对 ESP32，官方浏览器 runtime/WASM 并不合适；应单独评估 PicoPico + yocto-8 的内存/
   Lua 策略，并从 FAKE-08/tac08 借 API 和 cart parser。路线 C 对 ESP32 的长期价值高于继续
   逆向官方 runtime。
@@ -624,8 +662,8 @@ JSON request），返回 PXA、45,718 decoded code bytes、payload SHA-256
    不是同 VM 热切换。
 9. **`.p8` → payload 是否依赖官方编译器？** 不再是技术必需：Shrinko8 独立编译器已生成
    32768-byte payload 并运行复杂 cart；若要求官方逐字节压缩结果，仍依赖官方 CLI。
-10. **Web IDE 最现实路线？** 无 CLI 的本地工具/服务端可走路线 B；路线 A 作为兼容
-   fallback；纯浏览器编译器仍需移植；ESP32/长期独立性走路线 C。
+10. **Web IDE 最现实路线？** 以纯浏览器 Worker + 路线 B 作为默认开发路径，路线 A
+   作为官方逐字节兼容 fallback；ESP32/长期独立性走路线 C。
 
 ## 当前限制与诚实边界
 
