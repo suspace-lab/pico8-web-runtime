@@ -64,5 +64,8 @@ because the second fresh VM did not always repeat the print callback in the embe
   source-to-official-PXA golden test;
 - archive v1→v2 migration and explicit file-conflict merge modes are implemented; collaboration
   and a native Tauri shell remain deferred;
+- same-VM hot switching is not exposed by the official runtime: the reset probe keeps the original
+  cart after `_cartdat/_cartname` replacement. IDE Run/switch therefore deliberately creates a
+  fresh VM while reusing the cached runtime URLs;
 - official byte-for-byte PXA compatibility is not promised. Use the official CLI fallback when
   that exactness is a product requirement.

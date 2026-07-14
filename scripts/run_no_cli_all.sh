@@ -46,7 +46,7 @@ python3 scripts/compile_p8.py samples/music_resource.p8 \
   --manifest artifacts/independent-payloads/music_resource.json >/dev/null
 python3 scripts/compile_p8.py samples/music_resource.p8 \
   --output public/carts/music_resource.cart >/dev/null
-python3 -m unittest -v tests/test_decompress_cart_code.py tests/test_compile_p8.py tests/test_browser_compiler_assets.py tests/test_multicart.py tests/test_pxa_boundary_sweep.py tests/test_music_fixture.py
+python3 -m unittest -v tests/test_decompress_cart_code.py tests/test_compile_p8.py tests/test_browser_compiler_assets.py tests/test_multicart.py tests/test_pxa_boundary_sweep.py tests/test_music_fixture.py tests/test_player_surface.py
 node scripts/cart_format_check.mjs
 png_check_tmp="$(mktemp -d)"
 trap 'rm -rf "${png_check_tmp}"' EXIT

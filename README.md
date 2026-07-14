@@ -30,6 +30,9 @@ IDE 支持替换导入，以及 `rename`/incoming-wins/current-wins 三种文件
 
 当前原型的换卡级别是“重建页面/VM，但复用同一 URL 的公共 runtime 文件”；当前 VM
 可以通过 `Module.pico8Reset()` 重启。尚未完成不重建 VM 的任意卡带热切换。
+最新的同一 iframe 探针进一步验证：改写 `_cartdat/_cartname` 后调用 `Module.pico8Reset()`
+仍重启原卡带；新卡带只在新 iframe 控制组中出现。证据见
+`artifacts/browser/hot-switch-reset-verification.json`，因此热切换仍不是产品依赖。
 官方 command-9 drop bridge 已做格式差分：raw `.p8` 和真实合法 `.p8.png` 都能到达
 `p8_drop_file`/`codo_command=9`，但都没有产生新的 `run_cart`；这条失败证据不再归因于
 源码格式，见 `artifacts/browser/command-9-format-differential-verification.json`。

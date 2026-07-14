@@ -85,6 +85,10 @@ compatibility fixtures in this repository.
 - For project archive changes, run `public/ide-persistence-smoke.html`; require current-schema
   v2 round-trip, explicit v1 migration evidence, and all intentional merge policies. A merge must
   return an audit list of collisions/renames; never silently overwrite conflicting source files.
+- For player switching changes, run `public/hot-switch-reset-smoke.html` as a negative guard. It
+  must show the same-iframe `_cartdat/_cartname` + `Module.pico8Reset()` attempt does not observe
+  the replacement cart, while the fresh-iframe control does. Do not turn this unsupported path
+  into a production dependency without new runtime-version evidence.
 
 ## Where to look
 
@@ -96,6 +100,8 @@ compatibility fixtures in this repository.
   `public/runtime/`, `public/carts/`
 - Music/resource browser gate: `public/music-resource-smoke.html`,
   `artifacts/browser/music-resource-verification.json`, `samples/music_resource.p8`
+- Same-VM hot-switch boundary: `public/hot-switch-reset-smoke.html`,
+  `artifacts/browser/hot-switch-reset-verification.json`
 - IDE persistence/archive: `public/project-store.js`, `public/ide-persistence-smoke.html`,
   `docs/IDE.md`
 - Archive compatibility API: `mergeProjects()` in `public/project-store.js`; schema notes and

@@ -93,6 +93,11 @@
       "size": 5617
     },
     {
+      "path": "hot-switch-reset-smoke.html",
+      "sha256": "61e860f3c3e98dbabe3bfc3065ee7b2c1edd31b48552427688687e81b4303b60",
+      "size": 5650
+    },
+    {
       "path": "ide-persistence-smoke.html",
       "sha256": "267f0ae916b19aedcc052f0227631aafb254e8b6f815b02e612570a98a45fb2e",
       "size": 3611
@@ -209,8 +214,8 @@
     },
     {
       "path": "service-worker.js",
-      "sha256": "891b9b8610469224f89d0519d5f27a785a5c8b1211c8e9a1577a1c4c311063b3",
-      "size": 1398
+      "sha256": "a8128cd8f7f6359b8b4981366921f7cc96278b9c2a099c1d6a61017b928d922e",
+      "size": 1429
     }
   ],
   "official_cli_invoked": false,

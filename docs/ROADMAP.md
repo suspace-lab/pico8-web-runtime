@@ -99,6 +99,10 @@ self-contained Pyodide bundle, and optional Tauri packaging.
 - The command-9 format differential is now a recorded negative gate: both raw `.p8` and a valid
   `.p8.png` reached the official drop bridge but failed to report a new cart in v0.2.7. Keep this
   as a diagnostic experiment, not a product dependency.
+- A direct same-iframe probe also overwrote `_cartdat/_cartname` and called the exposed
+  `Module.pico8Reset()`: the iframe stayed identical but the original cart ran again, while a
+  fresh-iframe control ran the replacement cart. Evidence:
+  `artifacts/browser/hot-switch-reset-verification.json`.
 - Official PXA bitstream reproduction unless a real compatibility failure requires it.
 - A TypeScript/Rust compiler rewrite before Pyodide startup and bundle size are measured.
 - A cloud collaboration backend before the local-first editor and project model are stable.

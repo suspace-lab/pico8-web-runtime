@@ -352,6 +352,25 @@ PNG 原始日志见 `experiments/hot-load-command-9/browser-console-png-file-dro
 差分摘要见 `artifacts/browser/command-9-format-differential-verification.json`。因此不把
 command 9 当作可用公开接口。
 
+### 同一 iframe 的 reset / payload 覆盖探针
+
+为排除“command 9 失败但 reset 可能重新读取全局 payload”的可能性，新增了更小的浏览器
+实验 `public/hot-switch-reset-smoke.html`：
+
+1. 在第一个 iframe 中运行 `music_resource.p8`，确认 `MUSIC_BYTES`、`MUSIC_STAT57` 和
+   `run_cart current_filename: music_resource.p8`；
+2. 保留同一个 iframe，暂停 host loop，改写 `_cartdat`、`_cartname`，调用官方公开的
+   `Module.pico8Reset()`，再恢复 loop；
+3. 对照地用 `Pico8Player.load()` 创建第二个 iframe 运行 `save_persistence_fresh.p8`。
+
+结果是：同一 iframe 身份保持不变，但 reset 后仍输出原卡带的 `MUSIC_*` 和原文件名，完全
+没有 `SAVE_VALUE`/`SAVE_SET`；新 iframe 控制组则输出 `save_persistence_fresh.p8` 和
+`SAVE_VALUE`（第一次干净 key 还会输出 `SAVE_SET:42`，重复运行因 cartdata 持久化可能直接
+是 `SAVE_VALUE:42`）。这把当前边界从“command 9 失败”收紧为“已知 reset 也不重新挂载全局
+payload”。原始结果见 `artifacts/browser/hot-switch-reset-verification.json`。
+产品语义因此明确为：换卡创建新 VM，复用缓存的 runtime.js/WASM；同 VM 热切换仍是
+未支持/未验证的能力。
+
 ## 阶段 6：动态播放器原型
 
 ### 最终结构
