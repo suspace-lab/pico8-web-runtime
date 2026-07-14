@@ -199,6 +199,7 @@ python3 scripts/build_independent_celeste2_player.py
 - `compare_pxa.py`：对官方与独立编译 payload 做 decoded/wire 两层比较；
 - `summarize_pxa_boundary.py`：汇总当前官方样本 raw/PXA 边界区间；
 - `pico8_compile_server.py`：无官方 CLI 的本地 JSON 编译 API；
+- `build_browser_compiler_assets.py`：打包浏览器 Pyodide Worker 所需的固定编译器归档；
 - `run_no_cli_all.sh`：运行无 CLI 编译、PXA 和静态验证套件；
 - `swap_cart_payload.py`：只替换 `_cartdat` values body 并记录前后 hashes。
 - `compile_p8.py`：用固定 Shrinko8 版本把 `.p8` 编译成 32 KiB raw/PXA cart，不启动官方 CLI；
@@ -224,6 +225,8 @@ python3 scripts/build_independent_celeste2_player.py
 - 固定第三方源码和许可证：`third_party/SHRINKO8.md`、`third_party/shrinko8/`
 - 热加载失败证据：`experiments/hot-load-command-9/`
 - 无官方 CLI 浏览器编译入口：`public/compiler.html` + `scripts/pico8_compile_server.py`
+- 纯浏览器编译入口：`public/compiler.html` + `public/compiler-worker.js` +
+  `public/compiler-client.js`；复杂卡带 smoke：`public/compiler-smoke.html`
 - 浏览器日志与网络证据：`artifacts/browser/`
 - 浏览器编译验证：`artifacts/browser/no-cli-compiler-browser-verification.json`
 - 复杂 Celeste 2 编译 API 验证：`artifacts/browser/no-cli-compiler-celeste2-api-verification.json`
@@ -242,17 +245,26 @@ Web IDE 现在有两条可执行路线：
 2. 无 CLI 路线已有独立 `.p8 → 32KiB payload` 编译器原型，适合作为本地工具或服务端
    backend 接入同一播放器。
 
-无 CLI 浏览器入口已具备可运行的本地服务端原型：
+无 CLI 浏览器入口现在有两层：纯浏览器 Worker 是产品主线，本地服务端是调试适配器。
+
+纯浏览器入口：
+
+```bash
+python3 -m http.server 8123 --bind 127.0.0.1
+# 浏览器打开 http://127.0.0.1:8123/public/compiler.html
+# 复杂卡带 smoke: http://127.0.0.1:8123/public/compiler-smoke.html
+```
+
+页面可编译示例或上传 `.p8`/include 文件，再把返回 payload 放入共享播放器运行。源码不
+通过 `/api/compile` 上传；编译在 Worker 内完成。Pyodide 0.26.2 从固定 CDN 地址加载，
+Shrinko8 编译器归档由项目自行托管。浏览器验证已记录 `official_cli_invoked=false`、
+32768-byte payload、`mount_embedded_cart` 和 `run_cart current_filename`。
+
+本地服务端仍可用于调试或 Tauri 后端：
 
 ```bash
 ./scripts/run_browser_compiler.sh --port 8124
-# 浏览器打开 http://127.0.0.1:8124/public/compiler.html
 ```
-
-页面可编译示例或上传 `.p8`/include 文件，再把返回 payload 放入共享播放器运行。该入口
-不调用官方 CLI；浏览器验证已记录 `official_cli_invoked=false`、32768-byte payload、
-`mount_embedded_cart` 和 `run_cart current_filename`。它目前是本地服务端/Worker 前端
-原型，不是纯浏览器 Python 编译器；纯浏览器版本仍需要 Pyodide 或 TypeScript 移植。
 
 独立编译器已经覆盖 PXA 压缩、资源段、PICO-8 字符编码和 `#include`。但它的目标是
 runtime 可接受的语义兼容，不承诺 PXA 字节流与官方完全相同；raw/PXA 的 80-byte 选择阈值

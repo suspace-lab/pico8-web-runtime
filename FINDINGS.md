@@ -497,7 +497,30 @@ commit `5bf57274b35f0533413cd03b12204c8765d14372`。它已经提供正向 PXA �
 - dropped-cart 内部 parser 若能稳定调用，可能减少工作，但本次动态实验失败，接口也未
   文档化，不能作为产品依赖。
 
-### 无官方 CLI 的浏览器入口（已完成本地服务端原型）
+### 无官方 CLI 的浏览器入口（纯浏览器 Worker 已验证）
+
+`public/compiler-worker.js` 和 `public/compiler-client.js` 将固定 Shrinko8 归档加载到
+Pyodide Worker，在浏览器内直接返回 payload；`public/compiler-smoke.html` 对 Celeste 2
+的 8 个源码/include 文件做复杂卡带 smoke。`scripts/build_browser_compiler_assets.py`
+负责生成 `public/compiler/shrinko8-runtime.zip`，不打包官方 CLI 或 `pico8.dat`。
+
+真实浏览器验证：
+
+- `public/compiler.html` 初始化 Pyodide 0.26.2；
+- `constant_a.p8` 在 Worker 内编译为 32768 bytes，payload SHA-256
+  `dc4a058e67f13d8cf89e6846b5da19e51b013e7ba36677356d30d725d9e05bd6`；
+- 页面日志明确显示 `official_cli_invoked=false`；
+- 运行页随后记录 `mount_embedded_cart: constant_a.p8 (77 chars)` 和
+  `run_cart current_filename: constant_a.p8`；
+- 这次验证首次发现并修复了 Pyodide archive extract path 和缺少
+  `extract_cart_payload.py` 的 Worker 装载问题。
+
+证据：`artifacts/browser/no-cli-compiler-pyodide-verification.json`。
+
+该实现仍从固定 CDN 加载 Pyodide；编译器归档本身已由项目托管。完全离线发行还需要把
+Pyodide runtime 与其标准包一起纳入发布构建。
+
+### 本地服务端调试适配器
 
 `scripts/pico8_compile_server.py` 提供 `POST /api/compile`：浏览器提交 base64 编码的
 `.p8`/`#include` 文件，服务端临时写入后在进程内调用 Shrinko8-backed `compile_p8.py`，

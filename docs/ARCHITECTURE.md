@@ -57,6 +57,11 @@ The worker owns its virtual filesystem. Include paths are normalized, rejected i
 escaping the project root, and bounded by file count/size limits. The server prototype may remain
 as a reference adapter, but the IDE must not upload source by default.
 
+The current browser implementation is `public/compiler-worker.js` plus
+`public/compiler-client.js`. `scripts/build_browser_compiler_assets.py` creates the pinned
+`public/compiler/shrinko8-runtime.zip` archive. `public/compiler-smoke.html` is the browser-side
+complex-cart smoke test.
+
 ## Player lifecycle
 
 `load(payload)` disposes the previous VM, creates a new isolated runtime instance, and emits

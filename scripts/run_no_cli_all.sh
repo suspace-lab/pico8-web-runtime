@@ -4,7 +4,8 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "${ROOT}"
 
-python3 -m unittest -v tests/test_decompress_cart_code.py tests/test_compile_p8.py
+python3 scripts/build_browser_compiler_assets.py
+python3 -m unittest -v tests/test_decompress_cart_code.py tests/test_compile_p8.py tests/test_browser_compiler_assets.py
 python3 scripts/verify_independent_compiler.py
 python3 scripts/build_independent_celeste2_player.py
 python3 scripts/compare_pxa.py \

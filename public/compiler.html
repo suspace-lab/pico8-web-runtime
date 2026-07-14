@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PICO-8 no-CLI compiler prototype</title>
+  <title>PICO-8 browser compiler</title>
   <style>
     :root { color-scheme: dark; font: 14px ui-monospace, SFMono-Regular, Menlo, monospace; }
     body { margin: 0; background: #11151d; color: #e9edf7; }
@@ -13,35 +13,41 @@
     button:disabled { opacity: .45; cursor: wait; }
     code { color: #9fe7ff; }
     #status { color: #79d8ff; }
-    #log { min-height: 110px; padding: 12px; border: 1px solid #303a50; border-radius: 8px; white-space: pre-wrap; color: #b9f5c8; }
+    #log { min-height: 140px; padding: 12px; border: 1px solid #303a50; border-radius: 8px; white-space: pre-wrap; color: #b9f5c8; }
     iframe { width: 100%; height: 700px; border: 1px solid #303a50; border-radius: 8px; background: #222; }
+    .note { color: #b1bad0; max-width: 90ch; line-height: 1.5; }
   </style>
 </head>
 <body>
 <main>
   <h1>No-official-CLI browser compiler</h1>
-  <p>Source is posted to the local Shrinko8-backed service. This page never invokes PICO-8 CLI; the returned 32 KiB payload is then run by the shared official JS/WASM runtime.</p>
-  <p><span id="status" data-testid="status">waiting for source</span></p>
+  <p class="note">The compiler runs in a Web Worker through Pyodide and the pinned Shrinko8 source. Source stays in the browser; the returned 32 KiB payload is run by the shared official-export runtime. The initial Pyodide download comes from a pinned CDN URL and is cacheable.</p>
+  <p><span id="status" data-testid="status">starting compiler worker…</span></p>
   <div>
-    <button data-testid="compile-sample" id="compile-sample">Compile sample A</button>
-    <label>Upload .p8/include files <input data-testid="source-files" id="source-files" type="file" multiple accept=".p8,.txt"></label>
+    <button data-testid="compile-sample" id="compile-sample" disabled>Compile sample A</button>
+    <label>Upload .p8/include files <input data-testid="source-files" id="source-files" type="file" multiple accept=".p8,.lua,.txt"></label>
     <button data-testid="compile-upload" id="compile-upload" disabled>Compile selected files</button>
     <button data-testid="run-compiled" id="run-compiled" disabled>Run compiled cart</button>
   </div>
   <pre id="log" data-testid="log"></pre>
   <iframe id="player" data-testid="player" title="compiled PICO-8 cart" hidden></iframe>
 </main>
-<script>
+<script type="module">
+  import { BrowserCompiler } from "./compiler-client.js";
+
   const status = document.querySelector("#status");
   const logElement = document.querySelector("#log");
   const fileInput = document.querySelector("#source-files");
+  const compileSample = document.querySelector("#compile-sample");
   const compileUpload = document.querySelector("#compile-upload");
   const runButton = document.querySelector("#run-compiled");
   const player = document.querySelector("#player");
   let compiled = null;
+  const compiler = new BrowserCompiler("./compiler-worker.js");
 
   function log(message) {
     logElement.textContent += `[${new Date().toISOString().slice(11, 23)}] ${message}\n`;
+    logElement.scrollTop = logElement.scrollHeight;
   }
   function bytesToBase64(bytes) {
     let binary = "";
@@ -50,16 +56,15 @@
   }
   async function readFiles(files) {
     const result = {};
-    for (const file of files) result[file.name] = bytesToBase64(new Uint8Array(await file.arrayBuffer()));
+    for (const file of files) result[file.name] = await file.arrayBuffer();
     return result;
   }
   async function compile(files, main) {
-    status.textContent = "compiling without official CLI…";
     compileUpload.disabled = true;
+    compileSample.disabled = true;
+    status.textContent = "compiling in browser worker…";
     try {
-      const response = await fetch("/api/compile", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ files, main }) });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error || `HTTP ${response.status}`);
+      const data = await compiler.compile(files, main);
       compiled = data;
       const selection = data.manifest.selection;
       status.textContent = `compiled ${data.filename}: ${data.manifest.payload_size} bytes`;
@@ -71,15 +76,23 @@
       status.textContent = "compile error";
       log(`ERROR ${error.stack || error.message || error}`);
     } finally {
+      compileSample.disabled = false;
       compileUpload.disabled = fileInput.files.length === 0;
     }
   }
-  document.querySelector("#compile-sample").addEventListener("click", async () => {
-    try {
-      const response = await fetch("../samples/constant_a.p8", { cache: "no-store" });
-      if (!response.ok) throw new Error(`sample HTTP ${response.status}`);
-      await compile({ "constant_a.p8": bytesToBase64(new Uint8Array(await response.arrayBuffer())) }, "constant_a.p8");
-    } catch (error) { status.textContent = "sample fetch error"; log(`ERROR ${error.message}`); }
+  try {
+    const ready = await compiler.ready;
+    status.textContent = `compiler ready (Pyodide ${ready.pyodide})`;
+    compileSample.disabled = false;
+    log("source remains in browser; no POST /api/compile is used");
+  } catch (error) {
+    status.textContent = "compiler initialization failed";
+    log(`ERROR ${error.stack || error.message || error}`);
+  }
+  compileSample.addEventListener("click", async () => {
+    const response = await fetch("../samples/constant_a.p8", { cache: "no-store" });
+    if (!response.ok) throw new Error(`sample HTTP ${response.status}`);
+    await compile({ "constant_a.p8": await response.arrayBuffer() }, "constant_a.p8");
   });
   fileInput.addEventListener("change", () => { compileUpload.disabled = fileInput.files.length === 0; });
   compileUpload.addEventListener("click", async () => {
@@ -89,13 +102,12 @@
   });
   runButton.addEventListener("click", () => {
     if (!compiled) return;
-    sessionStorage.setItem("pico8-compiled-cart", compiled.payload_base64);
+    sessionStorage.setItem("pico8-compiled-cart", bytesToBase64(new Uint8Array(compiled.payload)));
     sessionStorage.setItem("pico8-compiled-cart-name", compiled.filename);
     player.hidden = false;
     player.src = "index.html?cart=compiled";
-    log("opened public/index.html?cart=compiled; this creates a fresh VM while reusing runtime/empty.wasm");
+    log("opened public/index.html?cart=compiled; a fresh VM reuses runtime/empty.wasm");
   });
-  window.addEventListener("error", event => log(`ERROR ${event.message}`));
 </script>
 </body>
 </html>

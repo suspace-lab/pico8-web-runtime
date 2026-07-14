@@ -1,0 +1,45 @@
+{
+  "date": "2026-07-14",
+  "url": "http://127.0.0.1:8126/public/compiler.html",
+  "browser_surface": "Codex in-app browser",
+  "compiler_page": {
+    "status": "compiler ready (Pyodide 0.26.2)",
+    "source_transport": "browser Worker; no POST /api/compile",
+    "compiler": "shrinko8",
+    "official_cli_invoked": false,
+    "filename": "constant_a.p8",
+    "payload_size": 32768,
+    "payload_sha256": "dc4a058e67f13d8cf89e6846b5da19e51b013e7ba36677356d30d725d9e05bd6",
+    "encoding": "raw",
+    "decoded_code_length": 77,
+    "log_excerpt": [
+      "source remains in browser; no POST /api/compile is used",
+      "compiler=shrinko8; official_cli_invoked=false",
+      "payload=dc4a058e67f13d8cf89e6846b5da19e51b013e7ba36677356d30d725d9e05bd6"
+    ]
+  },
+  "runtime_page": {
+    "payload_log": "payload ready: Cart COMPILED, 32768 bytes",
+    "runtime_asset_log": "shared runtime.js loaded into one combined in-memory script",
+    "mount_log": "mount_embedded_cart: constant_a.p8 (77 chars)",
+    "run_log": "run_cart current_filename: constant_a.p8 running_filename: constant_a.p8",
+    "audio_init": "Sample Rate: 48000; Buffer Size: 1024",
+    "runtime_errors": []
+  },
+  "complex_cart_smoke": {
+    "url": "http://127.0.0.1:8126/public/compiler-smoke.html",
+    "source_files": 8,
+    "status": "ok",
+    "compiler": "shrinko8",
+    "official_cli_invoked": false,
+    "filename": "celeste2.p8",
+    "payload_size": 32768,
+    "payload_sha256": "00cbfa5a16c9abd4ed185af0b1625e8060d0f4a1a9feb56768d8fd7014b55501",
+    "decoded_code_length": 45718,
+    "encoding": "pxa"
+  },
+  "limitations": [
+    "Pyodide 0.26.2 was fetched from its pinned CDN URL during this test.",
+    "The browser page uses a fresh VM for Run; it does not prove same-VM hot switching."
+  ]
+}
