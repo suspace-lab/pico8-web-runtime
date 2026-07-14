@@ -125,4 +125,5 @@ compatibility fixtures in this repository.
 - Evidence and limitations: `FINDINGS.md`, `artifacts/`, `experiments/`
 - PXA boundary evidence: `scripts/summarize_pxa_boundary.py`, `scripts/sweep_pxa_boundary.py`,
   `artifacts/pxa-boundary*.{json,md}`
-- Product decisions: `docs/ROADMAP.md`, `docs/ARCHITECTURE.md`
+- Product decisions and requirement audit: `docs/ROADMAP.md`, `docs/ARCHITECTURE.md`,
+  `docs/COMPLETION-AUDIT.md`

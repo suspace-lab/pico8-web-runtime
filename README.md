@@ -113,6 +113,7 @@ public/        复用单份 runtime.js/WASM 的双卡带播放器
 external-carts/ 固定来源与哈希的外部复杂卡带研究 fixture
 references/    FAKE-08 等外部实现的版本固定对照记录
 tests/         解压与格式验证测试
+docs/          产品架构、IDE/API、路线图和 requirement completion audit
 ```
 
 ## 一条命令复现
@@ -260,6 +261,7 @@ python3 scripts/build_independent_celeste2_player.py
 ## 关键产物
 
 - 完整结论：`FINDINGS.md`
+- 原始任务逐项完成度审计：`docs/COMPLETION-AUDIT.md`
 - 全量文件清单：`artifacts/inventory/export-inventory.{json,md}`
 - 跨卡带 runtime 报告：`artifacts/runtime-comparison.{json,md}`
 - 11 个二进制 payload：`artifacts/payloads/`
