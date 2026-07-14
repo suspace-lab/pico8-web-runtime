@@ -19,23 +19,23 @@
   "files": [
     {
       "path": "README.md",
-      "sha256": "74f785645329c65c356bb796f0e899656605bce3138b8ec7ce48e7c4312c54fd",
-      "size": 2322
+      "sha256": "6f409fbf9acbcc445f2dc498b65143c0de065f47c813fd70892a665d3a8de8c7",
+      "size": 2650
     },
     {
       "path": "bootstrap.js",
-      "sha256": "895d801c080519076274d6270b6092d4bd5e30daeb83478c0236f1823b9d150c",
-      "size": 8746
+      "sha256": "d0f3b568faac749af3670a55b3b71145100653b0b35960f708758c6859b2ace1",
+      "size": 10764
     },
     {
       "path": "cart-format-smoke.html",
-      "sha256": "2aaa653b9601f9972a097ce9e9680f963142f5502401fbe128e263c44ffd164c",
-      "size": 1355
+      "sha256": "5221848ff664d741f823e547fbcbf356e3a91de5a9c0416e4c00ffe9975b9a29",
+      "size": 1949
     },
     {
       "path": "cart-format.js",
-      "sha256": "583c027a563fde30d1863ecdc45fc7e0244a86cba72d732686e452d61b5e4291",
-      "size": 5068
+      "sha256": "694cbf9cd9f397537bcd38d16721221c84bb65e830e25d41e93de4fb8c0edb73",
+      "size": 5548
     },
     {
       "path": "carts/a.cart",
@@ -84,13 +84,13 @@
     },
     {
       "path": "ide.html",
-      "sha256": "c40b9465abcd3f9fdf44f2e8cba3b3e93f28e72ab1ddb6b785c7eb63c69053f9",
-      "size": 2902
+      "sha256": "97cf007ae3b0b0c6ea309ba322dd6bd680f0991b96aa1a33eb5cb224270eb4bd",
+      "size": 3673
     },
     {
       "path": "ide.js",
-      "sha256": "3da73256ec4b4ddb9f75b59a96e66b5a1f3576c1085b9c0b943cd38eed6f4b87",
-      "size": 13621
+      "sha256": "3ae660cbf6b2be66d1e9a8d875768972e69b0ac2acbedba69a88866ceca0098f",
+      "size": 23589
     },
     {
       "path": "index.html",
@@ -104,13 +104,28 @@
     },
     {
       "path": "manifest.json",
-      "sha256": "041dff0b2e9b03985d2ce78a064311863d142a12b05fe368b0c2e06e2ce1b9c2",
-      "size": 1672
+      "sha256": "2de5a44b2c249dbed9c6f1131a30819a3263f767c913bdd06f09523f42acb0aa",
+      "size": 1673
     },
     {
       "path": "multicart-sdk-smoke.html",
       "sha256": "565921598f4cb2c116e4f5307ec97f8202e738f9bca7b099641bb208442c1647",
       "size": 3031
+    },
+    {
+      "path": "p8-png-smoke.html",
+      "sha256": "e86f76fa5c09c7c0f67608c8e36f507e502e84dd2cd3d6b6cf042ee9307507a9",
+      "size": 1608
+    },
+    {
+      "path": "p8-png.js",
+      "sha256": "18b9114607f0cc8d44e6bf76e7b6d8f568eaad2807a92be6e64bb79146fd79f8",
+      "size": 3167
+    },
+    {
+      "path": "player-controls-smoke.html",
+      "sha256": "de62da5efee6fabf392015f45e6f0a1631c2d3cbe9ae2ef4c51a242544e5d163",
+      "size": 3698
     },
     {
       "path": "player-load-reload-smoke.html",
@@ -124,8 +139,8 @@
     },
     {
       "path": "player-sdk.js",
-      "sha256": "964e50dcc5318d21a9de4fbe7c2c3fcbd0a0c5dd5560b01d990478ec818bf6fd",
-      "size": 7178
+      "sha256": "44cf76f550a25f129e009edd22b1a6b2797dccda757ae8e57e31c9263cb4c07c",
+      "size": 8307
     },
     {
       "path": "player-start-reload-smoke.html",
@@ -154,8 +169,8 @@
     },
     {
       "path": "service-worker.js",
-      "sha256": "8e181394bd9e614bc6e034664e01b47df7ec438abf3b02ecd1e05c1a4d150fd0",
-      "size": 1231
+      "sha256": "eaf662a8f1aa0f0f2852d4cc7d5f5610424cf3d31617085bf9b9dc270f0190d4",
+      "size": 1290
     }
   ],
   "official_cli_invoked": false,

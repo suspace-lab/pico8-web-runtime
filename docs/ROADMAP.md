@@ -42,8 +42,12 @@ button injection, volume control, and structured runtime/error events. Use a dis
 equivalent VM boundary and reuse the same runtime/WASM URLs.
 
 Gate: repeated load/dispose cycles, Restart, multicart transport and complex-cart execution pass.
-Input delivery and audible audio remain explicit compatibility gates; see
+Input delivery and audible audio remain explicit compatibility gates; the SDK now exposes
+pause/resume, audio wake-up and the official sound toggle, while browser policy still applies.
+The pause smoke is green through the host-loop fallback; the PICO-8 state field remained false in
+that run because the runtime reports it asynchronously. See
 `artifacts/browser/input-audio-persistence-verification.json`.
+The lifecycle control follow-up is recorded in `artifacts/browser/player-controls-verification.json`.
 
 ### M3 — Compatibility suite
 
@@ -64,11 +68,12 @@ follow-up hardening.
 Gate: compile and one-click Run have passed in `artifacts/browser/ide-verification.json`; persistence
 and include-specific UI tests remain next.
 
-### M5 — Asset editors and distribution (in progress)
+### M5 — Asset editors and distribution (first slice complete)
 
-Sprite/map editing, a PWA manifest/service worker, a static release copier, and runtime provenance
-checks are now present. The next slices are palette/flag/SFX/music editing, `.p8.png` support,
-shareable project archives, and optional Tauri packaging.
+Sprite/map/flags/music/SFX editing, SFX info-byte editing, payload-level `.cart` export,
+payload-only `.p8.png` import/export, PWA shell caching, a static release copier, and runtime
+provenance checks are now present. The next slices are shareable project archives, IndexedDB and
+editor hardening, a fully self-contained Pyodide bundle, and optional Tauri packaging.
 
 ## Explicitly deferred
 

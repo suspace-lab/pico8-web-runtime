@@ -12,8 +12,8 @@
     </div>
     <div class="toolbar" role="toolbar" aria-label="Project actions">
       <button id="new-file" type="button">New file</button>
-      <button id="import-file" type="button">Import .p8</button>
-      <input id="file-input" type="file" accept=".p8,text/plain" hidden>
+      <button id="import-file" type="button">Import .p8 / .p8.png</button>
+      <input id="file-input" type="file" accept=".p8,.p8.png,image/png,text/plain" hidden>
       <button id="export-file" type="button">Export .p8</button>
       <button id="compile" class="primary" type="button">Compile</button>
       <button id="run" class="primary" type="button">Run</button>
@@ -36,10 +36,15 @@
       <section class="asset-editor" aria-label="Cart resources">
         <div class="panel-title"><span>Cart resources</span><span id="asset-dirty-mark"></span></div>
         <div class="asset-toolbar">
-          <label>View <select id="asset-kind"><option value="sprite">Sprite</option><option value="map">Map</option></select></label>
+          <label>View <select id="asset-kind"><option value="sprite">Sprite</option><option value="map">Map</option><option value="flags">Flags</option><option value="music">Music</option><option value="sfx">SFX</option></select></label>
           <label id="asset-index-label">Sprite <input id="asset-index" type="number" min="0" max="255" value="0"></label>
           <label id="asset-color-label">Colour <select id="asset-color"></select></label>
+          <label id="asset-secondary-label" hidden>Channel <input id="asset-secondary" type="number" min="0" max="3" value="0"></label>
+          <label id="asset-value-label" hidden>Value <input id="asset-value" type="number" min="0" max="65535" value="0"></label>
+          <label id="asset-info-label" hidden>Info <input id="asset-info-index" type="number" min="0" max="3" value="0"></label>
+          <label id="asset-info-value-label" hidden>Info value <input id="asset-info-value" type="number" min="0" max="255" value="0"></label>
           <button id="export-cart" type="button" disabled>Export .cart</button>
+          <button id="export-png" type="button" disabled>Export .p8.png</button>
         </div>
         <canvas id="asset-canvas" width="128" height="128" aria-label="Editable cart resource"></canvas>
         <pre id="asset-summary" aria-live="polite">Compile a cart to inspect resources.</pre>
@@ -54,4 +59,4 @@
     </section>
   </section>
 </main>
-<script type="module" src="ide.js"></script>
+<script type="module" src="ide.js?v=resource-sections"></script>

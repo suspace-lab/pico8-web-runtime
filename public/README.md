@@ -24,14 +24,18 @@ source in localStorage, compiles it in `compiler-worker.js` without the official
 the resulting payload to `player-sdk.js`. The IDE uses a fresh iframe for each Run and reuses the
 same runtime URLs. See `../docs/IDE.md` for the lifecycle and current compatibility limits.
 
-The Cart resources panel edits packed sprite pixels and map cells after compilation and can export
-the resulting fixed-size `.cart`. This is a payload-level edit; Export `.p8` remains source-only.
-`ide.html` registers `service-worker.js`, which caches the same-origin player/compiler shell for
-repeat offline use. Build a verified static copy with `python3 scripts/build_release.py`.
+The Cart resources panel edits packed sprite pixels, map cells, flags, music cells, and SFX notes
+plus the four SFX info bytes after compilation. It can export the resulting fixed-size `.cart` or
+the payload-only 160×205 `.p8.png` container. These are payload-level edits; Export `.p8` remains
+source-only, and importing `.p8.png` cannot recover Lua source text. `ide.html` registers
+`service-worker.js`, which caches the same-origin player/compiler shell for repeat offline use.
+Build a verified static copy with `python3 scripts/build_release.py`.
 
 Embed the lifecycle API directly with `import { Pico8Player } from "./player-sdk.js"`; the API
-supports `load`, `loadCarts`, `start`, `restart`, `setButtons`, `dispose`, plus `started` and
-runtime `running` events. Same-VM arbitrary cart switching is intentionally not promised.
+supports `load`, `loadCarts`, `start`, `restart`, host `pause`/`resume`, `resumeAudio`,
+`toggleSound`, `setButtons`, `dispose`, plus structured lifecycle/runtime events. Same-VM
+arbitrary cart switching is intentionally not promised. Audio still follows browser user-gesture
+policy; see `../artifacts/browser/player-controls-verification.json`.
 
 This is runtime-file reuse with VM reinitialization, not an in-VM hot switch. Failed in-VM and
 iframe experiments are preserved under `experiments/`.

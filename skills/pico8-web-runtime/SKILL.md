@@ -23,6 +23,9 @@ compatibility fixtures in this repository.
 - Direct resource editing must use `public/cart-format.js`'s explicit offsets and fixed-size
   validation. Distinguish payload-level `.cart` edits from source-level `.p8` export; never claim
   that a raw-memory mutation was round-tripped back into Lua/resource text.
+- `.p8.png` is a payload container, not a source archive: use `public/p8-png.js` and
+  `scripts/p8_png_check.py` to validate the pinned 160×205 RGBA8 low-bit-lane format. It can
+  round-trip 0x8000 payload bytes, but it cannot recover `.p8` source text or the PNG label/trailer.
 - The supported switching model is dispose/recreate VM while reusing cached runtime assets. Do
   not make the failed command-9 same-VM loader a product dependency.
 
@@ -48,7 +51,10 @@ compatibility fixtures in this repository.
 - For a runtime change, compare the WASM hash and canonical runtime hash before and after, then
   run at least one visual/input fixture and one complex multi-file cart.
 - For a player change, verify `load`, `restart`, `dispose`, input bridge, console errors, and
-  audio initialization. Recreating the VM is expected; in-VM hot switching is not required.
+  audio initialization. If lifecycle controls change, run `public/player-controls-smoke.html`:
+  host pause/resume must be distinguished from the asynchronously reported PICO-8 state, and
+  WebAudio must be reported as browser-policy dependent. Recreating the VM is expected; in-VM
+  hot switching is not required.
 
 ## Where to look
 

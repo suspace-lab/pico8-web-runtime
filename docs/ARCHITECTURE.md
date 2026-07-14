@@ -23,8 +23,8 @@ and loads the immutable runtime suffix; it must never patch arbitrary runtime of
   pinned Shrinko8/Pyodide compiler adapter.
 - `public/player-sdk.js` + `public/bootstrap.js`: runtime asset manifest, iframe lifecycle,
   payload injection and structured signals.
-- `public/ide.html`, `public/ide.js`, `public/ide.css`: code-first editor and direct sprite/map
-  resource editor.
+- `public/ide.html`, `public/ide.js`, `public/ide.css`: code-first editor and direct
+  sprite/map/flags/music/SFX resource editor.
 - `scripts/`, `exports/`, `artifacts/`, `experiments/`: reproducible investigation evidence and
   release inputs, not application dependencies.
 
@@ -90,9 +90,10 @@ claim that arbitrary same-VM `load()`/`reload()` hot switching has been solved.
 
 `cart-format.js` operates on a copied or validated 32 KiB payload. Sprite pixels use packed
 nibbles at `0x0000..0x1fff`; map rows 0–31 use `0x2000..0x2fff`, while rows 32–63 intentionally
-share the upper half of sprite memory at `0x1000..0x1fff`. The IDE's first editor slice shows an
-8×8 sprite or a 16×16 map viewport and exports the edited raw `.cart`; it does not rewrite `.p8`
-source sections. Flags, music and SFX offsets are exposed for the next asset-editor slice.
+share the upper half of sprite memory at `0x1000..0x1fff`; flags, music, and SFX (including four
+info bytes per sound) use their verified offsets. The IDE exports the edited raw `.cart` or the
+payload-only `.p8.png`; it does not rewrite `.p8` source sections. `p8-png.js` implements the
+160×205 RGBA8 low-bit-lane container used by the pinned Shrinko8 fixture.
 
 ## Compatibility policy
 

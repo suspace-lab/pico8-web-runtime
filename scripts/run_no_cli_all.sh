@@ -7,6 +7,14 @@ cd "${ROOT}"
 python3 scripts/build_browser_compiler_assets.py
 python3 -m unittest -v tests/test_decompress_cart_code.py tests/test_compile_p8.py tests/test_browser_compiler_assets.py tests/test_multicart.py
 node scripts/cart_format_check.mjs
+png_check_tmp="$(mktemp -d)"
+trap 'rm -rf "${png_check_tmp}"' EXIT
+python3 scripts/compile_p8.py third_party/shrinko8/test_compare/genend.p8 \
+  --output "${png_check_tmp}/genend.cart" >/dev/null
+python3 scripts/p8_png_check.py third_party/shrinko8/test_compare/genend.p8.png \
+  --expected "${png_check_tmp}/genend.cart"
+trap - EXIT
+rm -rf "${png_check_tmp}"
 python3 scripts/verify_independent_compiler.py
 python3 scripts/build_compatibility_report.py
 python3 scripts/build_independent_celeste2_player.py
@@ -20,7 +28,7 @@ python3 scripts/compare_pxa.py \
 python3 scripts/summarize_pxa_boundary.py \
   --json artifacts/pxa-boundary.json --markdown artifacts/pxa-boundary.md
 python3 -m py_compile scripts/*.py
-for javascript in public/bootstrap.js public/player-sdk.js public/compiler-client.js public/compiler-worker.js public/cart-format.js public/ide.js scripts/cart_format_check.mjs; do
+for javascript in public/bootstrap.js public/player-sdk.js public/compiler-client.js public/compiler-worker.js public/cart-format.js public/p8-png.js public/ide.js scripts/cart_format_check.mjs; do
   node --check "${javascript}"
 done
 git diff --check

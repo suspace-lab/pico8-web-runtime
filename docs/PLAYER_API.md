@@ -27,11 +27,17 @@ Methods:
   runtime receives all names through `_cartname` and all bytes through contiguous `_cartdat`.
 - `start()`: run the cart in the current shell.
 - `restart()`: call the supported `Module.pico8Reset()` path.
+- `pause()` / `resume()`: request the official shell's `Module.pico8SetPaused()` path and
+  pause/resume the Emscripten main loop as a deterministic host fallback. The event detail
+  includes `paused` (host state) and `pico8Paused` (the runtime's asynchronously reported state).
+- `resumeAudio()`: request the shell-owned `AudioContext` to resume; call from a user gesture.
+- `toggleSound()`: call the official shell's `Module.pico8ToggleSound()` path.
 - `setButtons(bitfield)`: set player-one PICO-8 button bits.
 - `dispose()`: remove the iframe and listeners; call before discarding the instance.
 
 `loaded` includes `cartCount` and `cartNames` for multicarts. Events currently exposed are
-`loaded`, `started`, `running`, `restarted`, `disposed`, `log`, and `error`. `started` is emitted
+`loaded`, `started`, `running`, `restarted`, `paused`, `resumed`, `audio`, `sound-toggled`,
+`disposed`, `log`, and `error`. `started` is emitted
 after the shell's `p8_run_cart()` call returns and includes a boolean `running` shell flag;
 `running` is emitted when the shell's runtime print callback observes
 `run_cart current_filename`. The two signals are separate because repeated fresh VMs can expose

@@ -150,6 +150,31 @@ export class Pico8Player extends EventTarget {
     return this;
   }
 
+  pause() {
+    if (!this.iframe?.contentWindow) throw new Error("player is not loaded");
+    this.iframe.contentWindow.postMessage({ type: "pico8-player-command", command: "pause", instance: this.instance.id }, location.origin);
+    return this;
+  }
+
+  resume() {
+    if (!this.iframe?.contentWindow) throw new Error("player is not loaded");
+    this.iframe.contentWindow.postMessage({ type: "pico8-player-command", command: "resume", instance: this.instance.id }, location.origin);
+    return this;
+  }
+
+  /** Wake the shell-owned WebAudio context from a user gesture when browsers suspend it. */
+  resumeAudio() {
+    if (!this.iframe?.contentWindow) throw new Error("player is not loaded");
+    this.iframe.contentWindow.postMessage({ type: "pico8-player-command", command: "resume-audio", instance: this.instance.id }, location.origin);
+    return this;
+  }
+
+  toggleSound() {
+    if (!this.iframe?.contentWindow) throw new Error("player is not loaded");
+    this.iframe.contentWindow.postMessage({ type: "pico8-player-command", command: "toggle-sound", instance: this.instance.id }, location.origin);
+    return this;
+  }
+
   setButtons(bitfield) {
     if (!this.iframe?.contentWindow) throw new Error("player is not loaded");
     this.iframe.contentWindow.postMessage({ type: "pico8-player-command", command: "buttons", buttons: [bitfield], instance: this.instance.id }, location.origin);

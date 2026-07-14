@@ -1,10 +1,10 @@
 "use strict";
 
-const CACHE_NAME = "pico8-web-runtime-shell-v1";
+const CACHE_NAME = "pico8-web-runtime-shell-v3";
 const LOCAL_ASSETS = [
-  "ide.html", "ide.css", "ide.js", "cart-format.js", "pwa-manifest.json",
+  "ide.html", "ide.css", "ide.js", "ide.js?v=resource-sections", "p8-png.js", "cart-format.js", "pwa-manifest.json",
   "compiler-worker.js", "compiler-client.js", "compiler/shrinko8-runtime.zip",
-  "runtime/runtime.js", "runtime/empty.wasm", "bootstrap.js", "index.html",
+  "runtime/runtime.js", "runtime/empty.wasm", "bootstrap.js", "player-sdk.js", "index.html",
   "carts/a.cart", "carts/b.cart",
 ];
 
@@ -25,4 +25,3 @@ self.addEventListener("fetch", event => {
     return response;
   }).catch(() => request.mode === "navigate" ? caches.match("ide.html") : Response.error())));
 });
-

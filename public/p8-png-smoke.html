@@ -1,0 +1,37 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>PICO-8 PNG container smoke</title>
+<pre id="result">running…</pre>
+<script type="module">
+  import { decodeP8Png, encodeP8Png, P8_PNG_DIMENSIONS } from "./p8-png.js";
+
+  const resultElement = document.querySelector("#result");
+  const sha256 = async bytes => {
+    const digest = await crypto.subtle.digest("SHA-256", bytes);
+    return [...new Uint8Array(digest)].map(value => value.toString(16).padStart(2, "0")).join("");
+  };
+  try {
+    const response = await fetch("../third_party/shrinko8/test_compare/genend.p8.png", { cache: "no-store" });
+    if (!response.ok) throw new Error(`fixture HTTP ${response.status}`);
+    const fixture = await response.blob();
+    const payload = await decodeP8Png(fixture);
+    const encoded = await encodeP8Png(payload);
+    const roundTrip = await decodeP8Png(encoded);
+    const result = {
+      status: payload.length === 0x8000 && roundTrip.every((value, index) => value === payload[index]) ? "ok" : "partial",
+      dimensions: P8_PNG_DIMENSIONS,
+      fixture_bytes: fixture.size,
+      encoded_bytes: encoded.size,
+      payload_bytes: payload.length,
+      payload_sha256: await sha256(payload),
+      round_trip_sha256: await sha256(roundTrip),
+      official_cli_invoked: false,
+    };
+    window.__p8PngSmokeResult = result;
+    resultElement.textContent = JSON.stringify(result, null, 2);
+  } catch (error) {
+    const result = { status: "error", message: error.stack || String(error) };
+    window.__p8PngSmokeResult = result;
+    resultElement.textContent = JSON.stringify(result, null, 2);
+  }
+</script>

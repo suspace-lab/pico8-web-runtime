@@ -170,6 +170,42 @@ window.addEventListener("message", event => {
   if (message.command === "restart" && window.Module && typeof Module.pico8Reset === "function") {
     Module.pico8Reset();
     window.__pico8NotifyParent?.("restarted");
+  } else if ((message.command === "pause" || message.command === "resume") && window.Module) {
+    const paused = message.command === "pause";
+    if (typeof Module.pico8SetPaused === "function") {
+      Module.pico8SetPaused(paused);
+    } else if (typeof Module.pico8TogglePaused === "function" && Boolean(window.pico8_state?.is_paused) !== paused) {
+      Module.pico8TogglePaused();
+    }
+    // The PICO-8 command is asynchronous and can be ignored while a fresh
+    // exported runtime is still entering its main loop.  Emscripten exposes a
+    // stable host-loop boundary, so use it as a deterministic lifecycle
+    // fallback while retaining the official PICO-8 pause request above.
+    if (paused && typeof Module.pauseMainLoop === "function") Module.pauseMainLoop();
+    if (!paused && typeof Module.resumeMainLoop === "function") Module.resumeMainLoop();
+    window.__pico8HostPaused = paused;
+    window.__pico8NotifyParent?.(paused ? "paused" : "resumed", {
+      paused,
+      pico8Paused: Boolean(window.pico8_state?.is_paused),
+    });
+  } else if (message.command === "resume-audio") {
+    try {
+      if (typeof window.p8_create_audio_context === "function") window.p8_create_audio_context();
+      const context = window.pico8_audio_context;
+      const result = context && typeof context.resume === "function" ? context.resume() : Promise.resolve();
+      Promise.resolve(result).then(() => {
+        window.__pico8NotifyParent?.("audio", { state: context?.state || "missing" });
+      }).catch(error => {
+        window.__pico8NotifyParent?.("error", { message: error.stack || String(error) });
+      });
+    } catch (error) {
+      window.__pico8NotifyParent?.("error", { message: error.stack || String(error) });
+    }
+  } else if (message.command === "toggle-sound" && window.Module && typeof Module.pico8ToggleSound === "function") {
+    Module.pico8ToggleSound();
+    window.__pico8NotifyParent?.("sound-toggled", {
+      enabled: Number(window.pico8_state?.sound_volume || 0) > 0,
+    });
   } else if (message.command === "start") {
     const deadline = Date.now() + 10000;
     const startWhenReady = () => {

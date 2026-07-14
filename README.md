@@ -20,8 +20,9 @@ PICO-8 v0.2.7 的本批官方 Web 导出可以拆成：
 WASM、HTML 和卡带名保持不变。`public/` 中的最小原型进一步把两个 32 KiB cart 与单份
 JS/WASM 分开保存并运行。
 
-IDE 现在还可以在编译后的 payload 上编辑 packed sprite/map，并导出 `.cart`；这类资源
-编辑不会伪装成对 `.p8` 源码的反向编译。
+IDE 现在还可以在编译后的 payload 上编辑 packed sprite/map、flags、music 和 SFX（含四个
+SFX info 字节），并导出 `.cart` 或 160×205 的 `.p8.png`。这类资源编辑不会伪装成对
+`.p8` 源码的反向编译；`.p8.png` 只恢复 32 KiB payload，不能恢复源文本。
 
 当前原型的换卡级别是“重建页面/VM，但复用同一 URL 的公共 runtime 文件”；当前 VM
 可以通过 `Module.pico8Reset()` 重启。尚未完成不重建 VM 的任意卡带热切换。
@@ -248,12 +249,17 @@ python3 scripts/build_independent_celeste2_player.py
   `public/multicart-sdk-smoke.html`
 - 代码优先 Web IDE：`public/ide.html`、`public/ide.js`、`docs/IDE.md`
 - Cart 资源格式与编辑器：`public/cart-format.js`、`public/cart-format-smoke.html`；IDE 的
-  Sprite/Map 面板支持直接 payload 编辑与 `.cart` 导出；
+  Sprite/Map/Flags/Music/SFX 面板支持直接 payload 编辑与 `.cart` 导出；
+- `.p8.png` payload 容器：`public/p8-png.js`、`public/p8-png-smoke.html` 和
+  `scripts/p8_png_check.py`；浏览器 round-trip 证据见
+  `artifacts/browser/p8-png-verification.json`；
 - 兼容性矩阵：`artifacts/compatibility/compatibility-report.{json,md}`；
 - 离线/发布：`public/service-worker.js`、`public/pwa-manifest.json`、
   `artifacts/release/release-manifest.json`；
 - Player 双 VM 启动证据：`public/player-start-reload-smoke.html`、
   `artifacts/browser/player-start-reload-verification.json`
+- Player 宿主 pause/resume、音频唤醒和 sound toggle smoke：`public/player-controls-smoke.html`、
+  `artifacts/browser/player-controls-verification.json`
 - 输入/音频/持久化兼容性边界：`public/input-audio-persistence-smoke.html`、
   `artifacts/browser/input-audio-persistence-verification.json`
 - IDE 编译并运行证据：`artifacts/browser/ide-verification.json`

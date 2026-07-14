@@ -1,0 +1,88 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>PICO-8 player controls smoke</title>
+<style>
+  body { margin: 0; background: #11151d; color: #e9edf7; font: 14px ui-monospace, monospace; }
+  #status, #log { margin: 16px; white-space: pre-wrap; }
+  #player { width: 100%; height: 720px; }
+</style>
+<div id="status">starting…</div>
+<pre id="log"></pre>
+<button id="start" type="button">Run controls smoke (user gesture)</button>
+<div id="player"></div>
+<script type="module">
+  import { Pico8Player } from "./player-sdk.js";
+
+  const status = document.querySelector("#status");
+  const logElement = document.querySelector("#log");
+  const startButton = document.querySelector("#start");
+  const write = value => { logElement.textContent += `${value}\n`; };
+  const player = new Pico8Player("#player");
+  const events = [];
+  for (const type of ["started", "running", "paused", "resumed", "audio", "sound-toggled", "error"]) {
+    player.addEventListener(type, event => {
+      events.push({ type, detail: event.detail || {} });
+      write(`${type}: ${JSON.stringify(event.detail || {})}`);
+    });
+  }
+
+  const sleep = milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds));
+  async function waitForEvent(type, timeoutMs = 10000) {
+    const deadline = Date.now() + timeoutMs;
+    while (Date.now() < deadline) {
+      if (events.some(event => event.type === type)) return true;
+      await sleep(100);
+    }
+    return false;
+  }
+  async function runSmoke() {
+    startButton.disabled = true;
+    try {
+      const payload = await (await fetch("../artifacts/independent-payloads/runtime_smoke.cart", { cache: "no-store" })).arrayBuffer();
+      await player.load(payload, { filename: "runtime_smoke.p8" });
+      player.start();
+      const runtimeReported = await waitForEvent("running");
+      player.resumeAudio();
+      await sleep(300);
+      const frame = player.iframe?.contentWindow;
+      const started = Boolean(frame?.p8_is_running) && runtimeReported;
+      const before = { paused: Boolean(frame?.pico8_state?.is_paused), audio: frame?.pico8_audio_context?.state || "missing" };
+      player.pause();
+      await sleep(150);
+      const paused = Boolean(frame?.pico8_state?.is_paused);
+      player.resume();
+      await sleep(150);
+      const resumed = !Boolean(frame?.pico8_state?.is_paused);
+      player.toggleSound();
+      await sleep(150);
+      const soundEnabledAfterToggle = Number(frame?.pico8_state?.sound_volume || 0) > 0;
+      const hostPaused = events.some(event => event.type === "paused" && event.detail.paused === true);
+      const hostResumed = events.some(event => event.type === "resumed" && event.detail.paused === false);
+      const result = {
+        status: started && hostPaused && hostResumed ? "ok" : "partial",
+        started,
+        before,
+        paused,
+        resumed,
+        host_paused_after_pause: hostPaused,
+        host_resumed_after_resume: hostResumed,
+        sound_enabled_after_toggle: soundEnabledAfterToggle,
+        audio_event_seen: events.some(event => event.type === "audio"),
+        official_cli_invoked: false,
+      };
+      window.__playerControlsSmokeResult = result;
+      write(JSON.stringify(result));
+      status.textContent = `smoke ${result.status}`;
+    } catch (error) {
+      const result = { status: "error", message: error.stack || String(error) };
+      window.__playerControlsSmokeResult = result;
+      write(result.message);
+      status.textContent = "smoke error";
+    } finally {
+      startButton.disabled = false;
+    }
+  }
+
+  status.textContent = "ready — click Run controls smoke";
+  startButton.addEventListener("click", () => { void runSmoke(); }, { once: true });
+</script>

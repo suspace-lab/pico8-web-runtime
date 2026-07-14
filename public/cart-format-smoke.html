@@ -5,10 +5,18 @@
 <script type="module">
 import {
   readMapCell,
+  readFlag,
+  readMusicCell,
+  readSfxInfo,
+  readSfxNote,
   readSpritePixel,
   resourceSummary,
   validatePayload,
   writeMapCell,
+  writeFlag,
+  writeMusicCell,
+  writeSfxInfo,
+  writeSfxNote,
   writeSpritePixel,
 } from "./cart-format.js";
 
@@ -23,11 +31,19 @@ try {
   };
   writeSpritePixel(payload, 0, 0, 15);
   writeMapCell(payload, 7, 7, 0x2a);
+  writeFlag(payload, 3, 0x81, 1);
+  writeMusicCell(payload, 2, 1, 0x42);
+  writeSfxNote(payload, 4, 5, 0xabcd);
+  writeSfxInfo(payload, 4, 2, 0x77);
   const after = {
     sprite_0_0: readSpritePixel(payload, 0, 0),
     map_7_7: readMapCell(payload, 7, 7),
+    flag_3_plane_1: readFlag(payload, 3, 1),
+    music_2_channel_1: readMusicCell(payload, 2, 1),
+    sfx_4_note_5: readSfxNote(payload, 4, 5),
+    sfx_4_info_2: readSfxInfo(payload, 4, 2),
   };
-  if (before.sprite_0_0 !== 0 || before.map_7_7 !== 0 || after.sprite_0_0 !== 15 || after.map_7_7 !== 0x2a) {
+  if (before.sprite_0_0 !== 0 || before.map_7_7 !== 0 || after.sprite_0_0 !== 15 || after.map_7_7 !== 0x2a || after.flag_3_plane_1 !== 0x81 || after.music_2_channel_1 !== 0x42 || after.sfx_4_note_5 !== 0xabcd || after.sfx_4_info_2 !== 0x77) {
     throw new Error(`unexpected sample values: ${JSON.stringify({ before, after })}`);
   }
   window.__cartFormatSmoke = { status: "ok", before, after, summary: resourceSummary(payload) };

@@ -133,6 +133,20 @@ export function writeSfxNote(payload, sound, note, value) {
   return data;
 }
 
+export function sfxInfoOffset(sound, index) {
+  between(sound, 0, 63, "sfx sound");
+  between(index, 0, 3, "sfx info index");
+  return OFFSETS.sfx + sound * 0x44 + 0x40 + index;
+}
+
+export function readSfxInfo(payload, sound, index) { return payloadView(payload)[sfxInfoOffset(sound, index)]; }
+
+export function writeSfxInfo(payload, sound, index, value) {
+  const data = payloadView(payload);
+  data[sfxInfoOffset(sound, index)] = byte(value, "sfx info value");
+  return data;
+}
+
 export function resourceSummary(payload) {
   const data = payloadView(payload);
   const countNonZero = (start, length) => data.subarray(start, start + length).reduce((n, value) => n + (value !== 0 ? 1 : 0), 0);

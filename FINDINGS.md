@@ -587,8 +587,8 @@ payload → Pico8Player 新 iframe VM。IDE 的浏览器 smoke 记录了：
   `run_cart current_filename: main.p8`。
 
 证据：`artifacts/browser/ide-verification.json`。当前存储是 localStorage、编辑器是原生
-textarea；这刻意先验证产品边界，CodeMirror/Monaco、IndexedDB、debounced compile、
-`.p8.png`、SFX/music editor 和完全离线 Pyodide 发行仍不冒充已经完成。
+textarea；这刻意先验证产品边界，CodeMirror/Monaco、IndexedDB、debounced compile、项目
+归档和完全离线 Pyodide 发行仍未冒充已经完成。
 
 ### M5 首个资源与发布切片
 
@@ -599,9 +599,10 @@ sprite packed nibble 位于 `0x0000..0x1fff`，map 下半部位于 `0x2000..0x2f
 map 写入、上半部偏移和固定 32768-byte summary。
 
 IDE 的 Cart resources 面板已在真实浏览器编译后验证：编译前导出按钮禁用；编译后可见
-resource summary；点击 sprite canvas 后出现 `Asset changed — Run uses the edited payload`
-和 dirty 标记。`.cart` 导出携带直接 payload 修改，`.p8` 导出仍只携带源文本；当前仅
-提供 sprite 与 16×16 map 视口，尚未实现 palette/flag/SFX/music 的完整编辑器。
+resource summary；Sprite/Map/Flags/Music/SFX 五类视图都可读写 payload，SFX 还可写四个
+info 字节，并出现 `Asset changed — Run uses the edited payload` 和 dirty 标记。`.cart`
+导出携带直接 payload 修改，`.p8` 导出仍只携带源文本。证据：
+`artifacts/browser/ide-resource-sections-verification.json`。
 
 `scripts/build_compatibility_report.py` 生成 `artifacts/compatibility/compatibility-report.*`：
 11 个官方金样全部资源区和解码 Lua 通过，8/11 wire payload 字节完全一致；runtime_smoke
@@ -614,6 +615,17 @@ cart 和 Shrinko8 archive 做 hash/size provenance 校验；service worker 缓�
 归档，但 Pyodide CDN 仍是首次编译外部依赖，所以这是“缓存后可离线”，不是空中隔离的完整
 Pyodide 发布。
 
+### `.p8.png` 容器与资源门禁
+
+固定版本 Shrinko8 的 `third_party/shrinko8/pico_cart.py:174-213` 使用 160×205 RGBA8 PNG：
+前 32768 个像素的 RGBA 每个低两位拼成一个 cart byte，剩余像素是标签/尾部区域。仓库的
+`public/p8-png.js` 只实现这一 payload 位面，`scripts/p8_png_check.py` 用标准库解析 PNG
+过滤器和 zlib；它不声称可以恢复 `.p8` 源文本、标签或尾部。`public/p8-png-smoke.html`
+对独立编译的 `genend.p8` 做浏览器解码→编码→解码，输入/输出 payload SHA-256 都是
+`f3f6318fd10c9fafaedd3687b485f538f7058decc39a0ab4b50cc6b6be9f2157`，尺寸为 160×205；
+证据在 `artifacts/browser/p8-png-verification.json`。这把 `.p8.png` 支持限定为 payload
+导入/导出，而不是源代码 round-trip。
+
 ### 重建 VM 的运行态信号
 
 `Pico8Player.start()` 现在暴露两个不同层级的信号：`started` 表示调用 shell 的
@@ -622,6 +634,13 @@ Pyodide 发布。
 `started/running=true` 的 shell 状态；第二次 iframe 的 runtime print 事件仍可能不重复，
 因此 IDE 不能只用 `running` 作为唯一启动判据。证据：
 `artifacts/browser/player-start-reload-verification.json`。
+
+Player SDK 后续控制切片已补齐 `pause()` / `resume()`、`resumeAudio()` 和 `toggleSound()`。
+暂停先发官方 `Module.pico8SetPaused()`，再用 Emscripten `pauseMainLoop/resumeMainLoop` 作为
+宿主生命周期兜底；浏览器 smoke 的 `host_paused_after_pause` 与
+`host_resumed_after_resume` 均为 true，而该次运行的 `pico8_state.is_paused` 仍为 false，说明
+不能把宿主暂停事件误写成 PICO-8 内部状态。音频初始为 `suspended`，未把自动化环境中没有持续
+用户激活的 WebAudio 当作 audible 通过。证据：`artifacts/browser/player-controls-verification.json`。
 
 ### 输入、音频和持久化边界
 
@@ -704,9 +723,12 @@ WebAudio 为 48 kHz、1024 sample buffer；没有持续的真实用户音频 res
   启动与 X 输入验证；证据在 `artifacts/independent-payloads/` 和
   `experiments/complex-cart-celeste2/independent-player.json`、
   `experiments/complex-cart-celeste2/independent-browser-verification.json`。
-- IDE sprite/map payload editor、cart-format offsets、service-worker shell 和 release
-  provenance hash checks；证据在 `public/cart-format-smoke.html`、
-  `artifacts/compatibility/`、`artifacts/release/`。
+- IDE sprite/map/flags/music/SFX payload editor（含 SFX info）、cart-format offsets、
+  `.p8.png` 浏览器 round-trip、service-worker shell 和 release provenance hash checks；
+  证据在 `public/cart-format-smoke.html`、`artifacts/browser/ide-resource-sections-verification.json`、
+  `artifacts/browser/p8-png-verification.json`、`artifacts/compatibility/`、`artifacts/release/`。
+- `Pico8Player` 的宿主 pause/resume 生命周期、音频唤醒请求和 sound toggle 命令；证据在
+  `artifacts/browser/player-controls-verification.json`。
 
 ### 高概率但未完全验证
 
@@ -719,6 +741,5 @@ WebAudio 为 48 kHz、1024 sample buffer；没有持续的真实用户音频 res
 - 官方 raw/PXA 选择规则的完整边界 sweep、完整 token-limit 等价性和 PXA 逐字节匹配。
 - audible audio（in-app browser 的 shell context 报 suspended）。
 - 针对输入行为的可视化功能样本；只确认输入初始化路径无错误。
-- 完整的 music/flag/SFX 编辑器、`.p8.png` round-trip、完全离线 Pyodide 包和 shareable
-  project archive。
+- `.p8` 源码到资源文本的反向序列化、完全离线 Pyodide 包和 shareable project archive。
 - 官方 runtime 的再分发/产品嵌入许可边界；技术可行不等于授权可分发。

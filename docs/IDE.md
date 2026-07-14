@@ -19,10 +19,11 @@ The compiler request contains a project file map and a main filename. The worker
 unsafe paths and size overages, returns a manifest with `official_cli_invoked: false`, and
 never writes source back to the repository. The editor stores source files under the browser
 key `pico8-web-runtime.ide.project.v1`; use Export `.p8` for a portable plain-text file.
-After compiling, the Cart resources panel can inspect/edit an 8×8 sprite or a 16×16 map
-viewport using the verified raw-memory offsets. Export `.cart` preserves the complete 32 KiB
-payload, including direct resource edits; those edits are not reverse-written into Lua,
-`__gfx__`, or `__map__` source sections.
+After compiling, the Cart resources panel can inspect/edit packed sprite pixels, map cells, flags,
+music cells, SFX notes, and the four SFX info bytes using the verified raw-memory offsets. Export
+`.cart` preserves the complete 32 KiB payload, including direct resource edits; those edits are not
+reverse-written into Lua, `__gfx__`, `__map__`, or other source sections. Export/import `.p8.png`
+uses `public/p8-png.js` and preserves payload bits only; source text is not recoverable.
 
 ## Run locally
 
@@ -43,8 +44,8 @@ because the second fresh VM did not always repeat the print callback in the embe
   the same Shrinko8 compiler used by the batch tests;
 - local project persistence, file selection, import/export, compile diagnostics and runtime log
   are implemented;
-- sprite/map resource editing is present as a first slice; flags/SFX/music editors and `.p8.png`
-  import remain deferred;
+- sprite/map/flags/music/SFX resource editing is present, including SFX info bytes; `.p8.png`
+  payload import/export is present and has both Python and browser round-trip checks;
 - the PWA service worker caches the same-origin player/compiler shell and Shrinko8 archive. Pyodide
   itself is still a CDN dependency on the first compiler start, so this is offline-capable after
   those CDN assets are cached, not a fully self-contained air-gapped compiler;

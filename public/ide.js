@@ -2,12 +2,21 @@
 
 import { BrowserCompiler } from "./compiler-client.js";
 import { Pico8Player } from "./player-sdk.js";
+import { decodeP8Png, encodeP8Png } from "./p8-png.js";
 import {
   PALETTE,
+  readFlag,
   readMapCell,
+  readMusicCell,
+  readSfxInfo,
+  readSfxNote,
   readSpritePixel,
   resourceSummary,
+  writeFlag,
   writeMapCell,
+  writeMusicCell,
+  writeSfxInfo,
+  writeSfxNote,
   writeSpritePixel,
 } from "./cart-format.js";
 
@@ -40,10 +49,19 @@ const elements = {
   assetIndexLabel: document.querySelector("#asset-index-label"),
   assetColor: document.querySelector("#asset-color"),
   assetColorLabel: document.querySelector("#asset-color-label"),
+  assetSecondary: document.querySelector("#asset-secondary"),
+  assetSecondaryLabel: document.querySelector("#asset-secondary-label"),
+  assetValue: document.querySelector("#asset-value"),
+  assetValueLabel: document.querySelector("#asset-value-label"),
+  assetInfoLabel: document.querySelector("#asset-info-label"),
+  assetInfoIndex: document.querySelector("#asset-info-index"),
+  assetInfoValueLabel: document.querySelector("#asset-info-value-label"),
+  assetInfoValue: document.querySelector("#asset-info-value"),
   assetCanvas: document.querySelector("#asset-canvas"),
   assetSummary: document.querySelector("#asset-summary"),
   assetDirty: document.querySelector("#asset-dirty-mark"),
   exportCart: document.querySelector("#export-cart"),
+  exportPng: document.querySelector("#export-png"),
 };
 
 function initialProject() {
@@ -65,6 +83,7 @@ const state = {
   player: null,
   lastCompile: null,
   assetDirty: false,
+  importedPayload: false,
   busy: false,
 };
 
@@ -96,11 +115,14 @@ function selectFile(name) {
   state.dirty = false;
   state.lastCompile = null;
   state.assetDirty = false;
+  state.importedPayload = false;
   elements.active.textContent = name;
   elements.source.value = state.files[name];
   elements.dirty.textContent = "";
   elements.assetDirty.textContent = "";
   elements.exportCart.disabled = true;
+  elements.exportPng.disabled = true;
+  elements.exportPng.disabled = true;
   renderFiles();
   renderAssets();
   persist();
@@ -161,23 +183,137 @@ function drawMap(payload) {
   }
 }
 
+function drawFlags(payload) {
+  const ctx = elements.assetCanvas.getContext("2d");
+  const selected = selectedNumber() & 0xff;
+  const plane = Number(elements.assetSecondary.value) || 0;
+  ctx.clearRect(0, 0, 128, 128);
+  for (let tile = 0; tile < 256; tile += 1) {
+    const x = tile & 15;
+    const y = tile >> 4;
+    const value = readFlag(payload, tile, plane);
+    ctx.fillStyle = value ? PALETTE[(value + tile) & 15] : "#0b1118";
+    ctx.fillRect(x * 8, y * 8, 8, 8);
+    if (tile === selected) { ctx.strokeStyle = "#fff"; ctx.strokeRect(x * 8 + 1, y * 8 + 1, 6, 6); }
+  }
+  ctx.strokeStyle = "rgba(255,255,255,.18)";
+  for (let n = 0; n <= 16; n += 1) { ctx.beginPath(); ctx.moveTo(n * 8, 0); ctx.lineTo(n * 8, 128); ctx.stroke(); ctx.beginPath(); ctx.moveTo(0, n * 8); ctx.lineTo(128, n * 8); ctx.stroke(); }
+}
+
+function drawMusic(payload) {
+  const ctx = elements.assetCanvas.getContext("2d");
+  const selected = Math.max(0, Math.min(63, selectedNumber()));
+  const channel = Math.max(0, Math.min(3, Number(elements.assetSecondary.value) || 0));
+  ctx.clearRect(0, 0, 128, 128);
+  for (let pattern = 0; pattern < 64; pattern += 1) for (let ch = 0; ch < 4; ch += 1) {
+    const value = readMusicCell(payload, pattern, ch);
+    ctx.fillStyle = PALETTE[(value + ch * 3) & 15];
+    ctx.fillRect(ch * 32, pattern * 2, 32, 2);
+    if (pattern === selected && ch === channel) { ctx.strokeStyle = "#fff"; ctx.strokeRect(ch * 32 + 1, pattern * 2 + 1, 30, 1); }
+  }
+}
+
+function drawSfx(payload) {
+  const ctx = elements.assetCanvas.getContext("2d");
+  const sound = Math.max(0, Math.min(63, selectedNumber()));
+  const selectedNote = Math.max(0, Math.min(31, Number(elements.assetSecondary.value) || 0));
+  ctx.clearRect(0, 0, 128, 128);
+  for (let note = 0; note < 32; note += 1) {
+    const value = readSfxNote(payload, sound, note);
+    const height = Math.max(1, Math.round(((value & 0xffff) / 0xffff) * 120));
+    ctx.fillStyle = PALETTE[(note + (value >> 8)) & 15];
+    ctx.fillRect(note * 4, 128 - height, 3, height);
+    if (note === selectedNote) { ctx.strokeStyle = "#fff"; ctx.strokeRect(note * 4, 1, 3, 126); }
+  }
+}
+
+function selectionLabel(kind) {
+  if (kind === "sprite") return "Sprite ";
+  if (kind === "map") return "Map tile ";
+  if (kind === "flags") return "Tile ";
+  if (kind === "music") return "Pattern ";
+  return "Sound ";
+}
+
 function renderAssets() {
   const compiled = state.lastCompile;
   const ctx = elements.assetCanvas.getContext("2d");
   if (!compiled) {
     elements.assetSummary.textContent = "Compile a cart to inspect resources.";
     elements.exportCart.disabled = true;
+    elements.exportPng.disabled = true;
     ctx.clearRect(0, 0, 128, 128);
     return;
   }
   elements.exportCart.disabled = false;
+  elements.exportPng.disabled = false;
   const summary = resourceSummary(compiled.payload);
-  elements.assetSummary.textContent = `${JSON.stringify(summary, null, 2)}\n` +
-    (state.assetDirty ? "Direct resource edits are included in the next Run/export." : "Resource view is read-only until you click the canvas.");
   const kind = elements.assetKind.value;
-  elements.assetIndexLabel.firstChild.textContent = kind === "sprite" ? "Sprite " : "Map tile ";
+  elements.assetIndexLabel.firstChild.textContent = selectionLabel(kind);
   elements.assetColorLabel.hidden = kind !== "sprite";
-  if (kind === "sprite") drawSprite(compiled.payload); else drawMap(compiled.payload);
+  elements.assetSecondaryLabel.hidden = !["flags", "music", "sfx"].includes(kind);
+  elements.assetValueLabel.hidden = !["flags", "music", "sfx"].includes(kind);
+  elements.assetSecondaryLabel.firstChild.textContent = kind === "flags" ? "Plane " : kind === "music" ? "Channel " : "Note ";
+  elements.assetSecondary.max = kind === "flags" ? "1" : kind === "music" ? "3" : "31";
+  elements.assetValue.max = kind === "sfx" ? "65535" : "255";
+  elements.assetInfoLabel.hidden = kind !== "sfx";
+  elements.assetInfoValueLabel.hidden = kind !== "sfx";
+  if (kind === "flags") elements.assetValue.value = String(readFlag(compiled.payload, selectedNumber() & 0xff, Number(elements.assetSecondary.value) || 0));
+  else if (kind === "music") elements.assetValue.value = String(readMusicCell(compiled.payload, selectedNumber() & 63, Number(elements.assetSecondary.value) || 0));
+  else if (kind === "sfx") {
+    elements.assetValue.value = String(readSfxNote(compiled.payload, selectedNumber() & 63, Number(elements.assetSecondary.value) || 0));
+    elements.assetInfoValue.value = String(readSfxInfo(compiled.payload, selectedNumber() & 63, Number(elements.assetInfoIndex.value) || 0));
+  }
+  const selection = kind === "flags"
+    ? `selected flag value: ${readFlag(compiled.payload, selectedNumber() & 0xff, Number(elements.assetSecondary.value) || 0)}`
+    : kind === "music"
+      ? `selected music value: ${readMusicCell(compiled.payload, selectedNumber() & 63, Number(elements.assetSecondary.value) || 0)}`
+      : kind === "sfx"
+        ? `selected sfx note: ${readSfxNote(compiled.payload, selectedNumber() & 63, Number(elements.assetSecondary.value) || 0)}; info=${[0, 1, 2, 3].map(index => readSfxInfo(compiled.payload, selectedNumber() & 63, index)).join(",")}`
+        : "";
+  elements.assetSummary.textContent = `${JSON.stringify(summary, null, 2)}\n${selection}\n` +
+    (state.assetDirty ? "Direct resource edits are included in the next Run/export." : "Resource view is read-only until you click the canvas.");
+  if (kind === "sprite") drawSprite(compiled.payload);
+  else if (kind === "map") drawMap(compiled.payload);
+  else if (kind === "flags") drawFlags(compiled.payload);
+  else if (kind === "music") drawMusic(compiled.payload);
+  else drawSfx(compiled.payload);
+}
+
+function applyAssetField() {
+  if (!state.lastCompile || state.busy) return;
+  const kind = elements.assetKind.value;
+  const index = selectedNumber();
+  const secondary = Number(elements.assetSecondary.value) || 0;
+  const value = Number(elements.assetValue.value) || 0;
+  try {
+    if (kind === "flags") writeFlag(state.lastCompile.payload, index & 0xff, value, secondary);
+    else if (kind === "music") writeMusicCell(state.lastCompile.payload, index & 63, secondary, value);
+    else if (kind === "sfx") writeSfxNote(state.lastCompile.payload, index & 63, secondary, value);
+    else return;
+    state.assetDirty = true;
+    elements.assetDirty.textContent = "●";
+    setStatus("Asset changed — Run uses the edited payload");
+    window.__pico8Ide.lastCompile = state.lastCompile;
+    renderAssets();
+  } catch (error) { setStatus(error.message, true); }
+}
+
+function applySfxInfoField() {
+  if (!state.lastCompile || state.busy || elements.assetKind.value !== "sfx") return;
+  try {
+    writeSfxInfo(
+      state.lastCompile.payload,
+      selectedNumber() & 63,
+      Number(elements.assetInfoIndex.value) || 0,
+      Number(elements.assetInfoValue.value) || 0,
+    );
+    state.assetDirty = true;
+    elements.assetDirty.textContent = "●";
+    setStatus("Asset changed — Run uses the edited payload");
+    window.__pico8Ide.lastCompile = state.lastCompile;
+    renderAssets();
+  } catch (error) { setStatus(error.message, true); }
 }
 
 function editAsset(event) {
@@ -188,8 +324,28 @@ function editAsset(event) {
   if (elements.assetKind.value === "sprite") {
     const sprite = selectedNumber();
     writeSpritePixel(state.lastCompile.payload, (sprite & 15) * 8 + Math.floor(x / 16), (sprite >> 4) * 8 + Math.floor(y / 16), Number(elements.assetColor.value));
-  } else {
+  } else if (elements.assetKind.value === "map") {
     writeMapCell(state.lastCompile.payload, x >> 3, y >> 3, selectedNumber());
+  } else if (elements.assetKind.value === "flags") {
+    elements.assetIndex.value = String((y >> 3) * 16 + (x >> 3));
+    elements.assetValue.value = String(readFlag(state.lastCompile.payload, Number(elements.assetIndex.value), Number(elements.assetSecondary.value) || 0));
+    renderAssets();
+    return;
+  } else if (elements.assetKind.value === "music") {
+    const pattern = Math.max(0, Math.min(63, Math.floor(y / 2)));
+    const channel = Math.max(0, Math.min(3, Math.floor(x / 32)));
+    elements.assetIndex.value = String(pattern);
+    elements.assetSecondary.value = String(channel);
+    elements.assetValue.value = String(readMusicCell(state.lastCompile.payload, pattern, channel));
+    renderAssets();
+    return;
+  } else {
+    const sound = selectedNumber() & 63;
+    const note = Math.max(0, Math.min(31, Math.floor(x / 4)));
+    elements.assetSecondary.value = String(note);
+    elements.assetValue.value = String(readSfxNote(state.lastCompile.payload, sound, note));
+    renderAssets();
+    return;
   }
   state.assetDirty = true;
   elements.assetDirty.textContent = "●";
@@ -210,6 +366,22 @@ function exportCart() {
   setStatus(`Exported ${link.download}`);
 }
 
+async function exportPng() {
+  if (!state.lastCompile) return setStatus("Compile or import a cart before exporting", true);
+  try {
+    const blob = await encodeP8Png(state.lastCompile.payload);
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `${state.lastCompile.filename.replace(/\.p8(?:\.png)?$/i, "")}.p8.png`;
+    link.click();
+    URL.revokeObjectURL(url);
+    setStatus(`Exported ${link.download} (payload + blank label/trailer)`);
+  } catch (error) {
+    setStatus(`PNG export failed: ${error.message}`, true);
+  }
+}
+
 async function ensureCompiler() {
   if (!state.compiler) state.compiler = new BrowserCompiler("compiler-worker.js");
   return state.compiler.ready;
@@ -227,6 +399,7 @@ async function compile() {
       state.active,
     );
     state.lastCompile = { payload: new Uint8Array(result.payload), manifest: result.manifest, filename: result.filename };
+    state.importedPayload = false;
     state.assetDirty = false;
     showDiagnostic(JSON.stringify({
       official_cli_invoked: result.official_cli_invoked,
@@ -284,7 +457,35 @@ function addFile() {
 async function importFile(file) {
   if (!file) return;
   const name = file.name.replace(/[\\/\r\n]/g, "_");
-  if (!name.toLowerCase().endsWith(".p8")) return setStatus("Only plain .p8 source files are supported", true);
+  if (name.toLowerCase().endsWith(".p8.png") || file.type === "image/png") {
+    try {
+      const payload = await decodeP8Png(file);
+      const sourceName = name.replace(/\.p8\.png$/i, ".p8");
+      state.active = sourceName;
+      state.files[sourceName] = `-- imported ${name}; PNG carts do not contain recoverable source text\n`;
+      state.lastCompile = {
+        payload,
+        filename: name,
+        manifest: { source_format: "p8.png", official_cli_invoked: false, payload_size: payload.byteLength },
+      };
+      state.importedPayload = true;
+      state.dirty = false;
+      state.assetDirty = false;
+      elements.active.textContent = sourceName;
+      elements.source.value = state.files[sourceName];
+      elements.dirty.textContent = "";
+      elements.assetDirty.textContent = "";
+      renderFiles();
+      renderAssets();
+      persist();
+      showDiagnostic("Imported .p8.png payload; source text is not recoverable from the PNG container.");
+      setStatus(`Imported ${name} — payload ready to Run/export`);
+    } catch (error) {
+      setStatus(`PNG import failed: ${error.message}`, true);
+    }
+    return;
+  }
+  if (!name.toLowerCase().endsWith(".p8")) return setStatus("Only .p8 source or .p8.png cart files are supported", true);
   state.files[name] = await file.text();
   selectFile(name);
   setStatus(`Imported ${name}`);
@@ -306,10 +507,12 @@ elements.source.addEventListener("input", () => {
   state.files[state.active] = elements.source.value;
   state.dirty = true;
   state.lastCompile = null;
+  state.importedPayload = false;
   state.assetDirty = false;
   elements.dirty.textContent = "●";
   elements.assetDirty.textContent = "";
   elements.exportCart.disabled = true;
+  elements.exportPng.disabled = true;
   renderAssets();
   setStatus("Source changed — compile required");
   persist();
@@ -319,9 +522,14 @@ document.querySelector("#import-file").addEventListener("click", () => document.
 document.querySelector("#file-input").addEventListener("change", event => importFile(event.target.files[0]));
 document.querySelector("#export-file").addEventListener("click", exportFile);
 elements.exportCart.addEventListener("click", exportCart);
+elements.exportPng.addEventListener("click", () => { void exportPng(); });
 elements.assetKind.addEventListener("change", renderAssets);
 elements.assetIndex.addEventListener("input", renderAssets);
 elements.assetColor.addEventListener("change", renderAssets);
+elements.assetSecondary.addEventListener("input", applyAssetField);
+elements.assetValue.addEventListener("input", applyAssetField);
+elements.assetInfoIndex.addEventListener("input", renderAssets);
+elements.assetInfoValue.addEventListener("input", applySfxInfoField);
 elements.assetCanvas.addEventListener("click", editAsset);
 elements.compile.addEventListener("click", () => compile().catch(() => {}));
 elements.run.addEventListener("click", () => run());
