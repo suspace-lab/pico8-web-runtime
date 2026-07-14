@@ -34,6 +34,9 @@ compatibility fixtures in this repository.
 - The command-9 negative gate covers two representations: a raw `.p8` source and a valid
   `.p8.png` passed through the official `p8_drop_file` handler. Do not reinterpret the visible
   `loading url_str` log as a successful load without a new `run_cart/current_filename` record.
+- The browser compiler defaults to the checked-in Pyodide 0.26.2 bundle under
+  `public/compiler/pyodide/0.26.2/`. Keep its per-file hash inventory and MPL-2.0 notice in
+  `public/compiler/manifest.json`; `?pyodide=cdn` is an explicit fallback, never the default.
 
 ## Change workflow
 
@@ -46,6 +49,8 @@ compatibility fixtures in this repository.
    evidence under `artifacts/browser/`; do not infer browser success from a Python unit test.
 5. Run `python3 scripts/build_compatibility_report.py` for compiler/fixture changes and
    `python3 scripts/build_release.py` when runtime, manifest, or offline-shell files change.
+   Browser compiler changes must also prove the local Pyodide path in a real browser, not only
+   the CDN fallback.
 6. Update `FINDINGS.md` for research conclusions and `docs/` for product/API behavior.
 7. Make a focused Git commit with the test command and compatibility scope in the message.
 

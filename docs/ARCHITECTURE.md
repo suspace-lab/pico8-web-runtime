@@ -63,8 +63,9 @@ as a reference adapter, but the IDE must not upload source by default.
 
 The current browser implementation is `public/compiler-worker.js` plus
 `public/compiler-client.js`. `scripts/build_browser_compiler_assets.py` creates the pinned
-`public/compiler/shrinko8-runtime.zip` archive. `public/compiler-smoke.html` is the browser-side
-complex-cart smoke test.
+`public/compiler/shrinko8-runtime.zip` archive and verifies the same-origin Pyodide 0.26.2
+bundle under `public/compiler/pyodide/0.26.2/`; `public/compiler/manifest.json` records hashes
+and the MPL-2.0 notice. `public/compiler-smoke.html` is the browser-side complex-cart smoke test.
 
 ## Player lifecycle
 

@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Package the minimal Python compiler sources for the browser Pyodide worker.
+"""Package and verify the browser compiler's pinned third-party assets.
 
-The generated zip intentionally contains only the pinned Shrinko8 Python modules and
-the repository's compiler/decompressor adapters.  Pyodide itself remains a browser
-dependency so this script does not install or bundle a Python runtime.
+The generated zip contains the independent Shrinko8 adapter.  The fixed Pyodide
+runtime is checked in separately because it is large and is loaded by URL from the
+Worker; keeping both inventories in one manifest makes the release auditable and
+allows the browser compiler to run without a network connection.
 """
 
 from __future__ import annotations
@@ -19,10 +20,29 @@ ROOT = Path(__file__).resolve().parent.parent
 SHRINKO8 = ROOT / "third_party" / "shrinko8"
 OUTPUT = ROOT / "public" / "compiler" / "shrinko8-runtime.zip"
 MANIFEST = ROOT / "public" / "compiler" / "manifest.json"
+PYODIDE_VERSION = "0.26.2"
+PYODIDE_ROOT = ROOT / "public" / "compiler" / "pyodide" / PYODIDE_VERSION
+PYODIDE_LICENSE = ROOT / "public" / "compiler" / "pyodide" / "LICENSE"
+PYODIDE_FILES = (
+    "pyodide.js",
+    "pyodide.asm.js",
+    "pyodide.asm.wasm",
+    "python_stdlib.zip",
+    "pyodide-lock.json",
+)
 
 
 def sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
+
+
+def file_record(path: Path, relative_to: Path) -> dict[str, object]:
+    data = path.read_bytes()
+    return {
+        "path": str(path.relative_to(relative_to)),
+        "size": len(data),
+        "sha256": sha256(data),
+    }
 
 
 def build(output: Path = OUTPUT, manifest_path: Path = MANIFEST) -> dict[str, object]:
@@ -42,6 +62,14 @@ def build(output: Path = OUTPUT, manifest_path: Path = MANIFEST) -> dict[str, ob
             archive.write(source, archive_name)
 
     data = output.read_bytes()
+    pyodide_files: list[dict[str, object]] = []
+    for name in PYODIDE_FILES:
+        path = PYODIDE_ROOT / name
+        if not path.exists():
+            raise RuntimeError(f"missing pinned Pyodide asset: {path}")
+        pyodide_files.append(file_record(path, ROOT))
+    if not PYODIDE_LICENSE.exists():
+        raise RuntimeError(f"missing Pyodide license: {PYODIDE_LICENSE}")
     result: dict[str, object] = {
         "compiler": "shrinko8",
         "shrinko8_commit": "5bf57274b35f0533413cd03b12204c8765d14372",
@@ -51,8 +79,12 @@ def build(output: Path = OUTPUT, manifest_path: Path = MANIFEST) -> dict[str, ob
         "sha256": sha256(data),
         "files": [name for _, name in files],
         "pyodide": {
-            "version": "0.26.2",
-            "source": "https://cdn.jsdelivr.net/pyodide/v0.26.2/full/",
+            "version": PYODIDE_VERSION,
+            "index": f"compiler/pyodide/{PYODIDE_VERSION}/",
+            "source": f"https://cdn.jsdelivr.net/pyodide/v{PYODIDE_VERSION}/full/",
+            "self_contained": True,
+            "license": "public/compiler/pyodide/LICENSE",
+            "files": pyodide_files,
         },
     }
     manifest_path.parent.mkdir(parents=True, exist_ok=True)

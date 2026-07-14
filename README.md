@@ -148,8 +148,8 @@ python3 scripts/build_release.py
 ```
 
 输出在 `artifacts/release/site/`，并写出 `release-manifest.json`。PWA service worker 缓存
-同源 runtime、WASM、compiler archive 和 IDE 壳；Pyodide CDN 仍是首次编译的外部依赖，
-因此“离线”需要先缓存该 CDN 资源。
+同源 runtime、WASM、compiler archive、固定版本 Pyodide 核心和 IDE 壳，因此发布站点可以
+在首次启动时不访问 CDN；`compiler-worker.js?pyodide=cdn` 只保留为显式诊断 fallback。
 
 浏览器验证是交互步骤，不由 `run_all.sh` 假装完成。重建后启动静态服务器：
 
@@ -234,7 +234,8 @@ python3 scripts/build_independent_celeste2_player.py
 - `sweep_pxa_boundary.py`：扫描独立编译器在官方边界区间附近的 raw/PXA 选择（不伪装成
   官方 cutoff）；
 - `pico8_compile_server.py`：无官方 CLI 的本地 JSON 编译 API；
-- `build_browser_compiler_assets.py`：打包浏览器 Pyodide Worker 所需的固定编译器归档；
+- `build_browser_compiler_assets.py`：打包固定编译器归档，并校验仓库内 Pyodide 核心 hash；
+- `fetch_pyodide_assets.py`：按固定 URL/SHA-256 下载或离线校验 Pyodide 0.26.2 及 MPL-2.0 许可证；
 - `run_no_cli_all.sh`：运行无 CLI 编译、PXA 和静态验证套件；
 - `build_compatibility_report.py`：生成官方金样与独立编译器的语义/字节级兼容矩阵；
 - `build_release.py`：校验 runtime/cart/compiler hash 并复制静态发布目录；
@@ -299,6 +300,7 @@ python3 scripts/build_independent_celeste2_player.py
 - IDE 编译并运行证据：`artifacts/browser/ide-verification.json`
 - 浏览器日志与网络证据：`artifacts/browser/`
 - 浏览器编译验证：`artifacts/browser/no-cli-compiler-browser-verification.json`
+- 同源自包含 Pyodide 浏览器验证：`artifacts/browser/no-cli-compiler-local-pyodide-verification.json`
 - 音乐资源兼容性验证：`public/music-resource-smoke.html`、
   `artifacts/browser/music-resource-verification.json`
 - 复杂 Celeste 2 编译 API 验证：`artifacts/browser/no-cli-compiler-celeste2-api-verification.json`
@@ -329,8 +331,9 @@ python3 -m http.server 8123 --bind 127.0.0.1
 ```
 
 页面可编译示例或上传 `.p8`/include 文件，再把返回 payload 放入共享播放器运行。源码不
-通过 `/api/compile` 上传；编译在 Worker 内完成。Pyodide 0.26.2 从固定 CDN 地址加载，
-Shrinko8 编译器归档由项目自行托管。浏览器验证已记录 `official_cli_invoked=false`、
+通过 `/api/compile` 上传；编译在 Worker 内完成。默认加载仓库内固定的 Pyodide 0.26.2
+核心，只有显式给 Worker 加 `?pyodide=cdn` 才访问固定 CDN。浏览器验证已记录
+`pyodide_mode=local`、`official_cli_invoked=false`、
 32768-byte payload、`mount_embedded_cart` 和 `run_cart current_filename`。
 
 代码优先 IDE 入口：
@@ -350,12 +353,13 @@ IDE 使用原生 textarea、localStorage、BrowserCompiler Worker 和 Pico8Playe
 ./scripts/run_browser_compiler.sh --port 8124
 ```
 
-独立编译器已经覆盖 PXA 压缩、资源段、PICO-8 字符编码和 `#include`。但它的目标是
+独立编译器已经覆盖 PXA 压缩、资源段、PICO-8 字符编码和 `#include`。Pyodide 核心和标准库
+已作为版本化 MPL-2.0 第三方资产纳入 release，并由 `public/compiler/manifest.json` 记录
+逐文件大小/hash。它的目标是
 runtime 可接受的语义兼容，不承诺 PXA 字节流与官方完全相同；raw/PXA 的 80-byte 选择阈值
 目前是基于 v0.2.7 样本的显式推断。正式产品仍需扩大边界 golden tests，并审查 Shrinko8
 及官方 runtime 的许可证/再分发边界。Tauri/Electron 可在两条路线之间提供 fallback；
-纯浏览器 Worker 已完成原型，但仍从固定 CDN 加载 Pyodide，完全离线发行需要把 Pyodide
-runtime 一并打包。
+纯浏览器 Worker 已完成同源自包含原型，冷启动约 13 MB 的体积是当前产品的明确成本。
 
 尚未完成：同 VM 任意换卡、command 9 异步 loader 的成功调用、自动化环境下的可听音频、
 输入与 save persistence 的跨 runtime 版本完整兼容矩阵，以及官方 runtime 的产品再分发许可；

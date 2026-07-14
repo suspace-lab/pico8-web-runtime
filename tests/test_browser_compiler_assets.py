@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import hashlib
 from pathlib import Path
 from zipfile import ZipFile
 import unittest
@@ -9,6 +10,7 @@ import unittest
 ROOT = Path(__file__).resolve().parent.parent
 ARCHIVE = ROOT / "public" / "compiler" / "shrinko8-runtime.zip"
 MANIFEST = ROOT / "public" / "compiler" / "manifest.json"
+PYODIDE_ROOT = ROOT / "public" / "compiler" / "pyodide" / "0.26.2"
 
 
 class BrowserCompilerAssetTests(unittest.TestCase):
@@ -28,6 +30,28 @@ class BrowserCompilerAssetTests(unittest.TestCase):
         ):
             self.assertIn(required, names)
         self.assertEqual(manifest["size"], ARCHIVE.stat().st_size)
+
+    def test_pinned_pyodide_bundle_is_self_contained_and_hashed(self) -> None:
+        manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+        pyodide = manifest["pyodide"]
+        self.assertTrue(pyodide["self_contained"])
+        self.assertEqual("compiler/pyodide/0.26.2/", pyodide["index"])
+        self.assertEqual("public/compiler/pyodide/LICENSE", pyodide["license"])
+        self.assertTrue((ROOT / pyodide["license"]).exists())
+        expected = {
+            "public/compiler/pyodide/0.26.2/pyodide.js",
+            "public/compiler/pyodide/0.26.2/pyodide.asm.js",
+            "public/compiler/pyodide/0.26.2/pyodide.asm.wasm",
+            "public/compiler/pyodide/0.26.2/python_stdlib.zip",
+            "public/compiler/pyodide/0.26.2/pyodide-lock.json",
+        }
+        self.assertEqual({item["path"] for item in pyodide["files"]}, expected)
+        for item in pyodide["files"]:
+            path = ROOT / item["path"]
+            self.assertTrue(path.exists(), path)
+            data = path.read_bytes()
+            self.assertEqual(item["size"], len(data), path)
+            self.assertEqual(item["sha256"], hashlib.sha256(data).hexdigest(), path)
 
 
 if __name__ == "__main__":

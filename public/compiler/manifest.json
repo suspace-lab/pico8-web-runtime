@@ -37,6 +37,36 @@
     "scripts/extract_cart_payload.py"
   ],
   "pyodide": {
+    "files": [
+      {
+        "path": "public/compiler/pyodide/0.26.2/pyodide.js",
+        "sha256": "037907919d58ac79dbee2eee57e96507b79fad58260ab847dc6200443915c20f",
+        "size": 14767
+      },
+      {
+        "path": "public/compiler/pyodide/0.26.2/pyodide.asm.js",
+        "sha256": "704e56d209d8b867c8dd42e754a246db0175e448d59a46530803bdddfdfc78e0",
+        "size": 1229628
+      },
+      {
+        "path": "public/compiler/pyodide/0.26.2/pyodide.asm.wasm",
+        "sha256": "8f631d8453672664131b2d4c9c41f3adf5d32e9efda2cb421d3fdf38cab57a21",
+        "size": 10087885
+      },
+      {
+        "path": "public/compiler/pyodide/0.26.2/python_stdlib.zip",
+        "sha256": "0dd443755a0244ae3052f2e0834413d68c43f362c651edd47b785ea9d26e4853",
+        "size": 2341761
+      },
+      {
+        "path": "public/compiler/pyodide/0.26.2/pyodide-lock.json",
+        "sha256": "0cb7ca8faf9c35af92b4d261996ddd51dd9a6c1074ee59279f1570d67af29644",
+        "size": 105980
+      }
+    ],
+    "index": "compiler/pyodide/0.26.2/",
+    "license": "public/compiler/pyodide/LICENSE",
+    "self_contained": true,
     "source": "https://cdn.jsdelivr.net/pyodide/v0.26.2/full/",
     "version": "0.26.2"
   },

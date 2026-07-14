@@ -64,8 +64,38 @@
     },
     {
       "path": "compiler/manifest.json",
-      "sha256": "83ca387bcd54d989e98166d9d3fc0d253d85051b8daecdea40000af13969bad7",
-      "size": 1772
+      "sha256": "cfa1b9c640b71c2a3d08caa0e5950eeace0c41961567923bf31478c729a06fdc",
+      "size": 2874
+    },
+    {
+      "path": "compiler/pyodide/0.26.2/pyodide-lock.json",
+      "sha256": "0cb7ca8faf9c35af92b4d261996ddd51dd9a6c1074ee59279f1570d67af29644",
+      "size": 105980
+    },
+    {
+      "path": "compiler/pyodide/0.26.2/pyodide.asm.js",
+      "sha256": "704e56d209d8b867c8dd42e754a246db0175e448d59a46530803bdddfdfc78e0",
+      "size": 1229628
+    },
+    {
+      "path": "compiler/pyodide/0.26.2/pyodide.asm.wasm",
+      "sha256": "8f631d8453672664131b2d4c9c41f3adf5d32e9efda2cb421d3fdf38cab57a21",
+      "size": 10087885
+    },
+    {
+      "path": "compiler/pyodide/0.26.2/pyodide.js",
+      "sha256": "037907919d58ac79dbee2eee57e96507b79fad58260ab847dc6200443915c20f",
+      "size": 14767
+    },
+    {
+      "path": "compiler/pyodide/0.26.2/python_stdlib.zip",
+      "sha256": "0dd443755a0244ae3052f2e0834413d68c43f362c651edd47b785ea9d26e4853",
+      "size": 2341761
+    },
+    {
+      "path": "compiler/pyodide/LICENSE",
+      "sha256": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5",
+      "size": 16725
     },
     {
       "path": "compiler/shrinko8-runtime.zip",
@@ -79,18 +109,18 @@
     },
     {
       "path": "compiler-smoke.html",
-      "sha256": "960d7965fbee22ac8e0da1d7a126465f96bfb140776b0f22769d9dc3e006457e",
-      "size": 1451
+      "sha256": "6ffd65f940a6030cf01a3db0ed4f8d5d1ebe1b0d9a7cb344676e4df7c194fa2c",
+      "size": 1589
     },
     {
       "path": "compiler-worker.js",
-      "sha256": "a311bf6728a71b3235da9e85072b8898451f23a8e253323c20759ff2118b339f",
-      "size": 4281
+      "sha256": "19f0c02982faa1a7c1fb41889b6e6c2b542697fb95737a5e0c8f8423abf04527",
+      "size": 4574
     },
     {
       "path": "compiler.html",
-      "sha256": "6a26e4cbd5b884f7591c139d0c86a1f66f1ade2a608ef0613a090621bc0f5480",
-      "size": 5617
+      "sha256": "28fba10dee8dcbf2d0d8ea2690a060af524adee32968eaea08e9f65bc22a3c29",
+      "size": 5721
     },
     {
       "path": "hot-switch-reset-smoke.html",
@@ -214,13 +244,45 @@
     },
     {
       "path": "service-worker.js",
-      "sha256": "a8128cd8f7f6359b8b4981366921f7cc96278b9c2a099c1d6a61017b928d922e",
-      "size": 1429
+      "sha256": "0a7aa68932ee8aee29ea233c79300c7545ecb6079243f5d792e9de0d367e9f92",
+      "size": 1685
     }
   ],
   "official_cli_invoked": false,
   "official_runtime_version": "PICO-8 v0.2.7",
-  "offline_scope": "player shell and compiler archive are same-origin cached; Pyodide CDN remains an external first-run dependency",
+  "offline_scope": "player shell, compiler archive, and pinned Pyodide core are same-origin cached; CDN is only an explicit fallback",
+  "pyodide_assets": [
+    {
+      "path": "compiler/pyodide/0.26.2/pyodide-lock.json",
+      "sha256": "0cb7ca8faf9c35af92b4d261996ddd51dd9a6c1074ee59279f1570d67af29644",
+      "size": 105980
+    },
+    {
+      "path": "compiler/pyodide/0.26.2/pyodide.asm.js",
+      "sha256": "704e56d209d8b867c8dd42e754a246db0175e448d59a46530803bdddfdfc78e0",
+      "size": 1229628
+    },
+    {
+      "path": "compiler/pyodide/0.26.2/pyodide.asm.wasm",
+      "sha256": "8f631d8453672664131b2d4c9c41f3adf5d32e9efda2cb421d3fdf38cab57a21",
+      "size": 10087885
+    },
+    {
+      "path": "compiler/pyodide/0.26.2/pyodide.js",
+      "sha256": "037907919d58ac79dbee2eee57e96507b79fad58260ab847dc6200443915c20f",
+      "size": 14767
+    },
+    {
+      "path": "compiler/pyodide/0.26.2/python_stdlib.zip",
+      "sha256": "0dd443755a0244ae3052f2e0834413d68c43f362c651edd47b785ea9d26e4853",
+      "size": 2341761
+    },
+    {
+      "path": "compiler/pyodide/LICENSE",
+      "sha256": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5",
+      "size": 16725
+    }
+  ],
   "release_format": 1,
   "runtime_files": [
     {

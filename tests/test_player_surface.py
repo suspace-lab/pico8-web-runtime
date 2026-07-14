@@ -15,6 +15,20 @@ class PlayerSurfaceTests(unittest.TestCase):
             self.assertIn(marker, probe)
         self.assertIn('"hot-switch-reset-smoke.html"', service_worker)
 
+    def test_browser_compiler_defaults_to_local_pyodide_with_explicit_cdn_fallback(self) -> None:
+        worker = (ROOT / "public" / "compiler-worker.js").read_text(encoding="utf-8")
+        service_worker = (ROOT / "public" / "service-worker.js").read_text(encoding="utf-8")
+        self.assertIn('searchParams.get("pyodide") === "cdn"', worker)
+        self.assertIn('pyodide_mode: useCdn ? "cdn" : "local"', worker)
+        for asset in (
+            '"compiler.html"',
+            '"compiler-smoke.html"',
+            'compiler/pyodide/0.26.2/pyodide.js',
+            'compiler/pyodide/0.26.2/pyodide.asm.wasm',
+            'compiler/pyodide/0.26.2/python_stdlib.zip',
+        ):
+            self.assertIn(asset, service_worker)
+
 
 if __name__ == "__main__":
     unittest.main()

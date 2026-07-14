@@ -32,8 +32,10 @@ resolve safe `#include` paths, return a 32 KiB `Uint8Array`, and expose source d
 worker must work without the Python HTTP service after its assets have been cached.
 
 Gate: compile the controlled samples and Celeste 2 in the browser, with no official CLI call,
-and run the resulting cart in the player. Evidence: `artifacts/browser/no-cli-compiler-pyodide-verification.json`
-and `artifacts/browser/no-cli-compiler-celeste2-api-verification.json`.
+using the same-origin Pyodide bundle, and run the resulting cart in the player. Evidence:
+`artifacts/browser/no-cli-compiler-pyodide-verification.json`,
+`artifacts/browser/no-cli-compiler-celeste2-api-verification.json`, and the pinned file inventory
+in `public/compiler/manifest.json`.
 
 ### M2 — Player SDK (complete prototype)
 
@@ -88,10 +90,10 @@ Include-specific UI tests and concurrent-edit hardening remain next.
 ### M5 — Asset editors and distribution (first slice complete)
 
 Sprite/map/flags/music/SFX editing, SFX info-byte editing, payload-level `.cart` export,
-payload-only `.p8.png` import/export, PWA shell caching, a static release copier, and runtime
-provenance checks are now present. Archive v1→v2 migration and explicit source-file merge policies
-are also implemented and browser-tested. The next slices are editor hardening, a fully
-self-contained Pyodide bundle, and optional Tauri packaging.
+payload-only `.p8.png` import/export, PWA shell caching, a static release copier, runtime
+provenance checks, and a self-contained Pyodide 0.26.2 bundle are now present. Archive v1→v2
+migration and explicit source-file merge policies are also implemented and browser-tested. The
+next slices are editor hardening, cold-start/performance measurement, and optional Tauri packaging.
 
 ## Explicitly deferred
 

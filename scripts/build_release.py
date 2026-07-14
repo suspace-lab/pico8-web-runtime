@@ -52,8 +52,9 @@ def build(output: Path) -> dict[str, object]:
         "runtime_files": [item for item in files if item["path"].startswith("runtime/")],
         "cart_files": [item for item in files if item["path"].startswith("carts/")],
         "compiler_archive": next(item for item in files if item["path"] == "compiler/shrinko8-runtime.zip"),
+        "pyodide_assets": [item for item in files if item["path"].startswith("compiler/pyodide/")],
         "files": files,
-        "offline_scope": "player shell and compiler archive are same-origin cached; Pyodide CDN remains an external first-run dependency",
+        "offline_scope": "player shell, compiler archive, and pinned Pyodide core are same-origin cached; CDN is only an explicit fallback",
     }
     (output / "release-manifest.json").write_text(json.dumps(release, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     return release
@@ -71,4 +72,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

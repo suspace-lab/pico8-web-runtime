@@ -10,9 +10,9 @@
     "celeste2.p8", "gamestate.lua", "input.lua", "main.lua", "object.lua",
     "objects.lua", "player.lua", "px9_decomp.lua",
   ];
-  const compiler = new BrowserCompiler("./compiler-worker.js");
+  const compiler = new BrowserCompiler("./compiler-worker.js?smoke=local");
   try {
-    await compiler.ready;
+    const ready = await compiler.ready;
     const files = {};
     for (const name of fixtureFiles) {
       const response = await fetch(`../external-carts/celeste2/source/${name}`, { cache: "no-store" });
@@ -22,6 +22,9 @@
     const compiled = await compiler.compile(files, "celeste2.p8");
     result.textContent = JSON.stringify({
       status: "ok",
+      pyodide: ready.pyodide,
+      pyodide_mode: ready.pyodide_mode,
+      pyodide_index: ready.pyodide_index,
       compiler: compiled.manifest.compiler,
       official_cli_invoked: compiled.official_cli_invoked,
       filename: compiled.filename,

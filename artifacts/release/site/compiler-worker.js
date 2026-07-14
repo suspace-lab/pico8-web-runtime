@@ -1,10 +1,14 @@
 "use strict";
 
-// The worker keeps Python and the compiler off the UI thread.  Pyodide is loaded
-// from a pinned URL for this first browser milestone; the compiler archive is a
-// repository asset and can be self-hosted with the rest of the application.
+// The worker keeps Python and the compiler off the UI thread.  The default is a
+// same-origin, pinned Pyodide bundle.  `compiler-worker.js?pyodide=cdn` is an
+// explicit diagnostic fallback for environments that cannot serve the bundle.
 const PYODIDE_VERSION = "0.26.2";
-const PYODIDE_INDEX = `https://cdn.jsdelivr.net/pyodide/v${PYODIDE_VERSION}/full/`;
+const workerUrl = new URL(self.location.href);
+const useCdn = workerUrl.searchParams.get("pyodide") === "cdn";
+const PYODIDE_INDEX = useCdn
+  ? `https://cdn.jsdelivr.net/pyodide/v${PYODIDE_VERSION}/full/`
+  : new URL(`./compiler/pyodide/${PYODIDE_VERSION}/`, self.location.href).href;
 importScripts(`${PYODIDE_INDEX}pyodide.js`);
 
 let pyodide;
@@ -42,7 +46,13 @@ if "/compiler/scripts" not in sys.path:
     sys.path.insert(0, "/compiler/scripts")
 from compile_p8 import compile_p8
 `);
-  send({ type: "ready", pyodide: PYODIDE_VERSION, value: 100 });
+  send({
+    type: "ready",
+    pyodide: PYODIDE_VERSION,
+    pyodide_mode: useCdn ? "cdn" : "local",
+    pyodide_index: PYODIDE_INDEX,
+    value: 100,
+  });
 }
 
 ready = init().catch(error => {

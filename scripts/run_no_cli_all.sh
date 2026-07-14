@@ -4,6 +4,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "${ROOT}"
 
+python3 scripts/fetch_pyodide_assets.py
 python3 scripts/build_browser_compiler_assets.py
 python3 scripts/compile_p8.py experiments/player-runtime-smoke/animated_input.p8 \
   --output artifacts/independent-payloads/animated_input.cart \

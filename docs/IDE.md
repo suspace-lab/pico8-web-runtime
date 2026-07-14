@@ -55,9 +55,10 @@ because the second fresh VM did not always repeat the print callback in the embe
   import/export, project archive import/export, compile diagnostics and runtime log are implemented;
 - sprite/map/flags/music/SFX resource editing is present, including SFX info bytes; `.p8.png`
   payload import/export is present and has both Python and browser round-trip checks;
-- the PWA service worker caches the same-origin player/compiler shell and Shrinko8 archive. Pyodide
-  itself is still a CDN dependency on the first compiler start, so this is offline-capable after
-  those CDN assets are cached, not a fully self-contained air-gapped compiler;
+- the PWA service worker caches the same-origin player/compiler shell, Shrinko8 archive, and the
+  pinned Pyodide 0.26.2 core plus stdlib. The default Worker path is self-contained; an explicit
+  `compiler-worker.js?pyodide=cdn` query remains available only as a diagnostic fallback. The
+  bundle is about 13 MB before browser caching, so cold-start size is a product metric;
 - `public/music-resource-smoke.html` is a compatibility page backed by the no-CLI sample cart in
   `public/carts/music_resource.cart`. It checks the official runtime's
   `peek(0x3100..0x3103)` and `stat(57)` logs; it does not assert audible output and is not a

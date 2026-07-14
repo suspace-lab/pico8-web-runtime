@@ -547,8 +547,18 @@ Pyodide Worker，在浏览器内直接返回 payload；`public/compiler-smoke.ht
 
 证据：`artifacts/browser/no-cli-compiler-pyodide-verification.json`。
 
-该实现仍从固定 CDN 加载 Pyodide；编译器归档本身已由项目托管。完全离线发行还需要把
-Pyodide runtime 与其标准包一起纳入发布构建。
+后续切片已把 Pyodide 0.26.2 的 `pyodide.js`、`pyodide.asm.js`、WASM、stdlib 和
+lock manifest 纳入 `public/compiler/pyodide/0.26.2/`，并在
+`public/compiler/manifest.json` 中记录逐文件 SHA-256；许可证是仓库内的 MPL-2.0
+文件。Worker 默认使用同源目录，只有显式 `compiler-worker.js?pyodide=cdn` 才走 CDN。
+`artifacts/release/release-manifest.json` 的 `pyodide_assets` 和 service worker v8 是发布
+证据，因此当前静态 release 不再有首次编译 CDN 硬依赖；代价是约 13 MB 的冷启动资产。
+
+真实浏览器复验使用 Worker 查询 `?smoke=local` 绕过旧 Worker 缓存，页面输出
+`pyodide_mode="local"`、`pyodide_index=http://127.0.0.1:8130/public/compiler/pyodide/0.26.2/`，
+并再次编译 Celeste 2 的 8 个文件得到相同的 32768-byte PXA payload 和 45718 decoded code
+bytes；没有 console runtime error。证据：
+`artifacts/browser/no-cli-compiler-local-pyodide-verification.json`。
 
 ### Player SDK 生命周期
 
@@ -617,8 +627,9 @@ payload → Pico8Player 新 iframe VM。IDE 的浏览器 smoke 记录了：
   `run_cart current_filename: main.p8`。
 
 证据：`artifacts/browser/ide-verification.json`。编辑器仍是原生 textarea，但项目存储已经
-升级为 IndexedDB + localStorage 迁移/fallback，且有可审计 JSON 项目归档；CodeMirror/Monaco、
-debounced compile 和完全离线 Pyodide 发行仍未冒充已经完成。
+升级为 IndexedDB + localStorage 迁移/fallback，且有可审计 JSON 项目归档；CodeMirror/Monaco
+和 debounced compile 仍未冒充已经完成，Pyodide 0.26.2 同源自包含包已完成并有 hash/release
+门禁。
 
 ### M5 首个资源与发布切片
 
@@ -642,9 +653,9 @@ info 字节，并出现 `Asset changed — Run uses the edited payload` 和 dirt
 
 `public/service-worker.js`、`public/pwa-manifest.json` 和 `scripts/build_release.py` 已形成
 静态发布切片。`artifacts/release/release-manifest.json` 对官方 v0.2.7 runtime、WASM、
-cart 和 Shrinko8 archive 做 hash/size provenance 校验；service worker 缓存同源壳和编译器
-归档，但 Pyodide CDN 仍是首次编译外部依赖，所以这是“缓存后可离线”，不是空中隔离的完整
-Pyodide 发布。
+cart、Shrinko8 archive 和 Pyodide 核心做 hash/size provenance 校验；service worker v8
+缓存所有同源编译资产，因此这是可自包含启动的 release。浏览器冷启动延迟和约 13 MB
+下载量仍是需要在目标设备上测量的产品指标。
 
 ### `.p8.png` 容器与资源门禁
 
@@ -871,5 +882,5 @@ rename/replace merge、IndexedDB 读写；证据见 `artifacts/browser/ide-persi
   PICO-8 v0.2.7 导出命令曾观察到退出码 `134` 且 stdout/stderr 为空；这只是当前 CLI
   环境边界，不能当作浏览器 runtime 结论。历史已提交的官方导出仍有正式的 exit-status=0
   记录。
-- `.p8` 源码到资源文本的反向序列化、完全离线 Pyodide 包、归档合并/升级和云协作。
+- `.p8` 源码到资源文本的反向序列化、冷启动性能优化和云协作。
 - 官方 runtime 的再分发/产品嵌入许可边界；技术可行不等于授权可分发。

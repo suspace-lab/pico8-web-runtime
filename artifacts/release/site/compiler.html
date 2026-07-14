@@ -21,7 +21,7 @@
 <body>
 <main>
   <h1>No-official-CLI browser compiler</h1>
-  <p class="note">The compiler runs in a Web Worker through Pyodide and the pinned Shrinko8 source. Source stays in the browser; the returned 32 KiB payload is run by the shared official-export runtime. The initial Pyodide download comes from a pinned CDN URL and is cacheable.</p>
+  <p class="note">The compiler runs in a Web Worker through the same-origin Pyodide 0.26.2 bundle and pinned Shrinko8 source. Source stays in the browser; the returned 32 KiB payload is run by the shared official-export runtime. Add <code>?pyodide=cdn</code> to the Worker URL only for an explicit CDN fallback diagnostic.</p>
   <p><span id="status" data-testid="status">starting compiler worker…</span></p>
   <div>
     <button data-testid="compile-sample" id="compile-sample" disabled>Compile sample A</button>
@@ -82,9 +82,9 @@
   }
   try {
     const ready = await compiler.ready;
-    status.textContent = `compiler ready (Pyodide ${ready.pyodide})`;
+    status.textContent = `compiler ready (Pyodide ${ready.pyodide}; ${ready.pyodide_mode})`;
     compileSample.disabled = false;
-    log("source remains in browser; no POST /api/compile is used");
+    log(`source remains in browser; no POST /api/compile is used; pyodide_mode=${ready.pyodide_mode}`);
   } catch (error) {
     status.textContent = "compiler initialization failed";
     log(`ERROR ${error.stack || error.message || error}`);
