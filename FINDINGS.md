@@ -667,6 +667,18 @@ Shrinko8 payload，`public/input-visual-smoke.html` 记录了按钮从 `0` 到 `
 `artifacts/browser/input-visual-verification.json` 和
 `artifacts/browser/input-visual-raw-verification.json`。
 
+进一步的最小对照实验把同一个 `btn(1)` 读取从 `_draw` 移到 `_update`，见
+`experiments/player-runtime-smoke/raw_input_update.p8`。在同一 Player SDK、同一 host-setButtons
+路径下，真实浏览器结果为 `frame_number:22→136`、按钮 `0→2→0`，画布
+`nonBlack:0→16384→0`，状态为 `ok`，证据见
+`artifacts/browser/input-visual-update-verification.json`。同时，`raw_color.p8` 的无输入
+基线直接绘制 `cls(8)`，确认 payload 执行和画布探针本身正常。当前最小、可复现的输入结论是：
+输入桥和官方 runtime 的 `_update` 采样路径已验证；`_draw` 中直接读取 `btn(1)` 的失败仍未
+解释，不能因此宣称所有 Lua 回调位置都兼容。浏览器驱动的 iframe 键盘实验因焦点目标在
+跨文档切换时变化而被驱动拒绝，未作为输入通过证据。该无输入基线的完整浏览器结果保存在
+`artifacts/browser/input-visual-color-verification.json`；其状态为 `partial` 是因为 smoke
+故意要求输入产生视觉变化，而不是因为 payload 或绘制失败。
+
 ### IDE 项目持久化与归档（M6 首个切片）
 
 `public/project-store.js` 已把 IDE 的项目模型从单一 localStorage 记录升级为 IndexedDB

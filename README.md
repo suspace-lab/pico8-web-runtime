@@ -263,9 +263,12 @@ python3 scripts/build_independent_celeste2_player.py
   `artifacts/browser/player-controls-verification.json`
 - 输入/音频/持久化兼容性边界：`public/input-audio-persistence-smoke.html`、
   `artifacts/browser/input-audio-persistence-verification.json`
-- 输入视觉差分诊断：`public/input-visual-smoke.html`（`animated_input` 与 `raw_input`），
+- 输入视觉差分诊断：`public/input-visual-smoke.html`（`animated_input`、`raw_input`、
+  `raw_input_update`、`raw_color`），
   `artifacts/browser/input-visual-verification.json`、
-  `artifacts/browser/input-visual-raw-verification.json`
+  `artifacts/browser/input-visual-raw-verification.json`、
+  `artifacts/browser/input-visual-update-verification.json`、
+  `artifacts/browser/input-visual-color-verification.json`
 - IDE 编译并运行证据：`artifacts/browser/ide-verification.json`
 - 浏览器日志与网络证据：`artifacts/browser/`
 - 浏览器编译验证：`artifacts/browser/no-cli-compiler-browser-verification.json`

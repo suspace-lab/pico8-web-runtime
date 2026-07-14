@@ -11,6 +11,12 @@ python3 scripts/compile_p8.py experiments/player-runtime-smoke/animated_input.p8
 python3 scripts/compile_p8.py experiments/player-runtime-smoke/raw_input.p8 \
   --output artifacts/independent-payloads/raw_input.cart \
   --manifest artifacts/independent-payloads/raw_input.json >/dev/null
+python3 scripts/compile_p8.py experiments/player-runtime-smoke/raw_input_update.p8 \
+  --output artifacts/independent-payloads/raw_input_update.cart \
+  --manifest artifacts/independent-payloads/raw_input_update.json >/dev/null
+python3 scripts/compile_p8.py experiments/player-runtime-smoke/raw_color.p8 \
+  --output artifacts/independent-payloads/raw_color.cart \
+  --manifest artifacts/independent-payloads/raw_color.json >/dev/null
 python3 -m unittest -v tests/test_decompress_cart_code.py tests/test_compile_p8.py tests/test_browser_compiler_assets.py tests/test_multicart.py
 node scripts/cart_format_check.mjs
 png_check_tmp="$(mktemp -d)"
