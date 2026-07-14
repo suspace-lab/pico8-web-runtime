@@ -5,7 +5,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "${ROOT}"
 
 python3 scripts/build_browser_compiler_assets.py
-python3 -m unittest -v tests/test_decompress_cart_code.py tests/test_compile_p8.py tests/test_browser_compiler_assets.py
+python3 -m unittest -v tests/test_decompress_cart_code.py tests/test_compile_p8.py tests/test_browser_compiler_assets.py tests/test_multicart.py
 python3 scripts/verify_independent_compiler.py
 python3 scripts/build_independent_celeste2_player.py
 python3 scripts/compare_pxa.py \
@@ -18,6 +18,11 @@ python3 scripts/compare_pxa.py \
 python3 scripts/summarize_pxa_boundary.py \
   --json artifacts/pxa-boundary.json --markdown artifacts/pxa-boundary.md
 python3 -m py_compile scripts/*.py
+python3 scripts/pack_multicart.py \
+  main.p8=artifacts/payloads/constant_a-cart-payload.bin \
+  data.p8=artifacts/payloads/constant_b-cart-payload.bin \
+  --output artifacts/multicart/constant-ab.cartpack \
+  --manifest artifacts/multicart/constant-ab.manifest.json
 
 echo "No-CLI compiler, PXA comparison, and static verification completed."
 echo "For browser API/UI: ./scripts/run_browser_compiler.sh --port 8124"

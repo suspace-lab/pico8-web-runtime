@@ -21,11 +21,15 @@ inside the shell because browsers may suspend an AudioContext otherwise.
 Methods:
 
 - `load(payload, { filename, title, className })`: replace the current VM.
+- `loadCarts([{ payload, filename }], { filename, title, className })`: inject 1–32 fixed-size
+  payload blocks into one fresh VM. The first entry is the cart started at boot; the official
+  runtime receives all names through `_cartname` and all bytes through contiguous `_cartdat`.
 - `start()`: run the cart in the current shell.
 - `restart()`: call the supported `Module.pico8Reset()` path.
 - `setButtons(bitfield)`: set player-one PICO-8 button bits.
 - `dispose()`: remove the iframe and listeners; call before discarding the instance.
 
-Events currently forwarded from the shell are `loaded`, `running`, `restarted`, `log`, and
-`error`. The SDK intentionally does not expose arbitrary Emscripten or undocumented WASM
-functions. Same-VM cart hot switching is not part of the contract.
+`loaded` includes `cartCount` and `cartNames` for multicarts. Events currently forwarded from the
+shell are `loaded`, `running`, `restarted`, `log`, and `error`. The SDK intentionally does not
+expose arbitrary Emscripten or undocumented WASM functions. Same-VM cart hot switching is not
+part of the contract; switching still means disposing and creating a fresh VM.

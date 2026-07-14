@@ -534,6 +534,24 @@ Pyodide runtime 与其标准包一起纳入发布构建。
 这确立了产品级换卡语义：销毁旧 VM、复用同一份 runtime.js/WASM URL；不依赖失败的同 VM
 command-9 热加载接口。
 
+### 多卡带 payload 容器（M3 首个切片）
+
+静态分析已经确认 runtime 以 `_cartdat.length / 32768` 计算 embedded cart 数，并按顺序
+读取每个 32 KiB block，同时用 `_cartname[ciii]` 读取对应文件名。因此没有必要为多卡带复制
+runtime：可以将多个已验证 payload 连续拼接，并生成同形状的 `_cartname` 数组。
+
+实现与证据：
+
+- `scripts/pack_multicart.py` 只接受 1–32 个恰好 32768-byte payload，输出连续 `.cartpack`
+  和每项 offset/SHA-256 manifest；`tests/test_multicart.py` 验证 A/B 的 block 边界。
+- `Pico8Player.loadCarts()` 将同一组 blocks 注入一个新 iframe；`public/bootstrap.js` 生成
+  `_cartname=[...]` 和连续 `_cartdat=[...]`，拒绝非 32 KiB、重复名称和超过 32 项输入。
+- `public/multicart-sdk-smoke.html` 在浏览器中编译两个 `.p8`，加载一次 runtime，并检查
+  iframe 内 `_cartdat.length / 0x8000 === 2`、两个文件名和首卡带 `running` 事件。
+
+这个结果证明了“单份 runtime + 多个 cart payload”的装载边界，但不等同于同一 VM 内任意
+`load()`/`reload()` 热切换；当前稳定换卡仍是新 iframe/新 VM。
+
 ### 本地服务端调试适配器
 
 `scripts/pico8_compile_server.py` 提供 `POST /api/compile`：浏览器提交 base64 编码的

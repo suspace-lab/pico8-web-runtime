@@ -1,0 +1,22 @@
+{
+  "cart_count": 2,
+  "carts": [
+    {
+      "index": 0,
+      "name": "main.p8",
+      "offset": 0,
+      "sha256": "dc4a058e67f13d8cf89e6846b5da19e51b013e7ba36677356d30d725d9e05bd6",
+      "size": 32768
+    },
+    {
+      "index": 1,
+      "name": "data.p8",
+      "offset": 32768,
+      "sha256": "34d7a6e4d4d72a96d7709024bfacdcd292732baaf7f05a8b691535d748599fdc",
+      "size": 32768
+    }
+  ],
+  "format": "pico8-web-multicart-payload",
+  "payload_sha256": "79b0ac2cd2b2dd23cd29e2fc6f6a7524e6fc63c930715399ad45242a6e1245e8",
+  "payload_size": 65536
+}

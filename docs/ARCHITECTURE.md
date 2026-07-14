@@ -74,6 +74,12 @@ load, start, restart, runtime event forwarding, and iframe disposal. The shell a
 query to the dynamically injected `bootstrap.js` so browser caches cannot resurrect an older
 bridge while the large runtime/WASM assets remain cacheable.
 
+`Pico8Player.loadCarts()` accepts up to 32 validated 32 KiB blocks and generates the same
+multi-cart shape observed in the official export: `_cartname=[...]` plus contiguous `_cartdat`.
+`public/multicart-sdk-smoke.html` probes the resulting runtime globals and verifies two blocks
+are visible before the first cart starts. This is a multi-cart payload transport check, not a
+claim that arbitrary same-VM `load()`/`reload()` hot switching has been solved.
+
 ## Compatibility policy
 
 Every runtime asset has a PICO-8 version and SHA-256. Semantic compiler compatibility means:

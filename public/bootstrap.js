@@ -23,6 +23,17 @@
         if (!message || message.type !== "pico8-payload" || message.instance !== instanceId) return;
         clearTimeout(timeout);
         window.removeEventListener("message", onMessage);
+        if (Array.isArray(message.carts)) {
+          resolve({
+            carts: message.carts.map((entry, index) => ({
+              bytes: entry.payload instanceof ArrayBuffer
+                ? new Uint8Array(entry.payload)
+                : new Uint8Array(entry.bytes?.buffer || entry.bytes || entry.payload || []),
+              filename: entry.filename || `cart-${index}.p8`,
+            })),
+          });
+          return;
+        }
         const bytes = message.payload instanceof ArrayBuffer
           ? new Uint8Array(message.payload)
           : new Uint8Array(message.payload?.buffer || message.payload || []);
@@ -52,36 +63,47 @@
   try {
     const runtimeResponse = await fetch("runtime/runtime.js");
     if (!runtimeResponse.ok) throw new Error(`runtime HTTP ${runtimeResponse.status}`);
-    let bytes;
-    let cartFilename;
+    let carts;
     if (cart === "compiled") {
       const pending = window.__pico8PendingPayload || (params.get("transport") === "message" ? await waitForPayloadMessage() : null);
       if (pending) {
-        bytes = pending.bytes || new Uint8Array(pending.payload || []);
-        cartFilename = pending.filename || "compiled.p8";
+        carts = pending.carts || [{
+          bytes: pending.bytes || new Uint8Array(pending.payload || []),
+          filename: pending.filename || "compiled.p8",
+        }];
       } else {
         const encoded = sessionStorage.getItem("pico8-compiled-cart");
         if (!encoded) throw new Error("no compiled payload in sessionStorage");
         const binary = atob(encoded);
-        bytes = Uint8Array.from(binary, character => character.charCodeAt(0));
-        cartFilename = sessionStorage.getItem("pico8-compiled-cart-name") || "compiled.p8";
+        carts = [{
+          bytes: Uint8Array.from(binary, character => character.charCodeAt(0)),
+          filename: sessionStorage.getItem("pico8-compiled-cart-name") || "compiled.p8",
+        }];
       }
     } else {
       const response = await fetch(`carts/${cart}.cart`, { cache: "no-store" });
       if (!response.ok) throw new Error(`payload HTTP ${response.status}`);
-      bytes = new Uint8Array(await response.arrayBuffer());
-      cartFilename = `${cart}.p8`;
+      carts = [{ bytes: new Uint8Array(await response.arrayBuffer()), filename: `${cart}.p8` }];
     }
-    // The filename is inserted into a generated JavaScript preamble. Keep the
-    // local prototype safe even if an uploaded File has unusual punctuation.
-    cartFilename = String(cartFilename).replace(/[\\`\r\n]/g, "_");
+    // Names are inserted into a generated JavaScript preamble. Keep the local
+    // prototype safe even if an uploaded File has unusual punctuation.
+    carts = carts.map((entry, index) => ({
+      bytes: entry.bytes instanceof Uint8Array ? entry.bytes : new Uint8Array(entry.bytes || []),
+      filename: String(entry.filename || `cart-${index}.p8`).replace(/[\\`\r\n]/g, "_"),
+    }));
+    const cartFilename = carts[0]?.filename || "compiled.p8";
     const runtimeSource = await runtimeResponse.text();
-    if (bytes.length !== 0x8000) throw new Error(`payload size ${bytes.length}; expected 32768`);
+    if (!carts.length || carts.length > 32) throw new Error(`cart count ${carts.length}; expected 1..32`);
+    const names = new Set(carts.map(entry => entry.filename));
+    if (names.size !== carts.length) throw new Error("cart filenames must be unique");
+    carts.forEach((entry, index) => {
+      if (entry.bytes.length !== 0x8000) throw new Error(`payload ${index} size ${entry.bytes.length}; expected 32768`);
+    });
 
     const headerSource =
-      `var _cartname=[\`${cartFilename}\`];\n` +
+      `var _cartname=[${carts.map(entry => `\`${entry.filename}\``).join(",")}];\n` +
       "var _cdpos=0; var iii=0; var ciii=0;\n" +
-      `var _cartdat=[${Array.from(bytes).join(",")}];\n`;
+      `var _cartdat=[${carts.flatMap(entry => Array.from(entry.bytes)).join(",")}];\n`;
     const combinedUrl = URL.createObjectURL(
       new Blob([headerSource, runtimeSource], { type: "application/javascript" }),
     );
@@ -109,7 +131,7 @@
     };
     window.Module = moduleConfig;
 
-    log(`payload ready: Cart ${cart.toUpperCase()}, ${bytes.length} bytes, shell audio=${window.pico8_audio_context?.state || "missing"}`);
+    log(`payload ready: ${carts.length} cart(s), ${carts.reduce((total, entry) => total + entry.bytes.length, 0)} bytes, shell audio=${window.pico8_audio_context?.state || "missing"}`);
 
     const runtime = document.createElement("script");
     runtime.src = combinedUrl;

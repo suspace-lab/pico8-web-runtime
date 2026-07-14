@@ -1,0 +1,15 @@
+{
+  "url": "http://127.0.0.1:8126/public/multicart-sdk-smoke.html",
+  "status": "ok",
+  "cart_count": 2,
+  "cart_names": ["main.p8", "data.p8"],
+  "payload_bytes": 65536,
+  "running": true,
+  "official_cli_invoked": false,
+  "evidence": [
+    "Pico8Player.loadCarts() emitted loaded 2 carts",
+    "bootstrap generated _cartdat.length / 0x8000 === 2",
+    "bootstrap generated _cartname=[main.p8,data.p8]",
+    "runtime emitted running main.p8"
+  ]
+}
