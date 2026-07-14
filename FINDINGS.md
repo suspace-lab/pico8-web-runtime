@@ -500,7 +500,8 @@ commit `5bf57274b35f0533413cd03b12204c8765d14372`。它已经提供正向 PXA �
   hash，仍必须使用 CLI。
 - 官方导出会在 `#include` 边界插入三个换行；Shrinko8 当前保留普通单换行，语义验证已
   证明等价，但不是字节级源码重现。
-- raw/PXA 选择规则的 80-byte 阈值来自当前 v0.2.7 样本，尚未由完整边界 sweep 证明。
+- 官方 raw/PXA 选择规则的 80-byte 阈值来自当前 v0.2.7 样本，尚未由完整官方边界
+  sweep 证明；独立编译器自己的 76..90-byte 扫描已自动化，但不能替代官方样本。
 - `scripts/sweep_pxa_boundary.py` 现在对独立编译器的 76..90-byte 区间做了可重复扫描，
   输出 `artifacts/pxa-boundary-sweep.{json,md}`。它只说明 Shrinko8 在这个区间如何选择
   raw/PXA，不能缩小官方 `[79,87]` 区间，也不改变“官方逐字节导出仍需 CLI/继续逆向”的结论。
