@@ -24,11 +24,20 @@ class PlayerSurfaceTests(unittest.TestCase):
             '"compiler.html"',
             '"compiler-smoke.html"',
             '"compiler-performance-smoke.html"',
+            '"multicart-load-smoke.html"',
             'compiler/pyodide/0.26.2/pyodide.js',
             'compiler/pyodide/0.26.2/pyodide.asm.wasm',
             'compiler/pyodide/0.26.2/python_stdlib.zip',
         ):
             self.assertIn(asset, service_worker)
+
+    def test_bundled_load_smoke_is_pinned_as_same_vm_positive_boundary(self) -> None:
+        smoke = (ROOT / "public" / "multicart-load-smoke.html").read_text(encoding="utf-8")
+        evidence = (ROOT / "artifacts" / "browser" / "multicart-load-verification.json").read_text(encoding="utf-8")
+        for marker in ("loadCarts", "same_document", "same_module", "multicart_load_data.p8"):
+            self.assertIn(marker, smoke)
+        for marker in ('"status": "ok"', '"same_document": true', '"same_module": true', 'run_cart current_filename: multicart_load_data.p8'):
+            self.assertIn(marker, evidence)
 
 
 if __name__ == "__main__":

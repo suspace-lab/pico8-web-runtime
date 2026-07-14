@@ -29,8 +29,9 @@ compatibility fixtures in this repository.
 - IDE project persistence uses `public/project-store.js`: IndexedDB is canonical, the legacy
   localStorage key is migration/fallback only, and `*.p8proj.json` is a bounded source archive
   with an optional payload-only base64 cart. It is not a ZIP or a source-recovery format.
-- The supported switching model is dispose/recreate VM while reusing cached runtime assets. Do
-  not make the failed command-9 same-VM loader a product dependency.
+- The supported host switching model is dispose/recreate VM while reusing cached runtime assets.
+  A separately verified bundled-cart path may pre-mount up to 32 named carts and let cart Lua call
+  `LOAD("name.p8")` inside the same VM; this is not a host-side arbitrary-payload API.
 - The command-9 negative gate covers two representations: a raw `.p8` source and a valid
   `.p8.png` passed through the official `p8_drop_file` handler. Do not reinterpret the visible
   `loading url_str` log as a successful load without a new `run_cart/current_filename` record.
@@ -96,6 +97,10 @@ compatibility fixtures in this repository.
   must show the same-iframe `_cartdat/_cartname` + `Module.pico8Reset()` attempt does not observe
   the replacement cart, while the fresh-iframe control does. Do not turn this unsupported path
   into a production dependency without new runtime-version evidence.
+  Also run `public/multicart-load-smoke.html` when changing multicart transport; it must report
+  `same_document=true`, `same_module=true`, and a second `run_cart current_filename` for the
+  pre-mounted filename. Keep this positive bundled-Lua path separate from the command-9 negative
+  gate.
 
 ## Where to look
 
@@ -110,6 +115,9 @@ compatibility fixtures in this repository.
   `artifacts/browser/music-resource-verification.json`, `samples/music_resource.p8`
 - Same-VM hot-switch boundary: `public/hot-switch-reset-smoke.html`,
   `artifacts/browser/hot-switch-reset-verification.json`
+- Bundled multicart LOAD boundary: `public/multicart-load-smoke.html`,
+  `artifacts/browser/multicart-load-verification.json`,
+  `samples/multicart_load_main.p8`, `samples/multicart_load_data.p8`
 - IDE persistence/archive: `public/project-store.js`, `public/ide-persistence-smoke.html`,
   `docs/IDE.md`
 - Archive compatibility API: `mergeProjects()` in `public/project-store.js`; schema notes and

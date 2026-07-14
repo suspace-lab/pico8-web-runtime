@@ -24,8 +24,8 @@
   "files": [
     {
       "path": "README.md",
-      "sha256": "6f409fbf9acbcc445f2dc498b65143c0de065f47c813fd70892a665d3a8de8c7",
-      "size": 2650
+      "sha256": "fd2e7edd68d54946f8609b384f8a921cf21a4ac874dbc0ba08e6197c940ddefb",
+      "size": 2929
     },
     {
       "path": "audio-gesture-smoke.html",
@@ -173,6 +173,11 @@
       "size": 1916
     },
     {
+      "path": "multicart-load-smoke.html",
+      "sha256": "59200b6342e90d7d6a1b9ef3d2acb7e2d5917f829155bcf8b0ff604f9116fff6",
+      "size": 2727
+    },
+    {
       "path": "multicart-sdk-smoke.html",
       "sha256": "565921598f4cb2c116e4f5307ec97f8202e738f9bca7b099641bb208442c1647",
       "size": 3031
@@ -249,8 +254,8 @@
     },
     {
       "path": "service-worker.js",
-      "sha256": "ffc3e2156a3d4b098227e5796c94603b0e55ed998218f4c9b7c8d08d3af99b80",
-      "size": 1720
+      "sha256": "a6024944d1026f0f4bf84b39acc0c0e1a6defa01ca21eabf34a26f29bc66347f",
+      "size": 1750
     }
   ],
   "official_cli_invoked": false,

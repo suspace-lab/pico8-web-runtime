@@ -44,5 +44,8 @@ after the shell's `p8_run_cart()` call returns and includes a boolean `running` 
 `running` is emitted when the shell's runtime print callback observes
 `run_cart current_filename`. The two signals are separate because repeated fresh VMs can expose
 the shell flag without repeating that print callback in an embedded browser. The SDK intentionally does not
-expose arbitrary Emscripten or undocumented WASM functions. Same-VM cart hot switching is not
-part of the contract; switching still means disposing and creating a fresh VM.
+expose arbitrary Emscripten or undocumented WASM functions. A bundled cart can call the official
+Lua `LOAD("name.p8")` function to switch to another filename already supplied to `loadCarts()`;
+this path is verified by `public/multicart-load-smoke.html` and keeps the same iframe/document/
+`Module`. The SDK still does not promise a host-side arbitrary-payload hot-switch API: when the
+host selects a new payload, dispose and create a fresh VM.

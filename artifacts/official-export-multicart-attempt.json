@@ -1,0 +1,25 @@
+{
+  "date": "2026-07-15",
+  "pico8_version": "0.2.7",
+  "executable": "/Applications/PICO-8.app/Contents/MacOS/pico8",
+  "purpose": "Attempt a real official CLI bundled multicart export for the new LOAD() fixture",
+  "commands": [
+    {
+      "kind": "bundled",
+      "command_file": "exports/multicart_load_main/wasm/command.txt",
+      "exit_status": 134,
+      "stdout": "exports/multicart_load_main/wasm/stdout.log",
+      "stderr": "exports/multicart_load_main/wasm/stderr.log",
+      "output_files": []
+    },
+    {
+      "kind": "standalone_control",
+      "command_file": "exports/multicart_load_main/known/command.txt",
+      "exit_status": 134,
+      "stdout": "exports/multicart_load_main/known/stdout.log",
+      "stderr": "exports/multicart_load_main/known/stderr.log",
+      "output_files": []
+    }
+  ],
+  "interpretation": "The current headless CLI environment aborted before producing files, including for a known constant_a control. This is retained as a CLI-environment limitation and is not used as evidence about the browser runtime or bundled LOAD() semantics. The positive browser experiment uses independently compiled fixed-size payloads in the official v0.2.7 runtime."
+}

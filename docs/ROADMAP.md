@@ -5,14 +5,16 @@
 The target is a local-first PICO-8 web IDE and player that can compile text carts in the
 browser without the official CLI, run them using one cached versioned web runtime, and later
 edit the cartridge's code and assets. The first product does not promise a new PICO-8 VM and
-does not require same-VM hot switching.
+does not require host-side arbitrary same-VM hot switching; pre-mounted bundled carts may use
+the official Lua `LOAD()` path.
 
 ## Current baseline
 
 - Official PICO-8 v0.2.7 JS/WASM runtime and 32 KiB payload boundary are experimentally verified.
 - Shrinko8-backed Python compiler produces runnable payloads without the official CLI.
 - A local HTTP compiler prototype, a pure-browser Worker compiler and a two-cart shared-runtime
-  player exist.
+  player exist. Bundled multicart `LOAD()` has also been verified inside one iframe/Module; host
+  selected payload replacement still uses a fresh VM.
 - Git history, a versioned runtime manifest, a public Player API and a code-first IDE prototype
   are now present; package/CI hardening remains product work.
 
@@ -43,7 +45,10 @@ Replace the page-specific bootstrap with a lifecycle API: `load`, `restart`, `pa
 button injection, volume control, and structured runtime/error events. Use a disposable iframe or
 equivalent VM boundary and reuse the same runtime/WASM URLs.
 
-Gate: repeated load/dispose cycles, Restart, multicart transport and complex-cart execution pass.
+Gate: repeated load/dispose cycles, Restart, multicart transport, bundled Lua `LOAD()` and
+complex-cart execution pass. The positive same-VM evidence is
+`artifacts/browser/multicart-load-verification.json`; arbitrary host payload replacement remains
+outside the SDK contract.
 Input delivery and audible audio remain explicit compatibility gates; the SDK now exposes
 pause/resume, audio wake-up and the official sound toggle, while browser policy still applies.
 The pause smoke is green through the host-loop fallback; the PICO-8 state field remained false in
@@ -99,7 +104,9 @@ optional Tauri packaging. The cache-warm baseline is recorded in
 
 ## Explicitly deferred
 
-- Same-VM arbitrary cart hot switching through undocumented command 9.
+- Host-side same-VM arbitrary cart hot switching through undocumented command 9. Bundled carts
+  controlled by Lua `LOAD()` are supported only when their names and payloads were pre-mounted;
+  see `artifacts/browser/multicart-load-verification.json`.
 - The command-9 format differential is now a recorded negative gate: both raw `.p8` and a valid
   `.p8.png` reached the official drop bridge but failed to report a new cart in v0.2.7. Keep this
   as a diagnostic experiment, not a product dependency.

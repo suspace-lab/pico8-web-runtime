@@ -74,8 +74,8 @@ and the MPL-2.0 notice. `public/compiler-smoke.html` is the browser-side complex
 bridge-level result of `p8_run_cart()`/`p8_is_running`; `running` is the runtime's own print marker
 and is not guaranteed to repeat on every embedded browser VM. `restart()` calls the known reset
 path for the current instance. `dispose()` navigates the old iframe to `about:blank`, removes it,
-revokes Blob URLs, and detaches listeners. Same-VM hot switching is intentionally not part of this
-API.
+revokes Blob URLs, and detaches listeners. Host-selected payload replacement still uses this fresh
+VM boundary.
 
 The current implementation is `public/player-sdk.js`; `public/player-sdk-smoke.html` verifies
 load, start, restart, runtime event forwarding, and iframe disposal. The shell adds an instance
@@ -85,8 +85,11 @@ bridge while the large runtime/WASM assets remain cacheable.
 `Pico8Player.loadCarts()` accepts up to 32 validated 32 KiB blocks and generates the same
 multi-cart shape observed in the official export: `_cartname=[...]` plus contiguous `_cartdat`.
 `public/multicart-sdk-smoke.html` probes the resulting runtime globals and verifies two blocks
-are visible before the first cart starts. This is a multi-cart payload transport check, not a
-claim that arbitrary same-VM `load()`/`reload()` hot switching has been solved.
+are visible before the first cart starts. `public/multicart-load-smoke.html` adds the positive
+runtime check: the first cart's Lua `LOAD("name.p8")` switches to a pre-mounted second cart while
+the iframe, document, and Emscripten `Module` remain identical. This is a bundled-cart contract,
+not a host-side arbitrary payload hot-switch API; an externally selected new payload still needs
+`load()` and a fresh VM.
 
 ## Project persistence and archive
 

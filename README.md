@@ -28,11 +28,14 @@ SFX info 字节），并导出 `.cart` 或 160×205 的 `.p8.png`。这类资源
 IDE 支持替换导入，以及 `rename`/incoming-wins/current-wins 三种文件冲突合并策略，合并结果
 会返回冲突和重命名审计信息。
 
-当前原型的换卡级别是“重建页面/VM，但复用同一 URL 的公共 runtime 文件”；当前 VM
-可以通过 `Module.pico8Reset()` 重启。尚未完成不重建 VM 的任意卡带热切换。
-最新的同一 iframe 探针进一步验证：改写 `_cartdat/_cartname` 后调用 `Module.pico8Reset()`
-仍重启原卡带；新卡带只在新 iframe 控制组中出现。证据见
-`artifacts/browser/hot-switch-reset-verification.json`，因此热切换仍不是产品依赖。
+当前宿主换卡级别是“重建页面/VM，但复用同一 URL 的公共 runtime 文件”；当前 VM
+可以通过 `Module.pico8Reset()` 重启。另一个独立的正向实验验证了官方 bundled-cart
+语义：将两个 payload 预挂载到同一个 VM 后，主卡 Lua 调用
+`load("multicart_load_data.p8")` 会在不重建 iframe、document 或 Emscripten `Module`
+的情况下切到第二张卡。证据见 `artifacts/browser/multicart-load-verification.json`。
+这是一条“卡带控制的同 VM LOAD”路径，不是宿主 JavaScript 任意换卡 API；直接改写
+`_cartdat/_cartname` 后调用 `Module.pico8Reset()` 仍重启原卡带，证据见
+`artifacts/browser/hot-switch-reset-verification.json`。
 官方 command-9 drop bridge 已做格式差分：raw `.p8` 和真实合法 `.p8.png` 都能到达
 `p8_drop_file`/`codo_command=9`，但都没有产生新的 `run_cart`；这条失败证据不再归因于
 源码格式，见 `artifacts/browser/command-9-format-differential-verification.json`。
@@ -84,7 +87,7 @@ pico8 mygame.p8 -export "mygame.html"
 
 ## 差分样本
 
-`samples/` 包含 11 张 cart-version-41 文本卡带：
+`samples/` 包含 11 张差分样本，以及 2 张 bundled multicart `LOAD()` 验证卡：
 
 - `empty.p8`：只清屏；
 - `constant_a.p8` / `constant_b.p8`：只改 `123456` 为 `654321`；
@@ -92,6 +95,8 @@ pico8 mygame.p8 -export "mygame.html"
 - `map_a.p8` / `map_b.p8`：只改一个 map cell；
 - `sfx_a.p8` / `sfx_b.p8`：只改一个 note；
 - `length_short.p8` / `length_long.p8`：Lua 长度显著不同。
+- `multicart_load_main.p8` / `multicart_load_data.p8`：主卡在运行中调用
+  `LOAD("multicart_load_data.p8")`，用于同一 VM 正向验证。
 
 每个样本有最小 label，因为实际 exporter 对没有 label 的 HTML 导出会提示
 `please capture a label first`。这个发现的 smoke 记录保存在 `exports/empty/smoke/`。
@@ -162,6 +167,15 @@ python3 -m http.server 8123 --bind 127.0.0.1
 ```text
 http://127.0.0.1:8123/public/?cart=a
 ```
+
+验证预挂载卡的同一 VM `LOAD()`：
+
+```text
+http://127.0.0.1:8123/public/multicart-load-smoke.html
+```
+
+该页面使用本地 Pyodide 编译两张 fixture，等待官方 runtime 的异步 `LOAD()`，并把结果写入
+`artifacts/browser/multicart-load-verification.json`（浏览器自动化运行后手工更新 artifact）。
 
 选择 A/B 后点击官方三角形 Play；`Restart` 调用当前 VM 的
 `Module.pico8Reset()`。必须通过 HTTP 运行，不能依赖 `file://`。
@@ -262,12 +276,14 @@ python3 scripts/build_independent_celeste2_player.py
   `experiments/complex-cart-celeste2/player-independent/`
 - 固定第三方源码和许可证：`third_party/SHRINKO8.md`、`third_party/shrinko8/`
 - 热加载失败证据：`experiments/hot-load-command-9/`
+- 官方 bundled `EXPORT` 尝试及当前环境 exit-134 对照：`artifacts/official-export-multicart-attempt.json`
 - 无官方 CLI 浏览器编译入口：`public/compiler.html` + `scripts/pico8_compile_server.py`
 - 纯浏览器编译入口：`public/compiler.html` + `public/compiler-worker.js` +
   `public/compiler-client.js`；复杂卡带 smoke：`public/compiler-smoke.html`
 - Player SDK：`public/player-sdk.js`；生命周期 smoke：`public/player-sdk-smoke.html`
 - 多卡带容器：`scripts/pack_multicart.py`、`Pico8Player.loadCarts()`；浏览器 smoke：
-  `public/multicart-sdk-smoke.html`
+  `public/multicart-sdk-smoke.html`；同一 VM 的 bundled Lua `LOAD()` 正向验证：
+  `public/multicart-load-smoke.html`、`artifacts/browser/multicart-load-verification.json`
 - 代码优先 Web IDE：`public/ide.html`、`public/ide.js`、`public/project-store.js`、`docs/IDE.md`；
   IndexedDB/localStorage 迁移与 `*.p8proj.json` 项目归档 smoke：`public/ide-persistence-smoke.html`
 - Cart 资源格式与编辑器：`public/cart-format.js`、`public/cart-format-smoke.html`；IDE 的
@@ -363,7 +379,7 @@ runtime 可接受的语义兼容，不承诺 PXA 字节流与官方完全相同�
 及官方 runtime 的许可证/再分发边界。Tauri/Electron 可在两条路线之间提供 fallback；
 纯浏览器 Worker 已完成同源自包含原型，冷启动约 13 MB 的体积是当前产品的明确成本。
 
-尚未完成：同 VM 任意换卡、command 9 异步 loader 的成功调用、自动化环境下的可听音频、
+尚未完成：宿主侧同 VM 任意换卡、command 9 异步 loader 的成功调用、自动化环境下的可听音频、
 输入与 save persistence 的跨 runtime 版本完整兼容矩阵，以及官方 runtime 的产品再分发许可；
 当前 PICO-8 v0.2.7 已有最小输入消费与跨 disposable iframe `cartdata()` 通过证据。
 PICO-8 升级后必须重跑全套 golden diff、payload swap 和浏览器验证。

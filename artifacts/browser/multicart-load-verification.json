@@ -1,0 +1,27 @@
+{
+  "date": "2026-07-15",
+  "url": "http://127.0.0.1:8130/public/multicart-load-smoke.html",
+  "status": "ok",
+  "pyodide": "0.26.2",
+  "pyodide_mode": "local",
+  "official_cli_invoked": false,
+  "cart_names": [
+    "main.p8",
+    "multicart_load_data.p8"
+  ],
+  "load_observed": true,
+  "first_cart_run_observed": true,
+  "same_iframe": true,
+  "same_document": true,
+  "same_module": true,
+  "evidence": [
+    "payload ready: 2 cart(s), 65536 bytes",
+    "mount_embedded_cart: main.p8 (166 chars)",
+    "mount_embedded_cart: multicart_load_data.p8 (62 chars)",
+    "run_cart current_filename: main.p8",
+    "-> returning vdisk file: multicart_load_data.p8 (rb)",
+    "-> returning vdisk file: multicart_load_data.p8 (r)",
+    "run_cart current_filename: multicart_load_data.p8"
+  ],
+  "interpretation": "A cart-controlled LOAD() switched from main.p8 to the bundled second cart without recreating the iframe, document, or Emscripten Module. This verifies same-VM bundled multicart loading in PICO-8 v0.2.7; it does not provide a host-side arbitrary-cart hot-swap API."
+}

@@ -34,11 +34,14 @@ Build a verified static copy with `python3 scripts/build_release.py`.
 Embed the lifecycle API directly with `import { Pico8Player } from "./player-sdk.js"`; the API
 supports `load`, `loadCarts`, `start`, `restart`, host `pause`/`resume`, `resumeAudio`,
 `toggleSound`, `setButtons`, `dispose`, plus structured lifecycle/runtime events. Same-VM
-arbitrary cart switching is intentionally not promised. Audio still follows browser user-gesture
-policy; see `../artifacts/browser/player-controls-verification.json`.
+arbitrary host-selected cart switching is intentionally not promised. If `loadCarts()` pre-mounts
+named carts, the cart itself can call Lua `LOAD("name.p8")` inside the same VM; the positive
+verification is `../artifacts/browser/multicart-load-verification.json`. Audio still follows
+browser user-gesture policy; see `../artifacts/browser/player-controls-verification.json`.
 
-This is runtime-file reuse with VM reinitialization, not an in-VM hot switch. Failed in-VM and
-iframe experiments are preserved under `experiments/`.
+The default host model is runtime-file reuse with VM reinitialization. The bundled Lua `LOAD()`
+path is the explicit same-VM exception; failed command-9 and reset-overwrite experiments are
+preserved under `experiments/`.
 
 `player.html` is an unreferenced shell retained from the failed iframe variant; the selected
 prototype entry point is only `index.html`.

@@ -68,8 +68,11 @@ because the second fresh VM did not always repeat the print callback in the embe
   source-to-official-PXA golden test;
 - archive v1→v2 migration and explicit file-conflict merge modes are implemented; collaboration
   and a native Tauri shell remain deferred;
-- same-VM hot switching is not exposed by the official runtime: the reset probe keeps the original
-  cart after `_cartdat/_cartname` replacement. IDE Run/switch therefore deliberately creates a
-  fresh VM while reusing the cached runtime URLs;
+- IDE Run/switch deliberately creates a fresh VM while reusing the cached runtime URLs. For a
+  project that intentionally bundles named carts, `Pico8Player.loadCarts()` supports the official
+  Lua `LOAD("name.p8")` path inside one VM; the verified fixture is
+  `public/multicart-load-smoke.html`. This does not turn arbitrary host-selected payloads into a
+  hot-switch API: the reset probe still keeps the original cart after `_cartdat/_cartname`
+  replacement;
 - official byte-for-byte PXA compatibility is not promised. Use the official CLI fallback when
   that exactness is a product requirement.

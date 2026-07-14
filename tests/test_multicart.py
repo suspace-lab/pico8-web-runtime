@@ -36,6 +36,24 @@ class MultiCartTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 pack([("a.p8", short)], Path(temp) / "out")
 
+    def test_bundled_load_fixture_is_two_fixed_payloads(self) -> None:
+        bundle = ROOT / "artifacts" / "multicart" / "load-main-data.cartpack"
+        manifest_path = ROOT / "artifacts" / "multicart" / "load-main-data.manifest.json"
+        data = bundle.read_bytes()
+        self.assertEqual(2 * CART_BYTES, len(data))
+        self.assertEqual(
+            ["main.p8", "multicart_load_data.p8"],
+            [entry["name"] for entry in __import__("json").loads(manifest_path.read_text())["carts"]],
+        )
+        self.assertEqual(
+            (ROOT / "artifacts" / "independent-payloads" / "multicart_load_main.cart").read_bytes(),
+            data[:CART_BYTES],
+        )
+        self.assertEqual(
+            (ROOT / "artifacts" / "independent-payloads" / "multicart_load_data.cart").read_bytes(),
+            data[CART_BYTES:],
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

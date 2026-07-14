@@ -1,9 +1,9 @@
 "use strict";
 
-const CACHE_NAME = "pico8-web-runtime-shell-v9";
+const CACHE_NAME = "pico8-web-runtime-shell-v10";
 const LOCAL_ASSETS = [
   "ide.html", "ide.css", "ide.js", "ide.js?v=project-archive-2", "project-store.js", "ide-persistence-smoke.html", "p8-png.js", "cart-format.js", "pwa-manifest.json",
-  "compiler.html", "compiler-smoke.html", "compiler-performance-smoke.html", "compiler-worker.js", "compiler-client.js", "compiler/shrinko8-runtime.zip", "music-resource-smoke.html", "hot-switch-reset-smoke.html",
+  "compiler.html", "compiler-smoke.html", "compiler-performance-smoke.html", "compiler-worker.js", "compiler-client.js", "compiler/shrinko8-runtime.zip", "music-resource-smoke.html", "hot-switch-reset-smoke.html", "multicart-load-smoke.html",
   "compiler/pyodide/0.26.2/pyodide.js", "compiler/pyodide/0.26.2/pyodide.asm.js", "compiler/pyodide/0.26.2/pyodide.asm.wasm", "compiler/pyodide/0.26.2/python_stdlib.zip", "compiler/pyodide/0.26.2/pyodide-lock.json",
   "runtime/runtime.js", "runtime/empty.wasm", "bootstrap.js", "player-sdk.js", "index.html",
   "carts/a.cart", "carts/b.cart", "carts/music_resource.cart",

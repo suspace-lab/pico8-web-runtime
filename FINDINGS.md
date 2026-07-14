@@ -1,6 +1,6 @@
 # FINDINGS — PICO-8 v0.2.7 Web Runtime / Cart Payload
 
-> 研究日期：2026-07-10。除“开源路线候选”外，本文结论均来自本机正版 PICO-8
+> 研究日期：2026-07-15。除“开源路线候选”外，本文结论均来自本机正版 PICO-8
 > v0.2.7 的实际导出、字节差分、静态分析和浏览器实验。推断和未解决项会明确标注。
 
 ## 结论先行
@@ -15,13 +15,16 @@
 B。最终原型保存一份 241,703-byte runtime JS、一份 729,399-byte WASM，以及两份各
 32,768-byte cart；A/B 页面都经浏览器验证成功。
 
-没有验证成功“同一运行中 VM 内热换任意 `.p8`”。官方 shell 内确有 dropped-cart
-command 9，但直接 data URL、同源 HTTP URL，以及官方 `p8_drop_file` 的真实 FileReader
-路径三种调用都停在异步加载入口。当前可靠级别是：
+没有验证成功“宿主 JavaScript 任意指定 `.p8` 的同一运行中热换”。不过，官方 bundled
+multicart 语义已经单独验证：主卡 Lua 调用 `load("multicart_load_data.p8")` 后，第二张
+预挂载卡在同一个 iframe、document 和 Emscripten `Module` 内运行。官方 shell 内另有
+dropped-cart command 9，但直接 data URL、同源 HTTP URL，以及官方 `p8_drop_file` 的真实
+FileReader 路径三种调用都停在异步加载入口。当前可靠级别是：
 
 - **已成功：重建页面/VM，同时复用同一份 runtime 文件和独立 payload。**
 - **已成功：当前 VM 内 `Module.pico8Reset()` 重启。**
-- **未成功：不重建 VM 的 A → B 热切换。**
+- **已成功：同一 VM 内由卡带 Lua `LOAD()` 触发的 bundled-cart A → B 切换。**
+- **未成功：宿主侧不重建 VM 的任意 A → B 热切换。**
 
 因此 Web IDE 的近期推荐变为：路线 A 作为官方逐字节兼容 fallback；路线 B 已有可运行的
 独立编译器原型，可继续推进纯浏览器 Web IDE；ESP32/完全开源目标仍单独推进路线 C。
@@ -369,7 +372,38 @@ command 9 当作可用公开接口。
 是 `SAVE_VALUE:42`）。这把当前边界从“command 9 失败”收紧为“已知 reset 也不重新挂载全局
 payload”。原始结果见 `artifacts/browser/hot-switch-reset-verification.json`。
 产品语义因此明确为：换卡创建新 VM，复用缓存的 runtime.js/WASM；同 VM 热切换仍是
-未支持/未验证的能力。
+宿主侧未支持/未验证的能力。这里不能把 bundled `LOAD()` 与宿主热换混为一谈。
+
+### Bundled multicart 的同 VM `LOAD()` 正向实验
+
+为验证官方手册中“最多 32 张 bundled carts、Lua 可调用 `LOAD()`”的实际行为，新增了
+两个最小卡带：`samples/multicart_load_main.p8` 在第 30 帧调用
+`load("multicart_load_data.p8")`，`samples/multicart_load_data.p8` 提供不同的 `_draw()`。
+两张卡由独立编译器生成后，以 2×32 KiB 固定块通过 `Pico8Player.loadCarts()` 预挂载到同一
+iframe。浏览器实验 `public/multicart-load-smoke.html` 等待异步加载并严格比较切换前后的
+iframe、document 和 `contentWindow.Module` 身份。
+
+结果全部为真：`same_iframe=true`、`same_document=true`、`same_module=true`。同一份 runtime
+日志依次包含：
+
+```text
+payload ready: 2 cart(s), 65536 bytes
+mount_embedded_cart: main.p8 (166 chars)
+mount_embedded_cart: multicart_load_data.p8 (62 chars)
+run_cart current_filename: main.p8
+-> returning vdisk file: multicart_load_data.p8 (rb)
+-> returning vdisk file: multicart_load_data.p8 (r)
+run_cart current_filename: multicart_load_data.p8
+```
+
+固定结果见 `artifacts/browser/multicart-load-verification.json`，可复现 bundle 见
+`artifacts/multicart/load-main-data.cartpack` 及其 manifest。这个结果把产品边界收紧为：
+“预先知道文件名并把卡带放进同一虚拟磁盘时，卡带自身可以在同一 VM 内 LOAD 另一张卡”；
+它没有暴露一个可由宿主随时传入任意 payload 的公开 API，也不能替代 command-9 失败实验。
+本轮也按手册语法实际尝试了官方 `EXPORT` bundled 命令；当前 headless 环境连已知
+`constant_a` 控制都在生成文件前以 exit 134 退出，完整命令和空 stdout/stderr 见
+`artifacts/official-export-multicart-attempt.json`。因此上述正向结论的证据层级是：
+官方 v0.2.7 runtime + 独立编译器 payload，而不是“官方 CLI 已成功生成这两张 multicart”。
 
 ## 阶段 6：动态播放器原型
 
@@ -396,8 +430,9 @@ public/
 classic-script Blob，再让官方 player shell 启动。这样可以保持 exporter 的“header +
 runtime 同一 script compilation unit”行为，同时磁盘/网络上只存一份 runtime。
 
-换卡通过 `?cart=a` / `?cart=b` 重建顶层页面和 VM；它不是热切换。Restart 在当前页面
-内调用 `Module.pico8Reset()`。
+宿主换卡通过 `?cart=a` / `?cart=b` 重建顶层页面和 VM；这条路径不是热切换。若应用预先
+调用 `loadCarts()` 挂载多个命名 payload，则卡带自身可以用官方 `LOAD()` 在当前 VM 内切换；
+这条 bundled 路径见上一节。Restart 在当前页面内调用 `Module.pico8Reset()`。
 
 ### 浏览器验证
 
@@ -836,10 +871,12 @@ rename/replace merge、IndexedDB 读写；证据见 `artifacts/browser/ide-persi
 4. **payload 格式？** 32,768 个十进制 byte 的 JS 数组，即固定 32 KiB cart memory image。
 5. **能否自动提取？** 能，`scripts/extract_cart_payload.py` 已验证 11 张 cart。
 6. **能否替换？** 能；A runtime + B payload 浏览器运行成功，无额外修复字段。
-7. **有动态加载接口吗？** 有可靠 reset；有静态 command-9 loader 迹象，但本次热加载失败；
-   WASM 无 named cart loader export。
-8. **能否复用单份 runtime 跑不同 cart？** 能，最终原型已验证；当前通过页面/VM 重建，
-   不是同 VM 热切换。
+7. **有动态加载接口吗？** 官方 bundled cart 的 Lua `LOAD(filename)` 已在同一 VM 正向验证；
+   宿主侧可靠接口仍只有 `loadCarts()` 预挂载、`pico8Reset()` 和重建 VM。command-9
+   有静态 loader 迹象但动态实验失败；WASM 无 named cart loader export。
+8. **能否复用单份 runtime 跑不同 cart？** 能。宿主侧可重建 VM 复用 runtime；若提前把多张
+   命名卡挂进同一虚拟磁盘，卡带 Lua 还可通过 `LOAD()` 在同一 VM 内切换。宿主任意 payload
+   的无重建热换仍未解决。
 9. **`.p8` → payload 是否依赖官方编译器？** 不再是技术必需：Shrinko8 独立编译器已生成
    32768-byte payload 并运行复杂 cart；若要求官方逐字节压缩结果，仍依赖官方 CLI。
 10. **Web IDE 最现实路线？** 以纯浏览器 Worker + 路线 B 作为默认开发路径，路线 A
@@ -869,6 +906,9 @@ rename/replace merge、IndexedDB 读写；证据见 `artifacts/browser/ide-persi
   `artifacts/browser/music-resource-verification.json`。
 - command-9 格式差分实验：raw `.p8` 与合法 `.p8.png` 均在同一 Module/document 下失败，
   证据在 `artifacts/browser/command-9-format-differential-verification.json`。
+- bundled multicart 正向实验：同一 iframe/document/Module 中由 Lua `LOAD()` 从
+  `main.p8` 切到 `multicart_load_data.p8`，证据在
+  `artifacts/browser/multicart-load-verification.json`。
 
 ### 高概率但未完全验证
 
@@ -878,7 +918,10 @@ rename/replace merge、IndexedDB 读写；证据见 `artifacts/browser/ide-persi
 
 - command 9 异步 callback 为什么没有完成；目前已证明这不是 raw `.p8` 与 `.p8.png` 表示
   之间的单一格式问题。
-- 真正同一运行中 VM 内无页面重建的任意 cart 热切换。
+- 宿主侧真正同一运行中 VM 内无页面重建的任意 cart 热切换；当前只支持卡带控制的、预挂载
+  命名卡 `LOAD()` 路径。
+- 新增 bundled `EXPORT` 的官方 CLI 尝试仍受当前环境 exit 134 限制；这不影响已有 22 次
+  正式单卡导出证据，但多卡官方导出文件尚未取得。
 - 官方 raw/PXA 选择规则的完整边界 sweep、完整 token-limit 等价性和 PXA 逐字节匹配。
 - audible audio（in-app browser 的 shell context 报 suspended）；音乐资源 transport 已有
   独立语义 smoke，但仍缺官方 exporter 金样和可重复的真实波形断言。
