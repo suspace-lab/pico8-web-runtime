@@ -51,7 +51,9 @@ class PlayerSurfaceTests(unittest.TestCase):
             self.assertIn(marker, evidence)
             self.assertIn(marker, official_evidence)
         self.assertIn('"payload_origin": "official_cli_export"', official_evidence)
-        self.assertIn('pico8-web-runtime-shell-v12', service_worker)
+        self.assertIn('pico8-web-runtime-shell-v14', service_worker)
+        self.assertIn('"cart-source.js"', service_worker)
+        self.assertIn('"core/runtime-core.js"', service_worker)
 
     def test_compiler_state_smoke_covers_stale_includes_and_queued_requests(self) -> None:
         smoke = (ROOT / "public" / "compiler-state-smoke.html").read_text(encoding="utf-8")

@@ -9,7 +9,7 @@
 textarea + IndexedDB (localStorage migration/fallback)
         │
         ▼
-BrowserCompiler → Worker → Pyodide 0.26.2 → Shrinko8 compiler
+Pico8RuntimeCore → BrowserCompiler → Worker → Pyodide 0.26.2 → Shrinko8 compiler
         │  32 KiB Uint8Array
         ▼
 Pico8Player.load() → fresh iframe VM → shared public/runtime/*.js + *.wasm
@@ -17,8 +17,8 @@ Pico8Player.load() → fresh iframe VM → shared public/runtime/*.js + *.wasm
 
 The compiler request contains a project file map and a main filename. The worker rejects
 unsafe paths and size overages, returns a manifest with `official_cli_invoked: false`, and
-never writes source back to the repository. The editor stores source files in the
-`pico8-web-runtime.ide` IndexedDB database under `projects/default`; the legacy
+never writes source back to the repository. The editor stores named local projects in the
+`pico8-web-runtime.ide` IndexedDB database under `projects`; the legacy
 `pico8-web-runtime.ide.project.v1` localStorage record is a migration/fallback path. Use Export
 project for a portable `*.p8proj.json` archive. This is an explicit JSON schema
 (`pico8-web-runtime.project` v2): it carries source files and, when available, one optional
@@ -26,13 +26,19 @@ project for a portable `*.p8proj.json` archive. This is an explicit JSON schema
 current model. Import mode can replace the current project, merge with incoming-wins or
 current-wins semantics, or rename conflicting files as `*.imported.p8`. It is not a `.p8`,
 `.p8.png`, ZIP, or a source-recovery mechanism.
-`public/project-store.js` enforces bounded filenames/files and uses localStorage when IndexedDB
-is unavailable.
+`public/core/project-model.js` enforces bounded filenames/files and owns the portable archive
+contract. `public/project-store.js` is the browser persistence adapter and uses localStorage when
+IndexedDB is unavailable. Compile/run orchestration lives in `public/core/runtime-core.js`; the IDE
+injects `BrowserCompiler` and `Pico8Player`, so a later UI can reuse the workflow without importing
+the current DOM controller.
+Projects have separate active and main files, safe folder paths, templates, rename/duplicate/delete,
+manual snapshots, bounded automatic snapshots, and restore-before-overwrite safety snapshots.
 After compiling, the Cart resources panel can inspect/edit packed sprite pixels, map cells, flags,
-music cells, SFX notes, and the four SFX info bytes using the verified raw-memory offsets. Export
-`.cart` preserves the complete 32 KiB payload, including direct resource edits; those edits are not
-reverse-written into Lua, `__gfx__`, `__map__`, or other source sections. Export/import `.p8.png`
-uses `public/p8-png.js` and preserves payload bits only; source text is not recoverable.
+music cells and flags, SFX notes/info, and a 128×128 label using verified memory offsets. Resource
+edits are canonically written into the main `.p8` resource sections while preserving Lua, label,
+metadata, and unknown sections. Export `.cart` preserves the complete 32 KiB payload. Export
+`.p8.png` embeds the editable label in the carrier image without changing payload bits; importing a
+PNG still cannot recover source text.
 
 ## Run locally
 
@@ -51,10 +57,15 @@ because the second fresh VM did not always repeat the print callback in the embe
 
 - included source files are compiled through the worker and `#include` paths are handled by
   the same Shrinko8 compiler used by the batch tests;
-- local project persistence (IndexedDB with migration/fallback), file selection, `.p8`/`.p8.png`
-  import/export, project archive import/export, compile diagnostics and runtime log are implemented;
-- sprite/map/flags/music/SFX resource editing is present, including SFX info bytes; `.p8.png`
-  payload import/export is present and has both Python and browser round-trip checks;
+- local multi-project persistence, templates, folder paths, active/main file selection, snapshots,
+  `.p8`/`.p8.png` and project archive import/export are implemented;
+- the editor provides overlay syntax highlighting and line numbers, search/replace, goto-line,
+  tab indentation, API reference, live character/token/UTF-8 limits, debounced save and auto compile;
+- diagnostics link back to source lines; stale compile results are discarded by revision/sequence;
+- sprite/map/flags/music/SFX/label editing round-trips through `.p8`; sprite transforms/animation,
+  map offsets, semantic SFX fields, music flags and audio preview are present;
+- Run/Stop/Restart/Fullscreen, virtual controls, persisted keyboard mapping, runtime-log clearing,
+  and save-file inspect/clear controls are implemented;
 - the PWA service worker caches the same-origin player/compiler shell, Shrinko8 archive, and the
   pinned Pyodide 0.26.2 core plus stdlib. The default Worker path is self-contained; an explicit
   `compiler-worker.js?pyodide=cdn` query remains available only as a diagnostic fallback. The

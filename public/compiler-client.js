@@ -40,8 +40,11 @@ export class BrowserCompiler {
     const transfer = [];
     const transferableFiles = {};
     for (const [name, value] of Object.entries(files)) {
-      const buffer = value instanceof ArrayBuffer ? value : value.buffer;
-      const copy = buffer.slice(0);
+      const copy = value instanceof ArrayBuffer
+        ? value.slice(0)
+        : ArrayBuffer.isView(value)
+          ? value.buffer.slice(value.byteOffset, value.byteOffset + value.byteLength)
+          : new Uint8Array(value || []).buffer;
       transferableFiles[name] = copy;
       transfer.push(copy);
     }
@@ -51,6 +54,7 @@ export class BrowserCompiler {
   }
 
   dispose() {
+    this.rejectReady(new Error("compiler disposed"));
     for (const pending of this.pending.values()) pending.reject(new Error("compiler disposed"));
     this.pending.clear();
     this.worker.terminate();

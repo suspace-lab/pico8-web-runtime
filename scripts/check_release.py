@@ -37,7 +37,7 @@ def verify(release_root: Path) -> dict[str, object]:
         if path.stat().st_size != item["size"] or sha256(path) != item["sha256"]:
             raise ValueError(f"release hash/size mismatch: {item['path']}")
     service_worker = (site / "service-worker.js").read_text(encoding="utf-8")
-    for marker in ('pico8-web-runtime-shell-v12', '"compiler-state-smoke.html"'):
+    for marker in ('pico8-web-runtime-shell-v14', '"compiler-state-smoke.html"', '"core/runtime-core.js"'):
         if marker not in service_worker:
             raise ValueError(f"service worker missing release marker: {marker}")
     cart_files = manifest.get("cart_files", [])

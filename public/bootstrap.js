@@ -108,7 +108,7 @@
     });
 
     const headerSource =
-      `var _cartname=[${carts.map(entry => `\`${entry.filename}\``).join(",")}];\n` +
+      `var _cartname=${JSON.stringify(carts.map(entry => entry.filename))};\n` +
       "var _cdpos=0; var iii=0; var ciii=0;\n" +
       `var _cartdat=[${carts.flatMap(entry => Array.from(entry.bytes)).join(",")}];\n`;
     const combinedUrl = URL.createObjectURL(

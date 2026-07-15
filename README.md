@@ -20,9 +20,11 @@ PICO-8 v0.2.7 的本批官方 Web 导出可以拆成：
 WASM、HTML 和卡带名保持不变。`public/` 中的最小原型进一步把两个 32 KiB cart 与单份
 JS/WASM 分开保存并运行。
 
-IDE 现在还可以在编译后的 payload 上编辑 packed sprite/map、flags、music 和 SFX（含四个
-SFX info 字节），并导出 `.cart` 或 160×205 的 `.p8.png`。这类资源编辑不会伪装成对
-`.p8` 源码的反向编译；`.p8.png` 只恢复 32 KiB payload，不能恢复源文本。
+IDE 现在包含本地多项目、模板、文件夹路径、主文件选择、快照历史、搜索替换、行跳转、
+语法高亮、自动编译、源码限额提示、可点击诊断、虚拟按键与输入映射。Sprite/map/flags/
+music/SFX/label 编辑会写回 `.p8` 对应资源段，因此再次编译和导出不会丢失；同时仍可导出
+`.cart` 或带可编辑标签图的 160×205 `.p8.png`。`.p8.png` 能恢复 32 KiB payload，但不能
+恢复源文本。
 
 项目归档现在使用 `pico8-web-runtime.project` v2；旧 v1 归档仍可导入并明确记录迁移来源。
 IDE 支持替换导入，以及 `rename`/incoming-wins/current-wins 三种文件冲突合并策略，合并结果
@@ -313,6 +315,9 @@ python3 scripts/build_independent_celeste2_player.py
 - 官方 bundled 与单卡 runtime/WASM 归一化比较：`artifacts/multicart-load-runtime-comparison.{json,md}`
 - 官方/独立 bundled payload 比较：`artifacts/multicart-load-pxa-comparison.{json,md}`
 - 无官方 CLI 浏览器编译入口：`public/compiler.html` + `scripts/pico8_compile_server.py`
+- 可复用核心层：`public/core/project-model.js` 负责项目/归档领域规则，
+  `public/core/runtime-core.js` 通过注入的 compiler/player 端口编排编译与运行；
+  `scripts/core_architecture_check.mjs` 验证核心层不依赖浏览器 UI/存储全局。
 - 纯浏览器编译入口：`public/compiler.html` + `public/compiler-worker.js` +
   `public/compiler-client.js`；复杂卡带 smoke：`public/compiler-smoke.html`
 - Player SDK：`public/player-sdk.js`；生命周期 smoke：`public/player-sdk-smoke.html`

@@ -55,6 +55,8 @@ python3 scripts/compile_p8.py samples/multicart_load_data.p8 \
   --manifest artifacts/independent-payloads/multicart_load_data.json >/dev/null
 python3 -m unittest -v tests/test_decompress_cart_code.py tests/test_compile_p8.py tests/test_browser_compiler_assets.py tests/test_multicart.py tests/test_pxa_boundary_sweep.py tests/test_music_fixture.py tests/test_player_surface.py tests/test_worker_hardening.py
 node scripts/cart_format_check.mjs
+node scripts/cart_source_check.mjs
+node scripts/core_architecture_check.mjs
 png_check_tmp="$(mktemp -d)"
 trap 'rm -rf "${png_check_tmp}"' EXIT
 python3 scripts/compile_p8.py third_party/shrinko8/test_compare/genend.p8 \
@@ -83,7 +85,7 @@ python3 scripts/summarize_pxa_boundary.py \
 python3 scripts/sweep_pxa_boundary.py \
   --json artifacts/pxa-boundary-sweep.json --markdown artifacts/pxa-boundary-sweep.md
 python3 -m py_compile scripts/*.py
-for javascript in public/bootstrap.js public/player-sdk.js public/compiler-client.js public/compiler-worker.js public/cart-format.js public/p8-png.js public/project-store.js public/ide.js scripts/cart_format_check.mjs; do
+for javascript in public/bootstrap.js public/player-sdk.js public/compiler-client.js public/compiler-worker.js public/cart-format.js public/cart-source.js public/core/project-model.js public/core/runtime-core.js public/p8-png.js public/project-store.js public/ide.js scripts/cart_format_check.mjs scripts/cart_source_check.mjs scripts/core_architecture_check.mjs; do
   node --check "${javascript}"
 done
 git diff --check

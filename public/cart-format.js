@@ -85,9 +85,11 @@ export function writeMapCell(payload, x, y, tile) {
 }
 
 export function flagOffset(tile, plane = 0) {
-  between(tile, 0, 255, "flag tile");
+  // The 256 flag bytes are stored as two 128-byte source rows. `plane` is the
+  // source row/bank, not a second 256-byte flag plane (which would overlap music).
+  between(tile, 0, 127, "flag tile");
   between(plane, 0, 1, "flag plane");
-  return OFFSETS.flags + plane * 0x100 + tile;
+  return OFFSETS.flags + plane * 0x80 + tile;
 }
 
 export function readFlag(payload, tile, plane = 0) { return payloadView(payload)[flagOffset(tile, plane)]; }
@@ -156,7 +158,7 @@ export function resourceSummary(payload) {
     code_bytes: CART_BYTES - RESOURCE_BYTES,
     gfx_nonzero_bytes: countNonZero(OFFSETS.gfx, 0x2000),
     map_nonzero_bytes: countNonZero(OFFSETS.map, 0x1000),
-    flags_nonzero_bytes: countNonZero(OFFSETS.flags, 0x200),
+    flags_nonzero_bytes: countNonZero(OFFSETS.flags, 0x100),
     music_nonzero_bytes: countNonZero(OFFSETS.music, 0x100),
     sfx_nonzero_bytes: countNonZero(OFFSETS.sfx, 0x1100),
   };

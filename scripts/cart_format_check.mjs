@@ -39,6 +39,7 @@ assert.equal(readSpritePixel(payload, 0, 0), 8);
 assert.equal(readSpritePixel(payload, 1, 0), 15);
 assert.equal(readMapCell(payload, 7, 7), 0x2a);
 assert.equal(readFlag(payload, 3, 1), 0x81);
+assert.equal(payload[0x3083], 0x81);
 assert.equal(readMusicCell(payload, 2, 1), 0x42);
 assert.equal(readSfxNote(payload, 4, 5), 0xabcd);
 assert.equal(readSfxInfo(payload, 4, 2), 0x77);

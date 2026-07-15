@@ -18,16 +18,36 @@ and loads the immutable runtime suffix; it must never patch arbitrary runtime of
 
 ## Current repository boundaries
 
-- `public/cart-format.js`: browser-side fixed-size payload validation and resource offsets.
+- `public/core/project-model.js`: UI/storage-independent project validation, merge rules, and
+  archive serialization.
+- `public/core/runtime-core.js`: UI-independent compile/run application service; compiler and
+  player are injected ports.
+- `public/cart-format.js` + `public/cart-source.js`: UI-independent cart/resource primitives;
+  fixed-size payload validation, offsets, source parsing, and canonical resource rewrites.
 - `public/compiler-worker.js` + `public/compiler-client.js`: browser Worker protocol and
-  pinned Shrinko8/Pyodide compiler adapter.
+  pinned Shrinko8/Pyodide compiler adapter for the core compiler port.
 - `public/player-sdk.js` + `public/bootstrap.js`: runtime asset manifest, iframe lifecycle,
-  payload injection and structured signals.
+  payload injection and structured signals; `Pico8Player` is the browser player adapter.
 - `public/ide.html`, `public/ide.js`, `public/ide.css`, `public/project-store.js`: code-first
-  editor, IndexedDB/localStorage project store, bounded JSON project archive, and direct
-  sprite/map/flags/music/SFX resource editor.
+  UI bindings, IndexedDB/localStorage persistence adapter, and direct sprite/map/flags/music/SFX
+  resource editor.
 - `scripts/`, `exports/`, `artifacts/`, `experiments/`: reproducible investigation evidence and
   release inputs, not application dependencies.
+
+The dependency direction is one-way:
+
+```text
+ide.js (UI)
+  ├─> core/runtime-core.js ─> core/project-model.js + cart-format.js
+  ├─> compiler-client.js (browser compiler adapter)
+  ├─> player-sdk.js (browser player adapter)
+  └─> project-store.js (browser persistence adapter) ─> core/project-model.js
+```
+
+Modules under `public/core/` must not import DOM, Worker, IndexedDB, localStorage, Blob, or File
+APIs. `scripts/core_architecture_check.mjs` exercises the core with fake compiler/player adapters
+and guards this rule. A later UI can reuse the project/archive model and compile/run workflow by
+injecting its own adapters; it does not need to depend on `ide.js` or reproduce its orchestration.
 
 ## Compiler protocol
 
@@ -93,11 +113,14 @@ not a host-side arbitrary payload hot-switch API; an externally selected new pay
 
 ## Project persistence and archive
 
-The IDE writes `{files, active}` to IndexedDB store `pico8-web-runtime.ide/projects` under the
-`default` key. The legacy localStorage record is migrated on first read and remains a fallback.
-`project-store.js` validates names, file counts, UTF-8 source size, and the fixed 32 KiB payload
-size. The current archive schema is `pico8-web-runtime.project` v2; its optional payload is base64
-and explicitly payload-only, so an imported `.p8.png` cannot silently become recoverable Lua source.
+The IDE writes named `{files, active, main}` records to IndexedDB store
+`pico8-web-runtime.ide/projects`. The legacy default-project localStorage record is migrated on
+first read and remains a fallback. Snapshot history is stored separately and bounded per project.
+`core/project-model.js` validates names, file counts, UTF-8 source size, and the fixed 32 KiB
+payload size. `project-store.js` only adapts that model to IndexedDB/localStorage and browser
+`Blob`/`File` APIs while re-exporting its previous public functions. The current archive schema is
+`pico8-web-runtime.project` v2; its optional payload is base64 and explicitly payload-only, so an
+imported `.p8.png` cannot silently become recoverable Lua source.
 `readProjectArchive()` accepts v1 and reports the migration boundary. `mergeProjects()` provides
 explicit `rename`, `replace`, and `keep` conflict policies with an audit list of collisions and
 renames. `public/ide-persistence-smoke.html` exercises IndexedDB, v1→v2 migration, archive
@@ -108,9 +131,10 @@ round-trips, and source merge behavior without invoking the official CLI.
 `cart-format.js` operates on a copied or validated 32 KiB payload. Sprite pixels use packed
 nibbles at `0x0000..0x1fff`; map rows 0–31 use `0x2000..0x2fff`, while rows 32–63 intentionally
 share the upper half of sprite memory at `0x1000..0x1fff`; flags, music, and SFX (including four
-info bytes per sound) use their verified offsets. The IDE exports the edited raw `.cart` or the
-payload-only `.p8.png`; it does not rewrite `.p8` source sections. `p8-png.js` implements the
-160×205 RGBA8 low-bit-lane container used by the pinned Shrinko8 fixture.
+info bytes per sound) use their verified offsets. `cart-source.js` parses and canonically rewrites
+resource sections while preserving Lua and unknown sections. The IDE exports the edited raw `.cart`
+or a labelled `.p8.png`; `p8-png.js` implements the 160×205 RGBA8 low-bit-lane container used by
+the pinned Shrinko8 fixture and keeps the 32 KiB payload lossless beneath the carrier image.
 
 ## Compatibility policy
 

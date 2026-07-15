@@ -81,9 +81,12 @@ shutil.rmtree("${root}", ignore_errors=True)
 Path("${root}").mkdir(parents=True, exist_ok=True)
 `);
   const written = [];
+  const normalizedNames = new Set();
   let total = 0;
   for (const rawName of names) {
     const name = safeName(rawName);
+    if (normalizedNames.has(name)) throw new Error(`duplicate normalized source filename: ${name}`);
+    normalizedNames.add(name);
     const bytes = new Uint8Array(files[rawName]);
     if (bytes.byteLength > 2 * 1024 * 1024) throw new Error(`${name} exceeds 2 MiB`);
     total += bytes.byteLength;

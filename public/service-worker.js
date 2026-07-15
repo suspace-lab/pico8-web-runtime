@@ -1,8 +1,8 @@
 "use strict";
 
-const CACHE_NAME = "pico8-web-runtime-shell-v12";
+const CACHE_NAME = "pico8-web-runtime-shell-v14";
 const LOCAL_ASSETS = [
-  "ide.html", "ide.css", "ide.js", "ide.js?v=project-archive-2", "project-store.js", "ide-persistence-smoke.html", "p8-png.js", "cart-format.js", "pwa-manifest.json",
+  "ide.html", "ide.css", "ide.js", "project-store.js", "core/project-model.js", "core/runtime-core.js", "ide-persistence-smoke.html", "p8-png.js", "cart-format.js", "cart-source.js", "pwa-manifest.json",
   "compiler.html", "compiler-smoke.html", "compiler-performance-smoke.html", "compiler-state-smoke.html", "compiler-worker.js", "compiler-client.js", "compiler/shrinko8-runtime.zip", "music-resource-smoke.html", "hot-switch-reset-smoke.html", "multicart-load-smoke.html",
   "compiler/pyodide/0.26.2/pyodide.js", "compiler/pyodide/0.26.2/pyodide.asm.js", "compiler/pyodide/0.26.2/pyodide.asm.wasm", "compiler/pyodide/0.26.2/python_stdlib.zip", "compiler/pyodide/0.26.2/pyodide-lock.json",
   "runtime/runtime.js", "runtime/empty.wasm", "bootstrap.js", "player-sdk.js", "index.html",
@@ -20,7 +20,7 @@ self.addEventListener("activate", event => {
 self.addEventListener("fetch", event => {
   const request = event.request;
   if (request.method !== "GET" || new URL(request.url).origin !== self.location.origin) return;
-  event.respondWith(caches.match(request).then(cached => cached || fetch(request).then(response => {
+  event.respondWith(caches.match(request, { ignoreSearch: true }).then(cached => cached || fetch(request).then(response => {
     const copy = response.clone();
     caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
     return response;

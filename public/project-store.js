@@ -1,49 +1,35 @@
 "use strict";
 
-// Small, dependency-free project store used by the browser IDE.  The archive is
-// JSON on purpose: it is inspectable, deterministic, and does not pretend to be
-// a ZIP/PICO-8 cart container.  Source files remain UTF-8 text; an optional
-// payload is base64 so imported/edited resource carts can round-trip too.
+// Browser persistence adapter. Project validation, archive serialization, and
+// merge rules live in core/project-model.js and are re-exported here to keep the
+// existing public API compatible.
+import {
+  DEFAULT_PROJECT_KEY,
+  PROJECT_LIMITS,
+  PROJECT_SCHEMA,
+  PROJECT_VERSION,
+  SUPPORTED_PROJECT_VERSIONS,
+  mergeProjects,
+  normalizeProject,
+  normalizeProjectKey,
+  parseProjectArchive,
+  serializeProjectArchive,
+} from "./core/project-model.js";
 
-export const PROJECT_SCHEMA = "pico8-web-runtime.project";
-export const PROJECT_VERSION = 2;
-export const SUPPORTED_PROJECT_VERSIONS = Object.freeze([1, PROJECT_VERSION]);
-export const DEFAULT_PROJECT_KEY = "default";
+export {
+  DEFAULT_PROJECT_KEY,
+  PROJECT_SCHEMA,
+  PROJECT_VERSION,
+  SUPPORTED_PROJECT_VERSIONS,
+  mergeProjects,
+  normalizeProject,
+};
 
 const DB_NAME = "pico8-web-runtime.ide";
-const DB_VERSION = 1;
+const DB_VERSION = 2;
 const STORE_NAME = "projects";
+const SNAPSHOT_STORE_NAME = "snapshots";
 const LEGACY_STORAGE_KEY = "pico8-web-runtime.ide.project.v1";
-const MAX_FILES = 64;
-const MAX_FILE_BYTES = 2 * 1024 * 1024;
-const MAX_PAYLOAD_BYTES = 0x8000;
-
-function safeName(value, fallback = "main.p8") {
-  const name = String(value || fallback).replace(/[\\/\r\n\0]/g, "_").trim();
-  if (!name || name === "." || name === ".." || name.length > 128) throw new Error("invalid project filename");
-  return name;
-}
-
-function asFiles(value) {
-  if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error("project files must be an object");
-  const entries = Object.entries(value);
-  if (entries.length < 1 || entries.length > MAX_FILES) throw new Error(`project must contain 1..${MAX_FILES} files`);
-  const files = {};
-  for (const [rawName, rawSource] of entries) {
-    const name = safeName(rawName);
-    const source = String(rawSource ?? "");
-    if (new TextEncoder().encode(source).byteLength > MAX_FILE_BYTES) throw new Error(`project file too large: ${name}`);
-    files[name] = source;
-  }
-  return files;
-}
-
-export function normalizeProject(value) {
-  const files = asFiles(value?.files);
-  const active = safeName(value?.active || Object.keys(files)[0]);
-  if (!Object.hasOwn(files, active)) throw new Error(`active file not found: ${active}`);
-  return { files, active };
-}
 
 function openDatabase() {
   if (typeof indexedDB === "undefined") return Promise.resolve(null);
@@ -51,6 +37,10 @@ function openDatabase() {
     const request = indexedDB.open(DB_NAME, DB_VERSION);
     request.onupgradeneeded = () => {
       if (!request.result.objectStoreNames.contains(STORE_NAME)) request.result.createObjectStore(STORE_NAME);
+      if (!request.result.objectStoreNames.contains(SNAPSHOT_STORE_NAME)) {
+        const snapshots = request.result.createObjectStore(SNAPSHOT_STORE_NAME, { keyPath: "id" });
+        snapshots.createIndex("projectKey", "projectKey", { unique: false });
+      }
     };
     request.onsuccess = () => resolve(request.result);
     request.onerror = () => reject(request.error || new Error("IndexedDB open failed"));
@@ -98,6 +88,7 @@ function localWrite(project) {
 }
 
 export async function loadProject(key = DEFAULT_PROJECT_KEY) {
+  key = normalizeProjectKey(key);
   try {
     const stored = await idbRead(key);
     if (stored) return normalizeProject(stored);
@@ -113,6 +104,7 @@ export async function loadProject(key = DEFAULT_PROJECT_KEY) {
 }
 
 export async function saveProject(value, key = DEFAULT_PROJECT_KEY) {
+  key = normalizeProjectKey(key);
   const project = normalizeProject(value);
   const record = { ...project, updatedAt: new Date().toISOString() };
   try {
@@ -125,112 +117,182 @@ export async function saveProject(value, key = DEFAULT_PROJECT_KEY) {
   return project;
 }
 
-function bytesToBase64(bytes) {
-  let binary = "";
-  const chunk = 0x8000;
-  for (let offset = 0; offset < bytes.length; offset += chunk) {
-    binary += String.fromCharCode(...bytes.subarray(offset, offset + chunk));
-  }
-  return btoa(binary);
+function idbListProjects() {
+  return openDatabase().then(db => {
+    if (!db) return [];
+    return new Promise((resolve, reject) => {
+      const records = [];
+      const tx = db.transaction(STORE_NAME, "readonly");
+      const request = tx.objectStore(STORE_NAME).openCursor();
+      request.onsuccess = () => {
+        const cursor = request.result;
+        if (!cursor) return;
+        const value = cursor.value || {};
+        records.push({
+          key: String(cursor.key),
+          active: value.active || null,
+          fileCount: value.files && typeof value.files === "object" ? Object.keys(value.files).length : 0,
+          updatedAt: value.updatedAt || null,
+        });
+        cursor.continue();
+      };
+      request.onerror = () => reject(request.error || new Error("IndexedDB project listing failed"));
+      tx.oncomplete = () => { db.close(); resolve(records.sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)))); };
+      tx.onerror = () => { db.close(); reject(tx.error || new Error("IndexedDB project listing failed")); };
+    });
+  });
 }
 
-function base64ToBytes(value) {
-  const binary = atob(String(value || ""));
-  const bytes = new Uint8Array(binary.length);
-  for (let index = 0; index < binary.length; index += 1) bytes[index] = binary.charCodeAt(index);
-  if (bytes.byteLength !== MAX_PAYLOAD_BYTES) throw new Error(`project payload must be exactly ${MAX_PAYLOAD_BYTES} bytes`);
-  return bytes;
+export async function listProjects() {
+  try {
+    const projects = await idbListProjects();
+    if (projects.length) return projects;
+  } catch (error) {
+    console.warn("IndexedDB project listing unavailable", error);
+  }
+  const legacy = localRead();
+  return legacy ? [{ key: DEFAULT_PROJECT_KEY, active: legacy.active, fileCount: Object.keys(legacy.files).length, updatedAt: null }] : [];
+}
+
+function idbDelete(storeName, key) {
+  return openDatabase().then(db => {
+    if (!db) return false;
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(storeName, "readwrite");
+      tx.objectStore(storeName).delete(key);
+      tx.oncomplete = () => { db.close(); resolve(true); };
+      tx.onerror = () => { db.close(); reject(tx.error || new Error("IndexedDB delete failed")); };
+    });
+  });
+}
+
+export async function deleteProject(key) {
+  key = normalizeProjectKey(key);
+  const deleted = await idbDelete(STORE_NAME, key);
+  if (key === DEFAULT_PROJECT_KEY) {
+    try { localStorage.removeItem(LEGACY_STORAGE_KEY); } catch {}
+  }
+  return deleted;
+}
+
+export async function duplicateProject(sourceKey, targetKey) {
+  sourceKey = normalizeProjectKey(sourceKey);
+  targetKey = normalizeProjectKey(targetKey);
+  if (sourceKey === targetKey) throw new Error("new project name must be different");
+  if (await loadProject(targetKey)) throw new Error(`project already exists: ${targetKey}`);
+  const source = await loadProject(sourceKey);
+  if (!source) throw new Error(`project not found: ${sourceKey}`);
+  await saveProject(source, targetKey);
+  return source;
+}
+
+export async function renameProject(sourceKey, targetKey) {
+  sourceKey = normalizeProjectKey(sourceKey);
+  targetKey = normalizeProjectKey(targetKey);
+  const project = await duplicateProject(sourceKey, targetKey);
+  await moveProjectSnapshots(sourceKey, targetKey);
+  await deleteProject(sourceKey);
+  return project;
+}
+
+async function moveProjectSnapshots(sourceKey, targetKey) {
+  const db = await openDatabase();
+  if (!db) return;
+  await new Promise((resolve, reject) => {
+    const tx = db.transaction(SNAPSHOT_STORE_NAME, "readwrite");
+    const store = tx.objectStore(SNAPSHOT_STORE_NAME);
+    const request = store.index("projectKey").openCursor(IDBKeyRange.only(sourceKey));
+    request.onsuccess = () => {
+      const cursor = request.result;
+      if (!cursor) return;
+      store.put({ ...cursor.value, projectKey: targetKey });
+      cursor.continue();
+    };
+    request.onerror = () => reject(request.error || new Error("IndexedDB snapshot migration failed"));
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error || new Error("IndexedDB snapshot migration failed"));
+  });
+  db.close();
+}
+
+function snapshotId(projectKey) {
+  return `${encodeURIComponent(projectKey)}:${new Date().toISOString()}:${crypto.getRandomValues(new Uint32Array(1))[0].toString(16)}`;
+}
+
+export async function saveProjectSnapshot(value, key = DEFAULT_PROJECT_KEY, reason = "autosave") {
+  key = normalizeProjectKey(key);
+  const project = normalizeProject(value);
+  const record = {
+    id: snapshotId(key),
+    projectKey: key,
+    createdAt: new Date().toISOString(),
+    reason: String(reason || "autosave").slice(0, 80),
+    project,
+  };
+  const db = await openDatabase();
+  if (!db) return null;
+  await new Promise((resolve, reject) => {
+    const tx = db.transaction(SNAPSHOT_STORE_NAME, "readwrite");
+    tx.objectStore(SNAPSHOT_STORE_NAME).put(record);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error || new Error("IndexedDB snapshot write failed"));
+  });
+  db.close();
+  const snapshots = await listProjectSnapshots(key);
+  await Promise.all(snapshots.slice(PROJECT_LIMITS.maxSnapshotsPerProject).map(item => idbDelete(SNAPSHOT_STORE_NAME, item.id)));
+  return record;
+}
+
+export async function listProjectSnapshots(key = DEFAULT_PROJECT_KEY) {
+  key = normalizeProjectKey(key);
+  const db = await openDatabase();
+  if (!db) return [];
+  return new Promise((resolve, reject) => {
+    const records = [];
+    const tx = db.transaction(SNAPSHOT_STORE_NAME, "readonly");
+    const index = tx.objectStore(SNAPSHOT_STORE_NAME).index("projectKey");
+    const request = index.openCursor(IDBKeyRange.only(key));
+    request.onsuccess = () => {
+      const cursor = request.result;
+      if (!cursor) return;
+      records.push(cursor.value);
+      cursor.continue();
+    };
+    request.onerror = () => reject(request.error || new Error("IndexedDB snapshot listing failed"));
+    tx.oncomplete = () => { db.close(); resolve(records.sort((a, b) => b.createdAt.localeCompare(a.createdAt))); };
+    tx.onerror = () => { db.close(); reject(tx.error || new Error("IndexedDB snapshot listing failed")); };
+  });
+}
+
+export async function restoreProjectSnapshot(id, key = DEFAULT_PROJECT_KEY) {
+  key = normalizeProjectKey(key);
+  const record = await idbReadFromStore(SNAPSHOT_STORE_NAME, String(id));
+  if (!record || record.projectKey !== key) throw new Error("project snapshot not found");
+  const project = normalizeProject(record.project);
+  await saveProject(project, key);
+  return project;
+}
+
+function idbReadFromStore(storeName, key) {
+  return openDatabase().then(db => {
+    if (!db) return null;
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(storeName, "readonly");
+      const request = tx.objectStore(storeName).get(key);
+      request.onsuccess = () => resolve(request.result || null);
+      request.onerror = () => reject(request.error || new Error("IndexedDB read failed"));
+      tx.oncomplete = () => db.close();
+      tx.onerror = () => { db.close(); reject(tx.error || new Error("IndexedDB read failed")); };
+    });
+  });
 }
 
 export function makeProjectArchive(value, options = {}) {
-  const project = normalizeProject(value);
-  const payload = options.payload == null ? null : new Uint8Array(options.payload);
-  if (payload && payload.byteLength !== MAX_PAYLOAD_BYTES) throw new Error("project payload must be exactly 32768 bytes");
-  const archive = {
-    schema: PROJECT_SCHEMA,
-    version: PROJECT_VERSION,
-    archiveType: "full-project",
-    exportedAt: new Date().toISOString(),
-    files: project.files,
-    active: project.active,
-    payload: payload ? {
-      encoding: "base64",
-      filename: safeName(options.payloadFilename || "compiled.p8"),
-      source: String(options.payloadSource || "compiled"),
-      bytes: payload.byteLength,
-      data: bytesToBase64(payload),
-    } : null,
-  };
-  const json = `${JSON.stringify(archive, null, 2)}\n`;
-  return new Blob([json], { type: "application/json" });
+  return new Blob([serializeProjectArchive(value, options)], { type: "application/json" });
 }
 
 export async function readProjectArchive(file) {
-  const text = await file.text();
-  let archive;
-  try { archive = JSON.parse(text); } catch { throw new Error("project archive is not valid JSON"); }
-  if (archive?.schema !== PROJECT_SCHEMA || !SUPPORTED_PROJECT_VERSIONS.includes(archive?.version)) throw new Error("unsupported project archive schema");
-  const project = normalizeProject(archive);
-  let payload = null;
-  let payloadFilename = null;
-  if (archive.payload != null) {
-    if (archive.payload.encoding !== "base64") throw new Error("unsupported project payload encoding");
-    payload = base64ToBytes(archive.payload.data);
-    payloadFilename = safeName(archive.payload.filename || "compiled.p8");
-  }
-  return {
-    project,
-    payload,
-    payloadFilename,
-    payloadSource: archive.payload?.source || null,
-    archiveVersion: archive.version,
-    migratedFromVersion: archive.version === PROJECT_VERSION ? null : archive.version,
-  };
-}
-
-function uniqueImportedName(name, files) {
-  const match = /^(.*?)(\.[^.]*)?$/.exec(name);
-  const stem = match?.[1] || name;
-  const extension = match?.[2] || "";
-  let index = 1;
-  let candidate = `${stem}.imported${extension}`;
-  while (Object.hasOwn(files, candidate)) candidate = `${stem}.imported${index++}${extension}`;
-  return candidate;
-}
-
-/**
- * Merge source files from an imported project into the current project.
- *
- * `conflict` is one of `rename` (default), `replace`, or `keep`.
- * The result is normalized and includes an audit list of collisions/renames.
- */
-export function mergeProjects(baseValue, incomingValue, options = {}) {
-  const base = normalizeProject(baseValue);
-  const incoming = normalizeProject(incomingValue);
-  const conflict = options.conflict || "rename";
-  if (!["rename", "replace", "keep"].includes(conflict)) throw new Error("unsupported project merge conflict policy");
-  const files = { ...base.files };
-  const conflicts = [];
-  const renames = [];
-  for (const [name, source] of Object.entries(incoming.files)) {
-    if (!Object.hasOwn(files, name)) {
-      files[name] = source;
-      continue;
-    }
-    if (files[name] === source) continue;
-    conflicts.push(name);
-    if (conflict === "replace") {
-      files[name] = source;
-    } else if (conflict === "rename") {
-      const importedName = uniqueImportedName(name, files);
-      files[importedName] = source;
-      renames.push({ from: name, to: importedName });
-    }
-  }
-  const active = options.active === "incoming" && Object.hasOwn(files, incoming.active)
-    ? incoming.active
-    : base.active;
-  return { project: normalizeProject({ files, active }), conflicts, renames, conflict };
+  return parseProjectArchive(await file.text());
 }
 
 export function projectStorageInfo() {
@@ -238,8 +300,6 @@ export function projectStorageInfo() {
     backend: typeof indexedDB === "undefined" ? "localStorage" : "IndexedDB+localStorage-migration",
     schema: PROJECT_SCHEMA,
     version: PROJECT_VERSION,
-    maxFiles: MAX_FILES,
-    maxFileBytes: MAX_FILE_BYTES,
-    maxPayloadBytes: MAX_PAYLOAD_BYTES,
+    ...PROJECT_LIMITS,
   };
 }

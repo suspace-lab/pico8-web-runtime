@@ -46,13 +46,22 @@ export async function decodeP8Png(blob) {
   return payload;
 }
 
+function parseHexColour(value) {
+  const match = /^#?([0-9a-f]{6})$/i.exec(String(value || ""));
+  if (!match) return [252, 252, 252];
+  const colour = Number.parseInt(match[1], 16);
+  return [(colour >> 16) & 255, (colour >> 8) & 255, colour & 255];
+}
+
 /**
- * Encode a payload as a valid 160x205 PNG container.  The 32-byte trailer and
- * label pixels are intentionally zeroed; the runtime only needs the first
- * 0x8000 bytes and PICO-8 accepts carts without a label.
+ * Encode a payload as a valid 160x205 PNG container. An optional 128x128 label
+ * is centred in the carrier image while the payload remains lossless in the
+ * low two bits of each RGBA channel.
  */
-export async function encodeP8Png(value) {
+export async function encodeP8Png(value, options = {}) {
   const payload = assertPayload(value);
+  const label = options.label instanceof Uint8Array && options.label.length === 128 * 128 ? options.label : null;
+  const palette = Array.isArray(options.palette) ? options.palette.map(parseHexColour) : [];
   const canvas = document.createElement("canvas");
   canvas.width = PNG_WIDTH;
   canvas.height = PNG_HEIGHT;
@@ -61,11 +70,16 @@ export async function encodeP8Png(value) {
   for (let index = 0; index < PNG_WIDTH * PNG_HEIGHT; index += 1) {
     const byte = index < payload.length ? payload[index] : 0;
     const offset = index * 4;
-    // Keep channels near opaque white so the file remains a valid, harmless
-    // image while preserving each low two-bit lane exactly.
-    pixels[offset] = 252 | ((byte >> 4) & 3);
-    pixels[offset + 1] = 252 | ((byte >> 2) & 3);
-    pixels[offset + 2] = 252 | (byte & 3);
+    const x = index % PNG_WIDTH;
+    const y = Math.floor(index / PNG_WIDTH);
+    const labelX = x - 16;
+    const labelY = y - 24;
+    const base = label && labelX >= 0 && labelX < 128 && labelY >= 0 && labelY < 128
+      ? (palette[label[labelY * 128 + labelX]] || [24, 24, 32])
+      : (label ? [20, 24, 32] : [252, 252, 252]);
+    pixels[offset] = (base[0] & 252) | ((byte >> 4) & 3);
+    pixels[offset + 1] = (base[1] & 252) | ((byte >> 2) & 3);
+    pixels[offset + 2] = (base[2] & 252) | (byte & 3);
     pixels[offset + 3] = 252 | ((byte >> 6) & 3);
   }
   context.putImageData(new ImageData(pixels, PNG_WIDTH, PNG_HEIGHT), 0, 0);

@@ -192,6 +192,51 @@ export class Pico8Player extends EventTarget {
     this.iframe.contentWindow.postMessage({ type: "pico8-player-command", command: "buttons", buttons: [bitfield], instance: this.instance.id }, location.origin);
   }
 
+  stop() {
+    this.dispose({ keepListener: true });
+    return this;
+  }
+
+  async requestFullscreen() {
+    if (!this.iframe) throw new Error("player is not loaded");
+    const frame = this.iframe.contentWindow;
+    if (typeof frame?.Module?.requestFullscreen === "function") {
+      frame.Module.requestFullscreen(true, true);
+    } else if (typeof this.iframe.requestFullscreen === "function") {
+      await this.iframe.requestFullscreen();
+    } else {
+      throw new Error("fullscreen is unavailable in this browser");
+    }
+    return this;
+  }
+
+  _saveFileSystem() {
+    if (!this.iframe?.contentWindow) throw new Error("player is not loaded");
+    const frame = this.iframe.contentWindow;
+    const fs = frame.FS;
+    if (!fs || typeof fs.readdir !== "function") throw new Error("runtime save filesystem is not ready");
+    return fs;
+  }
+
+  listSaveFiles() {
+    const fs = this._saveFileSystem();
+    try {
+      return fs.readdir("/user_data/cstore").filter(name => name !== "." && name !== "..");
+    } catch (error) {
+      if (error?.errno === 44) return [];
+      throw error;
+    }
+  }
+
+  async clearSaveFiles() {
+    const fs = this._saveFileSystem();
+    for (const name of this.listSaveFiles()) fs.unlink(`/user_data/cstore/${name}`);
+    if (typeof fs.syncfs === "function") {
+      await new Promise((resolve, reject) => fs.syncfs(false, error => error ? reject(error) : resolve()));
+    }
+    return [];
+  }
+
   dispose(options = {}) {
     if (this.iframe) {
       // Removing a DOM node is not a reliable teardown boundary for an

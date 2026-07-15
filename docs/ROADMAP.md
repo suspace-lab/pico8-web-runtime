@@ -82,13 +82,16 @@ audible WebAudio remains policy-dependent and the new music fixture still lacks 
 golden payload.
 Gate: every supported PICO-8/runtime version has a manifest and a repeatable compatibility report.
 
-### M4 — Code-first IDE (first slice complete)
+### M4 — Code-first IDE (product iteration complete)
 
 Add a file tree, editor, local project storage, worker compile, diagnostics, run/restart controls,
 runtime log, and import/export of `.p8` projects. The first slice is in `public/ide.html`; it uses
 a native textarea. IndexedDB persistence, localStorage migration/fallback, and a bounded JSON
 `*.p8proj.json` archive (source files plus optional payload-only cart) are now implemented.
-CodeMirror/Monaco, debounce and token counters remain follow-up hardening.
+The native editor now adds line numbers and syntax overlay, search/replace, goto-line, indentation,
+API help, debounced persistence, approximate token/character/UTF-8 limits, automatic compilation,
+clickable diagnostics, and stale-result rejection. The project model supports multiple named
+projects, templates, folder paths, separate active/main files, snapshots and restore.
 
 The browser worker now serializes compile requests and clears its Pyodide workspace before each
 request, so an omitted `#include` cannot resolve against a previous project's stale file. The
@@ -97,18 +100,34 @@ concurrent requests; evidence is `artifacts/browser/compiler-state-verification.
 
 Gate: compile and one-click Run have passed in `artifacts/browser/ide-verification.json`; IndexedDB
 read/write and JSON archive round-trip have passed in `artifacts/browser/ide-persistence-verification.json`.
-Include-specific UI coverage, editor debounce/token counters, and richer concurrent-edit UX remain
-next; compiler-side request isolation is now covered.
+Include projects are represented by the multi-file template; compiler-side request isolation and
+the editor revision boundary are covered. A future CodeMirror/Monaco migration is optional rather
+than required for this milestone.
 
-### M5 — Asset editors and distribution (first slice complete)
+### M5 — Asset editors and distribution (product iteration complete)
 
-Sprite/map/flags/music/SFX editing, SFX info-byte editing, payload-level `.cart` export,
-payload-only `.p8.png` import/export, PWA shell caching, a static release copier, runtime
+Sprite/map/flags/music/SFX/label editing, semantic SFX fields, music flags, sprite transforms and
+animation preview, map offsets, source-section writeback, payload-level `.cart` export,
+labelled `.p8.png` import/export, PWA shell caching, a static release copier, runtime
 provenance checks, and a self-contained Pyodide 0.26.2 bundle are now present. Archive v1→v2
 migration and explicit source-file merge policies are also implemented and browser-tested. The
-next slices are editor hardening, network-cold performance measurement on target devices, and
+next slices are regression hardening, network-cold performance measurement on target devices, and
 optional Tauri packaging. The cache-warm baseline is recorded in
 `artifacts/browser/no-cli-compiler-performance-verification.json`.
+
+## Next iteration plan (excluding product differentiation)
+
+1. **P0 reliability:** automate the IDE compile → asset edit → source writeback → recompile → run
+   path, project snapshot/rename migration, and labelled PNG round-trip in the browser suite.
+2. **P0 compatibility:** expand official-golden fixtures for music/SFX/flags/map overlap and PICO-8
+   character/token-limit diagnostics; keep runtime-version results in the compatibility report.
+3. **P1 performance:** measure network-cold Pyodide startup and first compile on desktop/mobile,
+   add progress timing in the UI, and define a bundle/latency budget before considering a new
+   compiler implementation.
+4. **P1 accessibility and mobile:** keyboard-only editor/resource workflows, canvas alternatives,
+   touch hit-target QA, focus states, contrast, and screen-reader labels.
+5. **P1 release readiness:** clarify official-runtime redistribution permission, complete release
+   provenance checks for the new IDE modules, and run offline/PWA update tests.
 
 ## Explicitly deferred
 
