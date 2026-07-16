@@ -75,7 +75,7 @@ export class Pico8Player extends EventTarget {
     iframe.title = options.title || "PICO-8 player";
     iframe.className = options.className || "pico8-player-frame";
     iframe.setAttribute("allow", "autoplay; gamepad; fullscreen");
-    const shellUrl = `${this.shellUrl}?cart=compiled&transport=message&instance=${encodeURIComponent(id)}`;
+    const shellUrl = `${this.shellUrl}?cart=compiled&transport=message&embedded=1&instance=${encodeURIComponent(id)}`;
     await new Promise((resolve, reject) => {
       iframe.addEventListener("load", () => {
         // Appending an iframe can expose an initial about:blank load.  Do not

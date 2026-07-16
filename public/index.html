@@ -4,6 +4,11 @@
 <script type="text/javascript">
 
 	// Default shell for PICO-8 0.2.6 (includes @weeble's gamepad mod 1.0)
+
+	// SDK iframes reserve room for the official desktop menu column. Standalone
+	// exports, touch layouts, and fullscreen keep the original shell geometry.
+	var p8_embedded_player = new URLSearchParams(window.location.search).get("embedded") === "1";
+	if (p8_embedded_player) document.documentElement.classList.add("p8_embedded_player");
 	
 	// options
 
@@ -960,6 +965,13 @@
 @media screen and (min-width:512px) {
 	.p8_menu_button{
 		width:24px; margin-left:12px; margin-bottom:8px;
+	}
+}
+@media screen and (pointer:fine) {
+	html.p8_embedded_player #p8_frame{
+		width:calc(100% - 56px) !important;
+		margin-left:0 !important;
+		margin-right:56px !important;
 	}
 }
 .p8_menu_button:hover{

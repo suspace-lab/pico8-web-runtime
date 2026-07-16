@@ -16,6 +16,8 @@ class PlayerSurfaceTests(unittest.TestCase):
         self.assertIn('new URLSearchParams(location.search).get("instance")', shell)
         self.assertIn("showPrototypeControls", player_sdk)
         self.assertIn('querySelector("#prototype-controls")?.setAttribute("hidden", "")', player_sdk)
+        self.assertIn('embedded=1', player_sdk)
+        self.assertIn('p8_embedded_player #p8_frame', shell)
         self.assertEqual(3, manifest["cart_count"])
         self.assertIn("public/carts/music_resource.cart", [entry["path"] for entry in manifest["files"]])
 
@@ -54,7 +56,7 @@ class PlayerSurfaceTests(unittest.TestCase):
             self.assertIn(marker, evidence)
             self.assertIn(marker, official_evidence)
         self.assertIn('"payload_origin": "official_cli_export"', official_evidence)
-        self.assertIn('pico8-web-runtime-shell-v26', service_worker)
+        self.assertIn('pico8-web-runtime-shell-v27', service_worker)
         self.assertIn('cache: "reload"', service_worker)
         self.assertIn('"cart-source.js"', service_worker)
         self.assertIn('"resource-workspace.js"', service_worker)

@@ -62,7 +62,9 @@ non-asset sections remain editable, while `__gfx__`, `__map__`, `__gff__`, `__sf
 and `__label__` stay hidden. Edits are merged into the complete cart document without modifying
 those asset sections, so compile, project persistence, and `.p8` export still receive full source.
 The prototype cart controls remain available on the standalone player shell, but are hidden when
-the shell is embedded in the IDE Run workspace.
+the shell is embedded in the IDE Run workspace. The embedded shell reserves the official desktop
+menu gutter, so controls, pause, sound, and fullscreen remain fully visible without shrinking or
+cropping the iframe viewport.
 
 ## Project templates
 

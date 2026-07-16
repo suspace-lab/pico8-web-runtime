@@ -38,7 +38,7 @@ def verify(release_root: Path) -> dict[str, object]:
             raise ValueError(f"release hash/size mismatch: {item['path']}")
     service_worker = (site / "service-worker.js").read_text(encoding="utf-8")
     for marker in (
-        'pico8-web-runtime-shell-v26',
+        'pico8-web-runtime-shell-v27',
         'cache: "reload"',
         '"compiler-state-smoke.html"',
         '"resource-workspace.js"',
@@ -50,6 +50,12 @@ def verify(release_root: Path) -> dict[str, object]:
     ):
         if marker not in service_worker:
             raise ValueError(f"service worker missing release marker: {marker}")
+    player_sdk = (site / "player-sdk.js").read_text(encoding="utf-8")
+    shell = (site / "index.html").read_text(encoding="utf-8")
+    if "embedded=1" not in player_sdk:
+        raise ValueError("player SDK does not declare the embedded shell contract")
+    if "p8_embedded_player #p8_frame" not in shell:
+        raise ValueError("embedded shell does not reserve the official controls gutter")
     cart_files = manifest.get("cart_files", [])
     for item in cart_files:
         if item["size"] != 0x8000:

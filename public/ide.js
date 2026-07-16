@@ -1,14 +1,14 @@
 "use strict";
 
-import { BrowserCompiler } from "./compiler-client.js?v=creator-10";
-import { Pico8Player } from "./player-sdk.js?v=creator-10";
-import { Pico8RuntimeCore } from "./core/runtime-core.js?v=creator-10";
-import { createProjectFromTemplate, DEFAULT_PROJECT_SOURCE, listProjectTemplates, projectTemplateInfo } from "./core/project-templates.js?v=creator-10";
-import { decodeP8Png, encodeP8Png } from "./p8-png.js?v=creator-10";
-import { codeViewFromSource, readLabelSection, resourcePayloadFromSource, writeCodeView, writeLabelSection, writeResourceSections } from "./cart-source.js?v=creator-10";
-import { RESOURCE_BYTES } from "./cart-format.js?v=creator-10";
-import { createResourceWorkspace, LABEL_PALETTE } from "./resource-workspace.js?v=creator-10";
-import { createResourceAudioPreview } from "./resource-audio-preview.js?v=creator-10";
+import { BrowserCompiler } from "./compiler-client.js?v=creator-11";
+import { Pico8Player } from "./player-sdk.js?v=creator-11";
+import { Pico8RuntimeCore } from "./core/runtime-core.js?v=creator-11";
+import { createProjectFromTemplate, DEFAULT_PROJECT_SOURCE, listProjectTemplates, projectTemplateInfo } from "./core/project-templates.js?v=creator-11";
+import { decodeP8Png, encodeP8Png } from "./p8-png.js?v=creator-11";
+import { codeViewFromSource, readLabelSection, resourcePayloadFromSource, writeCodeView, writeLabelSection, writeResourceSections } from "./cart-source.js?v=creator-11";
+import { RESOURCE_BYTES } from "./cart-format.js?v=creator-11";
+import { createResourceWorkspace, LABEL_PALETTE } from "./resource-workspace.js?v=creator-11";
+import { createResourceAudioPreview } from "./resource-audio-preview.js?v=creator-11";
 import {
   deleteProject as deleteStoredProject,
   duplicateProject as duplicateStoredProject,
@@ -23,7 +23,7 @@ import {
   restoreProjectSnapshot,
   saveProject,
   saveProjectSnapshot,
-} from "./project-store.js?v=creator-10";
+} from "./project-store.js?v=creator-11";
 
 const STORAGE_KEY = "pico8-web-runtime.ide.project.v1";
 const ACTIVE_PROJECT_STORAGE_KEY = "pico8-web-runtime.ide.active-project";

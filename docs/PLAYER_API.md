@@ -18,6 +18,9 @@ The current browser API is exported by `public/player-sdk.js`.
 iframe, creates a new VM, injects the payload through the same-origin shell, and emits `loaded`.
 `start` begins the official shell. For audible sound, call it from a user gesture in the host or
 inside the shell because browsers may suspend an AudioContext otherwise.
+SDK-created iframes mark the shell as embedded. On desktop pointers, the shell reserves a narrow
+right gutter for the official controls/pause/sound/fullscreen column; standalone, touch, and
+fullscreen layouts keep the official export geometry.
 
 Methods:
 
