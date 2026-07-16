@@ -191,6 +191,9 @@ h1 { margin:0; font-size:20px; letter-spacing:.01em; }
 .preview-actions button { min-height:28px; padding:4px 8px; font-size:10px; }
 .player-host { min-height:500px; display:flex; align-items:center; justify-content:center; padding:18px; background:radial-gradient(circle,#101821,#05070a 68%); }
 .player-host iframe { width:min(72vh,720px); max-width:100%; aspect-ratio:1; border:0; background:#000; box-shadow:0 22px 55px rgba(0,0,0,.5); }
+@media screen and (pointer:fine) {
+  .player-host iframe { width:min(calc(72vh + 112px),832px); height:min(72vh,720px); aspect-ratio:auto; }
+}
 .preview-placeholder { padding:24px; color:var(--muted-2); text-align:center; }
 .run-controls { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:16px; padding:12px; border-top:1px solid var(--border); background:#0d151e; }
 .virtual-pad { display:grid; grid-template-columns:repeat(6,44px); gap:5px; touch-action:none; }

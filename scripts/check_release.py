@@ -38,7 +38,7 @@ def verify(release_root: Path) -> dict[str, object]:
             raise ValueError(f"release hash/size mismatch: {item['path']}")
     service_worker = (site / "service-worker.js").read_text(encoding="utf-8")
     for marker in (
-        'pico8-web-runtime-shell-v27',
+        'pico8-web-runtime-shell-v28',
         'cache: "reload"',
         '"compiler-state-smoke.html"',
         '"resource-workspace.js"',
@@ -54,8 +54,8 @@ def verify(release_root: Path) -> dict[str, object]:
     shell = (site / "index.html").read_text(encoding="utf-8")
     if "embedded=1" not in player_sdk:
         raise ValueError("player SDK does not declare the embedded shell contract")
-    if "p8_embedded_player #p8_frame" not in shell:
-        raise ValueError("embedded shell does not reserve the official controls gutter")
+    if "width:calc(100% - 112px)" not in shell or "margin-left:56px" not in shell:
+        raise ValueError("embedded shell does not reserve symmetric space around the game canvas")
     cart_files = manifest.get("cart_files", [])
     for item in cart_files:
         if item["size"] != 0x8000:
