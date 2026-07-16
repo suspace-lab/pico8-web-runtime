@@ -1,8 +1,8 @@
 "use strict";
 
-const CACHE_NAME = "pico8-web-runtime-shell-v24";
+const CACHE_NAME = "pico8-web-runtime-shell-v26";
 const LOCAL_ASSETS = [
-  "ide.html", "ide.css", "ide.js", "resource-workspace.js", "resource-audio-preview.js", "resource-workspace-smoke.html", "project-store.js", "core/project-model.js", "core/project-templates.js", "core/runtime-core.js", "ide-persistence-smoke.html", "p8-png.js", "cart-format.js", "cart-source.js", "pwa-manifest.json",
+  "ide.html", "ide.css", "ide.js", "resource-workspace.js", "resource-audio-preview.js", "resource-workspace-smoke.html", "project-store.js", "core/project-model.js", "core/project-templates.js", "core/resource-workspaces.js", "core/runtime-core.js", "ide-persistence-smoke.html", "p8-png.js", "cart-format.js", "cart-source.js", "pwa-manifest.json",
   "compiler.html", "compiler-smoke.html", "compiler-performance-smoke.html", "compiler-state-smoke.html", "compiler-worker.js", "compiler-client.js", "compiler/shrinko8-runtime.zip", "music-resource-smoke.html", "hot-switch-reset-smoke.html", "multicart-load-smoke.html",
   "compiler/pyodide/0.26.2/pyodide.js", "compiler/pyodide/0.26.2/pyodide.asm.js", "compiler/pyodide/0.26.2/pyodide.asm.wasm", "compiler/pyodide/0.26.2/python_stdlib.zip", "compiler/pyodide/0.26.2/pyodide-lock.json",
   "runtime/runtime.js", "runtime/empty.wasm", "bootstrap.js", "player-sdk.js", "index.html",

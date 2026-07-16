@@ -21,13 +21,21 @@ import {
   writeSfxProperties,
   writeSpritePixel,
 } from "./cart-format.js";
+import {
+  RESOURCE_KINDS,
+  RESOURCE_WORKSPACES,
+  resourceKindForWorkspace,
+  resourceKindLabel,
+  resourceWorkspaceForKind,
+} from "./core/resource-workspaces.js";
+
+export { RESOURCE_KINDS, RESOURCE_WORKSPACES } from "./core/resource-workspaces.js";
 
 const EXTENDED_PALETTE = Object.freeze([
   "#291814", "#111d35", "#422136", "#125359", "#742f29", "#49333b", "#a28879", "#f3ef7d",
   "#be1250", "#ff6c24", "#a8e72e", "#00b543", "#065ab5", "#754665", "#ff6e59", "#ff9d81",
 ]);
 export const LABEL_PALETTE = Object.freeze([...PALETTE, ...EXTENDED_PALETTE]);
-export const RESOURCE_KINDS = Object.freeze(["sprite", "map", "flags", "music", "sfx", "label"]);
 
 const EFFECT_NAMES = Object.freeze(["None", "Slide", "Vibrato", "Drop", "Fade in", "Fade out", "Arpeggio fast", "Arpeggio slow"]);
 const BUILTIN_INSTRUMENTS = Object.freeze(["Triangle", "Tilted saw", "Saw", "Square", "Pulse", "Organ", "Noise", "Phaser"]);
@@ -150,9 +158,10 @@ export function createResourceWorkspace({ root, onCommit = () => {}, onPreview =
   root.classList.add("resource-workspace");
   root.tabIndex = 0;
   root.innerHTML = `
-    <nav class="resource-tabs" aria-label="Resource type">
-      ${RESOURCE_KINDS.map(kind => `<button type="button" data-kind="${kind}">${kind === "sfx" ? "SFX" : kind[0].toUpperCase() + kind.slice(1)}</button>`).join("")}
+    <nav class="resource-tabs" aria-label="Resource workspace">
+      ${RESOURCE_WORKSPACES.map(workspace => `<button type="button" data-resource-group="${workspace.id}">${workspace.label}</button>`).join("")}
     </nav>
+    <nav class="resource-subtabs" data-role="subtabs" aria-label="Resource editor"></nav>
     <div class="resource-toolbar" role="toolbar" aria-label="Resource tools">
       <div class="resource-tool-group" data-role="tools">
         <button type="button" data-tool="pencil" title="Pencil (B)">Pencil</button>
@@ -192,6 +201,7 @@ export function createResourceWorkspace({ root, onCommit = () => {}, onPreview =
     tools: root.querySelector('[data-role="tools"]'),
     zoom: root.querySelector('[data-role="zoom"]'),
     grid: root.querySelector('[data-role="grid"]'),
+    subtabs: root.querySelector('[data-role="subtabs"]'),
   };
 
   const history = new TransactionHistory(100);
@@ -204,6 +214,7 @@ export function createResourceWorkspace({ root, onCommit = () => {}, onPreview =
   let loadError = "Compile or load a .p8 source to edit resources.";
   let dirty = false;
   let kind = "sprite";
+  const lastKindByWorkspace = Object.fromEntries(RESOURCE_WORKSPACES.map(workspace => [workspace.id, workspace.kinds[0]]));
   let tool = "pencil";
   let colour = 8;
   let grid = true;
@@ -439,7 +450,7 @@ export function createResourceWorkspace({ root, onCommit = () => {}, onPreview =
     const patternButtons = Array.from({ length: 64 }, (_, pattern) => `<button type="button" data-action="pattern" data-value="${pattern}" class="${pattern === selection.pattern ? "active" : ""}" title="Pattern ${pattern} · 0x${pattern.toString(16).padStart(2, "0").toUpperCase()}"><span>${pattern.toString().padStart(2, "0")}</span></button>`).join("");
     const channelRows = Array.from({ length: 4 }, (_, channel) => {
       const cell = decodeMusicCell(readMusicCell(payload, selection.pattern, channel));
-      return `<div class="music-channel-row${cell.disabled ? " disabled" : ""}"><strong>Channel ${channel + 1}</strong><label class="music-enable"><input type="checkbox" data-field="music-enabled" data-channel="${channel}"${cell.disabled ? "" : " checked"}> Use channel</label><label class="music-sfx-field"><span>Sound</span><select data-field="music-sfx" data-channel="${channel}">${optionList(64, cell.sfx, value => `SFX ${value.toString().padStart(2, "0")}`)}</select></label><button type="button" data-action="preview-channel" data-channel="${channel}">Play channel</button></div>`;
+      return `<div class="music-channel-row${cell.disabled ? " disabled" : ""}"><strong>Channel ${channel + 1}</strong><label class="music-enable"><input type="checkbox" data-field="music-enabled" data-channel="${channel}"${cell.disabled ? "" : " checked"}> Use channel</label><label class="music-sfx-field"><span>Sound</span><select data-field="music-sfx" data-channel="${channel}">${optionList(64, cell.sfx, value => `SFX ${value.toString().padStart(2, "0")}`)}</select></label><div class="music-channel-actions"><button type="button" data-action="preview-channel" data-channel="${channel}">Play</button><button type="button" data-action="edit-channel-sfx" data-channel="${channel}">Edit SFX</button></div></div>`;
     }).join("");
     const flow = [0, 1, 2].map(channel => decodeMusicCell(readMusicCell(payload, selection.pattern, channel)).flowFlag);
     elements.domEditor.innerHTML = `<div class="music-editor"><section class="music-pattern-browser"><header><strong>1. Choose a pattern</strong><span>Patterns play in numeric order.</span></header><div class="music-patterns" aria-label="Music patterns">${patternButtons}</div></section><section class="music-pattern-detail"><div class="music-pattern-header"><div><span class="resource-kicker">Selected pattern</span><h3>${selection.pattern.toString().padStart(2, "0")}</h3></div><div class="resource-audio-actions"><button type="button" class="primary" data-action="preview">Play pattern</button><button type="button" data-action="stop-preview">Stop</button></div></div><p class="music-instruction">2. Enable the channels you want, then choose one SFX for each channel.</p><div class="music-channels">${channelRows}</div><div class="music-flow-section"><strong>3. Playback flow</strong><div class="music-flow-grid"><label><input type="checkbox" data-field="music-flow" data-channel="0"${flow[0] ? " checked" : ""}><span><b>Loop start</b><small>Remember this pattern as the loop beginning.</small></span></label><label><input type="checkbox" data-field="music-flow" data-channel="1"${flow[1] ? " checked" : ""}><span><b>Loop back</b><small>After this pattern, jump to the latest loop start.</small></span></label><label><input type="checkbox" data-field="music-flow" data-channel="2"${flow[2] ? " checked" : ""}><span><b>Stop</b><small>Stop music after this pattern finishes.</small></span></label></div></div><p class="resource-help">Play pattern uses the instant browser preview. Run remains the final PICO-8 runtime check.</p></section></div>`;
@@ -468,6 +479,7 @@ export function createResourceWorkspace({ root, onCommit = () => {}, onPreview =
   }
 
   function renderToolbars() {
+    const activeWorkspace = resourceWorkspaceForKind(kind);
     const allowed = {
       sprite: ["pencil", "erase", "fill", "pick"],
       map: ["pencil", "erase", "fill", "pick", "pan"],
@@ -496,7 +508,15 @@ export function createResourceWorkspace({ root, onCommit = () => {}, onPreview =
     inspectorToggle.textContent = inspectorCollapsed ? "Show inspector" : "Hide inspector";
     inspectorToggle.setAttribute("aria-expanded", String(!inspectorCollapsed));
     root.classList.toggle("inspector-collapsed", inspectorCollapsed);
-    for (const button of root.querySelectorAll("[data-kind]")) {
+    for (const button of root.querySelectorAll("[data-resource-group]")) {
+      const active = button.dataset.resourceGroup === activeWorkspace.id;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-current", active ? "page" : "false");
+    }
+    elements.subtabs.hidden = activeWorkspace.kinds.length < 2;
+    elements.subtabs.setAttribute("aria-label", `${activeWorkspace.label} editors`);
+    elements.subtabs.innerHTML = activeWorkspace.kinds.map(resourceKind => `<button type="button" data-kind="${resourceKind}" class="${resourceKind === kind ? "active" : ""}" aria-current="${resourceKind === kind ? "page" : "false"}">${resourceKindLabel(resourceKind)}</button>`).join("");
+    for (const button of elements.subtabs.querySelectorAll("[data-kind]")) {
       button.classList.toggle("active", button.dataset.kind === kind);
       button.setAttribute("aria-current", button.dataset.kind === kind ? "page" : "false");
     }
@@ -673,6 +693,14 @@ export function createResourceWorkspace({ root, onCommit = () => {}, onPreview =
       const channel = clamp(target.dataset.channel, 0, 3);
       return onPreview({ kind: "sfx", index: decodeMusicCell(readMusicCell(payload, selection.pattern, channel)).sfx });
     }
+    if (action === "edit-channel-sfx") {
+      const channel = clamp(target.dataset.channel, 0, 3);
+      selection.sfx = decodeMusicCell(readMusicCell(payload, selection.pattern, channel)).sfx;
+      kind = "sfx";
+      lastKindByWorkspace.audio = kind;
+      render();
+      return;
+    }
     if (action === "stop-preview") return onPreview({ kind: "stop", index: 0 });
     if (readOnly || !payload) return;
     if (action === "flag-bit") {
@@ -744,8 +772,19 @@ export function createResourceWorkspace({ root, onCommit = () => {}, onPreview =
   }
 
   root.addEventListener("click", event => {
+    const workspaceButton = event.target.closest("[data-resource-group]");
+    if (workspaceButton) {
+      kind = resourceKindForWorkspace(workspaceButton.dataset.resourceGroup, lastKindByWorkspace[workspaceButton.dataset.resourceGroup]);
+      render();
+      return;
+    }
     const kindButton = event.target.closest("[data-kind]");
-    if (kindButton) { kind = kindButton.dataset.kind; render(); return; }
+    if (kindButton) {
+      kind = kindButton.dataset.kind;
+      lastKindByWorkspace[resourceWorkspaceForKind(kind).id] = kind;
+      render();
+      return;
+    }
     const toolButton = event.target.closest("[data-tool]");
     if (toolButton) { tool = toolButton.dataset.tool; render(); return; }
     const actionTarget = event.target.closest("[data-action]");
@@ -799,11 +838,13 @@ export function createResourceWorkspace({ root, onCommit = () => {}, onPreview =
   function selectKind(nextKind) {
     if (!RESOURCE_KINDS.includes(nextKind)) throw new RangeError(`unknown resource kind: ${nextKind}`);
     kind = nextKind;
+    lastKindByWorkspace[resourceWorkspaceForKind(kind).id] = kind;
     render();
   }
 
   function snapshot() {
     return {
+      workspace: resourceWorkspaceForKind(kind).id,
       kind,
       tool,
       colour,
