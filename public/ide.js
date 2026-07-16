@@ -1,10 +1,12 @@
 "use strict";
 
-import { BrowserCompiler } from "./compiler-client.js?v=creator-2";
-import { Pico8Player } from "./player-sdk.js?v=creator-2";
-import { Pico8RuntimeCore } from "./core/runtime-core.js?v=creator-2";
-import { decodeP8Png, encodeP8Png } from "./p8-png.js?v=creator-2";
-import { readLabelSection, writeLabelSection, writeResourceSections } from "./cart-source.js?v=creator-2";
+import { BrowserCompiler } from "./compiler-client.js?v=creator-4";
+import { Pico8Player } from "./player-sdk.js?v=creator-4";
+import { Pico8RuntimeCore } from "./core/runtime-core.js?v=creator-4";
+import { decodeP8Png, encodeP8Png } from "./p8-png.js?v=creator-4";
+import { readLabelSection, resourcePayloadFromSource, writeLabelSection, writeResourceSections } from "./cart-source.js?v=creator-4";
+import { RESOURCE_BYTES } from "./cart-format.js?v=creator-4";
+import { createResourceWorkspace, LABEL_PALETTE } from "./resource-workspace.js?v=creator-4";
 import {
   deleteProject as deleteStoredProject,
   duplicateProject as duplicateStoredProject,
@@ -19,27 +21,12 @@ import {
   restoreProjectSnapshot,
   saveProject,
   saveProjectSnapshot,
-} from "./project-store.js?v=creator-2";
-import {
-  PALETTE,
-  readFlag,
-  readMapCell,
-  readMusicCell,
-  readSfxInfo,
-  readSfxNote,
-  readSpritePixel,
-  resourceSummary,
-  writeFlag,
-  writeMapCell,
-  writeMusicCell,
-  writeSfxInfo,
-  writeSfxNote,
-  writeSpritePixel,
-} from "./cart-format.js?v=creator-2";
+} from "./project-store.js?v=creator-4";
 
 const STORAGE_KEY = "pico8-web-runtime.ide.project.v1";
 const ACTIVE_PROJECT_STORAGE_KEY = "pico8-web-runtime.ide.active-project";
 const INPUT_MAPPING_STORAGE_KEY = "pico8-web-runtime.ide.input-mapping";
+const WORKSPACE_STORAGE_KEY = "pico8-web-runtime.ide.workspace";
 const DEFAULT_SOURCE = `pico-8 cartridge // http://www.pico-8.com
 version 42
 
@@ -73,37 +60,7 @@ const elements = {
   compile: document.querySelector("#compile"),
   run: document.querySelector("#run"),
   restart: document.querySelector("#restart"),
-  assetKind: document.querySelector("#asset-kind"),
-  assetTool: document.querySelector("#asset-tool"),
-  assetIndex: document.querySelector("#asset-index"),
-  assetIndexLabel: document.querySelector("#asset-index-label"),
-  assetColor: document.querySelector("#asset-color"),
-  assetColorLabel: document.querySelector("#asset-color-label"),
-  assetSecondary: document.querySelector("#asset-secondary"),
-  assetSecondaryLabel: document.querySelector("#asset-secondary-label"),
-  assetValue: document.querySelector("#asset-value"),
-  assetValueLabel: document.querySelector("#asset-value-label"),
-  assetInfoLabel: document.querySelector("#asset-info-label"),
-  assetInfoIndex: document.querySelector("#asset-info-index"),
-  assetInfoValueLabel: document.querySelector("#asset-info-value-label"),
-  assetInfoValue: document.querySelector("#asset-info-value"),
-  sfxFields: document.querySelector("#sfx-fields"),
-  sfxPitch: document.querySelector("#sfx-pitch"),
-  sfxWave: document.querySelector("#sfx-wave"),
-  sfxVolume: document.querySelector("#sfx-volume"),
-  sfxEffect: document.querySelector("#sfx-effect"),
-  musicFlags: document.querySelector("#music-flags"),
-  musicLoopStart: document.querySelector("#music-loop-start"),
-  musicLoopEnd: document.querySelector("#music-loop-end"),
-  musicStop: document.querySelector("#music-stop"),
-  previewAudio: document.querySelector("#preview-audio"),
-  spriteActions: document.querySelector("#sprite-actions"),
-  mapActions: document.querySelector("#map-actions"),
-  mapOffsetX: document.querySelector("#map-offset-x"),
-  mapOffsetY: document.querySelector("#map-offset-y"),
-  animationEnd: document.querySelector("#animation-end"),
-  assetCanvas: document.querySelector("#asset-canvas"),
-  assetSummary: document.querySelector("#asset-summary"),
+  resourceRoot: document.querySelector("#resource-workspace"),
   assetDirty: document.querySelector("#asset-dirty-mark"),
   exportCart: document.querySelector("#export-cart"),
   exportPng: document.querySelector("#export-png"),
@@ -142,7 +99,7 @@ const state = {
   importedPayload: false,
   busy: false,
   compiledSourceFile: null,
-  label: readLabelSection(bootProject.files[bootProject.main]),
+  label: new Uint8Array(128 * 128),
   projectKey: localStorage.getItem(ACTIVE_PROJECT_STORAGE_KEY) || "default",
   hydrated: false,
   userEditedBeforeHydration: false,
@@ -154,13 +111,11 @@ const state = {
   autoCompileTimer: null,
   spriteClipboard: null,
   animationTimer: null,
+  resourcePayload: null,
+  resourceError: "",
+  resourceWorkspace: null,
+  workspace: "code",
 };
-
-const EXTENDED_PALETTE = Object.freeze([
-  "#291814", "#111d35", "#422136", "#125359", "#742f29", "#49333b", "#a28879", "#f3ef7d",
-  "#be1250", "#ff6c24", "#a8e72e", "#00b543", "#065ab5", "#754665", "#ff6e59", "#ff9d81",
-]);
-const LABEL_PALETTE = Object.freeze([...PALETTE, ...EXTENDED_PALETTE]);
 const PICO8_API = Object.freeze([
   ["cls(col)", "clear screen"], ["pset(x,y,col)", "draw pixel"], ["pget(x,y)", "read pixel"], ["line(x0,y0,x1,y1,col)", "draw line"],
   ["rect/rectfill(...) ", "draw rectangle"], ["circ/circfill(...) ", "draw circle"], ["spr(n,x,y,w,h,fx,fy)", "draw sprite"], ["sspr(...)", "scaled sprite"],
@@ -232,6 +187,23 @@ function setStatus(message, error = false) {
   elements.status.style.color = error ? "#ff9c9c" : "#9fe1ff";
 }
 
+function setWorkspace(name) {
+  const target = ["code", "resources", "run"].includes(name) ? name : "code";
+  state.workspace = target;
+  for (const button of document.querySelectorAll("[data-workspace-target]")) {
+    const active = button.dataset.workspaceTarget === target;
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-current", active ? "page" : "false");
+  }
+  for (const panel of document.querySelectorAll("[data-workspace-panel]")) {
+    const active = panel.dataset.workspacePanel === target;
+    panel.hidden = !active;
+    panel.classList.toggle("active", active);
+  }
+  try { localStorage.setItem(WORKSPACE_STORAGE_KEY, target); } catch {}
+  if (target === "resources") state.resourceWorkspace?.render();
+}
+
 function sourceMetrics() {
   const source = elements.source.value;
   const codeSection = /__lua__\s*\n([\s\S]*?)(?=\n__[^\n]+__\s*(?:\n|$)|$)/.exec(source)?.[1] ?? source;
@@ -277,7 +249,7 @@ function applyProject(project) {
   state.assetDirty = false;
   state.revision = 0;
   state.compiledRevision = null;
-  state.label = readLabelSection(state.files[state.main]);
+  reloadResourceDocument({ resetHistory: true });
   selectFile(state.active, { persistSelection: false });
 }
 
@@ -350,6 +322,7 @@ async function renameCurrentProject() {
   await renameStoredProject(state.projectKey, target);
   state.projectKey = target;
   localStorage.setItem(ACTIVE_PROJECT_STORAGE_KEY, target);
+  renderAssets();
   await renderProjectList();
   await renderSnapshots();
   setStatus(`Renamed project to ${target}`);
@@ -418,6 +391,7 @@ function selectFile(name, options = {}) {
 function setBusy(busy) {
   state.busy = busy;
   for (const button of [elements.compile, elements.run, elements.exportProject, elements.importProject, document.querySelector("#new-file"), document.querySelector("#import-file")]) button.disabled = busy;
+  renderAssets();
 }
 
 function showDiagnostic(text, error = false) {
@@ -455,450 +429,93 @@ function sourceBytes() {
   return new TextEncoder().encode(elements.source.value);
 }
 
-function selectedNumber() {
-  const value = Number(elements.assetIndex.value);
-  return Number.isInteger(value) ? value : 0;
+function resourceDocumentKey() {
+  return `${state.projectKey}:${state.main}`;
 }
 
-function drawSprite(payload) {
-  const ctx = elements.assetCanvas.getContext("2d");
-  const sprite = selectedNumber();
-  const spriteX = (sprite & 15) * 8;
-  const spriteY = (sprite >> 4) * 8;
-  ctx.clearRect(0, 0, 128, 128);
-  for (let y = 0; y < 8; y += 1) for (let x = 0; x < 8; x += 1) {
-    ctx.fillStyle = PALETTE[readSpritePixel(payload, spriteX + x, spriteY + y)];
-    ctx.fillRect(x * 16, y * 16, 16, 16);
+function reloadResourceDocument({ resetHistory = true } = {}) {
+  try {
+    state.label = readLabelSection(state.files[state.main]);
+    state.resourcePayload = state.lastCompile?.payload || resourcePayloadFromSource(state.files[state.main]);
+    state.resourceError = "";
+  } catch (error) {
+    state.resourcePayload = null;
+    state.resourceError = `Resource source error: ${error.message}`;
   }
-  ctx.strokeStyle = "rgba(255,255,255,.15)";
-  for (let n = 0; n <= 8; n += 1) {
-    ctx.beginPath(); ctx.moveTo(n * 16, 0); ctx.lineTo(n * 16, 128); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(0, n * 16); ctx.lineTo(128, n * 16); ctx.stroke();
-  }
+  renderAssets({ resetHistory });
 }
 
-function drawMap(payload) {
-  const ctx = elements.assetCanvas.getContext("2d");
-  const tile = selectedNumber() & 0xff;
-  ctx.clearRect(0, 0, 128, 128);
-  const offsetX = Math.max(0, Math.min(112, Number(elements.mapOffsetX.value) || 0));
-  const offsetY = Math.max(0, Math.min(48, Number(elements.mapOffsetY.value) || 0));
-  for (let y = 0; y < 16; y += 1) for (let x = 0; x < 16; x += 1) {
-    const value = readMapCell(payload, offsetX + x, offsetY + y);
-    const spriteX = (value & 15) * 8;
-    const spriteY = (value >> 4) * 8;
-    for (let py = 0; py < 8; py += 1) for (let px = 0; px < 8; px += 1) {
-      ctx.fillStyle = PALETTE[readSpritePixel(payload, spriteX + px, spriteY + py)];
-      ctx.fillRect(x * 8 + px, y * 8 + py, 1, 1);
+function renderAssets({ resetHistory = false } = {}) {
+  elements.exportCart.disabled = !state.lastCompile || state.busy;
+  elements.exportPng.disabled = !state.lastCompile || state.busy;
+  elements.assetDirty.textContent = state.assetDirty ? "●" : "";
+  state.resourceWorkspace?.load({
+    payload: state.resourcePayload,
+    label: state.label,
+    documentKey: resourceDocumentKey(),
+    readOnly: state.busy || !state.resourcePayload,
+    error: state.resourceError,
+    dirty: state.assetDirty,
+    resetHistory,
+  });
+}
+
+function updateSourceEditorFromMain() {
+  if (state.active !== state.main) return;
+  const start = elements.source.selectionStart;
+  const end = elements.source.selectionEnd;
+  elements.source.value = state.files[state.main];
+  elements.source.setSelectionRange(Math.min(start, elements.source.value.length), Math.min(end, elements.source.value.length));
+  renderEditorDecorations();
+  sourceMetrics();
+}
+
+function commitResourceChange(change) {
+  if (!state.resourcePayload || !Object.hasOwn(state.files, state.main)) return;
+  if (change.payloadChanged) {
+    state.files[state.main] = writeResourceSections(state.files[state.main], state.resourcePayload);
+    if (state.lastCompile && state.lastCompile.payload !== state.resourcePayload) {
+      state.lastCompile.payload.set(state.resourcePayload.subarray(0, RESOURCE_BYTES), 0);
     }
-    if (value === tile) { ctx.strokeStyle = "#fff"; ctx.strokeRect(x * 8 + 1, y * 8 + 1, 6, 6); }
   }
-  ctx.strokeStyle = "rgba(255,255,255,.18)";
-  for (let n = 0; n <= 16; n += 1) {
-    ctx.beginPath(); ctx.moveTo(n * 8, 0); ctx.lineTo(n * 8, 128); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(0, n * 8); ctx.lineTo(128, n * 8); ctx.stroke();
-  }
-}
-
-function drawLabel() {
-  const ctx = elements.assetCanvas.getContext("2d");
-  const image = ctx.createImageData(128, 128);
-  for (let index = 0; index < state.label.length; index += 1) {
-    const colour = LABEL_PALETTE[state.label[index]] || LABEL_PALETTE[0];
-    image.data[index * 4] = Number.parseInt(colour.slice(1, 3), 16);
-    image.data[index * 4 + 1] = Number.parseInt(colour.slice(3, 5), 16);
-    image.data[index * 4 + 2] = Number.parseInt(colour.slice(5, 7), 16);
-    image.data[index * 4 + 3] = 255;
-  }
-  ctx.putImageData(image, 0, 0);
-}
-
-function drawFlags(payload) {
-  const ctx = elements.assetCanvas.getContext("2d");
-  const selected = selectedNumber() & 0xff;
-  ctx.clearRect(0, 0, 128, 128);
-  for (let tile = 0; tile < 256; tile += 1) {
-    const x = tile & 15;
-    const y = tile >> 4;
-    const value = readFlag(payload, tile & 127, tile >> 7);
-    ctx.fillStyle = value ? PALETTE[(value + tile) & 15] : "#0b1118";
-    ctx.fillRect(x * 8, y * 8, 8, 8);
-    if (tile === selected) { ctx.strokeStyle = "#fff"; ctx.strokeRect(x * 8 + 1, y * 8 + 1, 6, 6); }
-  }
-  ctx.strokeStyle = "rgba(255,255,255,.18)";
-  for (let n = 0; n <= 16; n += 1) { ctx.beginPath(); ctx.moveTo(n * 8, 0); ctx.lineTo(n * 8, 128); ctx.stroke(); ctx.beginPath(); ctx.moveTo(0, n * 8); ctx.lineTo(128, n * 8); ctx.stroke(); }
-}
-
-function drawMusic(payload) {
-  const ctx = elements.assetCanvas.getContext("2d");
-  const selected = Math.max(0, Math.min(63, selectedNumber()));
-  const channel = Math.max(0, Math.min(3, Number(elements.assetSecondary.value) || 0));
-  ctx.clearRect(0, 0, 128, 128);
-  for (let pattern = 0; pattern < 64; pattern += 1) for (let ch = 0; ch < 4; ch += 1) {
-    const value = readMusicCell(payload, pattern, ch);
-    ctx.fillStyle = PALETTE[(value + ch * 3) & 15];
-    ctx.fillRect(ch * 32, pattern * 2, 32, 2);
-    if (pattern === selected && ch === channel) { ctx.strokeStyle = "#fff"; ctx.strokeRect(ch * 32 + 1, pattern * 2 + 1, 30, 1); }
-  }
-}
-
-function drawSfx(payload) {
-  const ctx = elements.assetCanvas.getContext("2d");
-  const sound = Math.max(0, Math.min(63, selectedNumber()));
-  const selectedNote = Math.max(0, Math.min(31, Number(elements.assetSecondary.value) || 0));
-  ctx.clearRect(0, 0, 128, 128);
-  for (let note = 0; note < 32; note += 1) {
-    const value = readSfxNote(payload, sound, note);
-    const pitch = value & 0x3f;
-    const waveform = ((value >> 6) & 7) | ((value >> 12) & 8);
-    const volume = (value >> 9) & 7;
-    const height = Math.max(1, Math.round((pitch / 63) * 120));
-    ctx.fillStyle = PALETTE[(waveform + volume) & 15];
-    ctx.fillRect(note * 4, 128 - height, 3, height);
-    if (note === selectedNote) { ctx.strokeStyle = "#fff"; ctx.strokeRect(note * 4, 1, 3, 126); }
-  }
-}
-
-function selectionLabel(kind) {
-  if (kind === "sprite") return "Sprite ";
-  if (kind === "map") return "Map tile ";
-  if (kind === "flags") return "Tile ";
-  if (kind === "music") return "Pattern ";
-  if (kind === "label") return "Pixel ";
-  return "Sound ";
-}
-
-function renderAssets() {
-  const compiled = state.lastCompile;
-  const kind = elements.assetKind.value;
-  const ctx = elements.assetCanvas.getContext("2d");
-  if (!compiled && kind !== "label") {
-    elements.assetSummary.textContent = "Compile a cart to inspect resources.";
-    elements.exportCart.disabled = true;
-    elements.exportPng.disabled = true;
-    ctx.clearRect(0, 0, 128, 128);
-    return;
-  }
-  elements.exportCart.disabled = !compiled;
-  elements.exportPng.disabled = !compiled;
-  const summary = compiled ? resourceSummary(compiled.payload) : null;
-  elements.assetIndexLabel.firstChild.textContent = selectionLabel(kind);
-  elements.assetIndex.max = ["music", "sfx"].includes(kind) ? "63" : kind === "label" ? "16383" : "255";
-  for (const option of elements.assetColor.options) option.disabled = kind !== "label" && Number(option.value) > 15;
-  if (kind !== "label" && Number(elements.assetColor.value) > 15) elements.assetColor.value = "15";
-  elements.assetColorLabel.hidden = !["sprite", "label"].includes(kind);
-  elements.assetSecondaryLabel.hidden = !["music", "sfx"].includes(kind);
-  elements.assetValueLabel.hidden = !["flags", "music", "sfx"].includes(kind);
-  elements.assetSecondaryLabel.firstChild.textContent = kind === "music" ? "Channel " : "Note ";
-  elements.assetSecondary.max = kind === "music" ? "3" : "31";
-  elements.assetValue.max = kind === "sfx" ? "65535" : "255";
-  elements.assetInfoLabel.hidden = kind !== "sfx";
-  elements.assetInfoValueLabel.hidden = kind !== "sfx";
-  elements.sfxFields.hidden = kind !== "sfx";
-  elements.musicFlags.hidden = kind !== "music";
-  elements.previewAudio.hidden = !["sfx", "music"].includes(kind);
-  elements.spriteActions.hidden = kind !== "sprite";
-  elements.mapActions.hidden = kind !== "map";
-  if (kind === "flags") elements.assetValue.value = String(readFlag(compiled.payload, selectedNumber() & 127, (selectedNumber() & 255) >> 7));
-  else if (kind === "music") {
-    const pattern = selectedNumber() & 63;
-    const channel = Number(elements.assetSecondary.value) || 0;
-    elements.assetValue.value = String(readMusicCell(compiled.payload, pattern, channel) & 0x7f);
-    elements.musicLoopStart.checked = Boolean(readMusicCell(compiled.payload, pattern, 0) & 0x80);
-    elements.musicLoopEnd.checked = Boolean(readMusicCell(compiled.payload, pattern, 1) & 0x80);
-    elements.musicStop.checked = Boolean(readMusicCell(compiled.payload, pattern, 2) & 0x80);
-  }
-  else if (kind === "sfx") {
-    const noteValue = readSfxNote(compiled.payload, selectedNumber() & 63, Number(elements.assetSecondary.value) || 0);
-    elements.assetValue.value = String(noteValue);
-    elements.assetInfoValue.value = String(readSfxInfo(compiled.payload, selectedNumber() & 63, Number(elements.assetInfoIndex.value) || 0));
-    elements.sfxPitch.value = String(noteValue & 0x3f);
-    elements.sfxWave.value = String(((noteValue >> 6) & 7) | ((noteValue >> 12) & 8));
-    elements.sfxVolume.value = String((noteValue >> 9) & 7);
-    elements.sfxEffect.value = String((noteValue >> 12) & 7);
-  }
-  const selection = kind === "label"
-    ? "Label edits are stored in the main .p8 source and survive recompilation."
-    : kind === "flags"
-    ? `selected flag value: ${readFlag(compiled.payload, selectedNumber() & 127, (selectedNumber() & 255) >> 7)}`
-    : kind === "music"
-      ? `selected music value: ${readMusicCell(compiled.payload, selectedNumber() & 63, Number(elements.assetSecondary.value) || 0)}`
-      : kind === "sfx"
-        ? `selected sfx note: ${readSfxNote(compiled.payload, selectedNumber() & 63, Number(elements.assetSecondary.value) || 0)}; info=${[0, 1, 2, 3].map(index => readSfxInfo(compiled.payload, selectedNumber() & 63, index)).join(",")}`
-        : "";
-  elements.assetSummary.textContent = `${summary ? JSON.stringify(summary, null, 2) : "128×128 source label"}\n${selection}\n` +
-    (state.assetDirty ? "Direct resource edits are included in the next Run/export." : "Resource view is read-only until you click the canvas.");
-  if (kind === "label") drawLabel();
-  else if (kind === "sprite") drawSprite(compiled.payload);
-  else if (kind === "map") drawMap(compiled.payload);
-  else if (kind === "flags") drawFlags(compiled.payload);
-  else if (kind === "music") drawMusic(compiled.payload);
-  else drawSfx(compiled.payload);
-}
-
-function syncResourceSource() {
-  const filename = state.compiledSourceFile;
-  if (!filename || !state.lastCompile || !Object.hasOwn(state.files, filename)) return;
-  state.files[filename] = writeResourceSections(state.files[filename], state.lastCompile.payload);
-  if (state.active === filename) {
-    const start = elements.source.selectionStart;
-    const end = elements.source.selectionEnd;
-    elements.source.value = state.files[filename];
-    elements.source.setSelectionRange(Math.min(start, elements.source.value.length), Math.min(end, elements.source.value.length));
-    renderEditorDecorations();
-    sourceMetrics();
-  }
+  if (change.labelChanged) state.files[state.main] = writeLabelSection(state.files[state.main], state.label);
+  updateSourceEditorFromMain();
   state.dirty = true;
-  state.revision += 1;
-  state.compiledRevision = state.revision;
-  elements.dirty.textContent = "●";
-  persist();
-}
-
-function syncLabelSource() {
-  const filename = state.main;
-  if (!filename || !Object.hasOwn(state.files, filename)) return;
-  state.files[filename] = writeLabelSection(state.files[filename], state.label);
-  if (state.active === filename) {
-    const start = elements.source.selectionStart;
-    const end = elements.source.selectionEnd;
-    elements.source.value = state.files[filename];
-    elements.source.setSelectionRange(Math.min(start, elements.source.value.length), Math.min(end, elements.source.value.length));
-    renderEditorDecorations();
-    sourceMetrics();
-  }
-  state.dirty = true;
+  state.assetDirty = true;
   state.revision += 1;
   state.compiledRevision = state.lastCompile ? state.revision : null;
   elements.dirty.textContent = "●";
-  persist();
-}
-
-function floodGrid(width, height, read, write, startX, startY, replacement) {
-  const target = read(startX, startY);
-  if (target === replacement) return;
-  const pending = [[startX, startY]];
-  const visited = new Uint8Array(width * height);
-  while (pending.length) {
-    const [x, y] = pending.pop();
-    const offset = y * width + x;
-    if (visited[offset] || read(x, y) !== target) continue;
-    visited[offset] = 1;
-    write(x, y, replacement);
-    if (x > 0) pending.push([x - 1, y]);
-    if (x + 1 < width) pending.push([x + 1, y]);
-    if (y > 0) pending.push([x, y - 1]);
-    if (y + 1 < height) pending.push([x, y + 1]);
-  }
-}
-
-function spritePixels(index = selectedNumber()) {
-  const baseX = (index & 15) * 8;
-  const baseY = (index >> 4) * 8;
-  return Array.from({ length: 64 }, (_, offset) => readSpritePixel(state.lastCompile.payload, baseX + (offset & 7), baseY + (offset >> 3)));
-}
-
-function writeSpritePixels(pixels, index = selectedNumber()) {
-  if (!state.lastCompile || pixels?.length !== 64) return;
-  const baseX = (index & 15) * 8;
-  const baseY = (index >> 4) * 8;
-  for (let offset = 0; offset < 64; offset += 1) writeSpritePixel(state.lastCompile.payload, baseX + (offset & 7), baseY + (offset >> 3), pixels[offset]);
-  state.assetDirty = true;
   elements.assetDirty.textContent = "●";
-  syncResourceSource();
-  renderAssets();
+  elements.exportCart.disabled = !state.lastCompile;
+  elements.exportPng.disabled = !state.lastCompile;
+  const action = change.historyAction ? `${change.historyAction === "undo" ? "Undid" : "Redid"} ${change.reason}` : change.reason;
+  setStatus(`${action} — saved to ${state.main}${state.lastCompile ? "; Run payload updated" : ""}`);
+  if (!state.lastCompile) scheduleAutoCompile();
+  persist({ reason: "resource-edit" });
+  if (window.__pico8Ide) window.__pico8Ide.lastCompile = state.lastCompile;
 }
 
-function transformSprite(horizontal) {
-  const source = spritePixels();
-  const result = new Array(64);
-  for (let y = 0; y < 8; y += 1) for (let x = 0; x < 8; x += 1) {
-    result[y * 8 + x] = source[(horizontal ? y : 7 - y) * 8 + (horizontal ? 7 - x : x)];
-  }
-  writeSpritePixels(result);
-}
-
-function toggleSpriteAnimation() {
-  if (state.animationTimer) {
-    clearInterval(state.animationTimer);
-    state.animationTimer = null;
-    document.querySelector("#toggle-animation").textContent = "Animate";
-    return;
-  }
-  const start = selectedNumber() & 255;
-  const end = Math.max(start, Math.min(255, Number(elements.animationEnd.value) || start));
-  let frame = start;
-  document.querySelector("#toggle-animation").textContent = "Stop animation";
-  state.animationTimer = setInterval(() => {
-    elements.assetIndex.value = String(frame);
-    drawSprite(state.lastCompile.payload);
-    frame = frame >= end ? start : frame + 1;
-  }, 150);
-}
-
-function applyAssetField() {
-  if (!state.lastCompile || state.busy) return;
-  const kind = elements.assetKind.value;
-  const index = selectedNumber();
-  const secondary = Number(elements.assetSecondary.value) || 0;
-  const value = Number(elements.assetValue.value) || 0;
-  try {
-    if (kind === "flags") writeFlag(state.lastCompile.payload, index & 127, value, (index & 255) >> 7);
-    else if (kind === "music") {
-      const current = readMusicCell(state.lastCompile.payload, index & 63, secondary);
-      writeMusicCell(state.lastCompile.payload, index & 63, secondary, (current & 0x80) | (value & 0x7f));
-    }
-    else if (kind === "sfx") writeSfxNote(state.lastCompile.payload, index & 63, secondary, value);
-    else return;
-    state.assetDirty = true;
-    elements.assetDirty.textContent = "●";
-    setStatus("Asset changed — Run uses the edited payload");
-    window.__pico8Ide.lastCompile = state.lastCompile;
-    syncResourceSource();
-    renderAssets();
-  } catch (error) { setStatus(error.message, true); }
-}
-
-function applySfxSemanticFields() {
-  if (!state.lastCompile || state.busy || elements.assetKind.value !== "sfx") return;
-  const pitch = Number(elements.sfxPitch.value) & 0x3f;
-  const waveform = Number(elements.sfxWave.value) & 0xf;
-  const volume = Number(elements.sfxVolume.value) & 7;
-  const effect = Number(elements.sfxEffect.value) & 7;
-  const value = pitch | ((waveform & 7) << 6) | (volume << 9) | (effect << 12) | ((waveform & 8) << 12);
-  writeSfxNote(state.lastCompile.payload, selectedNumber() & 63, Number(elements.assetSecondary.value) || 0, value);
-  elements.assetValue.value = String(value);
-  state.assetDirty = true;
-  elements.assetDirty.textContent = "●";
-  syncResourceSource();
-  renderAssets();
-}
-
-function applyMusicFlags() {
-  if (!state.lastCompile || state.busy || elements.assetKind.value !== "music") return;
-  const pattern = selectedNumber() & 63;
-  for (const [channel, checked] of [[0, elements.musicLoopStart.checked], [1, elements.musicLoopEnd.checked], [2, elements.musicStop.checked]]) {
-    const value = readMusicCell(state.lastCompile.payload, pattern, channel);
-    writeMusicCell(state.lastCompile.payload, pattern, channel, (value & 0x7f) | (checked ? 0x80 : 0));
-  }
-  state.assetDirty = true;
-  elements.assetDirty.textContent = "●";
-  syncResourceSource();
-  renderAssets();
-}
-
-async function previewAudio() {
-  if (!state.lastCompile || state.busy) return;
+async function previewAudio({ kind, index }) {
+  if (!state.resourcePayload || state.busy || !["music", "sfx"].includes(kind)) return;
   setBusy(true);
   try {
     await ensureCompiler();
-    const kind = elements.assetKind.value;
-    const index = selectedNumber() & 63;
-    const call = kind === "music" ? `music(${index})` : `sfx(${index})`;
-    const previewBase = `pico-8 cartridge // http://www.pico-8.com\nversion 42\n__lua__\nfunction _init()\n ${call}\nend\nfunction _draw()\n cls(1)\n print(\"${call}\",44,60,7)\nend\n`;
-    const previewSource = writeResourceSections(previewBase, state.lastCompile.payload);
-    const result = await state.core.compile({
-      files: { "audio-preview.p8": previewSource },
-      active: "audio-preview.p8",
-      main: "audio-preview.p8",
-    });
+    const call = kind === "music" ? `music(${index & 63})` : `sfx(${index & 63})`;
+    const previewBase = `pico-8 cartridge // http://www.pico-8.com\nversion 42\n__lua__\nfunction _init()\n ${call}\nend\nfunction _draw()\n cls(1)\n print("${call}",44,60,7)\nend\n`;
+    const previewSource = writeResourceSections(previewBase, state.resourcePayload);
+    const result = await state.core.compile({ files: { "audio-preview.p8": previewSource }, active: "audio-preview.p8", main: "audio-preview.p8" });
     await state.core.run(result);
     state.player.resumeAudio();
     document.querySelector("#stop").disabled = false;
     document.querySelector("#fullscreen").disabled = false;
     elements.restart.disabled = false;
+    setWorkspace("run");
     setStatus(`Previewing ${call}`);
-  } catch (error) { setStatus(`Audio preview failed: ${error.message}`, true); }
-  finally { setBusy(false); }
-}
-
-function applySfxInfoField() {
-  if (!state.lastCompile || state.busy || elements.assetKind.value !== "sfx") return;
-  try {
-    writeSfxInfo(
-      state.lastCompile.payload,
-      selectedNumber() & 63,
-      Number(elements.assetInfoIndex.value) || 0,
-      Number(elements.assetInfoValue.value) || 0,
-    );
-    state.assetDirty = true;
-    elements.assetDirty.textContent = "●";
-    setStatus("Asset changed — Run uses the edited payload");
-    window.__pico8Ide.lastCompile = state.lastCompile;
-    syncResourceSource();
-    renderAssets();
-  } catch (error) { setStatus(error.message, true); }
-}
-
-function editAsset(event) {
-  const kind = elements.assetKind.value;
-  if ((!state.lastCompile && kind !== "label") || state.busy) return;
-  const rect = elements.assetCanvas.getBoundingClientRect();
-  const x = Math.max(0, Math.min(127, Math.floor((event.clientX - rect.left) * 128 / rect.width)));
-  const y = Math.max(0, Math.min(127, Math.floor((event.clientY - rect.top) * 128 / rect.height)));
-  const tool = elements.assetTool.value;
-  if (kind === "label") {
-    const replacement = Number(elements.assetColor.value);
-    const read = (px, py) => state.label[py * 128 + px];
-    const write = (px, py, value) => { state.label[py * 128 + px] = value; };
-    if (tool === "pick") elements.assetColor.value = String(read(x, y));
-    else if (tool === "fill") floodGrid(128, 128, read, write, x, y, replacement);
-    else write(x, y, replacement);
-    syncLabelSource();
-    state.assetDirty = true;
-    elements.assetDirty.textContent = "●";
-    renderAssets();
-    return;
+  } catch (error) {
+    setStatus(`Audio preview failed: ${error.message}`, true);
+  } finally {
+    setBusy(false);
   }
-  if (kind === "sprite") {
-    const sprite = selectedNumber();
-    const baseX = (sprite & 15) * 8;
-    const baseY = (sprite >> 4) * 8;
-    const px = Math.floor(x / 16);
-    const py = Math.floor(y / 16);
-    const read = (sx, sy) => readSpritePixel(state.lastCompile.payload, baseX + sx, baseY + sy);
-    const write = (sx, sy, value) => writeSpritePixel(state.lastCompile.payload, baseX + sx, baseY + sy, value);
-    if (tool === "pick") elements.assetColor.value = String(read(px, py));
-    else if (tool === "fill") floodGrid(8, 8, read, write, px, py, Number(elements.assetColor.value));
-    else write(px, py, Number(elements.assetColor.value));
-  } else if (kind === "map") {
-    const offsetX = Math.max(0, Math.min(112, Number(elements.mapOffsetX.value) || 0));
-    const offsetY = Math.max(0, Math.min(48, Number(elements.mapOffsetY.value) || 0));
-    const mapX = x >> 3;
-    const mapY = y >> 3;
-    const read = (mx, my) => readMapCell(state.lastCompile.payload, mx + offsetX, my + offsetY);
-    const write = (mx, my, value) => writeMapCell(state.lastCompile.payload, mx + offsetX, my + offsetY, value);
-    if (tool === "pick") elements.assetIndex.value = String(read(mapX, mapY));
-    else if (tool === "fill") floodGrid(16, 16, read, write, mapX, mapY, selectedNumber());
-    else write(mapX, mapY, selectedNumber());
-  } else if (kind === "flags") {
-    elements.assetIndex.value = String((y >> 3) * 16 + (x >> 3));
-    const tile = Number(elements.assetIndex.value) & 255;
-    elements.assetValue.value = String(readFlag(state.lastCompile.payload, tile & 127, tile >> 7));
-    renderAssets();
-    return;
-  } else if (elements.assetKind.value === "music") {
-    const pattern = Math.max(0, Math.min(63, Math.floor(y / 2)));
-    const channel = Math.max(0, Math.min(3, Math.floor(x / 32)));
-    elements.assetIndex.value = String(pattern);
-    elements.assetSecondary.value = String(channel);
-    elements.assetValue.value = String(readMusicCell(state.lastCompile.payload, pattern, channel));
-    renderAssets();
-    return;
-  } else {
-    const sound = selectedNumber() & 63;
-    const note = Math.max(0, Math.min(31, Math.floor(x / 4)));
-    elements.assetSecondary.value = String(note);
-    elements.assetValue.value = String(readSfxNote(state.lastCompile.payload, sound, note));
-    renderAssets();
-    return;
-  }
-  state.assetDirty = true;
-  elements.assetDirty.textContent = "●";
-  setStatus("Asset changed — Run uses the edited payload");
-  renderAssets();
-  window.__pico8Ide.lastCompile = state.lastCompile;
-  syncResourceSource();
 }
 
 function exportCart() {
@@ -975,7 +592,6 @@ async function importProject(file) {
       manifest: { source_format: "p8proj.json", official_cli_invoked: false, payload_size: payload.byteLength },
     } : null;
     state.compiledSourceFile = payload ? state.main : null;
-    state.label = readLabelSection(state.files[state.main]);
     state.importedPayload = !mergeMode && Boolean(result.payload);
     state.assetDirty = false;
     elements.active.textContent = state.active;
@@ -983,7 +599,7 @@ async function importProject(file) {
     elements.dirty.textContent = "";
     elements.assetDirty.textContent = "";
     renderFiles();
-    renderAssets();
+    reloadResourceDocument({ resetHistory: true });
     persist();
     if (result.payload && mergeMode) showDiagnostic("Project sources were merged. The incoming payload was detached because it does not represent the merged source tree; compile before Run.");
     else if (result.payload) showDiagnostic("Project archive restored source files and a payload-only cart; source/PXA provenance is preserved as metadata only.");
@@ -1020,6 +636,8 @@ async function compile(options = {}) {
       return null;
     }
     state.lastCompile = { payload: new Uint8Array(result.payload), manifest: result.manifest, filename: result.filename };
+    state.resourcePayload = state.lastCompile.payload;
+    state.resourceError = "";
     state.compiledSourceFile = state.main;
     state.compiledRevision = revision;
     state.label = readLabelSection(state.files[state.main]);
@@ -1053,6 +671,7 @@ async function run() {
   try {
     const compiled = state.lastCompile || await compile();
     if (!compiled) return;
+    setWorkspace("run");
     setBusy(true);
     ownsBusy = true;
     setStatus("Creating a fresh PICO-8 VM…");
@@ -1105,6 +724,7 @@ function renameCurrentFile() {
     state.revision += 1;
     state.lastCompile = null;
     state.compiledSourceFile = null;
+    reloadResourceDocument({ resetHistory: true });
     selectFile(name);
     setStatus(`Renamed ${previous} to ${name}`);
   } catch (error) { setStatus(error.message, true); }
@@ -1121,6 +741,7 @@ function deleteCurrentFile() {
   state.revision += 1;
   state.lastCompile = null;
   state.compiledSourceFile = null;
+  reloadResourceDocument({ resetHistory: true });
   selectFile(state.active);
   setStatus(`Deleted ${previous}`);
 }
@@ -1128,11 +749,11 @@ function deleteCurrentFile() {
 function setMainFile() {
   if (!state.active.toLowerCase().endsWith(".p8")) return setStatus("The main cart must be a .p8 file", true);
   state.main = state.active;
-  state.label = readLabelSection(state.files[state.main]);
   state.lastCompile = null;
   state.compiledSourceFile = null;
   state.dirty = true;
   state.revision += 1;
+  reloadResourceDocument({ resetHistory: true });
   renderFiles();
   persist();
   setStatus(`${state.main} is now the main cart`);
@@ -1163,7 +784,7 @@ async function importFile(file) {
       elements.dirty.textContent = "";
       elements.assetDirty.textContent = "";
       renderFiles();
-      renderAssets();
+      reloadResourceDocument({ resetHistory: true });
       persist();
       showDiagnostic("Imported .p8.png payload; source text is not recoverable from the PNG container.");
       setStatus(`Imported ${name} — payload ready to Run/export`);
@@ -1199,12 +820,12 @@ elements.source.addEventListener("input", () => {
   state.compiledSourceFile = null;
   state.revision += 1;
   state.compiledRevision = null;
-  if (state.active === state.main) try { state.label = readLabelSection(elements.source.value); } catch {}
   elements.dirty.textContent = "●";
   elements.assetDirty.textContent = "";
   elements.exportCart.disabled = true;
   elements.exportPng.disabled = true;
-  renderAssets();
+  if (state.active === state.main) reloadResourceDocument({ resetHistory: true });
+  else renderAssets({ resetHistory: true });
   setStatus("Source changed — compile required");
   sourceMetrics();
   renderEditorDecorations();
@@ -1292,29 +913,12 @@ elements.exportPng.addEventListener("click", () => { void exportPng(); });
 elements.exportProject.addEventListener("click", exportProject);
 elements.importProject.addEventListener("click", () => elements.projectInput.click());
 elements.projectInput.addEventListener("change", event => { void importProject(event.target.files[0]); });
-elements.assetKind.addEventListener("change", renderAssets);
-elements.assetIndex.addEventListener("input", renderAssets);
-elements.assetColor.addEventListener("change", renderAssets);
-elements.assetSecondary.addEventListener("input", applyAssetField);
-elements.assetValue.addEventListener("input", applyAssetField);
-elements.assetInfoIndex.addEventListener("input", renderAssets);
-elements.assetInfoValue.addEventListener("input", applySfxInfoField);
-for (const input of [elements.sfxPitch, elements.sfxWave, elements.sfxVolume, elements.sfxEffect]) input.addEventListener("input", applySfxSemanticFields);
-for (const input of [elements.musicLoopStart, elements.musicLoopEnd, elements.musicStop]) input.addEventListener("change", applyMusicFlags);
-elements.previewAudio.addEventListener("click", () => { void previewAudio(); });
-elements.assetCanvas.addEventListener("click", editAsset);
-document.querySelector("#copy-sprite").addEventListener("click", () => { state.spriteClipboard = spritePixels(); setStatus("Sprite copied"); });
-document.querySelector("#paste-sprite").addEventListener("click", () => state.spriteClipboard ? writeSpritePixels(state.spriteClipboard) : setStatus("Copy a sprite first", true));
-document.querySelector("#flip-sprite-h").addEventListener("click", () => transformSprite(true));
-document.querySelector("#flip-sprite-v").addEventListener("click", () => transformSprite(false));
-document.querySelector("#toggle-animation").addEventListener("click", toggleSpriteAnimation);
-elements.mapOffsetX.addEventListener("input", renderAssets);
-elements.mapOffsetY.addEventListener("input", renderAssets);
+for (const button of document.querySelectorAll("[data-workspace-target]")) button.addEventListener("click", () => setWorkspace(button.dataset.workspaceTarget));
 elements.compile.addEventListener("click", () => compile().catch(() => {}));
 elements.autoCompile.addEventListener("change", scheduleAutoCompile);
 elements.run.addEventListener("click", () => run());
 elements.restart.addEventListener("click", () => {
-  try { state.player?.restart(); setStatus("Restart requested"); } catch (error) { setStatus(error.message, true); }
+  try { setWorkspace("run"); state.player?.restart(); setStatus("Restart requested"); } catch (error) { setStatus(error.message, true); }
 });
 document.querySelector("#stop").addEventListener("click", () => {
   state.player?.stop();
@@ -1384,15 +988,15 @@ for (const [signature, description] of PICO8_API) {
   item.append(code, ` — ${description}`);
   document.querySelector("#api-reference").append(item);
 }
-for (const [index, colour] of LABEL_PALETTE.entries()) {
-  const option = document.createElement("option");
-  option.value = String(index);
-  option.textContent = `${index}: ${colour}`;
-  option.style.backgroundColor = colour;
-  elements.assetColor.append(option);
-}
+state.resourceWorkspace = createResourceWorkspace({
+  root: elements.resourceRoot,
+  onCommit: commitResourceChange,
+  onPreview: request => { void previewAudio(request); },
+});
+reloadResourceDocument({ resetHistory: true });
 selectFile(state.active, { persistSelection: false });
 sourceMetrics();
+setWorkspace(localStorage.getItem(WORKSPACE_STORAGE_KEY) || "code");
 state.compiler = new BrowserCompiler("compiler-worker.js");
 state.player = new Pico8Player(elements.player, { shellUrl: "index.html" });
 state.core = new Pico8RuntimeCore({ compiler: state.compiler, player: state.player });
@@ -1406,8 +1010,10 @@ window.__pico8Ide = {
   run,
   exportProject,
   importProject,
+  setWorkspace,
+  resources: state.resourceWorkspace,
   storageInfo: projectStorageInfo,
-  snapshot: () => ({ active: state.active, source: state.files[state.active], compiled: Boolean(state.lastCompile), status: elements.status.textContent }),
+  snapshot: () => ({ workspace: state.workspace, active: state.active, source: state.files[state.active], compiled: Boolean(state.lastCompile), status: elements.status.textContent, resources: state.resourceWorkspace.snapshot() }),
 };
 
 // Hydrate IndexedDB after first paint. If the user edits before the read

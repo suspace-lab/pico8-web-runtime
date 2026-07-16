@@ -33,10 +33,14 @@ injects `BrowserCompiler` and `Pico8Player`, so a later UI can reuse the workflo
 the current DOM controller.
 Projects have separate active and main files, safe folder paths, templates, rename/duplicate/delete,
 manual snapshots, bounded automatic snapshots, and restore-before-overwrite safety snapshots.
-After compiling, the Cart resources panel can inspect/edit packed sprite pixels, map cells, flags,
-music cells and flags, SFX notes/info, and a 128×128 label using verified memory offsets. Resource
-edits are canonically written into the main `.p8` resource sections while preserving Lua, label,
-metadata, and unknown sections. Export `.cart` preserves the complete 32 KiB payload. Export
+The top-level `Code / Resources / Run` switch keeps source editing, cartridge resources, and the
+player in separate workspaces. Resources are parsed directly from the main `.p8`, so Sprite, Map,
+Flags, Music, SFX, and Label remain editable before the first compile. The resource workspace uses
+PICO-8-aware controls, pointer interpolation, and a bounded 100-step transaction history; one
+continuous stroke is one undo step. Resource edits are canonically written into the main `.p8`
+resource sections while preserving Lua, metadata, and unknown sections. Compatible compiled carts
+are patched in memory so Run sees a committed resource edit immediately. Export `.cart` preserves
+the complete 32 KiB payload. Export
 `.p8.png` embeds the editable label in the carrier image without changing payload bits; importing a
 PNG still cannot recover source text.
 
@@ -63,7 +67,8 @@ because the second fresh VM did not always repeat the print callback in the embe
   tab indentation, API reference, live character/token/UTF-8 limits, debounced save and auto compile;
 - diagnostics link back to source lines; stale compile results are discarded by revision/sequence;
 - sprite/map/flags/music/SFX/label editing round-trips through `.p8`; sprite transforms/animation,
-  map offsets, semantic SFX fields, music flags and audio preview are present;
+  shared map/GFX memory guidance, semantic SFX fields, music flow flags and audio preview are
+  present;
 - Run/Stop/Restart/Fullscreen, virtual controls, persisted keyboard mapping, runtime-log clearing,
   and save-file inspect/clear controls are implemented;
 - the PWA service worker caches the same-origin player/compiler shell, Shrinko8 archive, and the

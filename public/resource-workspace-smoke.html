@@ -1,0 +1,125 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Resource workspace smoke</title>
+<link rel="stylesheet" href="ide.css?v=creator-4">
+<main class="ide-shell"><section class="workspace-panel resources-panel"><div class="workspace-panel-heading"><div><h2>Resource workspace smoke</h2><p>Compile, edit, source round-trip, undo/redo, and recompile.</p></div></div><div id="workspace"></div></section><pre id="result">loading</pre></main>
+<script type="module">
+import { BrowserCompiler } from "./compiler-client.js";
+import { Pico8RuntimeCore } from "./core/runtime-core.js";
+import { RESOURCE_BYTES } from "./cart-format.js";
+import { readLabelSection, resourcePayloadFromSource, writeLabelSection, writeResourceSections } from "./cart-source.js";
+import { createResourceWorkspace } from "./resource-workspace.js";
+
+const result = document.querySelector("#result");
+const baseSource = `pico-8 cartridge // http://www.pico-8.com
+version 42
+__lua__
+function _draw()
+ cls(1)
+end
+`;
+let source = baseSource;
+let payload = resourcePayloadFromSource(source);
+let label = readLabelSection(source);
+const commits = [];
+const workspace = createResourceWorkspace({
+  root: document.querySelector("#workspace"),
+  onCommit(change) {
+    commits.push({ kind: change.kind, action: change.historyAction || "commit" });
+    if (change.payloadChanged) source = writeResourceSections(source, payload);
+    if (change.labelChanged) source = writeLabelSection(source, label);
+  },
+});
+
+function assert(condition, message) { if (!condition) throw new Error(message); }
+function setField(selector, value, checked = null) {
+  const element = document.querySelector(selector);
+  assert(element, `missing field: ${selector}`);
+  if (checked != null) element.checked = checked;
+  else element.value = String(value);
+  element.dispatchEvent(new Event("change", { bubbles: true }));
+}
+function chooseKind(kind) {
+  const button = document.querySelector(`[data-kind="${kind}"]`);
+  assert(button, `missing resource tab: ${kind}`);
+  button.click();
+}
+function drawAt(x, y) {
+  const canvas = document.querySelector('[data-role="primary"]');
+  const rect = canvas.getBoundingClientRect();
+  const clientX = rect.left + (x + .5) * rect.width / canvas.width;
+  const clientY = rect.top + (y + .5) * rect.height / canvas.height;
+  canvas.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, pointerId: 91, button: 0, clientX, clientY }));
+  canvas.dispatchEvent(new PointerEvent("pointerup", { bubbles: true, pointerId: 91, button: 0, clientX, clientY }));
+}
+
+try {
+  workspace.load({ payload, label, documentKey: "precompile", resetHistory: true });
+  assert(!workspace.snapshot().readOnly, "resources must be editable before compile");
+
+  const compiler = new BrowserCompiler("compiler-worker.js?smoke=resource-workspace");
+  const core = new Pico8RuntimeCore({ compiler });
+  const first = await core.compile({ files: { "main.p8": source }, active: "main.p8", main: "main.p8" });
+  payload = first.payload;
+  workspace.load({ payload, label, documentKey: "compiled", resetHistory: true });
+
+  chooseKind("sprite");
+  drawAt(16, 16);
+
+  chooseKind("map");
+  setField('[data-field="map-tile"]', 1);
+  drawAt(4, 4);
+
+  chooseKind("flags");
+  document.querySelector('[data-action="flag-bit"][data-value="0"]').click();
+
+  chooseKind("music");
+  setField('[data-field="music-sfx"][data-channel="0"]', 2);
+
+  chooseKind("sfx");
+  assert(document.querySelectorAll('[data-action="sfx-select"]').length === 64, "SFX selector must expose all 64 sounds");
+  setField('[data-field="sfx-pitch"]', 12);
+
+  chooseKind("label");
+  document.querySelector('[data-action="colour"][data-value="16"]').click();
+  drawAt(0, 0);
+  assert(label[0] === 16, "label pencil did not write");
+  assert(workspace.undo(), "label undo unavailable");
+  assert(label[0] === 0, "label undo did not restore the pixel");
+  assert(workspace.redo(), "label redo unavailable");
+  assert(label[0] === 16, "label redo did not restore the edit");
+
+  for (const kind of ["sprite", "map", "flags", "music", "sfx", "label"]) assert(commits.some(commit => commit.kind === kind), `${kind} did not commit`);
+  for (const section of ["__gfx__", "__map__", "__gff__", "__music__", "__sfx__", "__label__"]) assert(source.includes(section), `${section} missing from source`);
+
+  const second = await core.compile({ files: { "main.p8": source }, active: "main.p8", main: "main.p8" });
+  assert(second.payload.subarray(0, RESOURCE_BYTES).every((value, index) => value === payload[index]), "recompiled resource bytes differ from edited payload");
+  assert(readLabelSection(source)[0] === 16, "label source round-trip failed");
+
+  const invalid = `${source}\n__gfx__\nz`;
+  let rejected = false;
+  try { resourcePayloadFromSource(invalid); } catch { rejected = true; }
+  assert(rejected && invalid.endsWith("__gfx__\nz"), "invalid resource source was not rejected intact");
+  const commitsBeforeInvalid = commits.length;
+  workspace.load({ payload: null, label: null, documentKey: "invalid", error: "__gfx__ line 1 is invalid", readOnly: true, resetHistory: true });
+  assert(workspace.snapshot().readOnly, "invalid resources must open read-only");
+  drawAt(0, 0);
+  assert(commits.length === commitsBeforeInvalid && invalid.endsWith("__gfx__\nz"), "read-only error state overwrote invalid source");
+
+  core.dispose();
+  window.__resourceWorkspaceSmoke = {
+    status: "ok",
+    kinds: [...new Set(commits.map(commit => commit.kind))],
+    commits: commits.length,
+    undo_redo: true,
+    round_trip: true,
+    source_sections: true,
+    before_compile_editable: true,
+    invalid_source_read_only: true,
+  };
+  result.textContent = JSON.stringify(window.__resourceWorkspaceSmoke, null, 2);
+} catch (error) {
+  window.__resourceWorkspaceSmoke = { status: "error", message: error.stack || String(error) };
+  result.textContent = window.__resourceWorkspaceSmoke.message;
+}
+</script>

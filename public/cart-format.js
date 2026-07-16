@@ -14,6 +14,19 @@ export const OFFSETS = Object.freeze({
   sfx: 0x3200,
 });
 
+export const MUSIC_BITS = Object.freeze({
+  sfx: 0x3f,
+  disabled: 0x40,
+  flow: 0x80,
+});
+
+export const SFX_INFO_FIELDS = Object.freeze({
+  mode: 0,
+  speed: 1,
+  loopStart: 2,
+  loopEnd: 3,
+});
+
 // PICO-8's standard 16-colour palette, in the order used by pixel data.
 export const PALETTE = Object.freeze([
   "#000000", "#1d2b53", "#7e2553", "#008751",
@@ -114,6 +127,21 @@ export function writeMusicCell(payload, pattern, channel, value) {
   return data;
 }
 
+export function decodeMusicCell(value) {
+  const cell = byte(value, "music cell");
+  return {
+    sfx: cell & MUSIC_BITS.sfx,
+    disabled: Boolean(cell & MUSIC_BITS.disabled),
+    flowFlag: Boolean(cell & MUSIC_BITS.flow),
+  };
+}
+
+export function encodeMusicCell({ sfx = 0, disabled = false, flowFlag = false } = {}) {
+  return between(sfx, 0, 63, "music sfx")
+    | (disabled ? MUSIC_BITS.disabled : 0)
+    | (flowFlag ? MUSIC_BITS.flow : 0);
+}
+
 export function sfxNoteOffset(sound, note) {
   between(sound, 0, 63, "sfx sound");
   between(note, 0, 31, "sfx note");
@@ -135,6 +163,27 @@ export function writeSfxNote(payload, sound, note, value) {
   return data;
 }
 
+export function decodeSfxNote(value) {
+  const note = between(value, 0, 0xffff, "sfx note");
+  const instrument = ((note >> 6) & 7) | ((note >> 12) & 8);
+  return {
+    pitch: note & 0x3f,
+    instrument,
+    customInstrument: instrument >= 8,
+    volume: (note >> 9) & 7,
+    effect: (note >> 12) & 7,
+  };
+}
+
+export function encodeSfxNote({ pitch = 0, instrument = 0, volume = 0, effect = 0 } = {}) {
+  const wave = between(instrument, 0, 15, "sfx instrument");
+  return between(pitch, 0, 63, "sfx pitch")
+    | ((wave & 7) << 6)
+    | (between(volume, 0, 7, "sfx volume") << 9)
+    | (between(effect, 0, 7, "sfx effect") << 12)
+    | ((wave & 8) << 12);
+}
+
 export function sfxInfoOffset(sound, index) {
   between(sound, 0, 63, "sfx sound");
   between(index, 0, 3, "sfx info index");
@@ -147,6 +196,24 @@ export function writeSfxInfo(payload, sound, index, value) {
   const data = payloadView(payload);
   data[sfxInfoOffset(sound, index)] = byte(value, "sfx info value");
   return data;
+}
+
+export function readSfxProperties(payload, sound) {
+  return {
+    mode: readSfxInfo(payload, sound, SFX_INFO_FIELDS.mode),
+    speed: readSfxInfo(payload, sound, SFX_INFO_FIELDS.speed),
+    loopStart: readSfxInfo(payload, sound, SFX_INFO_FIELDS.loopStart),
+    loopEnd: readSfxInfo(payload, sound, SFX_INFO_FIELDS.loopEnd),
+  };
+}
+
+export function writeSfxProperties(payload, sound, patch = {}) {
+  const current = readSfxProperties(payload, sound);
+  const next = { ...current, ...patch };
+  for (const [name, index] of Object.entries(SFX_INFO_FIELDS)) {
+    writeSfxInfo(payload, sound, index, byte(next[name], `sfx ${name}`));
+  }
+  return payload;
 }
 
 export function resourceSummary(payload) {

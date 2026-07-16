@@ -2,127 +2,117 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PICO-8 Web IDE prototype</title>
-<link rel="stylesheet" href="ide.css?v=creator-2">
+<link rel="stylesheet" href="ide.css?v=creator-4">
 <link rel="manifest" href="pwa-manifest.json">
 <main class="ide-shell">
   <header class="ide-header">
-    <div>
-      <h1>PICO-8 Web IDE</h1>
-      <p>Browser compiler + one shared official runtime</p>
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">8</span>
+      <div><h1>PICO-8 Web IDE</h1><p>Local projects · browser compiler · shared runtime</p></div>
     </div>
-    <div class="toolbar" role="toolbar" aria-label="Project actions">
-      <label for="project-select">Project <select id="project-select" aria-label="Current project"></select></label>
-      <label for="project-template">Template <select id="project-template"><option value="hello">Hello world</option><option value="platformer">Platformer starter</option><option value="multifile">Multi-file cart</option><option value="blank">Blank cart</option></select></label>
-      <button id="new-project" type="button">New project</button>
-      <button id="rename-project" type="button">Rename project</button>
-      <button id="duplicate-project" type="button">Duplicate project</button>
-      <button id="delete-project" type="button">Delete project</button>
-      <button id="snapshot-project" type="button">Snapshot</button>
-      <label for="snapshot-select">History <select id="snapshot-select" aria-label="Project history"><option value="">No snapshots</option></select></label>
-      <button id="restore-snapshot" type="button">Restore</button>
-      <button id="new-file" type="button">New file</button>
-      <button id="rename-file" type="button">Rename file</button>
-      <button id="delete-file" type="button">Delete file</button>
-      <button id="set-main-file" type="button">Set main</button>
-      <button id="import-file" type="button">Import .p8 / .p8.png</button>
-      <input id="file-input" type="file" accept=".p8,.p8.png,image/png,text/plain" hidden>
-      <button id="export-file" type="button">Export .p8</button>
-      <button id="import-project" type="button">Import project</button>
-      <input id="project-input" type="file" accept=".p8proj.json,application/json" hidden>
-      <label for="project-import-mode">Import mode
-        <select id="project-import-mode">
-          <option value="replace">Replace current</option>
-          <option value="merge-rename">Merge, rename conflicts</option>
-          <option value="merge-replace">Merge, incoming wins</option>
-          <option value="merge-keep">Merge, keep current</option>
-        </select>
-      </label>
-      <button id="export-project" type="button">Export project</button>
-      <button id="compile" class="primary" type="button">Compile</button>
-      <label><input id="auto-compile" type="checkbox" checked> Auto compile</label>
+    <div class="header-actions" role="toolbar" aria-label="Project and run actions">
+      <label class="project-picker">Project <select id="project-select" aria-label="Current project"></select></label>
+      <button id="compile" type="button">Compile</button>
+      <label class="compact-check"><input id="auto-compile" type="checkbox" checked> Auto</label>
       <button id="run" class="primary" type="button">Run</button>
       <button id="restart" type="button" disabled>Restart</button>
     </div>
   </header>
-  <section class="statusbar">
+
+  <section class="statusbar" aria-live="polite">
     <span id="status">Loading browser compiler…</span>
     <span id="source-metrics"></span>
     <span id="project-meta"></span>
   </section>
-  <section class="ide-grid">
-    <aside class="files-panel">
-      <h2>Project</h2>
-      <div id="file-list" role="listbox" aria-label="Project files"></div>
-      <p class="hint">Files are persisted in IndexedDB with a localStorage fallback. Project archives are inspectable JSON; compilation never calls the official CLI.</p>
-    </aside>
-    <section class="editor-panel">
-      <div class="panel-title"><span id="active-file">main.p8</span><span id="dirty-mark"></span></div>
-      <div class="editor-tools" role="toolbar" aria-label="Editor tools">
-        <input id="find-text" type="search" placeholder="Find" aria-label="Find text">
-        <button id="find-next" type="button">Next</button>
-        <input id="replace-text" type="text" placeholder="Replace" aria-label="Replacement text">
-        <button id="replace-one" type="button">Replace</button>
-        <button id="replace-all" type="button">Replace all</button>
-        <label>Line <input id="goto-line" type="number" min="1" value="1"></label><button id="goto-line-button" type="button">Go</button>
+
+  <nav class="workspace-tabs" aria-label="IDE workspace">
+    <button type="button" data-workspace-target="code" class="active" aria-current="page"><span>Code</span><small>Source & files</small></button>
+    <button type="button" data-workspace-target="resources"><span>Resources</span><small>Graphics & audio</small></button>
+    <button type="button" data-workspace-target="run"><span>Run</span><small>Preview & input</small></button>
+  </nav>
+
+  <section class="workspace-panel active" data-workspace-panel="code">
+    <div class="code-actions" role="toolbar" aria-label="Project actions">
+      <div class="action-group">
+        <label for="project-template">Template <select id="project-template"><option value="hello">Hello world</option><option value="platformer">Platformer starter</option><option value="multifile">Multi-file cart</option><option value="blank">Blank cart</option></select></label>
+        <button id="new-project" type="button">New project</button>
+        <button id="rename-project" type="button">Rename</button>
+        <button id="duplicate-project" type="button">Duplicate</button>
+        <button id="delete-project" type="button" class="danger-subtle">Delete</button>
       </div>
-      <div class="editor-code">
-        <pre id="line-numbers" aria-hidden="true">1</pre>
-        <pre id="source-highlight" aria-hidden="true"></pre>
-        <textarea id="source" spellcheck="false" aria-label="PICO-8 source"></textarea>
+      <div class="action-group">
+        <button id="snapshot-project" type="button">Snapshot</button>
+        <label for="snapshot-select">History <select id="snapshot-select" aria-label="Project history"><option value="">No snapshots</option></select></label>
+        <button id="restore-snapshot" type="button">Restore</button>
       </div>
-      <details class="api-help"><summary>PICO-8 API quick reference</summary><div id="api-reference"></div></details>
-      <section class="asset-editor" aria-label="Cart resources">
-        <div class="panel-title"><span>Cart resources</span><span id="asset-dirty-mark"></span></div>
-        <div class="asset-toolbar">
-          <label>View <select id="asset-kind"><option value="sprite">Sprite</option><option value="map">Map</option><option value="flags">Flags</option><option value="music">Music</option><option value="sfx">SFX</option><option value="label">Label</option></select></label>
-          <label>Tool <select id="asset-tool"><option value="pencil">Pencil</option><option value="fill">Fill</option><option value="pick">Eyedropper</option></select></label>
-          <label id="asset-index-label">Sprite <input id="asset-index" type="number" min="0" max="255" value="0"></label>
-          <label id="asset-color-label">Colour <select id="asset-color"></select></label>
-          <label id="asset-secondary-label" hidden>Channel <input id="asset-secondary" type="number" min="0" max="3" value="0"></label>
-          <label id="asset-value-label" hidden>Value <input id="asset-value" type="number" min="0" max="65535" value="0"></label>
-          <label id="asset-info-label" hidden>Info <input id="asset-info-index" type="number" min="0" max="3" value="0"></label>
-          <label id="asset-info-value-label" hidden>Info value <input id="asset-info-value" type="number" min="0" max="255" value="0"></label>
-          <span id="sfx-fields" hidden>
-            <label>Pitch <input id="sfx-pitch" type="number" min="0" max="63" value="0"></label>
-            <label>Wave <input id="sfx-wave" type="number" min="0" max="15" value="0"></label>
-            <label>Volume <input id="sfx-volume" type="number" min="0" max="7" value="0"></label>
-            <label>Effect <input id="sfx-effect" type="number" min="0" max="7" value="0"></label>
-          </span>
-          <span id="music-flags" hidden><label><input id="music-loop-start" type="checkbox"> Loop start</label><label><input id="music-loop-end" type="checkbox"> Loop end</label><label><input id="music-stop" type="checkbox"> Stop</label></span>
-          <button id="preview-audio" type="button" hidden>Preview audio</button>
-          <span id="sprite-actions"><button id="copy-sprite" type="button">Copy sprite</button><button id="paste-sprite" type="button">Paste</button><button id="flip-sprite-h" type="button">Flip H</button><button id="flip-sprite-v" type="button">Flip V</button><label>Anim end <input id="animation-end" type="number" min="0" max="255" value="0"></label><button id="toggle-animation" type="button">Animate</button></span>
-          <span id="map-actions" hidden><label>Map X <input id="map-offset-x" type="number" min="0" max="112" value="0"></label><label>Map Y <input id="map-offset-y" type="number" min="0" max="48" value="0"></label></span>
-          <button id="export-cart" type="button" disabled>Export .cart</button>
-          <button id="export-png" type="button" disabled>Export .p8.png</button>
+      <div class="action-group">
+        <button id="new-file" type="button">New file</button>
+        <button id="rename-file" type="button">Rename file</button>
+        <button id="delete-file" type="button">Delete file</button>
+        <button id="set-main-file" type="button">Set main</button>
+      </div>
+      <div class="action-group">
+        <button id="import-file" type="button">Import .p8 / .png</button>
+        <input id="file-input" type="file" accept=".p8,.p8.png,image/png,text/plain" hidden>
+        <button id="export-file" type="button">Export .p8</button>
+        <button id="import-project" type="button">Import project</button>
+        <input id="project-input" type="file" accept=".p8proj.json,application/json" hidden>
+        <label for="project-import-mode">Merge <select id="project-import-mode"><option value="replace">Replace current</option><option value="merge-rename">Rename conflicts</option><option value="merge-replace">Incoming wins</option><option value="merge-keep">Keep current</option></select></label>
+        <button id="export-project" type="button">Export project</button>
+      </div>
+    </div>
+
+    <div class="code-grid">
+      <aside class="files-panel">
+        <div class="panel-title"><span>Project files</span></div>
+        <div id="file-list" role="listbox" aria-label="Project files"></div>
+        <p class="hint">Projects are saved locally. The main cart is marked with ▶ and supplies the editable resources.</p>
+      </aside>
+      <section class="editor-panel">
+        <div class="panel-title"><span id="active-file">main.p8</span><span id="dirty-mark"></span></div>
+        <div class="editor-tools" role="toolbar" aria-label="Editor tools">
+          <input id="find-text" type="search" placeholder="Find" aria-label="Find text">
+          <button id="find-next" type="button">Next</button>
+          <input id="replace-text" type="text" placeholder="Replace" aria-label="Replacement text">
+          <button id="replace-one" type="button">Replace</button>
+          <button id="replace-all" type="button">Replace all</button>
+          <label>Line <input id="goto-line" type="number" min="1" value="1"></label>
+          <button id="goto-line-button" type="button">Go</button>
         </div>
-        <canvas id="asset-canvas" width="128" height="128" aria-label="Editable cart resource"></canvas>
-        <pre id="asset-summary" aria-live="polite">Compile a cart to inspect resources.</pre>
+        <div class="editor-code">
+          <pre id="line-numbers" aria-hidden="true">1</pre>
+          <pre id="source-highlight" aria-hidden="true"></pre>
+          <textarea id="source" spellcheck="false" aria-label="PICO-8 source"></textarea>
+        </div>
+        <details class="api-help"><summary>PICO-8 API quick reference</summary><div id="api-reference"></div></details>
+        <pre id="diagnostics" aria-live="polite"></pre>
       </section>
-      <pre id="diagnostics" aria-live="polite"></pre>
-    </section>
+    </div>
+  </section>
+
+  <section class="workspace-panel resources-panel" data-workspace-panel="resources" hidden>
+    <div class="workspace-panel-heading">
+      <div><h2>Cart resources <span id="asset-dirty-mark"></span></h2><p>Edit the main .p8 directly; compilation is only required to Run or export a payload.</p></div>
+      <div class="workspace-panel-actions"><button id="export-cart" type="button" disabled>Export .cart</button><button id="export-png" type="button" disabled>Export .p8.png</button></div>
+    </div>
+    <div id="resource-workspace"></div>
+  </section>
+
+  <section class="workspace-panel run-panel" data-workspace-panel="run" hidden>
     <section class="preview-panel">
       <div class="panel-title"><span>Preview</span><span class="preview-actions"><button id="stop" type="button" disabled>Stop</button><button id="fullscreen" type="button" disabled>Fullscreen</button><button id="clear-log" type="button">Clear log</button></span></div>
-      <div id="player" class="player-host"></div>
-      <div class="virtual-pad" aria-label="Virtual PICO-8 controls">
-        <button type="button" data-pico-button="2">↑</button>
-        <button type="button" data-pico-button="0">←</button>
-        <button type="button" data-pico-button="3">↓</button>
-        <button type="button" data-pico-button="1">→</button>
-        <button type="button" data-pico-button="4">O</button>
-        <button type="button" data-pico-button="5">X</button>
+      <div id="player" class="player-host"><div class="preview-placeholder">Click <strong>Run</strong> to start the current cart.</div></div>
+      <div class="run-controls">
+        <div class="virtual-pad" aria-label="Virtual PICO-8 controls">
+          <button type="button" data-pico-button="2">↑</button><button type="button" data-pico-button="0">←</button><button type="button" data-pico-button="3">↓</button><button type="button" data-pico-button="1">→</button><button type="button" data-pico-button="4">O</button><button type="button" data-pico-button="5">X</button>
+        </div>
+        <details class="input-settings"><summary>Input mapping</summary>
+          <label>Left <input data-key-button="0" value="ArrowLeft"></label><label>Right <input data-key-button="1" value="ArrowRight"></label><label>Up <input data-key-button="2" value="ArrowUp"></label><label>Down <input data-key-button="3" value="ArrowDown"></label><label>O <input data-key-button="4" value="KeyZ"></label><label>X <input data-key-button="5" value="KeyX"></label>
+        </details>
+        <div class="save-tools"><button id="refresh-saves" type="button">Inspect saves</button><button id="clear-saves" type="button">Clear saves</button><span id="save-status">Save files: unknown</span></div>
       </div>
-      <details class="input-settings"><summary>Input mapping</summary>
-        <label>Left <input data-key-button="0" value="ArrowLeft"></label>
-        <label>Right <input data-key-button="1" value="ArrowRight"></label>
-        <label>Up <input data-key-button="2" value="ArrowUp"></label>
-        <label>Down <input data-key-button="3" value="ArrowDown"></label>
-        <label>O <input data-key-button="4" value="KeyZ"></label>
-        <label>X <input data-key-button="5" value="KeyX"></label>
-      </details>
-      <div class="save-tools"><button id="refresh-saves" type="button">Inspect saves</button><button id="clear-saves" type="button">Clear saves</button><span id="save-status">Save files: unknown</span></div>
-      <p class="hint">Click Run to create a fresh VM. The runtime.js and WASM URLs are reused.</p>
       <pre id="runtime-log" aria-live="polite"></pre>
     </section>
   </section>
 </main>
-<script type="module" src="ide.js?v=creator-2"></script>
+<script type="module" src="ide.js?v=creator-4"></script>
