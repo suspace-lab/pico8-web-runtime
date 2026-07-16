@@ -1,7 +1,7 @@
 <!doctype html>
 <meta charset="utf-8">
 <title>Resource workspace smoke</title>
-<link rel="stylesheet" href="ide.css?v=creator-4">
+<link rel="stylesheet" href="ide.css?v=creator-6">
 <main class="ide-shell"><section class="workspace-panel resources-panel"><div class="workspace-panel-heading"><div><h2>Resource workspace smoke</h2><p>Compile, edit, source round-trip, undo/redo, and recompile.</p></div></div><div id="workspace"></div></section><pre id="result">loading</pre></main>
 <script type="module">
 import { BrowserCompiler } from "./compiler-client.js";
@@ -64,6 +64,7 @@ try {
   workspace.load({ payload, label, documentKey: "compiled", resetHistory: true });
 
   chooseKind("sprite");
+  assert(getComputedStyle(document.querySelector('[data-action="colour"][data-value="8"]')).backgroundColor === "rgb(255, 0, 77)", "sprite palette colour 8 does not match PICO-8 red");
   drawAt(16, 16);
 
   chooseKind("map");
@@ -71,9 +72,13 @@ try {
   drawAt(4, 4);
 
   chooseKind("flags");
+  drawAt(40, 8);
+  assert(workspace.snapshot().selection.flag === 1, "flags main grid did not select sprite 1");
   document.querySelector('[data-action="flag-bit"][data-value="0"]').click();
 
   chooseKind("music");
+  assert(document.querySelectorAll('[data-action="pattern"]').length === 64, "Music must expose all 64 patterns");
+  assert(document.querySelectorAll('[data-action="preview-channel"]').length === 4, "Music must expose four channel previews");
   setField('[data-field="music-sfx"][data-channel="0"]', 2);
 
   chooseKind("sfx");
@@ -81,6 +86,7 @@ try {
   setField('[data-field="sfx-pitch"]', 12);
 
   chooseKind("label");
+  assert(getComputedStyle(document.querySelector('[data-action="colour"][data-value="16"]')).backgroundColor === "rgb(41, 24, 20)", "label palette colour 16 does not match its painted colour");
   document.querySelector('[data-action="colour"][data-value="16"]').click();
   drawAt(0, 0);
   assert(label[0] === 16, "label pencil did not write");
@@ -116,6 +122,9 @@ try {
     source_sections: true,
     before_compile_editable: true,
     invalid_source_read_only: true,
+    palette_match: true,
+    flags_main_grid: true,
+    local_preview_ui: true,
   };
   result.textContent = JSON.stringify(window.__resourceWorkspaceSmoke, null, 2);
 } catch (error) {

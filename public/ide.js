@@ -1,12 +1,13 @@
 "use strict";
 
-import { BrowserCompiler } from "./compiler-client.js?v=creator-4";
-import { Pico8Player } from "./player-sdk.js?v=creator-4";
-import { Pico8RuntimeCore } from "./core/runtime-core.js?v=creator-4";
-import { decodeP8Png, encodeP8Png } from "./p8-png.js?v=creator-4";
-import { readLabelSection, resourcePayloadFromSource, writeLabelSection, writeResourceSections } from "./cart-source.js?v=creator-4";
-import { RESOURCE_BYTES } from "./cart-format.js?v=creator-4";
-import { createResourceWorkspace, LABEL_PALETTE } from "./resource-workspace.js?v=creator-4";
+import { BrowserCompiler } from "./compiler-client.js?v=creator-6";
+import { Pico8Player } from "./player-sdk.js?v=creator-6";
+import { Pico8RuntimeCore } from "./core/runtime-core.js?v=creator-6";
+import { decodeP8Png, encodeP8Png } from "./p8-png.js?v=creator-6";
+import { readLabelSection, resourcePayloadFromSource, writeLabelSection, writeResourceSections } from "./cart-source.js?v=creator-6";
+import { RESOURCE_BYTES } from "./cart-format.js?v=creator-6";
+import { createResourceWorkspace, LABEL_PALETTE } from "./resource-workspace.js?v=creator-6";
+import { createResourceAudioPreview } from "./resource-audio-preview.js?v=creator-6";
 import {
   deleteProject as deleteStoredProject,
   duplicateProject as duplicateStoredProject,
@@ -21,7 +22,7 @@ import {
   restoreProjectSnapshot,
   saveProject,
   saveProjectSnapshot,
-} from "./project-store.js?v=creator-4";
+} from "./project-store.js?v=creator-6";
 
 const STORAGE_KEY = "pico8-web-runtime.ide.project.v1";
 const ACTIVE_PROJECT_STORAGE_KEY = "pico8-web-runtime.ide.active-project";
@@ -114,6 +115,7 @@ const state = {
   resourcePayload: null,
   resourceError: "",
   resourceWorkspace: null,
+  audioPreview: createResourceAudioPreview(),
   workspace: "code",
 };
 const PICO8_API = Object.freeze([
@@ -434,6 +436,7 @@ function resourceDocumentKey() {
 }
 
 function reloadResourceDocument({ resetHistory = true } = {}) {
+  state.audioPreview.stop();
   try {
     state.label = readLabelSection(state.files[state.main]);
     state.resourcePayload = state.lastCompile?.payload || resourcePayloadFromSource(state.files[state.main]);
@@ -496,25 +499,19 @@ function commitResourceChange(change) {
 }
 
 async function previewAudio({ kind, index }) {
-  if (!state.resourcePayload || state.busy || !["music", "sfx"].includes(kind)) return;
-  setBusy(true);
+  if (kind === "stop") {
+    state.audioPreview.stop();
+    setStatus("Resource audio preview stopped");
+    return;
+  }
+  if (!state.resourcePayload || !["music", "sfx"].includes(kind)) return;
   try {
-    await ensureCompiler();
-    const call = kind === "music" ? `music(${index & 63})` : `sfx(${index & 63})`;
-    const previewBase = `pico-8 cartridge // http://www.pico-8.com\nversion 42\n__lua__\nfunction _init()\n ${call}\nend\nfunction _draw()\n cls(1)\n print("${call}",44,60,7)\nend\n`;
-    const previewSource = writeResourceSections(previewBase, state.resourcePayload);
-    const result = await state.core.compile({ files: { "audio-preview.p8": previewSource }, active: "audio-preview.p8", main: "audio-preview.p8" });
-    await state.core.run(result);
-    state.player.resumeAudio();
-    document.querySelector("#stop").disabled = false;
-    document.querySelector("#fullscreen").disabled = false;
-    elements.restart.disabled = false;
-    setWorkspace("run");
-    setStatus(`Previewing ${call}`);
+    const preview = kind === "music"
+      ? await state.audioPreview.playMusicPattern(state.resourcePayload, index & 63)
+      : await state.audioPreview.playSfx(state.resourcePayload, index & 63);
+    setStatus(`Previewing ${kind === "music" ? `Pattern ${preview.index}` : `SFX ${preview.index}`} locally · ${preview.voices} voice${preview.voices === 1 ? "" : "s"} · ${preview.duration.toFixed(2)}s`);
   } catch (error) {
     setStatus(`Audio preview failed: ${error.message}`, true);
-  } finally {
-    setBusy(false);
   }
 }
 
@@ -1013,7 +1010,7 @@ window.__pico8Ide = {
   setWorkspace,
   resources: state.resourceWorkspace,
   storageInfo: projectStorageInfo,
-  snapshot: () => ({ workspace: state.workspace, active: state.active, source: state.files[state.active], compiled: Boolean(state.lastCompile), status: elements.status.textContent, resources: state.resourceWorkspace.snapshot() }),
+  snapshot: () => ({ workspace: state.workspace, active: state.active, source: state.files[state.active], compiled: Boolean(state.lastCompile), status: elements.status.textContent, resources: state.resourceWorkspace.snapshot(), audioPreview: state.audioPreview.snapshot() }),
 };
 
 // Hydrate IndexedDB after first paint. If the user edits before the read

@@ -38,9 +38,11 @@ def verify(release_root: Path) -> dict[str, object]:
             raise ValueError(f"release hash/size mismatch: {item['path']}")
     service_worker = (site / "service-worker.js").read_text(encoding="utf-8")
     for marker in (
-        'pico8-web-runtime-shell-v16',
+        'pico8-web-runtime-shell-v20',
+        'cache: "reload"',
         '"compiler-state-smoke.html"',
         '"resource-workspace.js"',
+        '"resource-audio-preview.js"',
         '"resource-workspace-smoke.html"',
         '"core/runtime-core.js"',
     ):

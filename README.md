@@ -404,6 +404,8 @@ python3 -m http.server 8126 --bind 127.0.0.1
 IDE 使用原生 textarea、IndexedDB/localStorage、BrowserCompiler Worker 和 Pico8Player；顶部
 以 `Code / Resources / Run` 切换工作区。Sprite、Map、Flags、Music、SFX 和 Label 会直接从
 主 `.p8` 建模，首次 Compile 前也能编辑，并以事务方式写回源码及兼容的已编译资源。
+SFX 与当前 Music Pattern 可通过独立 Web Audio 模块在 Resources 内即时试听；该轻量预览
+用于快速编辑反馈，最终音色仍以 Run 中的 PICO-8 runtime 为准。
 Compile 明确显示 `official_cli_invoked=false`，Run 会创建新 VM 并复用公共 runtime URL。
 详见 [`docs/IDE.md`](docs/IDE.md)。
 

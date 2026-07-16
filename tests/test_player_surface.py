@@ -51,24 +51,32 @@ class PlayerSurfaceTests(unittest.TestCase):
             self.assertIn(marker, evidence)
             self.assertIn(marker, official_evidence)
         self.assertIn('"payload_origin": "official_cli_export"', official_evidence)
-        self.assertIn('pico8-web-runtime-shell-v16', service_worker)
+        self.assertIn('pico8-web-runtime-shell-v20', service_worker)
+        self.assertIn('cache: "reload"', service_worker)
         self.assertIn('"cart-source.js"', service_worker)
         self.assertIn('"resource-workspace.js"', service_worker)
+        self.assertIn('"resource-audio-preview.js"', service_worker)
         self.assertIn('"resource-workspace-smoke.html"', service_worker)
         self.assertIn('"core/runtime-core.js"', service_worker)
 
     def test_resource_workspace_exposes_all_editors_and_semantic_codecs(self) -> None:
         shell = (ROOT / "public" / "ide.html").read_text(encoding="utf-8")
         workspace = (ROOT / "public" / "resource-workspace.js").read_text(encoding="utf-8")
+        audio_preview = (ROOT / "public" / "resource-audio-preview.js").read_text(encoding="utf-8")
         cart_format = (ROOT / "public" / "cart-format.js").read_text(encoding="utf-8")
         smoke = (ROOT / "public" / "resource-workspace-smoke.html").read_text(encoding="utf-8")
         for marker in ('data-workspace-target="code"', 'data-workspace-target="resources"', 'data-workspace-target="run"'):
             self.assertIn(marker, shell)
         for marker in ('"sprite"', '"map"', '"flags"', '"music"', '"sfx"', '"label"', "TransactionHistory", "rasterLine", "floodFill"):
             self.assertIn(marker, workspace)
+        for marker in ("Why the map starts with Sprite 0", "preview-channel", "stop-preview"):
+            self.assertIn(marker, workspace)
+        self.assertIn('kind === "flags"', workspace)
+        for marker in ("buildSfxTimeline", "buildMusicPatternTimeline", "createResourceAudioPreview"):
+            self.assertIn(marker, audio_preview)
         for marker in ("decodeMusicCell", "encodeMusicCell", "decodeSfxNote", "encodeSfxNote", "readSfxProperties", "writeSfxProperties"):
             self.assertIn(marker, cart_format)
-        for marker in ("before_compile_editable", "source_sections", "undo_redo", "round_trip", "invalid_source_read_only"):
+        for marker in ("before_compile_editable", "source_sections", "undo_redo", "round_trip", "invalid_source_read_only", "palette_match", "flags_main_grid", "local_preview_ui"):
             self.assertIn(marker, smoke)
 
     def test_compiler_state_smoke_covers_stale_includes_and_queued_requests(self) -> None:

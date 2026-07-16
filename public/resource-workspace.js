@@ -436,32 +436,32 @@ export function createResourceWorkspace({ root, onCommit = () => {}, onPreview =
   }
 
   function renderMusicEditor() {
-    const patternButtons = Array.from({ length: 64 }, (_, pattern) => `<button type="button" data-action="pattern" data-value="${pattern}" class="${pattern === selection.pattern ? "active" : ""}"><span>${pattern.toString(16).padStart(2, "0").toUpperCase()}</span></button>`).join("");
-    const channelCards = Array.from({ length: 4 }, (_, channel) => {
+    const patternButtons = Array.from({ length: 64 }, (_, pattern) => `<button type="button" data-action="pattern" data-value="${pattern}" class="${pattern === selection.pattern ? "active" : ""}" title="Pattern ${pattern} · 0x${pattern.toString(16).padStart(2, "0").toUpperCase()}"><span>${pattern.toString().padStart(2, "0")}</span></button>`).join("");
+    const channelRows = Array.from({ length: 4 }, (_, channel) => {
       const cell = decodeMusicCell(readMusicCell(payload, selection.pattern, channel));
-      return `<label class="music-channel-card"><span>Channel ${channel + 1}</span><select data-field="music-sfx" data-channel="${channel}">${optionList(64, cell.sfx, value => `SFX ${value.toString().padStart(2, "0")}`)}</select><span class="switch-row"><input type="checkbox" data-field="music-enabled" data-channel="${channel}"${cell.disabled ? "" : " checked"}> Enabled</span></label>`;
+      return `<div class="music-channel-row${cell.disabled ? " disabled" : ""}"><strong>Channel ${channel + 1}</strong><label class="music-enable"><input type="checkbox" data-field="music-enabled" data-channel="${channel}"${cell.disabled ? "" : " checked"}> Use channel</label><label class="music-sfx-field"><span>Sound</span><select data-field="music-sfx" data-channel="${channel}">${optionList(64, cell.sfx, value => `SFX ${value.toString().padStart(2, "0")}`)}</select></label><button type="button" data-action="preview-channel" data-channel="${channel}">Play channel</button></div>`;
     }).join("");
-    elements.domEditor.innerHTML = `<div class="music-editor"><div class="music-patterns" aria-label="Music patterns">${patternButtons}</div><div class="music-pattern-detail"><h3>Pattern ${selection.pattern}</h3><div class="music-channels">${channelCards}</div></div></div>`;
+    const flow = [0, 1, 2].map(channel => decodeMusicCell(readMusicCell(payload, selection.pattern, channel)).flowFlag);
+    elements.domEditor.innerHTML = `<div class="music-editor"><section class="music-pattern-browser"><header><strong>1. Choose a pattern</strong><span>Patterns play in numeric order.</span></header><div class="music-patterns" aria-label="Music patterns">${patternButtons}</div></section><section class="music-pattern-detail"><div class="music-pattern-header"><div><span class="resource-kicker">Selected pattern</span><h3>${selection.pattern.toString().padStart(2, "0")}</h3></div><div class="resource-audio-actions"><button type="button" class="primary" data-action="preview">Play pattern</button><button type="button" data-action="stop-preview">Stop</button></div></div><p class="music-instruction">2. Enable the channels you want, then choose one SFX for each channel.</p><div class="music-channels">${channelRows}</div><div class="music-flow-section"><strong>3. Playback flow</strong><div class="music-flow-grid"><label><input type="checkbox" data-field="music-flow" data-channel="0"${flow[0] ? " checked" : ""}><span><b>Loop start</b><small>Remember this pattern as the loop beginning.</small></span></label><label><input type="checkbox" data-field="music-flow" data-channel="1"${flow[1] ? " checked" : ""}><span><b>Loop back</b><small>After this pattern, jump to the latest loop start.</small></span></label><label><input type="checkbox" data-field="music-flow" data-channel="2"${flow[2] ? " checked" : ""}><span><b>Stop</b><small>Stop music after this pattern finishes.</small></span></label></div></div><p class="resource-help">Play pattern uses the instant browser preview. Run remains the final PICO-8 runtime check.</p></section></div>`;
   }
 
   function renderInspector() {
-    elements.navigator.hidden = !["sprite", "map", "flags"].includes(kind);
+    elements.navigator.hidden = !["sprite", "map"].includes(kind);
     if (!elements.navigator.hidden) renderSpriteNavigator();
     if (kind === "sprite") {
       elements.inspector.innerHTML = `<h3>Sprite ${selection.sprite}</h3><label>Index <input type="number" min="0" max="255" value="${selection.sprite}" data-field="sprite-index"></label><div class="resource-palette">${paletteButtons(PALETTE, colour & 15)}</div><div class="resource-actions"><button type="button" data-action="copy-sprite">Copy</button><button type="button" data-action="paste-sprite"${spriteClipboard ? "" : " disabled"}>Paste</button><button type="button" data-action="flip-h">Flip H</button><button type="button" data-action="flip-v">Flip V</button></div><div class="resource-actions"><label>Anim end <input type="number" min="${selection.sprite}" max="255" value="${Math.max(selection.sprite, animationEnd)}" data-field="animation-end"></label><button type="button" data-action="animate">${animationTimer ? "Stop" : "Animate"}</button></div>`;
     } else if (kind === "map") {
-      elements.inspector.innerHTML = `<h3>Map brush</h3><label>Sprite <input type="number" min="0" max="255" value="${selection.tile}" data-field="map-tile"></label><p class="resource-coordinate">Coordinate <output data-role="map-coordinate">${hoverCell ? `${hoverCell.x}, ${hoverCell.y}` : "—"}</output></p><p class="resource-callout warning">Rows 32–63 share memory with the lower half of the sprite sheet. Editing either view updates the other.</p><p class="resource-help">Drag to paint. Pick reads a tile. Pan drags the viewport.</p>`;
+      elements.inspector.innerHTML = `<h3>Map brush</h3><label>Sprite <input type="number" min="0" max="255" value="${selection.tile}" data-field="map-tile"></label><p class="resource-coordinate">Coordinate <output data-role="map-coordinate">${hoverCell ? `${hoverCell.x}, ${hoverCell.y}` : "—"}</output></p><p class="resource-callout warning"><strong>Why the map starts with Sprite 0</strong><br>Map memory defaults to value 0, so every untouched cell references Sprite 0. This is correct PICO-8 behaviour. Keep Sprite 0 blank when you want an empty-looking map; Erase writes 0.</p><p class="resource-callout warning">Rows 32–63 share memory with the lower half of the sprite sheet. Editing either view updates the other.</p><p class="resource-help">Drag to paint. Pick reads a tile. Pan drags the viewport.</p>`;
     } else if (kind === "flags") {
       const value = readFlag(payload, selection.flag & 127, selection.flag >> 7);
       elements.inspector.innerHTML = `<h3>Sprite ${selection.flag}</h3><label>Index <input type="number" min="0" max="255" value="${selection.flag}" data-field="flag-index"></label><div class="flag-value">0x${value.toString(16).padStart(2, "0").toUpperCase()}</div><div class="flag-bits">${Array.from({ length: 8 }, (_, bit) => `<button type="button" data-action="flag-bit" data-value="${bit}" class="${value & (1 << bit) ? "active" : ""}" aria-pressed="${Boolean(value & (1 << bit))}"><span>${bit}</span><small>${1 << bit}</small></button>`).join("")}</div>`;
     } else if (kind === "music") {
-      const flow = [0, 1, 2].map(channel => decodeMusicCell(readMusicCell(payload, selection.pattern, channel)).flowFlag);
-      elements.inspector.innerHTML = `<h3>Pattern ${selection.pattern}</h3><div class="flow-controls"><label><input type="checkbox" data-field="music-flow" data-channel="0"${flow[0] ? " checked" : ""}> Loop start</label><label><input type="checkbox" data-field="music-flow" data-channel="1"${flow[1] ? " checked" : ""}> Loop back</label><label><input type="checkbox" data-field="music-flow" data-channel="2"${flow[2] ? " checked" : ""}> Stop</label></div><button type="button" class="primary" data-action="preview">Preview pattern</button><p class="resource-help">Disabled channels retain their selected SFX index, matching the PICO-8 music byte format.</p>`;
+      elements.inspector.innerHTML = `<h3>Music checklist</h3><ol class="resource-steps"><li>Select a Pattern from 00–63.</li><li>Enable one or more channels.</li><li>Assign an existing SFX to each enabled channel.</li><li>Use Loop start/back only on the patterns that define the loop.</li><li>Press Play pattern to preview without leaving Resources.</li></ol><p class="resource-help">Disabled channels keep their selected SFX value, matching the PICO-8 music byte format.</p>`;
     } else if (kind === "sfx") {
       const note = decodeSfxNote(readSfxNote(payload, selection.sfx, selection.note));
       const properties = readSfxProperties(payload, selection.sfx);
-      const selector = Array.from({ length: 64 }, (_, sound) => `<button type="button" data-action="sfx-select" data-value="${sound}" class="${sound === selection.sfx ? "active" : ""}" aria-pressed="${sound === selection.sfx}" title="SFX ${sound}">${sound.toString(16).padStart(2, "0").toUpperCase()}</button>`).join("");
-      elements.inspector.innerHTML = `<h3>SFX ${selection.sfx}</h3><div class="sfx-selector" aria-label="SFX selector">${selector}</div><label>SFX <input type="number" min="0" max="63" value="${selection.sfx}" data-field="sfx-index"></label><label>Note <input type="number" min="0" max="31" value="${selection.note}" data-field="sfx-note"></label><div class="resource-divider"></div><label>Pitch <input type="range" min="0" max="63" value="${note.pitch}" data-field="sfx-pitch"><output>${noteName(note.pitch)} (${note.pitch})</output></label><label>Instrument <select data-field="sfx-instrument">${optionList(16, note.instrument, value => value < 8 ? `${value}: ${BUILTIN_INSTRUMENTS[value]}` : `Custom SFX ${value - 8}`)}</select></label><label>Volume <input type="range" min="0" max="7" value="${note.volume}" data-field="sfx-volume"><output>${note.volume}</output></label><label>Effect <select data-field="sfx-effect">${optionList(8, note.effect, value => `${value}: ${EFFECT_NAMES[value]}`)}</select></label><div class="resource-divider"></div><label>Speed <input type="number" min="1" max="255" value="${properties.speed}" data-field="sfx-speed"></label><label>Loop start <input type="number" min="0" max="32" value="${properties.loopStart}" data-field="sfx-loop-start"></label><label>Loop end <input type="number" min="0" max="32" value="${properties.loopEnd}" data-field="sfx-loop-end"></label><button type="button" class="primary" data-action="preview">Preview SFX</button>`;
+      const selector = Array.from({ length: 64 }, (_, sound) => `<button type="button" data-action="sfx-select" data-value="${sound}" class="${sound === selection.sfx ? "active" : ""}" aria-pressed="${sound === selection.sfx}" title="SFX ${sound} · 0x${sound.toString(16).padStart(2, "0").toUpperCase()}">${sound.toString().padStart(2, "0")}</button>`).join("");
+      elements.inspector.innerHTML = `<div class="resource-inspector-heading"><h3>SFX ${selection.sfx.toString().padStart(2, "0")}</h3><div class="resource-audio-actions"><button type="button" class="primary" data-action="preview">Play</button><button type="button" data-action="stop-preview">Stop</button></div></div><p class="resource-help">Play previews immediately in Resources; Compile/Run is not required.</p><div class="sfx-selector" aria-label="SFX selector">${selector}</div><label>SFX <input type="number" min="0" max="63" value="${selection.sfx}" data-field="sfx-index"></label><label>Note <input type="number" min="0" max="31" value="${selection.note}" data-field="sfx-note"></label><div class="resource-divider"></div><label>Pitch <input type="range" min="0" max="63" value="${note.pitch}" data-field="sfx-pitch"><output>${noteName(note.pitch)} (${note.pitch})</output></label><label>Instrument <select data-field="sfx-instrument">${optionList(16, note.instrument, value => value < 8 ? `${value}: ${BUILTIN_INSTRUMENTS[value]}` : `Custom SFX ${value - 8}`)}</select></label><label>Volume <input type="range" min="0" max="7" value="${note.volume}" data-field="sfx-volume"><output>${note.volume}</output></label><label>Effect <select data-field="sfx-effect">${optionList(8, note.effect, value => `${value}: ${EFFECT_NAMES[value]}`)}</select></label><div class="resource-divider"></div><label>Speed <input type="number" min="1" max="255" value="${properties.speed}" data-field="sfx-speed"></label><label>Loop start <input type="number" min="0" max="32" value="${properties.loopStart}" data-field="sfx-loop-start"></label><label>Loop end <input type="number" min="0" max="32" value="${properties.loopEnd}" data-field="sfx-loop-end"></label>`;
     } else {
       elements.inspector.innerHTML = `<h3>Label image</h3><div class="resource-palette label-palette">${paletteButtons(LABEL_PALETTE, colour)}</div><p class="resource-help">The 32-colour label is stored in the main .p8 source and embedded into .p8.png exports.</p>`;
     }
@@ -477,6 +477,7 @@ export function createResourceWorkspace({ root, onCommit = () => {}, onPreview =
       label: ["pencil", "erase", "fill", "pick", "pan"],
     }[kind];
     if (!allowed.includes(tool) && allowed.length) tool = allowed[0];
+    elements.primary.classList.toggle("select-cursor", kind === "flags");
     elements.tools.hidden = allowed.length === 0;
     for (const button of elements.tools.querySelectorAll("button")) {
       const available = allowed.includes(button.dataset.tool);
@@ -579,8 +580,14 @@ export function createResourceWorkspace({ root, onCommit = () => {}, onPreview =
   }
 
   function pointerDown(event) {
-    if (event.button !== 0 || readOnly || !payload || kind === "music" || kind === "flags") return;
+    if (event.button !== 0 || readOnly || !payload || kind === "music") return;
     const point = canvasPoint(elements.primary, event);
+    if (kind === "flags") {
+      selection.flag = clamp(Math.floor(point.y / 32) * 16 + Math.floor(point.x / 32), 0, 255);
+      render();
+      event.preventDefault();
+      return;
+    }
     const cell = currentCell(point);
     if (tool === "pan") {
       activePointer = event.pointerId;
@@ -662,6 +669,11 @@ export function createResourceWorkspace({ root, onCommit = () => {}, onPreview =
     if (action === "pattern") { selection.pattern = clamp(target.dataset.value, 0, 63); return render(); }
     if (action === "sfx-select") { selection.sfx = clamp(target.dataset.value, 0, 63); return render(); }
     if (action === "preview") return onPreview({ kind, index: kind === "music" ? selection.pattern : selection.sfx });
+    if (action === "preview-channel") {
+      const channel = clamp(target.dataset.channel, 0, 3);
+      return onPreview({ kind: "sfx", index: decodeMusicCell(readMusicCell(payload, selection.pattern, channel)).sfx });
+    }
+    if (action === "stop-preview") return onPreview({ kind: "stop", index: 0 });
     if (readOnly || !payload) return;
     if (action === "flag-bit") {
       return transact("Toggle sprite flag", () => {

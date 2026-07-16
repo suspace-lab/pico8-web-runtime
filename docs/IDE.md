@@ -44,6 +44,14 @@ the complete 32 KiB payload. Export
 `.p8.png` embeds the editable label in the carrier image without changing payload bits; importing a
 PNG still cannot recover source text.
 
+The Sprite and Label palettes use the exact colours written by their editors, including hover and
+selected states. Map cells default to value `0`, which means every untouched cell references Sprite
+0; keep Sprite 0 blank when an empty-looking map is desired. The Flags 16×16 main grid is directly
+clickable and no duplicate sprite navigator is shown. SFX and the current Music pattern can be
+previewed immediately through the independent Web Audio preview module without compiling or leaving
+Resources. This lightweight preview approximates PICO-8 instruments/effects; Run remains the final
+runtime-accurate audio check.
+
 ## Run locally
 
 ```bash
@@ -67,12 +75,13 @@ because the second fresh VM did not always repeat the print callback in the embe
   tab indentation, API reference, live character/token/UTF-8 limits, debounced save and auto compile;
 - diagnostics link back to source lines; stale compile results are discarded by revision/sequence;
 - sprite/map/flags/music/SFX/label editing round-trips through `.p8`; sprite transforms/animation,
-  shared map/GFX memory guidance, semantic SFX fields, music flow flags and audio preview are
-  present;
+  shared map/GFX memory guidance, direct Flags selection, semantic SFX fields, clearer music flow
+  editing, and compile-free local audio preview are present;
 - Run/Stop/Restart/Fullscreen, virtual controls, persisted keyboard mapping, runtime-log clearing,
   and save-file inspect/clear controls are implemented;
 - the PWA service worker caches the same-origin player/compiler shell, Shrinko8 archive, and the
-  pinned Pyodide 0.26.2 core plus stdlib. The default Worker path is self-contained; an explicit
+  pinned Pyodide 0.26.2 core plus stdlib. Each cache-version install reloads source assets so a new
+  shell cannot silently retain stale UI modules. The default Worker path is self-contained; an explicit
   `compiler-worker.js?pyodide=cdn` query remains available only as a diagnostic fallback. The
   bundle is about 13 MB before browser caching, so cold-start size is a product metric. The
   cache-warm Worker/Pyodide baseline is `init_ms=557`, `compile_ms=4` in
