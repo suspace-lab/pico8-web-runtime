@@ -406,6 +406,8 @@ IDE 使用原生 textarea、IndexedDB/localStorage、BrowserCompiler Worker 和 
 主 `.p8` 建模，首次 Compile 前也能编辑，并以事务方式写回源码及兼容的已编译资源。
 SFX 与当前 Music Pattern 可通过独立 Web Audio 模块在 Resources 内即时试听；该轻量预览
 用于快速编辑反馈，最终音色仍以 Run 中的 PICO-8 runtime 为准。
+Code 对 `.p8` 使用不含资源段的源码投影，编辑时再无损合并回完整文档；IDE 内嵌 Run 同时
+隐藏独立播放器使用的 Cart A/B 调试浮层。
 Compile 明确显示 `official_cli_invoked=false`，Run 会创建新 VM 并复用公共 runtime URL。
 详见 [`docs/IDE.md`](docs/IDE.md)。
 

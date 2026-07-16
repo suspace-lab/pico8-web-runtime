@@ -86,6 +86,7 @@ export class Pico8Player extends EventTarget {
             || !frameDocument
             || frameDocument.readyState !== "complete"
             || frameDocument.title !== "PICO-8 Cartridge") return;
+        if (options.showPrototypeControls !== true) frameDocument.querySelector("#prototype-controls")?.setAttribute("hidden", "");
         // Direct same-origin handoff avoids a postMessage race before bootstrap.js
         // is injected by the official shell. The message path remains available for
         // future cross-frame shells.

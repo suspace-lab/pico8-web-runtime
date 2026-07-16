@@ -11,8 +11,11 @@ ROOT = Path(__file__).resolve().parent.parent
 class PlayerSurfaceTests(unittest.TestCase):
     def test_prototype_build_preserves_multi_instance_bridge_and_music_fixture(self) -> None:
         shell = (ROOT / "public" / "index.html").read_text(encoding="utf-8")
+        player_sdk = (ROOT / "public" / "player-sdk.js").read_text(encoding="utf-8")
         manifest = json.loads((ROOT / "public" / "manifest.json").read_text(encoding="utf-8"))
         self.assertIn('new URLSearchParams(location.search).get("instance")', shell)
+        self.assertIn("showPrototypeControls", player_sdk)
+        self.assertIn('querySelector("#prototype-controls")?.setAttribute("hidden", "")', player_sdk)
         self.assertEqual(3, manifest["cart_count"])
         self.assertIn("public/carts/music_resource.cart", [entry["path"] for entry in manifest["files"]])
 
@@ -51,7 +54,7 @@ class PlayerSurfaceTests(unittest.TestCase):
             self.assertIn(marker, evidence)
             self.assertIn(marker, official_evidence)
         self.assertIn('"payload_origin": "official_cli_export"', official_evidence)
-        self.assertIn('pico8-web-runtime-shell-v20', service_worker)
+        self.assertIn('pico8-web-runtime-shell-v22', service_worker)
         self.assertIn('cache: "reload"', service_worker)
         self.assertIn('"cart-source.js"', service_worker)
         self.assertIn('"resource-workspace.js"', service_worker)
@@ -63,6 +66,8 @@ class PlayerSurfaceTests(unittest.TestCase):
         shell = (ROOT / "public" / "ide.html").read_text(encoding="utf-8")
         workspace = (ROOT / "public" / "resource-workspace.js").read_text(encoding="utf-8")
         audio_preview = (ROOT / "public" / "resource-audio-preview.js").read_text(encoding="utf-8")
+        cart_source = (ROOT / "public" / "cart-source.js").read_text(encoding="utf-8")
+        ide = (ROOT / "public" / "ide.js").read_text(encoding="utf-8")
         cart_format = (ROOT / "public" / "cart-format.js").read_text(encoding="utf-8")
         smoke = (ROOT / "public" / "resource-workspace-smoke.html").read_text(encoding="utf-8")
         for marker in ('data-workspace-target="code"', 'data-workspace-target="resources"', 'data-workspace-target="run"'):
@@ -74,6 +79,10 @@ class PlayerSurfaceTests(unittest.TestCase):
         self.assertIn('kind === "flags"', workspace)
         for marker in ("buildSfxTimeline", "buildMusicPatternTimeline", "createResourceAudioPreview"):
             self.assertIn(marker, audio_preview)
+        for marker in ("codeViewFromSource", "writeCodeView", "CODE_HIDDEN_SECTION_NAMES"):
+            self.assertIn(marker, cart_source)
+        for marker in ("editorSourceFor", "commitSourceEditor", "editorSource: elements.source.value"):
+            self.assertIn(marker, ide)
         for marker in ("decodeMusicCell", "encodeMusicCell", "decodeSfxNote", "encodeSfxNote", "readSfxProperties", "writeSfxProperties"):
             self.assertIn(marker, cart_format)
         for marker in ("before_compile_editable", "source_sections", "undo_redo", "round_trip", "invalid_source_read_only", "palette_match", "flags_main_grid", "local_preview_ui"):

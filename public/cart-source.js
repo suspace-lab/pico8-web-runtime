@@ -20,6 +20,8 @@ import {
 
 export const RESOURCE_SECTION_NAMES = Object.freeze(["gfx", "map", "gff", "sfx", "music"]);
 const RESOURCE_SECTION_SET = new Set(RESOURCE_SECTION_NAMES);
+export const CODE_HIDDEN_SECTION_NAMES = Object.freeze([...RESOURCE_SECTION_NAMES, "label"]);
+const CODE_HIDDEN_SECTION_SET = new Set(CODE_HIDDEN_SECTION_NAMES);
 const SECTION_HEADER = /^__([^\r\n]+)__\s*$/;
 const LABEL_PIXELS = 128 * 128;
 
@@ -54,6 +56,40 @@ export function parseP8Document(source) {
   while (preamble.at(-1) === "") preamble.pop();
   for (const section of sections) while (section.lines.at(-1) === "") section.lines.pop();
   return { preamble, sections };
+}
+
+function serializeP8Document(document) {
+  const lines = [...document.preamble];
+  for (const section of document.sections) lines.push(section.header || `__${section.name}__`, ...section.lines);
+  return `${lines.join("\n").replace(/\n+$/g, "")}\n`;
+}
+
+/** Return the Code workspace projection without graphics/audio/label sections. */
+export function codeViewFromSource(source) {
+  const document = parseP8Document(source);
+  return serializeP8Document({
+    preamble: document.preamble,
+    sections: document.sections.filter(section => !CODE_HIDDEN_SECTION_SET.has(section.name)),
+  });
+}
+
+/** Merge a Code workspace projection back into the full cart without touching assets. */
+export function writeCodeView(source, codeView) {
+  const original = parseP8Document(source);
+  const edited = parseP8Document(codeView);
+  const hidden = original.sections.filter(section => CODE_HIDDEN_SECTION_SET.has(section.name));
+  const visible = edited.sections.filter(section => !CODE_HIDDEN_SECTION_SET.has(section.name));
+  const sections = [];
+  let inserted = false;
+  for (const section of visible) {
+    sections.push(section);
+    if (!inserted && section.name === "lua") {
+      sections.push(...hidden);
+      inserted = true;
+    }
+  }
+  if (!inserted) sections.push(...hidden);
+  return serializeP8Document({ preamble: edited.preamble, sections });
 }
 
 function hexNibble(character, context) {

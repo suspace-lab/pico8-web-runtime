@@ -1,13 +1,13 @@
 "use strict";
 
-import { BrowserCompiler } from "./compiler-client.js?v=creator-6";
-import { Pico8Player } from "./player-sdk.js?v=creator-6";
-import { Pico8RuntimeCore } from "./core/runtime-core.js?v=creator-6";
-import { decodeP8Png, encodeP8Png } from "./p8-png.js?v=creator-6";
-import { readLabelSection, resourcePayloadFromSource, writeLabelSection, writeResourceSections } from "./cart-source.js?v=creator-6";
-import { RESOURCE_BYTES } from "./cart-format.js?v=creator-6";
-import { createResourceWorkspace, LABEL_PALETTE } from "./resource-workspace.js?v=creator-6";
-import { createResourceAudioPreview } from "./resource-audio-preview.js?v=creator-6";
+import { BrowserCompiler } from "./compiler-client.js?v=creator-7";
+import { Pico8Player } from "./player-sdk.js?v=creator-7";
+import { Pico8RuntimeCore } from "./core/runtime-core.js?v=creator-7";
+import { decodeP8Png, encodeP8Png } from "./p8-png.js?v=creator-7";
+import { codeViewFromSource, readLabelSection, resourcePayloadFromSource, writeCodeView, writeLabelSection, writeResourceSections } from "./cart-source.js?v=creator-7";
+import { RESOURCE_BYTES } from "./cart-format.js?v=creator-7";
+import { createResourceWorkspace, LABEL_PALETTE } from "./resource-workspace.js?v=creator-7";
+import { createResourceAudioPreview } from "./resource-audio-preview.js?v=creator-7";
 import {
   deleteProject as deleteStoredProject,
   duplicateProject as duplicateStoredProject,
@@ -22,7 +22,7 @@ import {
   restoreProjectSnapshot,
   saveProject,
   saveProjectSnapshot,
-} from "./project-store.js?v=creator-6";
+} from "./project-store.js?v=creator-7";
 
 const STORAGE_KEY = "pico8-web-runtime.ide.project.v1";
 const ACTIVE_PROJECT_STORAGE_KEY = "pico8-web-runtime.ide.active-project";
@@ -377,11 +377,28 @@ async function restoreSelectedSnapshot() {
   setStatus("Project snapshot restored");
 }
 
+function usesCodeProjection(name) {
+  return String(name || "").toLowerCase().endsWith(".p8");
+}
+
+function editorSourceFor(name) {
+  const source = state.files[name] || "";
+  return usesCodeProjection(name) ? codeViewFromSource(source) : source;
+}
+
+function commitSourceEditor() {
+  const edited = elements.source.value;
+  state.files[state.active] = usesCodeProjection(state.active)
+    ? writeCodeView(state.files[state.active], edited)
+    : edited;
+  return state.files[state.active];
+}
+
 function selectFile(name, options = {}) {
   if (!Object.hasOwn(state.files, name)) return;
   state.active = name;
   elements.active.textContent = name;
-  elements.source.value = state.files[name];
+  elements.source.value = editorSourceFor(name);
   renderEditorDecorations();
   sourceMetrics();
   elements.dirty.textContent = state.dirty ? "●" : "";
@@ -426,9 +443,9 @@ function goToLine(line, file = state.active) {
 }
 
 function sourceBytes() {
-  state.files[state.active] = elements.source.value;
+  const source = commitSourceEditor();
   persist();
-  return new TextEncoder().encode(elements.source.value);
+  return new TextEncoder().encode(source);
 }
 
 function resourceDocumentKey() {
@@ -467,7 +484,7 @@ function updateSourceEditorFromMain() {
   if (state.active !== state.main) return;
   const start = elements.source.selectionStart;
   const end = elements.source.selectionEnd;
-  elements.source.value = state.files[state.main];
+  elements.source.value = editorSourceFor(state.main);
   elements.source.setSelectionRange(Math.min(start, elements.source.value.length), Math.min(end, elements.source.value.length));
   renderEditorDecorations();
   sourceMetrics();
@@ -592,7 +609,7 @@ async function importProject(file) {
     state.importedPayload = !mergeMode && Boolean(result.payload);
     state.assetDirty = false;
     elements.active.textContent = state.active;
-    elements.source.value = state.files[state.active];
+    elements.source.value = editorSourceFor(state.active);
     elements.dirty.textContent = "";
     elements.assetDirty.textContent = "";
     renderFiles();
@@ -777,7 +794,7 @@ async function importFile(file) {
       state.dirty = false;
       state.assetDirty = false;
       elements.active.textContent = sourceName;
-      elements.source.value = state.files[sourceName];
+      elements.source.value = editorSourceFor(sourceName);
       elements.dirty.textContent = "";
       elements.assetDirty.textContent = "";
       renderFiles();
@@ -809,20 +826,17 @@ function exportFile() {
 }
 
 elements.source.addEventListener("input", () => {
-  state.files[state.active] = elements.source.value;
+  commitSourceEditor();
   state.dirty = true;
   state.lastCompile = null;
   state.importedPayload = false;
-  state.assetDirty = false;
   state.compiledSourceFile = null;
   state.revision += 1;
   state.compiledRevision = null;
   elements.dirty.textContent = "●";
-  elements.assetDirty.textContent = "";
   elements.exportCart.disabled = true;
   elements.exportPng.disabled = true;
-  if (state.active === state.main) reloadResourceDocument({ resetHistory: true });
-  else renderAssets({ resetHistory: true });
+  renderAssets();
   setStatus("Source changed — compile required");
   sourceMetrics();
   renderEditorDecorations();
@@ -1010,7 +1024,7 @@ window.__pico8Ide = {
   setWorkspace,
   resources: state.resourceWorkspace,
   storageInfo: projectStorageInfo,
-  snapshot: () => ({ workspace: state.workspace, active: state.active, source: state.files[state.active], compiled: Boolean(state.lastCompile), status: elements.status.textContent, resources: state.resourceWorkspace.snapshot(), audioPreview: state.audioPreview.snapshot() }),
+  snapshot: () => ({ workspace: state.workspace, active: state.active, source: state.files[state.active], editorSource: elements.source.value, compiled: Boolean(state.lastCompile), status: elements.status.textContent, resources: state.resourceWorkspace.snapshot(), audioPreview: state.audioPreview.snapshot() }),
 };
 
 // Hydrate IndexedDB after first paint. If the user edits before the read

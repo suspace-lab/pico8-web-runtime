@@ -52,6 +52,13 @@ previewed immediately through the independent Web Audio preview module without c
 Resources. This lightweight preview approximates PICO-8 instruments/effects; Run remains the final
 runtime-accurate audio check.
 
+The Code workspace shows a source projection for `.p8` files: the preamble, Lua, and unknown
+non-asset sections remain editable, while `__gfx__`, `__map__`, `__gff__`, `__sfx__`, `__music__`,
+and `__label__` stay hidden. Edits are merged into the complete cart document without modifying
+those asset sections, so compile, project persistence, and `.p8` export still receive full source.
+The prototype cart controls remain available on the standalone player shell, but are hidden when
+the shell is embedded in the IDE Run workspace.
+
 ## Run locally
 
 ```bash
