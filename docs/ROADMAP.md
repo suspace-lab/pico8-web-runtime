@@ -92,6 +92,9 @@ The native editor now adds line numbers and syntax overlay, search/replace, goto
 API help, debounced persistence, approximate token/character/UTF-8 limits, automatic compilation,
 clickable diagnostics, and stale-result rejection. The project model supports multiple named
 projects, templates, folder paths, separate active/main files, snapshots and restore.
+Template definitions and detached project creation now live in the DOM-free
+`public/core/project-templates.js`; the Code toolbar exposes the selected template's purpose and
+file list before the explicit create action, without changing the current project.
 
 The browser worker now serializes compile requests and clears its Pyodide workspace before each
 request, so an omitted `#include` cannot resolve against a previous project's stale file. The

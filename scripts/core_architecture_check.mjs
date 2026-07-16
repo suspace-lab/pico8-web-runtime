@@ -10,6 +10,11 @@ import {
   parseProjectArchive,
   serializeProjectArchive,
 } from "../public/core/project-model.js";
+import {
+  createProjectFromTemplate,
+  listProjectTemplates,
+  projectTemplateInfo,
+} from "../public/core/project-templates.js";
 import { Pico8RuntimeCore } from "../public/core/runtime-core.js";
 import { makeProjectArchive, readProjectArchive } from "../public/project-store.js";
 
@@ -50,6 +55,16 @@ const merged = mergeProjects(project, {
 assert.deepEqual(merged.renames, [{ from: "main.p8", to: "main.imported.p8" }]);
 assert.equal(merged.project.main, "main.p8");
 
+const templates = listProjectTemplates();
+assert.deepEqual(templates.map(template => template.id), ["hello", "platformer", "multifile", "blank"]);
+assert.deepEqual(projectTemplateInfo("multifile").files, ["main.p8", "lib/player.lua"]);
+const platformerProject = createProjectFromTemplate("platformer");
+assert.match(platformerProject.files["main.p8"], /btnp\(4\)/);
+const firstHelloProject = createProjectFromTemplate("hello");
+firstHelloProject.files["main.p8"] = "mutated";
+assert.notEqual(createProjectFromTemplate("hello").files["main.p8"], "mutated", "template instances must be detached");
+assert.throws(() => createProjectFromTemplate("missing"), /unknown project template/);
+
 const calls = [];
 const compiler = {
   ready: Promise.resolve({ adapter: "fake" }),
@@ -73,7 +88,7 @@ assert.deepEqual(calls.map(call => call.type), ["compile", "load", "start"]);
 assert.notEqual(calls[1].bytes, payload, "core must detach payloads at its public boundary");
 assert.deepEqual(calls[1].bytes, payload);
 
-for (const relative of ["public/core/project-model.js", "public/core/runtime-core.js"]) {
+for (const relative of ["public/core/project-model.js", "public/core/project-templates.js", "public/core/runtime-core.js"]) {
   const source = fs.readFileSync(path.join(root, relative), "utf8");
   for (const browserOnly of ["document.", "window.", "indexedDB", "localStorage", "new Worker", "new Blob", "new File"]) {
     assert.equal(source.includes(browserOnly), false, `${relative} must not depend on ${browserOnly}`);
@@ -82,6 +97,7 @@ for (const relative of ["public/core/project-model.js", "public/core/runtime-cor
 
 const ideSource = fs.readFileSync(path.join(root, "public/ide.js"), "utf8");
 assert.match(ideSource, /import \{ Pico8RuntimeCore \} from "\.\/core\/runtime-core\.js/);
+assert.match(ideSource, /from "\.\/core\/project-templates\.js/);
 assert.match(ideSource, /state\.core\.compile\(/);
 assert.match(ideSource, /state\.core\.run\(/);
 for (const bypass of ["state.compiler.compile(", "state.player.load(", "state.player.start("]) {
@@ -90,6 +106,6 @@ for (const bypass of ["state.compiler.compile(", "state.player.load(", "state.pl
 const storeSource = fs.readFileSync(path.join(root, "public/project-store.js"), "utf8");
 assert.match(storeSource, /from "\.\/core\/project-model\.js"/);
 const serviceWorkerSource = fs.readFileSync(path.join(root, "public/service-worker.js"), "utf8");
-for (const asset of ["core/project-model.js", "core/runtime-core.js"]) assert.ok(serviceWorkerSource.includes(`"${asset}"`));
+for (const asset of ["core/project-model.js", "core/project-templates.js", "core/runtime-core.js"]) assert.ok(serviceWorkerSource.includes(`"${asset}"`));
 
 console.log("core: project model and injected compile/player ports verified without browser globals");

@@ -30,7 +30,8 @@ current-wins semantics, or rename conflicting files as `*.imported.p8`. It is no
 contract. `public/project-store.js` is the browser persistence adapter and uses localStorage when
 IndexedDB is unavailable. Compile/run orchestration lives in `public/core/runtime-core.js`; the IDE
 injects `BrowserCompiler` and `Pico8Player`, so a later UI can reuse the workflow without importing
-the current DOM controller.
+the current DOM controller. `public/core/project-templates.js` owns the reusable template catalog,
+metadata, and detached project factories; the IDE only renders that model and requests persistence.
 Projects have separate active and main files, safe folder paths, templates, rename/duplicate/delete,
 manual snapshots, bounded automatic snapshots, and restore-before-overwrite safety snapshots.
 The top-level `Code / Resources / Run` switch keeps source editing, cartridge resources, and the
@@ -58,6 +59,15 @@ and `__label__` stay hidden. Edits are merged into the complete cart document wi
 those asset sections, so compile, project persistence, and `.p8` export still receive full source.
 The prototype cart controls remain available on the standalone player shell, but are hidden when
 the shell is embedded in the IDE Run workspace.
+
+## Project templates
+
+The template selector is only for creating a new project; changing it never rewrites the project
+currently open in the editor. The Code toolbar now previews what the selected template contains,
+lists every file that will be created, and changes the create button to include the template name.
+Accept or edit the visible suggested project name, then click that button; the IDE creates and opens
+a separate project. Hello world and Blank create `main.p8`; Platformer creates a playable one-file
+starter; Multi-file cart creates `main.p8` plus `lib/player.lua` and wires them with `#include`.
 
 ## Run locally
 

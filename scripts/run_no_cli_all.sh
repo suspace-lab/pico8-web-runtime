@@ -85,7 +85,7 @@ python3 scripts/summarize_pxa_boundary.py \
 python3 scripts/sweep_pxa_boundary.py \
   --json artifacts/pxa-boundary-sweep.json --markdown artifacts/pxa-boundary-sweep.md
 python3 -m py_compile scripts/*.py
-for javascript in public/bootstrap.js public/player-sdk.js public/compiler-client.js public/compiler-worker.js public/cart-format.js public/cart-source.js public/core/project-model.js public/core/runtime-core.js public/p8-png.js public/project-store.js public/ide.js scripts/cart_format_check.mjs scripts/cart_source_check.mjs scripts/core_architecture_check.mjs; do
+for javascript in public/bootstrap.js public/player-sdk.js public/compiler-client.js public/compiler-worker.js public/cart-format.js public/cart-source.js public/core/project-model.js public/core/project-templates.js public/core/runtime-core.js public/p8-png.js public/project-store.js public/ide.js scripts/cart_format_check.mjs scripts/cart_source_check.mjs scripts/core_architecture_check.mjs; do
   node --check "${javascript}"
 done
 git diff --check

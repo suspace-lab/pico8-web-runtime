@@ -54,13 +54,28 @@ class PlayerSurfaceTests(unittest.TestCase):
             self.assertIn(marker, evidence)
             self.assertIn(marker, official_evidence)
         self.assertIn('"payload_origin": "official_cli_export"', official_evidence)
-        self.assertIn('pico8-web-runtime-shell-v22', service_worker)
+        self.assertIn('pico8-web-runtime-shell-v24', service_worker)
         self.assertIn('cache: "reload"', service_worker)
         self.assertIn('"cart-source.js"', service_worker)
         self.assertIn('"resource-workspace.js"', service_worker)
         self.assertIn('"resource-audio-preview.js"', service_worker)
         self.assertIn('"resource-workspace-smoke.html"', service_worker)
         self.assertIn('"core/runtime-core.js"', service_worker)
+
+    def test_project_templates_have_visible_preview_and_pure_core_catalog(self) -> None:
+        shell = (ROOT / "public" / "ide.html").read_text(encoding="utf-8")
+        ide = (ROOT / "public" / "ide.js").read_text(encoding="utf-8")
+        templates = (ROOT / "public" / "core" / "project-templates.js").read_text(encoding="utf-8")
+        service_worker = (ROOT / "public" / "service-worker.js").read_text(encoding="utf-8")
+        for marker in ('New project template', 'id="new-project-name"', 'id="template-preview"', 'id="new-project"'):
+            self.assertIn(marker, shell)
+        for marker in ("renderProjectTemplateSelection", "createProjectFromTemplate", "Current project stays unchanged"):
+            self.assertIn(marker, ide)
+        for marker in ("listProjectTemplates", "projectTemplateInfo", "normalizeProject"):
+            self.assertIn(marker, templates)
+        for browser_only in ("document.", "window.", "localStorage", "indexedDB"):
+            self.assertNotIn(browser_only, templates)
+        self.assertIn('"core/project-templates.js"', service_worker)
 
     def test_resource_workspace_exposes_all_editors_and_semantic_codecs(self) -> None:
         shell = (ROOT / "public" / "ide.html").read_text(encoding="utf-8")

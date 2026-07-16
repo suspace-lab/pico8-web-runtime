@@ -1,13 +1,14 @@
 "use strict";
 
-import { BrowserCompiler } from "./compiler-client.js?v=creator-7";
-import { Pico8Player } from "./player-sdk.js?v=creator-7";
-import { Pico8RuntimeCore } from "./core/runtime-core.js?v=creator-7";
-import { decodeP8Png, encodeP8Png } from "./p8-png.js?v=creator-7";
-import { codeViewFromSource, readLabelSection, resourcePayloadFromSource, writeCodeView, writeLabelSection, writeResourceSections } from "./cart-source.js?v=creator-7";
-import { RESOURCE_BYTES } from "./cart-format.js?v=creator-7";
-import { createResourceWorkspace, LABEL_PALETTE } from "./resource-workspace.js?v=creator-7";
-import { createResourceAudioPreview } from "./resource-audio-preview.js?v=creator-7";
+import { BrowserCompiler } from "./compiler-client.js?v=creator-9";
+import { Pico8Player } from "./player-sdk.js?v=creator-9";
+import { Pico8RuntimeCore } from "./core/runtime-core.js?v=creator-9";
+import { createProjectFromTemplate, DEFAULT_PROJECT_SOURCE, listProjectTemplates, projectTemplateInfo } from "./core/project-templates.js?v=creator-9";
+import { decodeP8Png, encodeP8Png } from "./p8-png.js?v=creator-9";
+import { codeViewFromSource, readLabelSection, resourcePayloadFromSource, writeCodeView, writeLabelSection, writeResourceSections } from "./cart-source.js?v=creator-9";
+import { RESOURCE_BYTES } from "./cart-format.js?v=creator-9";
+import { createResourceWorkspace, LABEL_PALETTE } from "./resource-workspace.js?v=creator-9";
+import { createResourceAudioPreview } from "./resource-audio-preview.js?v=creator-9";
 import {
   deleteProject as deleteStoredProject,
   duplicateProject as duplicateStoredProject,
@@ -22,31 +23,13 @@ import {
   restoreProjectSnapshot,
   saveProject,
   saveProjectSnapshot,
-} from "./project-store.js?v=creator-7";
+} from "./project-store.js?v=creator-9";
 
 const STORAGE_KEY = "pico8-web-runtime.ide.project.v1";
 const ACTIVE_PROJECT_STORAGE_KEY = "pico8-web-runtime.ide.active-project";
 const INPUT_MAPPING_STORAGE_KEY = "pico8-web-runtime.ide.input-mapping";
 const WORKSPACE_STORAGE_KEY = "pico8-web-runtime.ide.workspace";
-const DEFAULT_SOURCE = `pico-8 cartridge // http://www.pico-8.com
-version 42
-
-__lua__
-function _draw()
- cls()
- print("hello from the browser IDE", 12, 58, 7)
-end
-`;
-
-const PROJECT_TEMPLATES = Object.freeze({
-  hello: () => ({ files: { "main.p8": DEFAULT_SOURCE }, active: "main.p8", main: "main.p8" }),
-  blank: () => ({ files: { "main.p8": `pico-8 cartridge // http://www.pico-8.com\nversion 42\n\n__lua__\nfunction _update()\nend\n\nfunction _draw()\n cls()\nend\n` }, active: "main.p8", main: "main.p8" }),
-  platformer: () => ({ files: { "main.p8": `pico-8 cartridge // http://www.pico-8.com\nversion 42\n\n__lua__\nlocal p={x=60,y=96,dx=0,dy=0}\nfunction _update60()\n p.dx=(btn(1) and 1 or 0)-(btn(0) and 1 or 0)\n if btnp(4) and p.y>=96 then p.dy=-3 end\n p.dy=min(p.dy+.16,3)\n p.x=mid(0,p.x+p.dx,120)\n p.y=min(96,p.y+p.dy)\nend\nfunction _draw()\n cls(12)\n rectfill(0,104,127,127,3)\n rectfill(p.x,p.y,p.x+7,p.y+7,8)\n print("arrows + z",40,8,7)\nend\n` }, active: "main.p8", main: "main.p8" }),
-  multifile: () => ({ files: {
-    "main.p8": `pico-8 cartridge // http://www.pico-8.com\nversion 42\n\n__lua__\n#include lib/player.lua\nfunction _update() update_player() end\nfunction _draw() cls(1) draw_player() end\n`,
-    "lib/player.lua": `local player={x=60,y=60}\nfunction update_player()\n player.x=mid(0,player.x+(btn(1) and 1 or 0)-(btn(0) and 1 or 0),120)\n player.y=mid(0,player.y+(btn(3) and 1 or 0)-(btn(2) and 1 or 0),120)\nend\nfunction draw_player()\n rectfill(player.x,player.y,player.x+7,player.y+7,11)\n print("included from lib/player.lua",10,10,7)\nend\n`,
-  }, active: "main.p8", main: "main.p8" }),
-});
+const DEFAULT_SOURCE = DEFAULT_PROJECT_SOURCE;
 
 const elements = {
   status: document.querySelector("#status"),
@@ -71,6 +54,10 @@ const elements = {
   projectImportMode: document.querySelector("#project-import-mode"),
   projectSelect: document.querySelector("#project-select"),
   snapshotSelect: document.querySelector("#snapshot-select"),
+  projectTemplate: document.querySelector("#project-template"),
+  newProjectName: document.querySelector("#new-project-name"),
+  templatePreview: document.querySelector("#template-preview"),
+  newProject: document.querySelector("#new-project"),
   sourceMetrics: document.querySelector("#source-metrics"),
   autoCompile: document.querySelector("#auto-compile"),
 };
@@ -189,6 +176,31 @@ function setStatus(message, error = false) {
   elements.status.style.color = error ? "#ff9c9c" : "#9fe1ff";
 }
 
+function selectedProjectTemplate() {
+  return projectTemplateInfo(elements.projectTemplate.value);
+}
+
+function renderProjectTemplateSelection({ updateName = false } = {}) {
+  const template = selectedProjectTemplate();
+  const fileLabel = `${template.files.length} file${template.files.length === 1 ? "" : "s"}: ${template.files.join(", ")}`;
+  elements.templatePreview.textContent = `${template.description} Creates ${fileLabel}. Current project stays unchanged.`;
+  elements.newProject.textContent = `Create ${template.label}`;
+  elements.newProject.title = `Create a new project from ${template.label}`;
+  if (updateName) elements.newProjectName.value = template.suggestedName;
+  return template;
+}
+
+function renderProjectTemplateCatalog() {
+  elements.projectTemplate.replaceChildren();
+  for (const template of listProjectTemplates()) {
+    const option = document.createElement("option");
+    option.value = template.id;
+    option.textContent = template.label;
+    elements.projectTemplate.append(option);
+  }
+  renderProjectTemplateSelection({ updateName: true });
+}
+
 function setWorkspace(name) {
   const target = ["code", "resources", "run"].includes(name) ? name : "code";
   state.workspace = target;
@@ -302,19 +314,23 @@ async function switchProject(key) {
 }
 
 async function createProject() {
-  const key = prompt("Project name", "new-game")?.trim();
-  if (!key) return;
+  const template = selectedProjectTemplate();
+  const key = elements.newProjectName.value.trim();
+  if (!key) {
+    elements.newProjectName.focus();
+    throw new Error("enter a project name before creating from a template");
+  }
   if (await loadProject(key)) throw new Error(`project already exists: ${key}`);
   await flushPersist("before-new-project");
-  const templateName = document.querySelector("#project-template").value;
-  const project = (PROJECT_TEMPLATES[templateName] || PROJECT_TEMPLATES.hello)();
+  const project = createProjectFromTemplate(template.id);
   await saveProject(project, key);
   state.projectKey = key;
+  localStorage.setItem(ACTIVE_PROJECT_STORAGE_KEY, key);
   applyProject(project);
   await saveProjectSnapshot(project, key, "project-created");
   await renderProjectList();
   await renderSnapshots();
-  setStatus(`Created project ${key}`);
+  setStatus(`Created project ${key} from ${template.label} (${template.files.length} file${template.files.length === 1 ? "" : "s"})`);
 }
 
 async function renameCurrentProject() {
@@ -906,7 +922,17 @@ elements.diagnostics.addEventListener("click", () => {
 });
 const runProjectAction = action => { void action().catch(error => setStatus(error.message, true)); };
 elements.projectSelect.addEventListener("change", () => runProjectAction(() => switchProject(elements.projectSelect.value)));
-document.querySelector("#new-project").addEventListener("click", () => runProjectAction(createProject));
+elements.projectTemplate.addEventListener("change", () => {
+  const template = renderProjectTemplateSelection({ updateName: true });
+  setStatus(`${template.label} selected — create a new project to apply it; ${state.projectKey} is unchanged`);
+});
+elements.newProjectName.addEventListener("keydown", event => {
+  if (event.key === "Enter") {
+    event.preventDefault();
+    runProjectAction(createProject);
+  }
+});
+elements.newProject.addEventListener("click", () => runProjectAction(createProject));
 document.querySelector("#rename-project").addEventListener("click", () => runProjectAction(renameCurrentProject));
 document.querySelector("#duplicate-project").addEventListener("click", () => runProjectAction(duplicateCurrentProject));
 document.querySelector("#delete-project").addEventListener("click", () => runProjectAction(deleteCurrentProject));
@@ -991,6 +1017,7 @@ document.querySelector("#clear-saves").addEventListener("click", () => {
   }).catch(error => setStatus(error.message, true));
 });
 
+renderProjectTemplateCatalog();
 renderFiles();
 for (const [signature, description] of PICO8_API) {
   const item = document.createElement("div");
@@ -1022,9 +1049,14 @@ window.__pico8Ide = {
   exportProject,
   importProject,
   setWorkspace,
+  templates: {
+    list: listProjectTemplates,
+    selected: selectedProjectTemplate,
+    create: createProjectFromTemplate,
+  },
   resources: state.resourceWorkspace,
   storageInfo: projectStorageInfo,
-  snapshot: () => ({ workspace: state.workspace, active: state.active, source: state.files[state.active], editorSource: elements.source.value, compiled: Boolean(state.lastCompile), status: elements.status.textContent, resources: state.resourceWorkspace.snapshot(), audioPreview: state.audioPreview.snapshot() }),
+  snapshot: () => ({ workspace: state.workspace, active: state.active, source: state.files[state.active], editorSource: elements.source.value, compiled: Boolean(state.lastCompile), status: elements.status.textContent, template: selectedProjectTemplate(), resources: state.resourceWorkspace.snapshot(), audioPreview: state.audioPreview.snapshot() }),
 };
 
 // Hydrate IndexedDB after first paint. If the user edits before the read
