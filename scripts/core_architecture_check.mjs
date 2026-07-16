@@ -72,9 +72,10 @@ assert.throws(() => createProjectFromTemplate("missing"), /unknown project templ
 
 assert.deepEqual(RESOURCE_WORKSPACES.map(workspace => workspace.id), ["graphics", "map", "flags", "audio"]);
 assert.deepEqual(resourceWorkspaceForKind("label").kinds, ["sprite", "label"]);
+assert.deepEqual(resourceWorkspaceForKind("sfx").kinds, ["sfx", "music"]);
 assert.equal(resourceWorkspaceForKind("sfx").id, "audio");
 assert.equal(resourceKindForWorkspace("audio", "sfx"), "sfx");
-assert.equal(resourceKindForWorkspace("audio", "label"), "music");
+assert.equal(resourceKindForWorkspace("audio", "label"), "sfx");
 
 const calls = [];
 const compiler = {

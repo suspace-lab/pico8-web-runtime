@@ -39,6 +39,9 @@ export const LABEL_PALETTE = Object.freeze([...PALETTE, ...EXTENDED_PALETTE]);
 
 const EFFECT_NAMES = Object.freeze(["None", "Slide", "Vibrato", "Drop", "Fade in", "Fade out", "Arpeggio fast", "Arpeggio slow"]);
 const BUILTIN_INSTRUMENTS = Object.freeze(["Triangle", "Tilted saw", "Saw", "Square", "Pulse", "Organ", "Noise", "Phaser"]);
+const SFX_STEP_WIDTH = 32;
+const SFX_HEADER_HEIGHT = 24;
+const SFX_PITCH_HEIGHT = 384;
 
 function clamp(value, min, max) {
   const number = Number(value);
@@ -178,6 +181,7 @@ export function createResourceWorkspace({ root, onCommit = () => {}, onPreview =
       <button type="button" data-action="redo" title="Redo (Ctrl/Cmd+Shift+Z)">Redo</button>
     </div>
     <div class="resource-message" data-role="message" aria-live="polite"></div>
+    <div class="sfx-browser" data-role="sfx-browser" hidden></div>
     <div class="resource-layout">
       <section class="resource-stage" aria-label="Resource editor">
         <div class="resource-canvas-scroll" data-role="scroll">
@@ -202,6 +206,7 @@ export function createResourceWorkspace({ root, onCommit = () => {}, onPreview =
     zoom: root.querySelector('[data-role="zoom"]'),
     grid: root.querySelector('[data-role="grid"]'),
     subtabs: root.querySelector('[data-role="subtabs"]'),
+    sfxBrowser: root.querySelector('[data-role="sfx-browser"]'),
   };
 
   const history = new TransactionHistory(100);
@@ -390,32 +395,69 @@ export function createResourceWorkspace({ root, onCommit = () => {}, onPreview =
     ctx.strokeRect((selection.flag & 15) * 32 + 1.5, (selection.flag >> 4) * 32 + 1.5, 29, 29);
   }
 
+  function sfxHasNotes(sound) {
+    for (let step = 0; step < 32; step += 1) {
+      if (decodeSfxNote(readSfxNote(payload, sound, step)).volume > 0) return true;
+    }
+    return false;
+  }
+
+  function renderSfxBrowser() {
+    const soundLabel = selection.sfx.toString().padStart(2, "0");
+    const selector = Array.from({ length: 64 }, (_, sound) => {
+      const selected = sound === selection.sfx;
+      const populated = sfxHasNotes(sound);
+      const description = `SFX ${sound.toString().padStart(2, "0")}${populated ? ", contains notes" : ", empty"}`;
+      return `<button type="button" data-action="sfx-select" data-value="${sound}" class="${selected ? "active " : ""}${populated ? "has-notes" : ""}" aria-label="${description}" aria-pressed="${selected}" title="${description} · 0x${sound.toString(16).padStart(2, "0").toUpperCase()}"><span>${sound.toString().padStart(2, "0")}</span></button>`;
+    }).join("");
+    elements.sfxBrowser.innerHTML = `<div class="sfx-browser-heading"><div><span class="resource-kicker">Sound effect</span><strong>SFX ${soundLabel}</strong><small>Choose a sound, draw its pitch, then edit the selected step.</small></div><div class="resource-audio-actions"><button type="button" data-action="sfx-prev"${selection.sfx === 0 ? " disabled" : ""} aria-label="Previous SFX">←</button><button type="button" data-action="sfx-next"${selection.sfx === 63 ? " disabled" : ""} aria-label="Next SFX">→</button><button type="button" class="primary" data-action="preview">Play SFX</button><button type="button" data-action="stop-preview">Stop</button></div></div><div class="sfx-selector" aria-label="SFX selector">${selector}</div><div class="sfx-grid-help"><span><b>Draw pitch</b> paints and unmutes steps.</span><span><b>Mute</b> silences steps.</span><span><b>Select step</b> changes selection without editing.</span><kbd>Space</kbd><span>plays this SFX.</span></div>`;
+  }
+
   function drawSfx() {
     const canvas = elements.primary;
-    canvas.width = 1024;
-    canvas.height = 384;
-    canvas.style.width = "1024px";
-    canvas.style.height = "384px";
+    canvas.width = SFX_STEP_WIDTH * 32;
+    canvas.height = SFX_HEADER_HEIGHT + SFX_PITCH_HEIGHT;
+    canvas.style.width = "100%";
+    canvas.style.height = `${canvas.height}px`;
     const ctx = canvas.getContext("2d");
     ctx.fillStyle = "#080b10";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
+    const properties = readSfxProperties(payload, selection.sfx);
+    if (properties.loopEnd > properties.loopStart) {
+      ctx.fillStyle = "rgba(41,173,255,.08)";
+      ctx.fillRect(properties.loopStart * SFX_STEP_WIDTH, SFX_HEADER_HEIGHT, (properties.loopEnd - properties.loopStart) * SFX_STEP_WIDTH, SFX_PITCH_HEIGHT);
+    }
+    for (let step = 0; step < 32; step += 1) {
+      const x = step * SFX_STEP_WIDTH;
+      ctx.fillStyle = step === selection.note ? "rgba(255,241,232,.16)" : step % 4 === 0 ? "rgba(255,255,255,.035)" : "transparent";
+      ctx.fillRect(x, SFX_HEADER_HEIGHT, SFX_STEP_WIDTH, SFX_PITCH_HEIGHT);
+      ctx.fillStyle = step === selection.note ? "#fff1e8" : "#78889a";
+      ctx.font = "10px ui-monospace,monospace";
+      ctx.textAlign = "center";
+      ctx.fillText(step.toString().padStart(2, "0"), x + SFX_STEP_WIDTH / 2, 16);
+      ctx.strokeStyle = step === selection.note ? "rgba(255,241,232,.7)" : "rgba(255,255,255,.08)";
+      ctx.lineWidth = step === selection.note ? 2 : 1;
+      ctx.beginPath(); ctx.moveTo(x + .5, 0); ctx.lineTo(x + .5, canvas.height); ctx.stroke();
+    }
     ctx.strokeStyle = "rgba(255,255,255,.08)";
+    ctx.lineWidth = 1;
     for (let pitch = 0; pitch <= 64; pitch += 4) {
-      const y = 384 - pitch * 6 + .5;
+      const y = SFX_HEADER_HEIGHT + SFX_PITCH_HEIGHT - pitch * 6 + .5;
+      ctx.strokeStyle = pitch % 12 === 0 ? "rgba(121,216,255,.22)" : "rgba(255,255,255,.08)";
       ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(1024, y); ctx.stroke();
     }
     for (let note = 0; note < 32; note += 1) {
       const value = decodeSfxNote(readSfxNote(payload, selection.sfx, note));
-      const x = note * 32;
-      const y = (63 - value.pitch) * 6;
+      const x = note * SFX_STEP_WIDTH;
+      const y = SFX_HEADER_HEIGHT + (63 - value.pitch) * 6;
       ctx.fillStyle = value.volume ? PALETTE[(value.instrument + 8) & 15] : "#27313e";
       ctx.fillRect(x + 4, y + 1, 24, 5);
       ctx.fillStyle = "rgba(255,255,255,.5)";
-      ctx.fillRect(x + 4, 378 - value.volume * 3, 24, Math.max(1, value.volume * 3));
+      ctx.fillRect(x + 4, canvas.height - 6 - value.volume * 3, 24, Math.max(1, value.volume * 3));
       if (note === selection.note) {
         ctx.strokeStyle = "#fff1e8";
         ctx.lineWidth = 2;
-        ctx.strokeRect(x + 1, 1, 30, 382);
+        ctx.strokeRect(x + 1, 1, SFX_STEP_WIDTH - 2, canvas.height - 2);
       }
     }
   }
@@ -471,8 +513,8 @@ export function createResourceWorkspace({ root, onCommit = () => {}, onPreview =
     } else if (kind === "sfx") {
       const note = decodeSfxNote(readSfxNote(payload, selection.sfx, selection.note));
       const properties = readSfxProperties(payload, selection.sfx);
-      const selector = Array.from({ length: 64 }, (_, sound) => `<button type="button" data-action="sfx-select" data-value="${sound}" class="${sound === selection.sfx ? "active" : ""}" aria-pressed="${sound === selection.sfx}" title="SFX ${sound} · 0x${sound.toString(16).padStart(2, "0").toUpperCase()}">${sound.toString().padStart(2, "0")}</button>`).join("");
-      elements.inspector.innerHTML = `<div class="resource-inspector-heading"><h3>SFX ${selection.sfx.toString().padStart(2, "0")}</h3><div class="resource-audio-actions"><button type="button" class="primary" data-action="preview">Play</button><button type="button" data-action="stop-preview">Stop</button></div></div><p class="resource-help">Play previews immediately in Resources; Compile/Run is not required.</p><div class="sfx-selector" aria-label="SFX selector">${selector}</div><label>SFX <input type="number" min="0" max="63" value="${selection.sfx}" data-field="sfx-index"></label><label>Note <input type="number" min="0" max="31" value="${selection.note}" data-field="sfx-note"></label><div class="resource-divider"></div><label>Pitch <input type="range" min="0" max="63" value="${note.pitch}" data-field="sfx-pitch"><output>${noteName(note.pitch)} (${note.pitch})</output></label><label>Instrument <select data-field="sfx-instrument">${optionList(16, note.instrument, value => value < 8 ? `${value}: ${BUILTIN_INSTRUMENTS[value]}` : `Custom SFX ${value - 8}`)}</select></label><label>Volume <input type="range" min="0" max="7" value="${note.volume}" data-field="sfx-volume"><output>${note.volume}</output></label><label>Effect <select data-field="sfx-effect">${optionList(8, note.effect, value => `${value}: ${EFFECT_NAMES[value]}`)}</select></label><div class="resource-divider"></div><label>Speed <input type="number" min="1" max="255" value="${properties.speed}" data-field="sfx-speed"></label><label>Loop start <input type="number" min="0" max="32" value="${properties.loopStart}" data-field="sfx-loop-start"></label><label>Loop end <input type="number" min="0" max="32" value="${properties.loopEnd}" data-field="sfx-loop-end"></label>`;
+      const loopStatus = properties.loopEnd > properties.loopStart ? `Steps ${properties.loopStart}–${properties.loopEnd - 1}` : "Off";
+      elements.inspector.innerHTML = `<div class="resource-inspector-heading sfx-note-heading"><div><span class="resource-kicker">Selected step</span><h3>Step ${selection.note.toString().padStart(2, "0")}</h3></div><div class="sfx-step-nav"><button type="button" data-action="sfx-note-prev"${selection.note === 0 ? " disabled" : ""} aria-label="Previous step">←</button><button type="button" data-action="sfx-note-next"${selection.note === 31 ? " disabled" : ""} aria-label="Next step">→</button></div></div><div class="sfx-note-readout${note.volume === 0 ? " muted" : ""}"><strong>${noteName(note.pitch)}</strong><span>${note.volume === 0 ? "Muted" : `Volume ${note.volume}`} · ${note.instrument < 8 ? BUILTIN_INSTRUMENTS[note.instrument] : `Custom SFX ${note.instrument - 8}`}</span></div><label>Step <input type="number" min="0" max="31" value="${selection.note}" data-field="sfx-note"></label><label>Pitch <input type="range" min="0" max="63" value="${note.pitch}" data-field="sfx-pitch"><output>${noteName(note.pitch)} (${note.pitch})</output></label><label>Instrument <select data-field="sfx-instrument">${optionList(16, note.instrument, value => value < 8 ? `${value}: ${BUILTIN_INSTRUMENTS[value]}` : `Custom SFX ${value - 8}`)}</select></label><label>Volume <input type="range" min="0" max="7" value="${note.volume}" data-field="sfx-volume"><output>${note.volume}</output></label><label>Effect <select data-field="sfx-effect">${optionList(8, note.effect, value => `${value}: ${EFFECT_NAMES[value]}`)}</select></label><div class="resource-actions sfx-note-actions"><button type="button" data-action="sfx-copy-prev"${selection.note === 0 ? " disabled" : ""}>Copy previous</button><button type="button" data-action="sfx-clear-note"${note.volume === 0 ? " disabled" : ""}>Mute step</button></div><div class="resource-divider"></div><div class="sfx-section-heading"><h3>Playback</h3><span>Loop: ${loopStatus}</span></div><label>Speed <input type="number" min="1" max="255" value="${properties.speed}" data-field="sfx-speed"></label><label>Loop start <input type="number" min="0" max="32" value="${properties.loopStart}" data-field="sfx-loop-start"></label><label>Loop end <input type="number" min="0" max="32" value="${properties.loopEnd}" data-field="sfx-loop-end"></label><p class="resource-help">Loop is off when end is not greater than start. Play previews immediately; Compile/Run is not required.</p>`;
     } else {
       elements.inspector.innerHTML = `<h3>Label image</h3><div class="resource-palette label-palette">${paletteButtons(LABEL_PALETTE, colour)}</div><p class="resource-help">The 32-colour label is stored in the main .p8 source and embedded into .p8.png exports.</p>`;
     }
@@ -489,10 +531,18 @@ export function createResourceWorkspace({ root, onCommit = () => {}, onPreview =
       label: ["pencil", "erase", "fill", "pick", "pan"],
     }[kind];
     if (!allowed.includes(tool) && allowed.length) tool = allowed[0];
+    root.classList.toggle("sfx-active", kind === "sfx");
     elements.primary.classList.toggle("select-cursor", kind === "flags");
+    elements.primary.setAttribute("aria-label", kind === "sfx" ? "SFX pitch grid: 32 steps by 64 pitches" : "Editable resource canvas");
     elements.tools.hidden = allowed.length === 0;
+    const defaultToolLabels = { pencil: "Pencil", erase: "Erase", fill: "Fill", pick: "Pick", pan: "Pan" };
+    const defaultToolTitles = { pencil: "Pencil (B)", erase: "Erase (E)", fill: "Fill (F)", pick: "Pick colour or value (I)", pan: "Pan (H)" };
+    const sfxToolLabels = { pencil: "Draw pitch", erase: "Mute", pick: "Select step" };
+    const sfxToolTitles = { pencil: "Draw pitch and unmute (B)", erase: "Mute steps (E)", pick: "Select a step without editing (I)" };
     for (const button of elements.tools.querySelectorAll("button")) {
       const available = allowed.includes(button.dataset.tool);
+      button.textContent = kind === "sfx" && sfxToolLabels[button.dataset.tool] ? sfxToolLabels[button.dataset.tool] : defaultToolLabels[button.dataset.tool];
+      button.title = kind === "sfx" && sfxToolTitles[button.dataset.tool] ? sfxToolTitles[button.dataset.tool] : defaultToolTitles[button.dataset.tool];
       button.hidden = !available;
       button.classList.toggle("active", available && button.dataset.tool === tool);
       button.setAttribute("aria-pressed", String(available && button.dataset.tool === tool));
@@ -526,6 +576,7 @@ export function createResourceWorkspace({ root, onCommit = () => {}, onPreview =
     renderToolbars();
     elements.message.classList.toggle("error", Boolean(loadError));
     elements.message.textContent = loadError || `${dirty ? "Resource changes are saved in the main .p8 source." : "Resources are editable before compilation."} ${readOnly ? "Editing is disabled." : ""}`;
+    elements.sfxBrowser.hidden = kind !== "sfx" || !payload || !label;
     if (!payload || !label) {
       elements.primary.width = 512;
       elements.primary.height = 320;
@@ -542,14 +593,14 @@ export function createResourceWorkspace({ root, onCommit = () => {}, onPreview =
     else if (kind === "sprite") drawSprite();
     else if (kind === "map") drawMap();
     else if (kind === "flags") drawFlags();
-    else if (kind === "sfx") drawSfx();
+    else if (kind === "sfx") { renderSfxBrowser(); drawSfx(); }
     else drawLabel();
     renderInspector();
   }
 
   function spriteCell(point) { return { x: clamp(Math.floor(point.x / 32), 0, 7), y: clamp(Math.floor(point.y / 32), 0, 7) }; }
   function mapCell(point) { return { x: clamp(Math.floor(point.x / 8), 0, 127), y: clamp(Math.floor(point.y / 8), 0, 63) }; }
-  function sfxCell(point) { return { x: clamp(Math.floor(point.x / 32), 0, 31), y: clamp(63 - Math.floor(point.y / 6), 0, 63) }; }
+  function sfxCell(point) { return { x: clamp(Math.floor(point.x / SFX_STEP_WIDTH), 0, 31), y: clamp(63 - Math.floor((point.y - SFX_HEADER_HEIGHT) / 6), 0, 63) }; }
   function labelCell(point) { return { x: point.x, y: point.y }; }
 
   function currentCell(point) {
@@ -604,6 +655,12 @@ export function createResourceWorkspace({ root, onCommit = () => {}, onPreview =
     const point = canvasPoint(elements.primary, event);
     if (kind === "flags") {
       selection.flag = clamp(Math.floor(point.y / 32) * 16 + Math.floor(point.x / 32), 0, 255);
+      render();
+      event.preventDefault();
+      return;
+    }
+    if (kind === "sfx" && point.y < SFX_HEADER_HEIGHT) {
+      selection.note = clamp(Math.floor(point.x / SFX_STEP_WIDTH), 0, 31);
       render();
       event.preventDefault();
       return;
@@ -688,6 +745,14 @@ export function createResourceWorkspace({ root, onCommit = () => {}, onPreview =
     if (action === "colour") { colour = clamp(target.dataset.value, 0, kind === "label" ? 31 : 15); return render(); }
     if (action === "pattern") { selection.pattern = clamp(target.dataset.value, 0, 63); return render(); }
     if (action === "sfx-select") { selection.sfx = clamp(target.dataset.value, 0, 63); return render(); }
+    if (action === "sfx-prev" || action === "sfx-next") {
+      selection.sfx = clamp(selection.sfx + (action === "sfx-prev" ? -1 : 1), 0, 63);
+      return render();
+    }
+    if (action === "sfx-note-prev" || action === "sfx-note-next") {
+      selection.note = clamp(selection.note + (action === "sfx-note-prev" ? -1 : 1), 0, 31);
+      return render();
+    }
     if (action === "preview") return onPreview({ kind, index: kind === "music" ? selection.pattern : selection.sfx });
     if (action === "preview-channel") {
       const channel = clamp(target.dataset.channel, 0, 3);
@@ -703,6 +768,12 @@ export function createResourceWorkspace({ root, onCommit = () => {}, onPreview =
     }
     if (action === "stop-preview") return onPreview({ kind: "stop", index: 0 });
     if (readOnly || !payload) return;
+    if (action === "sfx-copy-prev" && selection.note > 0) {
+      return transact("Copy previous SFX step", () => writeSfxNote(payload, selection.sfx, selection.note, readSfxNote(payload, selection.sfx, selection.note - 1)));
+    }
+    if (action === "sfx-clear-note") {
+      return transact("Mute SFX step", () => updateSfxNote("volume", 0));
+    }
     if (action === "flag-bit") {
       return transact("Toggle sprite flag", () => {
         const bit = clamp(target.dataset.value, 0, 7);
@@ -808,13 +879,29 @@ export function createResourceWorkspace({ root, onCommit = () => {}, onPreview =
     if (/^(input|select|textarea)$/i.test(event.target.tagName)) return;
     const tools = { b: "pencil", e: "erase", f: "fill", i: "pick", h: "pan" };
     if (tools[event.key.toLowerCase()]) { tool = tools[event.key.toLowerCase()]; render(); return; }
+    if (kind === "sfx" && event.code === "Space") {
+      event.preventDefault();
+      onPreview({ kind: "sfx", index: selection.sfx });
+      return;
+    }
     if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(event.key)) return;
+    if (kind === "sfx") {
+      event.preventDefault();
+      if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+        selection.note = clamp(selection.note + (event.key === "ArrowLeft" ? -1 : 1), 0, 31);
+        render();
+      } else {
+        if (readOnly || !payload) return;
+        const current = decodeSfxNote(readSfxNote(payload, selection.sfx, selection.note));
+        transact("Change SFX pitch", () => updateSfxNote("pitch", current.pitch + (event.key === "ArrowUp" ? 1 : -1)));
+      }
+      return;
+    }
     const delta = event.key === "ArrowLeft" ? -1 : event.key === "ArrowRight" ? 1 : event.key === "ArrowUp" ? -16 : 16;
     if (kind === "sprite") selection.sprite = clamp(selection.sprite + delta, 0, 255);
     else if (kind === "map") selection.tile = clamp(selection.tile + delta, 0, 255);
     else if (kind === "flags") selection.flag = clamp(selection.flag + delta, 0, 255);
     else if (kind === "music") selection.pattern = clamp(selection.pattern + (delta < 0 ? -1 : 1), 0, 63);
-    else if (kind === "sfx") selection.note = clamp(selection.note + (delta < 0 ? -1 : 1), 0, 31);
     else return;
     event.preventDefault();
     render();

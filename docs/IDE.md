@@ -38,7 +38,7 @@ The top-level `Code / Resources / Run` switch keeps source editing, cartridge re
 player in separate workspaces. Resources are parsed directly from the main `.p8`, so Sprite, Map,
 Flags, Music, SFX, and Label remain editable before the first compile. The Resources workspace
 exposes four top-level workspaces: Graphics groups Sprite and Label, Map and Flags remain direct,
-and Audio groups Music and SFX. Graphics and Audio use compact secondary switches and remember the
+and Audio presents SFX before Music. Graphics and Audio use compact secondary switches and remember the
 last editor used in each group. The resource workspace uses
 PICO-8-aware controls, pointer interpolation, and a bounded 100-step transaction history; one
 continuous stroke is one undo step. Resource edits are canonically written into the main `.p8`
@@ -51,11 +51,13 @@ PNG still cannot recover source text.
 The Sprite and Label palettes use the exact colours written by their editors, including hover and
 selected states. Map cells default to value `0`, which means every untouched cell references Sprite
 0; keep Sprite 0 blank when an empty-looking map is desired. The Flags 16×16 main grid is directly
-clickable and no duplicate sprite navigator is shown. SFX and the current Music pattern can be
-previewed immediately through the independent Web Audio preview module without compiling or leaving
-Resources. Each Music channel has an Edit SFX action that opens the referenced sound in the sibling
-SFX editor. This lightweight preview approximates PICO-8 instruments/effects; Run remains the final
-runtime-accurate audio check.
+clickable and no duplicate sprite navigator is shown. The SFX editor keeps its 64-sound browser and
+Play/Stop controls above a responsive 32-step pitch grid; populated sounds are marked, the selected
+step has direct previous/next, copy-previous and mute actions, and arrow keys edit step/pitch while
+Space previews. SFX and the current Music pattern use the independent Web Audio preview module
+without compiling or leaving Resources. Each Music channel has an Edit SFX action that opens the
+referenced sound in the sibling editor. This lightweight preview approximates PICO-8
+instruments/effects; Run remains the final runtime-accurate audio check.
 
 The Code workspace shows a source projection for `.p8` files: the preamble, Lua, and unknown
 non-asset sections remain editable, while `__gfx__`, `__map__`, `__gff__`, `__sfx__`, `__music__`,

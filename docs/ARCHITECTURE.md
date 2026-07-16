@@ -24,13 +24,15 @@ and loads the immutable runtime suffix; it must never patch arbitrary runtime of
   player are injected ports.
 - `public/cart-format.js` + `public/cart-source.js`: UI-independent cart/resource primitives;
   fixed-size payload validation, offsets, source parsing, and canonical resource rewrites.
+- `public/core/resource-workspaces.js`: UI-independent resource grouping and navigation order;
+  Audio exposes SFX before Music while semantic resource kinds remain the commit boundary.
 - `public/compiler-worker.js` + `public/compiler-client.js`: browser Worker protocol and
   pinned Shrinko8/Pyodide compiler adapter for the core compiler port.
 - `public/player-sdk.js` + `public/bootstrap.js`: runtime asset manifest, iframe lifecycle,
   payload injection and structured signals; `Pico8Player` is the browser player adapter.
-- `public/ide.html`, `public/ide.js`, `public/ide.css`, `public/project-store.js`: code-first
-  UI bindings, IndexedDB/localStorage persistence adapter, and direct sprite/map/flags/music/SFX
-  resource editor.
+- `public/ide.html`, `public/ide.js`, `public/ide.css`, `public/resource-workspace.js`,
+  `public/project-store.js`: code-first UI bindings, resource-editor interactions, and the
+  IndexedDB/localStorage persistence adapter.
 - `scripts/`, `exports/`, `artifacts/`, `experiments/`: reproducible investigation evidence and
   release inputs, not application dependencies.
 

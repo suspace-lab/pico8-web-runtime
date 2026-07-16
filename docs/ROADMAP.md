@@ -114,7 +114,7 @@ animation preview, map offsets, source-section writeback, payload-level `.cart` 
 labelled `.p8.png` import/export, PWA shell caching, a static release copier, runtime
 provenance checks, and a self-contained Pyodide 0.26.2 bundle are now present. Archive v1→v2
 migration and explicit source-file merge policies are also implemented and browser-tested. The
-resource navigation is grouped into Graphics (Sprite/Label), Map, Flags, and Audio (Music/SFX),
+resource navigation is grouped into Graphics (Sprite/Label), Map, Flags, and Audio (SFX/Music),
 while the six semantic resource kinds remain the transaction and source-writeback boundary. The
 next slices are regression hardening, network-cold performance measurement on target devices, and
 optional Tauri packaging. The cache-warm baseline is recorded in

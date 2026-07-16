@@ -9,7 +9,7 @@ export const RESOURCE_WORKSPACES = Object.freeze([
   Object.freeze({ id: "graphics", label: "Graphics", kinds: Object.freeze(["sprite", "label"]) }),
   Object.freeze({ id: "map", label: "Map", kinds: Object.freeze(["map"]) }),
   Object.freeze({ id: "flags", label: "Flags", kinds: Object.freeze(["flags"]) }),
-  Object.freeze({ id: "audio", label: "Audio", kinds: Object.freeze(["music", "sfx"]) }),
+  Object.freeze({ id: "audio", label: "Audio", kinds: Object.freeze(["sfx", "music"]) }),
 ]);
 
 const WORKSPACE_BY_ID = new Map(RESOURCE_WORKSPACES.map(workspace => [workspace.id, workspace]));
