@@ -1,5 +1,0 @@
-EXPORT: -w multicart_load_main.html /Users/qiaosu/codes/pico8-web-runtime/exports/multicart_load_main/official-wasm-dummy/../../../samples/multicart_load_data.p8
-exporting 2 carts
-
-** /Users/qiaosu/codes/pico8-web-runtime/exports/multicart_load_main/official-wasm-dummy/../../../samples/multicart_load_data.p8 not found
-

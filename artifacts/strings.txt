@@ -1,7659 +1,0 @@
-13b abort
-147 setTempRet0
-159 getTempRet0
-16b invoke_vii
-17c _SDL_ClearError
-192 _SDL_GetError
-1a6 _SDL_GetModState
-1bd _SDL_GetMouseState
-1d6 _SDL_GetTicks
-1ea _SDL_GetWindowSize
-203 _SDL_Init
-213 _SDL_LockAudio
-228 _SDL_LockSurface
-23f _SDL_PollEvent
-254 _SDL_SetVideoMode
-26c _SDL_UnlockAudio
-283 _SDL_UnlockSurface
-29c ___buildEnvironment
-2b6 ___lock
-2c4 ___setErrNo
-2d6 ___syscall140
-2ea ___syscall145
-2fe ___syscall146
-312 ___syscall195
-326 ___syscall220
-33a ___syscall221
-34e ___syscall5
-35c env___syscall54
-373 ___syscall6
-385 ___unlock
-395 _abort
-3a2 _emscripten_asm_const_i
-3c0 _emscripten_asm_const_ii
-3df _emscripten_asm_const_iii
-3ff _emscripten_asm_const_iiiii
-421 _emscripten_asm_const_iiiiiii
-445 _emscripten_asm_const_iiiiiiiii
-46b _emscripten_async_wget_data
-48d _emscripten_get_heap_size
-4ad _emscripten_memcpy_big
-4ca _emscripten_resize_heap
-4e8 _emscripten_run_script
-505 _emscripten_set_main_loop
-525 _exit
-531 _gmtime
-53f _localtime
-550 _longjmp
-55f _strftime
-56f _time
-57b abortOnCannotGrowMemory
-595 env__table_base
-5ad DYNAMICTOP_PTR
-5bf global
-5cd global
-5d4 Infinity
-5e4 memory
-5f5 table
-9ec 
-a33 "!___emscripten_environ_constructor
-a5a ___errno_location
-a6f __get_daylight
-a81 __get_environ
-a92 __get_timezone
-aa3 __get_tzname
-ab4 _codo_mixer_callback
-acc _free
-ad5 _main
-add _malloc
-ae8 _memcpy
-af3 _memset
-afe _mix_0
-b08 _realloc
-b14 _saveSetjmp
-b23 _sbrk
-b2c _setThrew
-b39 _testSetjmp
-b48 dynCall_ii
-b56 dynCall_iidiiii
-b69 dynCall_iii
-b77 dynCall_iiii
-b88 dynCall_iiiii
-b99 dynCall_iiiiii
-baa dynCall_jiji
-bbb dynCall_v
-bc8 dynCall_vi
-bd6 dynCall_vii
-be4 dynCall_viii
-bf5 dynCall_viiiii
-c07 establishStackSpace
-c1d stackAlloc
-c28 2stackRestore
-c39 stackSave
-ecc jApq$
-eff Aj(
-1012 Azj6
-1150 AjA
-1191 A jA
-119e A$jA
-11ab A(jA
-11b8 A,jA
-11c5 A0jA
-11d2 A4jA
-11df A8jA
-11ec A<jA
-11f9 A@kA
-1411 AjA
-1934 A j"
-197c A(j"
-19c3 A0j"
-19e7 A8j"
-1a0b A@k"
-24ec A j$
-2745 jA+6
-27b8 jA+6
-2949 A-F 
-30f2 A HA
-30fd A Hr
-4281 A@kA
-442f Aj!
-4436 Aj!
-44dd A FA
-44fc Aj!
-4503 Aj!
-4547 A@kj,
-459b Aj!
-45a2 ApqA0G
-45ac Aj!
-45f4 APj!
-45fb Aj!
-463f qtqE
-474b A@kA
-4767 A?jA
-480d A?jA;A
-481b A2lA
-4831 A2lA
-4865 kA;A
-48a1 A#A"A
-4a10 jA3:
-4a1b jA;:
-4ee3 j"A G
-4f1f j" 
-4f59 j"A
-4f9c ljjA
-4fd5 ljjA
-500c lA m
-5023 lA m
-503a lA m
-50bc A~j 
-50c6 lA m
-50d9 A~j 
-50e3 lA m
-50f6 A~j 
-5100 lA m
-51fa A}j 
-53fc Aj!
-57da kAok
-57e3 AoA
-57f7 AA
-5846 AA
-5f8b A*Fq
-60da A@kB
-6164 A@kB
-61ee A@kB
-6278 A@kB
-6302 A@kB
-6382 A@kB
-63ff A@kB
-6486 A@kB
-650c A@kB
-65be A@kB
-6717 A@kB
-6795 A@kB
-6812 A@kB
-6932 A@kB
-6b44 A?j 
-6ba2 jAZ:
-6d11 A`j6
-6d2e A j"
-70bb Azj"
-7f07 Azj6
-8134 Azj6
-822d Azj6
-844f Azj6
-8996 A`j"
-8b08 A j"
-94d5 rrrrrrrE
-955b rrEA
-9568 A<Fq
-9a9b Gqr!
-9ca4 A(j"
-9d10 A(jA
-9ecd Aj!
-9eed Aj"
-a1c7 jA+:
-a35b AjA
-a54f A jA
-a581 A"jA
-a5b3 A$jA
-a5d8 A@k"
-a5e4 A&jA
-a803 A|q"
-a93b A@k!
-a96c Aj(
-a9a3 tA0q 
-a9bf tAqrrr:
-aa00 A,HrE
-acc6 l" 
-aceb  j 
-ad33  j 
-b1e8 Aj(
-b845 j"(
-b84d AmjA
-b86b = (
-b8cf ljA j(
-b956 ljA j(
-b9d5 ljA j(
-ba51 ljA j(
-ba93 ljA j(
-bae0 ljA j(
-bb2b ljA j(
-bb77 ljA j(
-bc49 ljA(j(
-bc63 ljA,j"
-bd1e A?Jj 
-bd29 ljA j(
-bd31 A?Jj 
-bd3c ljA4j(
-bfe7 ljA0j"
-c003 ljA,j(
-c116 Aj!
-c15c Aj!
-c174 jA+6
-c54f qtr:
-c863 Aj(
-c8a6 Aj 
-c920 A@k!
-c97d jA/;
-c996 jA/;
-ca7c jA/;
-ca95 jA/;
-ccbc Aj(
-cd22 A@k"
-cf56 A j$
-cfc9 Aj(
-d288 qA.G
-d296 qA.G
-d339 jA/;
-d41b jA/;
-d434 jA/;
-d537 Aj(
-d599 Aj(
-d8f4 A j(
-d993 A&j"
-d9b0 A@k"
-dace A@k(
-daf9 Aj"
-db0c A@k(
-db38 Axj(
-db48 A|j(
-db96 A j"
-dbb6 Aj(
-dbf6 A3j,
-dc45 Aj"
-dca1 jAXj6
-dcc7 A8j(
-dddc A8j!
-dde3 A0j!
-ddea A(j!
-de1f A j!
-df49 jA|q"
-dfaf jA|q"
-e01b jA|q"
-e05a jA|q"
-e08a jA|q"
-e1bf A@k!
-e1cd A j(
-e288 Axj(
-e2aa Axj(
-e2f1 Aj(
-e30d Aj(
-e32f A$j(
-e3c7 A;jA
-e40b jAHj"
-e4a1 A-Iq
-e526 A@k"
-e5a4 Axj(
-e5b4 A|j(
-e5c4 Axj 
-e5d1 A|j 
-e5ed A&j"
-e640 A$j"
-e654 AxjA
-e692 A j$
-e6b9 Aj!
-e6ce A j!
-e6fd A?qAzj"
-e796 Aj(
-e7f5 Axj"
-e807 A|j(
-e910 AjA
-e944 Aj!
-e961 Aj(
-e9fe q"L
-eb9b Aj(
-ebba j"(
-ebdd A3j,
-ec27 Aj"
-ec31 A(j6
-ec3e Aj 
-ec52 AjA
-ec99 Aj(
-ecba Aj"
-ecd3 A3j,
-ecf8 jj6
-edda Aj(
-ee1c A3j,
-ee66 Aj"
-ee70 A(j6
-ee7d Aj 
-ee91 AjA
-eeda Aj"
-eeeb A3j,
-ef09 jj6
-f013 A@k$
-f01a A(j!
-f021 A j!
-f02a j!  
-f031 j!! 
-f038 j!" 
-f041 A$j!$ 
-f04b j!% 
-f050 Aj!
-f059 j! 
-f05e A&j!
-f067 j!& 
-f06c A j!' 
-f075 j!( 
-f07a A0j"
-f081 j!) 
-f09e Aj"
-f0c0 j!* 
-f0c7 j!+ 
-f0ce j!, 
-f0d5 j!- 
-f0dc j!. 
-f0e3 j!/ 
-f0ea j!0 
-f137 @ $.
-f23d  !"#$%&'()*+7,-.2/013
-f529 A1j-
-f548 A0j,
-f5e5 A3j,
-f629 Aj"
-f633 A j6
-f640 A0j,
-f65a A8j"
-f682 Aj"
-f6b7 j"1A
-f6de v"2A
-f6e4 q"3 
-f734 @A#!
-f74c j"5(
-f780 A3j,
-f788 @A'!
-f7b9 @A'!
-f7c4 Aj"
-f82e jt 3 
-f888 @A2!
-f8a2 @A4!
-f8e4 A3j,
-f8ec @A8!
-f91d @A8!
-f928 Aj"
-f95c jAjA
-fa7f Aj"
-fa9d Aj"
-faab @  
-fab8 A3j,
-fad6 jj6
-fae5   /(
-10914 Aj"
-10922 @  
-10937 A3j,
-10955 jj6
-10964   +(
-1099d tjAxj
-10a5c tjAxj
-10b0a tjAxj
-10bb8 tjAxj
-10c70 tjAxj
-10d3f tjAxj
-10d6e @  
-10d98 @  -(
-10db6 @  
-10f24 Aj(
-10f80 Aj(
-10fdc Aj(
-11122   ,(
-11161 @ (
-1119d ANj 
-111a2 A2lj"
-111ec Aj!
-11276 Aj(
-1131f A{q:
-1135a   0(
-11380 A j"
-1138c A(j(
-1143f Aj 
-114f9 A{q:
-11531 A1j-
-1154e A0j,
-1156e Aj"
-1157c @  
-11589 A3j,
-115a7 jj6
-115b6   .(
-115fa @ &(
-1160f @ '(
-116f2 Aj(
-11775 Aj(
-11789 A8j(
-1181a   (
-11875 @  
-1187f jAxj6
-1188c A8j(
-11988 @  
-11b40 A|j6
-11b5b Axj6
-11c9e tjAxj6
-11cc2 tjAxj6
-11cf1 Aj!
-11cf8 Aj!
-11d8c Aj(
-11e57 Aj(
-11ee3 Aj(
-11f14 Aj(
-11f5f Aj"
-11f70 A3j,
-11f8e jj6
-12099 A&j"
-120f9 A$j"
-1210e AhjA
-12126 A$j"
-1215a Axj"
-12173 A|j(
-121ca Aj!
-1225e Aj(
-12328 Aj(
-1247d A&j"
-124dd A$j"
-124f2 A`jA
-1250a A$j"
-125d0 A{q:
-12606 A|q:
-12654 Aj(
-12686 Aj(
-126f4 AjF
-1275a A<j 
-127ba Aj"
-127c4 A2j"
-1282e A8j"
-12850 Aoq:
-12858 A1j-
-1286d A0j,
-12893 A1j-
-128a8 A1jA
-128b2 A4jA
-128bc A0j-
-128c6 A2j,
-128d3 A<j"
-12955  q 
-1299b A0j-
-129ab A2j,
-129f2 A8j!
-12a02 A0j-
-12a0c A2j,
-12aa4 q r:
-12ae5 A@k 
-12af5 A1j"
-12b1d A1j"
-12b2b qtA_qE
-12b42 tA_qE
-12b4f A1j"
-12b85 A1j"
-12bb4 Aj"
-12c4d A8j"
-12c6f Aoq:
-12c77 A1j-
-12c8c A0j,
-12d15 Aj(
-12d8b {KrE
-12da8 Aj(
-12dfa Aj(
-12e5d Aj(
-12ec6 j"(
-12f20 Alj"
-12f2a Axj(
-12f55 A|j 
-13007 A@kB
-13042 Aj!
-1309b jA|j(
-1312e jAj(
-13293 jj"A
-1337f Aj (
-133b8 Aj(
-133c4 A{q:
-133f5 Aj"
-133ff A2j,
-1341a A1j"
-13452 Aj"
-13479 A1j!
-1348a Aj"
-134e4 A1j!
-134eb Aj"
-1362b A8j"
-1364d Aoq:
-13655 A1j-
-1366a A0j,
-136d4 Aj(
-13724 Aj(
-13741 Azj 
-137ea Aj(
-1381a Aj(
-13892 Aj(
-138bb Aj(
-138e0 Aj(
-13910 Aj(
-13a08 A&j"
-13a68 A$j"
-13a7d AhjA
-13a95 A$j"
-13ac9 Axj"
-13ae2 A|j(
-13afb A0j$
-13b02 A j!
-13b0d Aj! 
-13b44 Apj!
-13b4b Axj!
-13b56 Atj"
-13b71 A|j"
-13bb5 jAmK
-13bc3 A,j(
-13c02 A3j,
-13c3c Aj"
-13c53 A0j,
-13c6d A8j"
-13c81 Aj 
-13cef Aj(
-13d32 jAmK
-13d40 A,j(
-13d7f A3j,
-13db9 Aj"
-13dd0 A0j,
-13dea A8j"
-13dfe Aj 
-13e60 Aj(
-13e9c jAxj"
-13ee9 jAmK
-13ef7 A,j(
-13f31 @A- 
-13f36 A3j,
-13f70 Aj"
-13f87 A0j,
-13fa1 A8j"
-13fb5 Aj 
-1400c Aj(
-1406d jA}K
-140a0 @A: 
-140a5 A3j,
-140df Aj"
-1412d Aj(
-14192 jAmK
-141a0 A,j(
-141e0 A3j,
-1421b Aj"
-14232 A0j,
-1424c A8j"
-14260 Aj 
-143d6 Aj"
-143e2 A8j"
-143f3 A0j!
-143fa A8j!
-14401 A2j!
-14408 A1j!
-1442c Aj!
-14457 Aj 
-144c9 @ -
-14531 Aj 
-14576 Aj"
-14580 Alj6
-14659 Aj(
-14674 Aj(
-146e1 Aj(
-14713 Aj(
-14755 A r:
-147af Aj(
-147ef A r:
-14883 Aj(
-148b5 Aj(
-148f7 A r:
-14951 Aj(
-14991 A r:
-14a88 A&j"
-14ae8 A$j"
-14afd AhjA
-14b15 A$j"
-14b49 Axj"
-14b62 A|j(
-14c12 Aj(
-14c1c Aj(
-14d33 Aj(
-14d3d Aj(
-14f35 APj"
-14f3c A rA
-14f95 qA.F
-14fc8 APj"
-14fcf A rA
-151ab qA0F
-151c5 qA1Fr!
-151e2 qA0F
-1520b qA.F
-15224 qA0F
-1523e qA1Fr 
-15263 qA0F
-153cc Aj(
-153e5 Aj"
-15416 A3j,
-15465 Aj"
-15539 Aj(
-15574 A3j,
-155c3 Aj"
-155fb jAjA
-156ee @ $
-156f7 Aj(
-15726 Aj"
-15747 Aj(
-15787 A3j,
-157d6 Aj"
-157ed A0j,
-15807 A8j"
-1581b AjA
-1584d Aj(
-15857 A8j"
-158ad A0j,
-15900 A3j,
-1594a Aj"
-15961 A0j,
-1597d A8j 
-1599e Aj 
-159c1 Aj 
-15a1c Aj(
-15a41 Aj(
-15a77 Aj(
-15af5 Aj(
-15b1a Aj(
-15b50 Aj(
-15c43 A&j"
-15ca3 A$j"
-15cb8 AhjA
-15cd0 A$j"
-15cf5  kj!
-15d04 Axj"
-15d1d A|j(
-15db2 A@k$
-15db9 A0j!
-15dc0 A(j!
-15dc7 A j"
-15e4f A0Fq
-15e73 A0F 
-15e9e qA.FqE
-15ee9 Aj"(
-15ef3 A,j(
-15f29 vjj 
-15f48 A j"
-15f84 Aj(
-15fbc A0j,
-16052 A3j,
-160a1 Aj"
-160b8 A0j,
-160d4 A8j 
-160eb Aj 
-16162 A0j$
-1617a A j"
-161eb q!A
-16221 Aj(
-162c5 Aj(
-162d7 Aj(
-162e6  kA
-16347 Aj 
-1638a Aj 
-163d1 Aj!
-163d8 A<j(
-163e2 J! 
-16417 Al 
-1642a Al 
-164a5 A?qA
-16587 A?qA
-16617 Al 
-16635 A?qA
-1665d Al 
-16671 Al 
-166a1 Al 
-167a5 A?qA
-16886 Aj"
-16890 A1j"
-16898 tA{qE
-168ae tA{qE
-168c0 A j"
-16927 A3j,
-16976 Aj"
-16ae8 A3j,
-16b37 Aj"
-16b83 Aj"
-16b8d A1j"
-16ba8 A j(
-16bf4 A(j(
-16c02 A$j(
-16c32 A0j!
-16cb8 j" 
-16ce1 A(j(
-16cef A$j(
-16eed A<j"
-16f55 A0j!
-17057 Aj"
-17125 Aj"
-171c7 A0j"
-1720f A4j!
-17216 A j!
-1724c A0j-
-17256 s!A
-17261 A2j,
-1729b @A}!
-17376 A0j-
-1738b A2j,
-17450 A@k"
-1745e A0j-
-17473 A2j,
-17548 A0j-
-1755d A2j,
-1759b j"-
-17602 A2j,
-17623 A j(
-1767c Aj"
-178c6 Aj(
-1796c A{q:
-179dc Aj"
-17b0a Aj!
-17b86 Aj"
-17c2c tA jA
-17c50 Aj(
-17d5f A<j"
-17d88 A{q:
-17df6 A1j,
-17e0a A j(
-17e63 Aj(
-17e73 A(lA
-17e80 A j(
-17ea5 A j"
-17ec9 A$j(
-17eeb A,j"
-17f58 A(j"
-17fb3 A8j"
-1800e A<j"
-18035 Alj(
-18078 AlA
-18081 A4j(
-18089 A0j(
-180ee Aj!
-1817c Aj"
-1831e Aj!
-18399 Aj"
-183eb Aj"
-183f5 A1jA
-183ff A4jA
-18409 A0j-
-18413 A2j,
-18420 A<j"
-18471 j"-
-18502 A0j-
-18512 A2j,
-18561 A8j!
-1857c A0j-
-18586 A2j,
-18666 A@k 
-186cc Aj(
-18704 Aj"
-18718 Aj(
-18750 Aj"
-18764 Aj"
-1877e Aj 
-1879c Aj(
-187c6 Aj"
-187d0 Alj6
-187ec Aj!
-187f4 Aj"
-1882b Aj"
-18857 Aj(
-1887d Aj"
-188bb Aj"
-188c5 A`j6
-188d8 Aj(
-1890d Aj"
-18921 Aj(
-1893e Aj(
-1895e Aj(
-1897a Aj"
-189a1 Aj"
-189ab A0j-
-189c0 A2j,
-189e7 A8j"
-189f4 @A}!
-18a36 q r:
-18a71 Aj"
-18a88 Aj!
-18a91 Aj(
-18ac2 Aj"
-18ae9 A2j,
-18b6a A j(
-18b84 Aj"
-18b9d Aj(
-18ba7 A0j(
-18bc3 Aj"
-18bf8 A8j(
-18c14 Aj"
-18c49 A,j(
-18c65 Aj"
-18c9a A4j(
-18cb6 Aj"
-18ceb A<j(
-18cf1 Al"
-18d07 Aj"
-18d3c A(j(
-18d58 Aj"
-18d97 Aj"
-18dce Aj(
-18df9 Aj"
-18e34 Aj!
-18e41 Aj(
-18e72 Aj"
-18eb6 A j(
-18ed2 Aj"
-18ee9 Aj(
-18f14 Aj"
-18f9a Aj(
-18fa6 tjA|j(
-18fd1 jA|j(
-19011 Aj!
-19081 Aj(
-19133 Aj(
-191e7 Aj(
-1939e Aj(
-193ee A?qA
-19485 Aj(
-194c3 vjj 
-1960f jAmK
-1961d Aj(
-19625 A,j(
-19662 A3j,
-196b1 Aj"
-196c8 A0j,
-196e2 A8j"
-196f6 Aj 
-197f7 Axj!
-19845 A$j
-1985f A rA6F
-19978 Aj(
-1997e A$j
-1999a A rA6F
-19a61 Aj(
-19a67 A$j!
-19a7c A rA6F
-19b44 Aj(
-19b4a A$j
-19b66 A rA6F
-19bc9 Aj(
-19c4b Aj(
-19c51 A$j
-19c6d A rA6F
-19cd8 Aj(
-19d7b Aj(
-19dff A$j
-19e19 A rA6F
-19f04 Aj(
-19f0a A$j
-19f26 A rA6F
-19fd9 Aj(
-19fdf A$j
-19ffb A rA6F
-1a05f Aj"
-1a069 Aj"
-1a07a A3j,
-1a098 jj6
-1a0fc A$j
-1a118 A rA6F
-1a157 Aj(
-1a175 A j$
-1a1b4 jAmK
-1a1c2 Aj(
-1a1ca A,j(
-1a207 A3j,
-1a256 Aj"
-1a26d A0j,
-1a287 A8j"
-1a29b Aj 
-1a384 A?qA
-1a48d Aj"
-1a4b9 jj6
-1a533 Aj"
-1a55f jj6
-1a5b9 Aj"
-1a5e5 jj6
-1a611 Aj(
-1a619 Aj"
-1a62a A3j,
-1a648 jj6
-1a69c jA66
-1a6e3 Aj"
-1a6ed Aj"
-1a6fe A3j,
-1a723 jj6
-1a76a A3j,
-1a7bd Aj!
-1a7ff A3j,
-1a879 A0j,
-1a889 jA&:
-1a893 A8j"
-1a8b1 Aj 
-1aa23 Axj"
-1aa3d Apj 
-1aa45 Axj"
-1aa57 Aj"
-1aa61 Aj"
-1aa94 jj6
-1ab11 Aj"
-1ab1b A j6
-1ab39 A8j"
-1abc8 Aj(
-1abce A$j(
-1abe3 Aj(
-1ac19 Aj(
-1ac96 Axj 
-1aca8 Apj6
-1ad16 Aj(
-1ad1c A$j
-1ad38 A rA6F
-1ad7c Axj!
-1ad9e Aj(
-1adef Aj(
-1ae5e A|j(
-1ae6e A|j(
-1ae7f Axj6
-1ae8d Axj(
-1aea3 Axj6
-1aeca Axj6
-1aed8 Aj(
-1aee4 A{q:
-1af0b Axj6
-1af44 A|j(
-1af4e Axj(
-1af90 Axj6
-1afc3 A{q:
-1aff5 Axj6
-1b013 Axj6
-1b07a Axj6
-1b0a0 Axj6
-1b0ae Aj"
-1b114 Aj(
-1b165 A@k"
-1b17a A0j-
-1b18f A2j,
-1b209  q 
-1b261 A8j"
-1b299 A<j"
-1b2c6 A1j-
-1b2e0 A0j,
-1b30a Axj"
-1b359 A&j"
-1b3ac A$j"
-1b400 A)j"
-1b40c A$j"
-1b474 Aj(
-1b4ca Axj(
-1b4d5 A|j(
-1b575 A j(
-1b5a5 A j$
-1b5e5 Axj(
-1b5ff Aj"
-1b71e A@k$
-1b725 A$j"
-1b768 j"A
-1b772 A$j"
-1b77e A(j"
-1b78a A0j"
-1b7a2 Aj"
-1b7c9 Aj"
-1b7fd Aj"
-1b856 Aj"
-1b8a1 Aj"
-1b8ec Aj"
-1b923 A j$
-1b979 Aj(
-1b9cb A4j(
-1ba23 A8j(
-1ba78 A8j(
-1ba99 Aj!
-1bae7 A3j,
-1bb1d Aj"
-1bb36 A0j,
-1bb50 A8j"
-1bb69 Aj6
-1bba3 A1j-
-1bbc0 A0j,
-1bc0e A j!
-1bc17 A@k!
-1bc67 Aj 
-1bccd Aj"
-1bcff Aj!
-1bd08 j! 
-1bd26 @ (
-1be12 Aj"
-1be48 A3j,
-1be92 A8j!
-1be99 Aj"
-1beb0 A0j,
-1beca A8j"
-1bede Aj"
-1bf39 A j(
-1bfd9 A3j,
-1c024 Aj"
-1c03c A0j,
-1c056 A8j"
-1c0db A(j(
-1c0f9 Aj 
-1c108 Axj 
-1c112 A|jA
-1c137 Aj"(
-1c16d A3j,
-1c1bb Aj"
-1c1d2 A0j,
-1c1ec A8j"
-1c200 Aj"
-1c25b A j(
-1c2d7 j"(
-1c2fb A3j,
-1c346 Aj"
-1c35e A0j,
-1c378 A8j"
-1c3f1 Aj"
-1c3fd A$j 
-1c413 A@k"
-1c418 A4j" 
-1c424 A8j"
-1c451 jA.:
-1c459 A,j"
-1c46c A jA
-1c477 A0j 
-1c481 A(j"
-1c4a3 AjA
-1c4c3 A<j"
-1c4cf A@k"
-1c4f0 A r:
-1c4fd Aj"
-1c52c "A  
-1c547 A3j,
-1c56d  A  
-1c591 Aj"
-1c59b A  kA  
-1c5c6 Aj"
-1c5f7 A jA
-1c601 A$jA
-1c60b A,j"
-1c61e A(j 
-1c63d A$j 
-1c686 A3j,
-1c6d7 Aj"
-1c6e1 A j6
-1c6ee A0j,
-1c708 A8j"
-1c730 AjA
-1c7ad A j(
-1c830 A.j,
-1c843 A8j(
-1c89f AjA
-1c8d1 A j"
-1c99a A(j"
-1c9a6 A/j"
-1c9d9 Aj(
-1c9df A,j(
-1cabf Aj(
-1cac5 A,j(
-1cacb Aj(
-1cad3 A1j-
-1cb05 A0j,
-1cb3b Aj"
-1cb72  Aj!
-1cb7f A4j"
-1cb95 A0j!
-1d626 @ $
-1d794 @ $
-1d838 @ $
-1db96 @ $
-1de06 @ $
-1e171 @ $
-1e290 @ $
-1e3c0 @ $
-1e52b Aj"
-1e613 A,j!
-1e98d APj"
-1e994 A rA
-1e9a3 APj"
-1e9aa A rA
-1eb1d APj"
-1ebbc APj"
-1ec5d APj"
-1ee72 Aj"
-1ef9b Aj"
-1f270 Aj"
-1f444 Aj"
-1f491 jA.:
-1f51f @ $
-1f538 APjA
-1f626 Aj"
-1f701 @ $
-1f7ef Aj"
-1f8da @ $
-1f9bb Aj"
-1fb97 A,j!
-1fc54 Aj"
-1fd53 A~qA
-1feb4 Aj"
-1ff90 A0Gr
-20081 Aj"
-20248 Aj"
-20332 A,j!
-2035a APjA
-2037d A~qA0Fq 
-20386 A.FrE
-2043b Aj"
-2060d Aj"
-206c9 @ $
-20747 @ $
-207d6 A(j"
-207e2 A,j"
-207ea A&j"
-2082a A8j!
-20831 A j! 
-20868 
-20930 
-20943 
-2094b 
-2095e A j"
-20982 A.j,
-2098c A0j 
-20999 A&j"
-209d5 A.j,
-209df A0j 
-209ec A&j"
-20a1a A.j,
-20a24 A0j 
-20a31 A&j"
-20a98 A j"
-20aed A.j,
-20afd Aj(
-20b03 A8j(
-20bdc A j"
-20c18 Aj"
-20c8a Aj(
-20ce8 Aj(
-20d19 A.j,
-20d23 A0j 
-20d30 A&j"
-20d5e A j"
-20ded Aj(
-20e06 A.j,
-20e16 Aj"
-20e1e A8j(
-20eb2 Aj"
-20f61 Aj(
-21074 Aj"
-210d7 Aj(
-21163 A.j,
-2116d A0j 
-2117a A&j"
-211a6 A j"
-211f3 A.j,
-211fd A0j 
-2120a A&j"
-2123b A.j,
-2124b Aj(
-21251 A8j(
-212a0 A j"
-21435 A0j"
-215b2 tA4r
-215bd Aj!
-21639 A0j"
-2174a A~j!
-217c6 j! 
-21835 A.j-
-21840 A0j"
-21855 A0j"
-218da Aj(
-21921 Aj(
-2196f A.j,
-21979 A0j 
-21986 A&j"
-219c9 A.j,
-219db Aj(
-219e1 A8j(
-21a79 A j"
-21b3a Aj(
-21b4e Aj(
-21b5d tA@kA
-21bc9 A.j,
-21bd3 A0j 
-21be0 A&j"
-21c0e A j"
-21c68  Aj!
-21c7f Aj!
-21ccd @ (
-21e08 @ (
-21ef4 AjA
-21f83 A.j,
-21f8d A0j 
-21f9a A&j"
-21fc8 A j"
-220bb A.j"
-220e0 Aj(
-220e6 A8j(
-220f1 A(j(
-22111 AljA
-2213e Aj(
-22144 A8j(
-2214f A(j(
-22165 AljA
-2217e A.j,
-22188 A0j 
-22195 A&j"
-22351 A.j-
-2235c A0j"
-22371 A0j"
-223f6 Aj(
-22429 A.j"
-22456 Aj(
-2245c A8j(
-22469 A(j(
-22488 Al 
-224a7 A.j,
-224b1 A0j 
-224be A&j"
-224e2 j" 
-224ec A j"
-22589 A8j"
-22614 Aj"
-2261c A,j(
-22682 Aj!
-226b9 Aj(
-226e5 Aj"
-226ed A,j(
-227ae A j"
-2280f jAj 
-22818 A.j,
-2295a tjAj 
-2299c A.j,
-229a6 A0j 
-229b3 A&j"
-229df Aj!
-22a2b Aj(
-22a3c Aj(
-22a84 A.j,
-22a8e A0j 
-22a9b A&j"
-22ac9 A j"
-22c36 j!A
-22c8b @ (
-22c9e A.j-
-22ca9 A0j"
-22cbe A0j"
-22d47 Aj(
-22d66 A~qAF
-22d84 Aj(
-22db2 Aj(
-22dcb A@qA+r6
-22dec Aj(
-22e1e A0j"
-22e63 Aj(
-22e8e A.j-
-22ed2 A.j-
-22edd A0j"
-22ef2 A0j"
-22f2f Aj(
-22f65 A.j-
-22f79 jrA,r
-22fcf A.j,
-22fd9 A0j 
-22fe6 A&j"
-23043 Aj(
-230a5 Aj(
-230f1 A j"
-231c9 A8j(
-231d1 Aj!
-23245 jAj 
-2324e A.j,
-23280 A.j,
-2328a A0j 
-23297 A&j"
-232d2 @ A
-2338a A0j-
-23392 A.j"
-233ce A.j"
-23407 Aj(
-2340d A8j(
-2341a A(j(
-2343d Al 
-23467 A j"
-234ae A&j"
-23507 A&j"
-23568 Aj(
-235a3 A.j,
-235ad A0j 
-235ba A&j"
-235ea A,j(
-23616 A,j(
-23620 A(j"
-2365f Aj"
-2367a Aj"
-23686 A0j"
-236b3 A3j,
-23702 Aj"
-23768 A4j"
-23795 A3j,
-237e4 Aj"
-23812 A j"
-23852 A,j"
-2387f A3j,
-238ce Aj"
-238fc A$j"
-2393c A8j"
-23969 A3j,
-239b8 Aj"
-239e6 A,j"
-23a28 A<j"
-23a30 Al"
-23a37 Al"
-23a55 A3j,
-23aa4 Aj"
-23af4 A(j"
-23b03 A/j"
-23b22 "E 
-23b2f A3j,
-23b68 @ !
-23b7e Aj" (
-23bd9 Aj(
-23bf0 Axj6
-23bfd Aj"(
-23c10 A3j,
-23c2e jj6
-23c6e Aj(
-23c84 t j"
-23c9c A|j"
-23ca6 A?qA[jA
-23cbf A?qA)F
-23cd8 trA(r6
-23d7a Aj(
-23d8c Aj(
-23db0 A0j"
-23dbd Aj(
-23dc8 Aj(
-23dce A,j(
-23dd6 Aj"
-23e0f Aj!
-23e1d A4j"
-23e62 A,j(
-23eb7 Aj"
-23f28 Aj(
-23fa2 j A
-23fe4 Aj(
-23ff0 tA@kA
-240f1 A,j"
-24106 A8j"
-24117 A(j"
-24137 A j"
-241a6 jAj 
-241ac A.j,
-241bf j 6
-24200 Aj!
-24244 Aj(
-24255 Aj(
-242a9 A8j(
-242cd A.j"
-242fd A(j(
-24339 t j.
-24340 Al 
-24373 A0j 
-2437d A8j(
-243b3 Aj(
-243d9 Aj!
-243fe tjAj"
-24432 Aj(
-2443e tA@kA
-244c0 A,j(
-24508 A(j(
-2451b Axj"
-24560 Aj(
-24568 Aj"
-24579 A3j,
-24597 jj6
-245af Axj6
-2462d jA} 
-24643 Aj(
-24684 Aj"
-246b4 A3j,
-246f0 Aj"
-2473f A(j(
-24749 A8j(
-24751 Aj"
-2475f tjAj-
-2476b Aj-
-24781 Aj(
-24787 A8j(
-24792 A(j(
-247a6 Alj(
-247b1 A,j(
-247c6 j! 
-24805 Aj 
-248b0 A8j(
-248b8 Aj(
-248cc A(j(
-2490a Aj!
-24913 j! 
-24951 Aj(
-2496e j  
-2499e jAj-
-249ac jAj-
-249d2 Aj(
-249e2 tA@kA
-24a7a A,j(
-24b55 Aj(
-24bb3 Aj(
-24bea Aj(
-24c16 A|j"
-24c20 A?qA[jA
-24c3b A?qA)F
-24c54 trA(r6
-24cd9 Aj(
-24ceb Aj(
-24d0d A@k!
-24d18 A<j(
-24daa A;jA
-24dee jAHj"
-24e84 A-Iq
-24ef6 A,j"
-24f5e A4j"
-24fa1 t"A~F
-24fb1 Aj(
-24fe1 E A
-24fec A3j,
-2503b Aj"
-2504f  jj6
-25129 A@k!
-25130 A8j!
-25137 A0j! 
-2513e A(j!
-25145 A j!
-25292 A,j(
-252b5 A,j(
-252d8 A,j(
-252fb A,j(
-2531e A,j(
-25341 A,j(
-25364 A,j(
-25387 A,j(
-253aa A,j(
-253cd A,j(
-253f0 A,j(
-25413 A,j(
-25436 A,j(
-25461 A,j(
-25498 A,j(
-254c8 A j$
-254d8 Aj"
-254e0 A,j(
-254ed A@k(
-2557f A j$
-25592 A(j"
-255a5 A,j(
-255f6 A.j-
-25601 A0j"
-25616 A0j"
-25653 Aj(
-256cd A j!
-25741 A.j-
-2574c A0j"
-25761 A0j"
-257df Aj(
-2580a Aj(
-25836 Aj(
-258b5 Aj(
-258f4 A j"
-2592b A? 
-25982 tj 6
-259c2 A.j-
-25a24 Aj(
-25a93 tj 6
-25ab6 A j$
-25abd A(j"
-25aeb A j"
-25ba4 Aj"
-25cb5 A.j,
-25cc5 Aj"
-25ccd A8j(
-25df3 A,j(
-25e07 A8j(
-25e0f Aj!
-25e3b A,j(
-25e86 jAj 
-25e8f A.j,
-26011 Aj(
-260be A.j,
-260ce Aj(
-260d4 A8j(
-26117 Aj(
-26176 A~qA
-261b8 Aj(
-2621a Aj(
-2626f Aj(
-262cd Aj(
-26336 Aj(
-26394 Aj(
-26400 A,j(
-26445 Aj 
-2646b A j"
-264ba A(j"
-264c6 A,j"
-264ce A&j"
-26680 AjA
-266e9 AjA
-26711 AjA
-26739 AjA
-26761 AjA
-267a3 AjA
-267ec A j"
-2683f A0j-
-26856 AjA
-26890 A j"
-268f1 A j"
-26b2e A&j"
-26b54 j! 
-26b60 A j!
-26c08 A&j"
-26c64 Aj(
-26c89 A|j"
-26c93 A?qA[jA
-26cdd Aj(
-26cf6 A?qA!G
-26d58 Aj(
-26dba Aj(
-26e00 A0j"
-26e3a Aj(
-26e8e A.j-
-26e99 A0j"
-26ef9 Aj(
-26f5b Aj(
-26f95 Aj"
-26fb3 Aj(
-27011 Aj(
-2708c Aj(
-270ea Aj(
-2712b A(j(
-27146 A.j,
-27156 Aj(
-2715c A8j(
-271fa A8j(
-27204 A(j(
-27211 A<j"
-2721d A,j"
-27237 A,j(
-27270 Al 
-2728b Al 
-272aa Al 
-272d5 A,j(
-272db Aj(
-272e3 A1j-
-27300 A0j,
-27332 A(j(
-27362 A,j(
-273df A(j(
-2740b A.j-
-27416 A0j"
-2742b A0j"
-27482 Aj(
-274c0 Aj(
-274c6 A,j(
-2754c A,j"
-2755a A j"
-27667 Aj(
-2766f A1j-
-2768e A0j,
-276b1 A(j"
-276bb A.j"
-276e2 Aj"
-276ea A8j(
-276f7 A(j(
-2770f A}jA
-27719 AljA
-27731 A~jA
-2773d Al 
-27745 j 6
-27759 Al 
-27761 j 6
-27792 A j"
-27820 Aj(
-278d3 A8j(
-2791d A.j"
-2794c Aj(
-27952 A8j(
-2795f A(j(
-27982 Al 
-2799f A0j"
-27a2e Aj(
-27aff trA/r
-27bc7 A.j-
-27bd4 A0j"
-27c00 A.j-
-27c13 A0j"
-27c5e Aj(
-27c81 Aj(
-27ce8 @ (
-27cf4 @  
-27d08 Aj(
-27d66 Aj(
-27d9e Aj"
-27dac @ A
-27dde Aj(
-27e03 A|j(
-27e0b A?qA[jA
-27e23 A?qA)G
-27e64 Aj(
-27e89 A|j(
-27e91 A?qA[jA
-27ea9 A?qA)G
-27f2a Aj(
-27f8c Aj(
-28038 Aj(
-28096 Aj(
-280ed Aj(
-28121 A|j"
-2812b A?qA[jA
-28146 A?qA)F
-2815f trA(r6
-28182 @A>!
-281fb Aj(
-28213 Aj(
-28255 A|j"
-2825f A?qA[jA
-2827a A?qA)F
-28298 rA(r
-282c6 @A>!
-2833f Aj(
-28357 Aj(
-28373 @ A
-2839a Aj(
-283ce A|j"
-283d8 A?qA[jA
-283f3 A?qA)F
-2840c trA(r6
-284a5 Aj(
-284bd Aj(
-284d2 @ A
-28529 A|j"
-28533 A?qA[jA
-2854e A?qA)F
-2856c rA(r
-28610 Aj(
-28628 Aj(
-2863d @ A
-286b3 Aj(
-286fd Aj(
-2873b A0j"
-28780 Aj(
-287b0 A0j"
-287db Aj(
-28830 A.j-
-2883b A0j"
-28850 A0j"
-2888d Aj(
-288cd A0j"
-288f9 Aj(
-28945 Aj(
-2895b A?qA
-289ee A j$
-28a2a A j"
-28a5d A(j"
-28a7c A@k(
-28acc AjA
-28b54 Aj(
-28b65 A.j-
-28ba2 A.j-
-28bad A0j"
-28bc2 A0j"
-28bff Aj(
-28c53 Aj(
-28c97 A j(
-28d27 Aj(
-28d2d A,j(
-28d9b Axj 
-28dac Axj6
-28e09 A,j"
-28e15 A(j"
-28e26 A$j"
-28e30 A8j"
-28e71 t jA
-28eaa Aj"
-28ebd j"(
-28ee1 A3j,
-28f2c Aj"
-28f46 A0j,
-28f60 A8j"
-28f8d j"A
-2901a A1j-
-29037 A0j,
-29055 A@k 
-29073 Aj"
-290a4 A jA
-290ae A$jA
-290b8 A,j"
-290cb A(j 
-290d0 A8j(
-290ed A$j 
-290f2 A<j(
-29104 Aj(
-29138 A3j,
-29186 Aj"
-29190 A j6
-2919d A0j,
-291b7 A8j"
-291df AjA
-2925c A j(
-292de A.j,
-292f1 A8j(
-29348 j" 
-2935a A j"
-293b2 A.j"
-293d9 Aj(
-293df A8j(
-293ea A(j(
-2940a AljA
-29573 A.j"
-295a4 Aj(
-295aa A8j(
-295b7 A(j(
-295d6 Al 
-295f7 A.j,
-29604 A0j"
-29630 Aj(
-29729 A$j(
-29736 jA2r
-2974b AjA
-29789 A.j-
-29794 A0j"
-297a9 A0j"
-29805 Aj(
-2987c A.j-
-29887 A0j"
-2992b A.j-
-29938 A0j"
-29956 A j$
-29968 A(j"
-29976 j"(
-2998e A(k"
-299b3 A j"
-299f3 A)A( 
-29a1d A j"
-29a3a Aj!
-29a56 A0j!
-29a64 Aj!
-29a6b A.j!
-29a80 Aj!
-29a90 j!  
-29a97 j!! 
-29a9c Aj!" 
-29aa5 j!# 
-29fbb Aj(
-2a03a A.j-
-2a045 A0j"
-2a05a A0j"
-2a097 Aj(
-2a0e2 Aj(
-2a142 Aj!
-2a149 Aj(
-2a173 Aj(
-2a1d1 Aj(
-2a24b Aj(
-2a2a9 Aj(
-2a2f3 Aj(
-2a31c Aj(
-2a339 A?qA#F
-2a368 A.j-
-2a378 A0j"
-2a3f2 A.j-
-2a3fd A0j"
-2a412 A0j"
-2a44f Aj(
-2a4d3 A0j$
-2a4e2 AyjA
-2a53c A j"
-2a598 A(j(
-2a5a0 A0j"
-2a68e Aj(
-2a6bc A,j(
-2a6c2 A&j/
-2a6d1 A(j(
-2a6f0 A(j!
-2a711 A j"
-2a764 A(j!
-2a7da  A.j-
-2a7e4 @ A0j"
-2a7fa  A0j"
-2a810 q (
-2a883  Aj(
-2a896 A(j!
-2a8cc A0j"
-2a90d Aj(
-2a931 Aj(
-2a97f A0j-
-2a996 AjA
-2a9db Aj(
-2a9ff Aj(
-2aa2c Asj 
-2aa48 rA"F
-2aa88 A.j-
-2aa93 A0j"
-2aac5 A.j-
-2aad0 A0j"
-2ab03 A.j-
-2ab0e A0j"
-2ab40 A.j-
-2ab4b A0j"
-2abd7 A.j-
-2abe2 A0j"
-2ac14 A.j-
-2ac1f A0j"
-2ac43 A%Gq"
-2acbe Aj(
-2ad20 Aj(
-2adab Aj(
-2adc4 A?qA!G
-2ade2 tA(r
-2ae24 Aj(
-2ae86 Aj(
-2aecc A0j"
-2af06 Aj(
-2af5a A.j-
-2af65 A0j"
-2afc5 Aj(
-2b027 Aj(
-2b07f Aj(
-2b0dd Aj(
-2b108 Aj"
-2b158 Aj(
-2b1b6 Aj(
-2b251 Aj(
-2b267 A?qA
-2b342 tA4r
-2b360 Aj(
-2b366 A,j(
-2b3d4 Axj 
-2b3e5 Axj6
-2b421 tA4r
-2b433 Aj(
-2b4cf A.j-
-2b4da A0j"
-2b4f0 A0j"
-2b527 Aj(
-2b56d trAr
-2b598 A.j-
-2b5be A j$
-2b5d0 A(j"
-2b707 A j"
-2b7e1 A.j-
-2b7ec A0j"
-2b801 A0j"
-2b87f Aj(
-2b8aa Aj(
-2b8d6 Aj(
-2b915 A0j"
-2b95a Aj(
-2b982 A)A( 
-2b9d8 AjA
-2ba03 A j"
-2ba71 A0j!
-2ba96 AjA
-2bacd A0j 
-2bb04 A.j-
-2bb0f A0j"
-2bb24 A0j"
-2bb61 Aj(
-2bb76 q":
-2bbc5 AjA
-2bbfc A0j 
-2bc19 A j$
-2bc2c A(j"
-2bc7b AjA
-2bca2 AjA
-2bce5 A.j-
-2bcf0 A0j"
-2bd05 A0j"
-2bd42 Aj(
-2bda0 A j"
-2bde9 A$j!
-2bdf0 A j!
-2bdf7 A0j!
-2bdfe A.j!
-2be77 j! 
-2be90 @ A
-2bee5 jA2mA
-2bf04 r! 
-2bf2d tA4r
-2c0ab Aj(
-2c123 Aj(
-2c14c Aj(
-2c186 A0j"
-2c1cb Aj(
-2c215 A.j-
-2c220 A0j"
-2c235 A0j"
-2c272 Aj(
-2c2b9 jA2mA
-2c2d1 tA1r!
-2c2fd tA4r
-2c308 A0j 
-2c32c jA2mA
-2c344 tA1 
-2c34b tA1r 
-2c37e tA4r
-2c389 A0j 
-2c39b Aj(
-2c3ed Axjr!
-2c46f AxjrA
-2c492 A0j$
-2c499 A j!
-2c4a7 A(j"
-2c4b1 A0j"
-2c50a A j"
-2c57a AjA
-2c5b1 A j"
-2c600 Aj(
-2c6aa A j"
-2c781 Aj!
-2c788 A.j,
-2c7a8 A(j(
-2c7bc Aj(
-2c7c2 A8j(
-2c7f5 Al 
-2c836 Al 
-2c85c Aj(
-2c89e AjA
-2c8fb A/j,
-2c97a Aj(
-2c9e7 AjA
-2ca17 AjA
-2ca7c Aj(
-2cb6d Aj(
-2cb90 A|j"
-2cb9a A?qA[jA
-2cbd1 A0j"
-2cc0e Aj(
-2cc6d A.j-
-2cc78 A0j"
-2cc96 tA!r
-2ccaa Aj"
-2ccd8 Aj(
-2ccfd A|j"
-2cd07 A?qA[jA
-2cd23 A?qA)F
-2cd3c trA(r6
-2cd84 Aj(
-2cda9 A|j"
-2cdb3 A?qA[jA
-2cdcf A?qA)F
-2cde8 trA(r6
-2ce59 A0j"
-2cea8 Aj(
-2cf54 Aj(
-2cff0 A4j"
-2d031 A,j(
-2d04d Aj(
-2d088 A3j,
-2d0d7 Aj"
-2d128 j :
-2d130 A0j"
-2d17f Aj(
-2d1d4  GA
-2d1e1 A,j!
-2d23b Aj(
-2d276 A3j,
-2d2ac Aj"
-2d2f9 jA=:
-2d34b Aj(
-2d3d1  GA
-2d3f9 A4j"
-2d43a A,j(
-2d456 Aj(
-2d491 A3j,
-2d4e0 Aj"
-2d539 A0j"
-2d588 Aj(
-2d5e9 E! 
-2d5ee A,j!
-2d6cc Aj(
-2d707 A3j,
-2d73d Aj"
-2d7fa Aj(
-2d888 Aj(
-2d8c3 A3j,
-2d8f9 Aj"
-2d998 Aj(
-2da56 Aj(
-2da91 A3j,
-2dae0 Aj"
-2db7f Aj(
-2dc44 A4j(
-2dc9f A4j(
-2dcf8 A,j(
-2dd53 Aj(
-2dd89 A3j,
-2ddd8 Aj"
-2de10 Aj(
-2de6b Aj!
-2de74 j! 
-2de91 @ (
-2df3c A@k 
-2df59 Aj!
-2df62 j! 
-2df7d @ (
-2e046 Aj!
-2e04f j! 
-2e06a @ (
-2e120 Aj!
-2e129 j! 
-2e144 @ (
-2e1fa Aj!
-2e203 j! 
-2e21e @ (
-2e2d4 Aj!
-2e2dd j! 
-2e2f8 @ (
-2e3be Aj(
-2e3cf j"(
-2e3f9 A3j,
-2e448 Aj"
-2e45a Aj 
-2e464 A0j 
-2e47b j! 
-2e487 Aj!
-2e55c j! 
-2e561 Aj!
-2e64b Aj(
-2e686 A3j,
-2e6d5 Aj"
-2e6f3 A,j 
-2e75d j! 
-2e769 Aj!
-2e832 j! 
-2e83e Aj!
-2e8fe j! 
-2e90a Aj!
-2e9ca j! 
-2e9d6 Aj!
-2eaab  Aj!
-2eb26   (
-2ebf8 Aj! 
-2ece2 Aj(
-2ed1d A3j,
-2ed6c Aj"
-2ed8a A8j 
-2ede2 Aj(
-2ee13 A3j,
-2ee4a Aj"
-2ee62 A0j,
-2ee7c A8j"
-2ef3e Aj!
-2f028 Aj(
-2f063 A3j,
-2f0b2 Aj"
-2f0d0 A(j 
-2f11d j! 
-2f122 Aj!
-2f1ee j! 
-2f1f3 Aj!
-2f2ec Aj!
-2f3d0 j! 
-2f3d5 Aj!
-2f4a6 A$j 
-2f4c3 Aj!
-2f5ad Aj(
-2f5ea A3j,
-2f63b Aj"
-2f657 A4j 
-2f67a Aj!
-2f74c Aj!
-2f836 Aj(
-2f853 Al"
-2f873 A3j,
-2f8c4 Aj"
-2f8e2 A<j 
-2f8fb Al 
-2f943 Aj!
-2fa13 j! 
-2fa18 Aj!
-2fada Alj 
-2faf8 Aj!
-2fbb1 AljA
-2fbd2 Aj!
-2fc8b AljA
-2fd04 Aj!
-2fe06 Aj!
-2fedb Aj! 
-2ffff jA}K
-3000d Aj(
-30046 A3j,
-30090 Aj"
-300c3 Aj"
-300fb A3jA
-30110 Aj"
-3012a A3jA
-3014b Aj(
-30161 Aj(
-30170 A2j,
-3019a Aj"
-301a8 A3j,
-301d5 A1j,
-3022c A3j-
-30236 A2j"
-30249 A1j"
-30273 Aj(
-3028a A2j"
-302ad A1j"
-302b5 tAcq
-302ce tAcqE
-3033f Aj(
-30345 A$j
-30361 A rA6F
-303a4 Axj"
-303c2 Aj"
-30411 A|jA
-3045c Axj6
-304b4 A|j 
-304be jAj(
-305b3 Aj"
-30648 Aj"
-30674 jj6
-306bd j" 
-30722  Fr
-307bf  Gq
-30808 Aj"
-30812 Aj"
-30823 A3j,
-30841 jj6
-30853 A(j!
-3085a A j!
-30876 A0j!
-308e2 A$j!
-308f0 Auj!
-308fe Aj!
-30905 A#j!
-30924 G  
-30966  Fr
-30986 Aj"
-30997 A3j,
-309b5 jj6
-30a50 Aj"
-30a61 A3j,
-30a7f jj6
-30b38 Aj"
-30b49 A3j,
-30b67 jj6
-30bc9 Aj"
-30bda A3j,
-30bf8 jj6
-30c50 Axj!
-30c5d A|j(
-30c7e Aj"
-30c8f A3j,
-30cad jj6
-30cc2 Axj!
-30cf0 Axj!
-30cf7 Apj!
-30d0f Aj(
-30d39 Axj6
-30d79 Aj"
-30d8a A3j,
-30da8 jj6
-30e67 Aj"
-30e78 A3j,
-30e96 jj6
-30f2e Aj"
-30f3f A3j,
-30f5d jj6
-30f9d Axj!
-3100b Aj!
-31012 A$j!
-3102e A j!
-31035 A"j!
-3103c A!j!
-3104a A#j!  
-31053 j! 
-31058 A-j!
-3105f Aj!
-3106f j!! 
-31077 j!" 
-3107c A'j!
-31085 j!# 
-3108a Aj!$ 
-3111a A@k(
-311e6 : "A
-31225 jAHj"
-312af E"% 
-312b4 A-Iq
-3146e A?qA
-31614 Aj"
-31697 Aj"
-316a1 A j6
-316bf A8j"
-316e1 Aj"
-316fb j"A
-31891 Aj(
-31897 A$j(
-318ac Aj(
-318e2 Aj(
-3196a Apj6
-31a2b A|j(
-31a81 Aj!
-31ab2 Atj(
-31ae5 Axj"
-31afd A|j(
-31b2b Axj6
-31b52 Atj(
-31b78 A$j!
-31b8d A rA6G
-31bd6 Axj"A
-31bee A|j(
-31c1d Axj6
-31c3a Axj6
-31c4b Axj!
-31c52 Apj!
-31c6a Aj(
-31c94 Axj6
-31ca1 Aj"
-31cb2 A3j,
-31cd0 jj6
-31d28 Axj"
-31d3a A|j(
-31d54 Axj 
-31d66 A|j 
-31d7b Aj"
-31d8c A3j,
-31daa jj6
-31eaf Axj!
-31eb6 A|j(
-31ed8 Aj"
-31f04 jj6
-32012 A$j6
-32049 Aj"
-32075 jj6
-32208 Aj(
-3220e A$j
-3222a A rA6F
-32296 Aj(
-32304 Aj(
-3230a A$j!
-32328 A rA6F
-324c2 Apj(
-324d9 Axj 
-324e6 A|j 
-324fc Axj"
-3250b A|j(
-32518 Apj!
-32524 Apj!
-3255e Axj!
-325e6 A&j"
-32639 A$j"
-3264d AxjA
-32778 Aj"
-327a4 jj6
-3286c Axj!
-32873 A|j(
-3289b Aj"
-328c7 jj6
-32931 jA!:
-3294e Aj 
-32972 A jA
-3297c A@kA
-32986 A&jA
-32990 A4jA
-3299a A(jA
-329a4 A,jA
-329ae A)jA
-329b8 A0jA
-329c2 A8jA
-329cc A$jA
-32a9a vA!j 
-32c82 Aj"
-32cb9 A3j,
-32d04 Aj"
-32d21 A jA(6
-32d37 AjA
-32d55 A$jA
-32d5f A,jA
-32d69 A4jA
-32d73 A<jA
-32f77 A3j,
-32fc5 Aj"
-32fcf A j6
-32fdc A0j,
-32ff6 A8j"
-3301e Aj"
-33047 j"A
-3305e A$j 
-33068 A(jA
-330b7 Aj(
-33154 A3j,
-3319e Aj"
-331a8 A j6
-331b5 A0j,
-331cf A8j"
-331f7 AjA
-3326a Aj(
-3332b A r:
-33368 A r:
-333a7 A r:
-333af A3jA
-333d0 Aj"
-33410 A j(
-3342c Aj"
-33484 Aj"
-33503 Aj(
-33534 Aj"
-33578 A j(
-33594 Aj"
-335d4 Aj"
-3360c A<j"
-336b1 A8j"
-336d3 Aoq:
-336db A1j-
-336f0 A0j,
-3371c A0jA
-33726 A2jA
-33730 A0j-
-33745 A2j,
-337f4 A0j-
-337fe A2j,
-33842 A8j"
-3384f @A}!
-338c4 A j"
-338e9 A0j-
-338fe A2j,
-33a57 Aj(
-33b30 Aj(
-33d81 Aj(
-33de9 Aj(
-33e7b Aj(
-33f40 Axj 
-33f4d A|j 
-33fba Axj 
-33fc7 A|j 
-34029 Aj(
-340f5 A j"
-3419c A|j(
-341ad Apj6
-341bd Axj(
-341d3 Apj6
-341fc Apj6
-3420c Aj(
-34218 A{q:
-3423f Apj6
-342c6 Aj(
-3432c Aj(
-34487  Aj(
-34528 Aj 
-34554 AjA
-34570 AjA
-345bd A&j"
-34610 A$j"
-34624 AxjA
-346d9 Aj(
-34788 Aj(
-347d4 Aj(
-3480f Aj 
-34957 Aj(
-3495f Aj"
-34970 A3j,
-3498e jj6
-34a24 Aj(
-34ba6 Axj"
-34bb8 A|j(
-34bd2 Axj 
-34be4 A|j 
-34c35 Aj(
-34c3b A$j
-34c4e A rA6F
-34ca3 Axj"
-34cb5 A|j(
-34d7f Aj(
-34d87 Aj"
-34d98 A3j,
-34db6 jj6
-34e4e Aj(
-34e56 Aj"
-34e67 A3j,
-34e85 jj6
-34ee5 F"E
-34fbd Axj"
-34fec A|j(
-35114 Aj(
-3511c Aj"
-3512d A3j,
-3514b jj6
-35290 A$j"
-3529c A&j"
-352a7 A&j/
-3532b A)j! 
-35332 Aj!
-35341 A j!
-353fb Axj(
-35406 A|j(
-35427 A$j,
-354aa A j(
-354bf A r:
-354c7 A%j 
-35575 Axj(
-35580 A|j(
-355cd A&j/
-35616 AxjA
-3566b A%jA
-357f0 A j(
-35826 A qE
-3582e A%jA
-3583b AGqA
-35968 A|j(
-35970 A?q!
-35983 A?qA
-359c3 Axj!
-359f5 A|j(
-35a14 A|j(
-35a27 Axj(
-35a42 Axj6
-35a9b Aj(
-35ac0 Aj(
-35af0 Aj(
-35b66 Apj"
-35b7b Ahj 
-35b80 Axj(
-35b8b Alj 
-35b90 A|j(
-35bcf Axj(
-35be5 A|j(
-35cc3 Aj(
-35db8 Aj"
-35dc2 Aj"
-35dd3 A3j,
-35df8 jj6
-35e37 A3j,
-35e82 Aj"
-35e9a A0j,
-35eb4 A8j"
-35ef1 Aj 
-35f16 A j"
-35f22 A@kA
-35f2c A&jA
-35f36 A4j"
-35f42 A(j"
-35f4e A,j"
-35f5a A)jA
-35f64 A8jA
-35f6e A$jA
-35f8f A(j,
-35f9c A,j(
-35fab A4j(
-35fb6 A0j 
-35ff2 A3j,
-3603d Aj"
-3606a AjA
-36088 A$jA
-36092 A,jA
-3609c A4jA
-360a6 A<jA
-362d7 Aj(
-362df Aj"
-362f0 A3j,
-3630e jj6
-36342 Aj(
-3634a Aj"
-3635b A3j,
-36379 jj6
-363ac Aj(
-363b4 Aj"
-363c5 A3j,
-363e3 jj6
-36403 Aj(
-3640b Aj"
-36433 A3j,
-36451 jj6
-36475 A3j,
-36493 jj6
-364b5 Aj(
-364bd Aj"
-364ce A3j,
-364ec jj6
-36573 Aj(
-366c4 Aj(
-3673a Aj(
-3676e Axj"
-3677a u"A
-36823 Aj(
-3691b A~j"
-3694d Aj(
-3699e Aj(
-36a21 Axj(
-36a31 A|j(
-36a9d Aj(
-36b13 Aj(
-36b4e Axj"
-36c1b Aj(
-36c96 Aj(
-36ce7 Aj(
-36d84 Aj(
-36dd5 Aj(
-36ecf Aj(
-36f45 Aj(
-36f79 Axj"
-36fce Aj(
-3700a Aj(
-370ba Axj"
-3713b Aj(
-3718c Aj(
-3721e Aj(
-3726f Aj(
-37354 Aj(
-373ca Aj(
-373fe Axj"
-37468 Aj(
-374a4 Aj(
-3755a Axj"
-37631 Aj 
-3764b Axj 
-37655 Axj 
-37669 Apj"
-376a8 Atj 
-376ed Axj(
-376fd A|j(
-3770d Axj6
-3775d A j$
-3779f Aj(
-378f0 Aj(
-3791d Axj6
-37943 k"A
-379a5 = kL
-37a25 Aj(
-37a76 Aj(
-37b0c Aj(
-37b5d Aj(
-37e2f jA jA
-37e41 A`j!
-37f07 Aj(
-37f24 Aj(
-37f37 Aj(
-37fd8 A0j$
-38099 A j"
-3896e j! 
-389b3 A@k!
-389ba A8j!
-389c1 A0j!
-389c8 A(j!
-389cf A j!
-38d2f AjA
-38f18 @  
-394d0 A)lA
-39500 tAj
-39540 A+lA
-39570 tAj
-395ab A-lA
-395db tAj
-39650 A0j$
-396b9 A<j"
-39735 0nk 
-399fe jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
-39c88 A@k!
-39d92 G"A
-3a48b A~j"
-3aadf A qE
-3ad7c Gr! 
-3ad82 AFA
-3b39d Aj(
-3b3c2 Aj(
-3b3e7 Aj(
-3b40c Aj(
-3b431 Aj(
-3b456 Aj(
-3b47b Aj(
-3b4a0 Aj(
-3b4c5 Aj(
-3b4ea Aj(
-3b50f Aj(
-3b534 Aj(
-3b559 Aj(
-3b57e Aj(
-3b5a3 Aj(
-3b5c8 Aj(
-3b6e5 APjA
-3b8c6 APjA
-3bc60 j"!
-3bd28 A j$
-3c5ab jjjjjjjjjjjjjjjjjjjjjjjjjjjjj 
-3c6f1 A<F 
-3c6f6 A<Hq
-3c951 A=F 
-3c956 A<Iq
-3c9f8 APjA
-3ca0f qA.G
-3ca24 APjA
-3ca4e A rA
-3ca59 rA,Fr 
-3ca60 A?Fr 
-3ca6d A*Fr 
-3ca75 rA/Fr 
-3ca7c A-Fr 
-3ca89 A%Fr 
-3ca96 A&Fr 
-3caa5 xFr 
-3caaf xFr 
-3cab9 xFr 
-3cac0 xFr 
-3cac7 rA>Fr 
-3cad3 xFr 
-3cadd xFr 
-3cae4 xFr 
-3cae9 A=Fr 
-3caf1 xFr 
-3cafb xFr 
-3cb02 xFr 
-3cb09 xFr 
-3cb1a xFrr!
-3cc1a APjA
-3cc31 qA.F
-3cc3f APjA
-3cc69 uA-k
-3ccf2 qA0F
-3cd08 A rA
-3cdad APjA
-3ce24 qA.F
-3ce2f APjA
-3ce70 APjA
-3ce82 A.Fr
-3cfa1 A=F 
-3cfa6 A<Iq
-3d0f8 jA":
-3d20a jA':
-3d2ec qA=G
-3d317 uA!k
-3d4df qA.Fq
-3d50b uA<k
-3d53b qA<G
-3d55c qA>G
-3d5aa uA<k
-3d5f8 qA>F 
-3d601 qA>Fq"
-3d60a A<Fq
-3d628 A>F"
-3d632 qA<F 
-3d63b qA<Fqq
-3d684 uA<k
-3d694 qA<G
-3d6d9 qA>F
-3d78a qA.Fq
-3d7ad qA/F 
-3d7b6 qA/Fq
-3e22c AFr
-3e27f Aj!
-3e30f Aj!
-3e4fe Aj(
-3e504 Aj(
-3e5ad Aj(
-3e5b3 Aj(
-3e5bd @jjj 
-3e73e Aj(
-3e83c AjA
-3e8aa Aj 
-3e976 J q
-3e986 j! 
-3e9a2 @ (
-3ea3e A j"
-3eaa5 AjA
-3eae7 Al 
-3eafd Al 
-3eb0a Al 
-3eeee uA?J
-3efa3 vA?q"
-3efde tA0q!A
-3f012 q A
-3f021 uA?J
-3f05d tA<q!
-3f0a0 uA?J
-3f0ce A?q"
-3f218 uA?J
-3f390 uA?J
-3f483 uA?J
-3f58a uA?J
-3f691 uA?J
-3f707 A?qr:
-3f716 j!A
-3f784 A}jA
-3fb8c APjA
-3fba9 uA k
-3fc91 Abj 
-3fc98 ARjA
-3fca9 AxqA
-3fcca A|q"
-3fd42 AhjA
-3fda1 A|q"
-401a1 A}jA
-40492 A j$
-40868 APjA
-4087f A_qA
-408a0 uA-k
-40d6a rA~A~
-414ae A-G!
-414be qA G 
-414c9 uA-Hq 
-414d0 AFjA
-432d3 APjA
-43309 AIjA
-434b8 Aj!
-434c1 j! 
-43583 Aj(
-43639 @  
-4377c |jrA
-437b2 Aj!
-4381e j!A
-4389f Aj(
-43ddc A j(
-43e08 A(j(
-43e1f A$j(
-44030 A~j!
-44095 jA~ 
-442c9 jA~ 
-442f6 jA~ 
-4523d tA qA
-452ed qrrrrrrrrrrrrrrr!
-455a6 AvA
-4568a vrrr6
-457e8 AyjH
-4582a AyjH
-45865 j! 
-4586a Aj!
-45fb8 A~F!
-47313 A~j6
-473de A~j6
-474c7 A~j6
-47630 A~j6
-477d4 A~j6
-4787e Aj(
-4788c }jj"
-478c4 AvA
-47993 A~j6
-47a3a Aj(
-47a48 }jj"
-47a82 AvA
-47d97 A@k!
-47fe6 ApjA
-47ff8 ARjA
-481be A`jA
-48301 AxqA
-48aea Aj!
-48bc1 APjA
-48ff4 rA A
-492ce tjAxj"
-493cf A j$
-493ee Aj"A
-494d8 sjjj,
-49636 sjjj,
-49737 Errr
-49776 A$j(
-4979e A j(
-497b4 k" 
-497b9 A(j(
-497e7 k"A
-49829  lA
-4983a j! 
-49866 @ (
-4988d tAqAs!
-4991a tuqq 
-49927 sqrA
-49999 sqrA
-499df A j$
-499fe Aj"
-49a0c j" 
-49ae5 tAqAsu 
-49b49 tuqq 
-49b56 sqrA
-49bd3 qqrA
-49c17 A j$
-49c2c j" 
-49c36 Aj"
-49d30 tAqAsu 
-49d94 tuqq 
-49da1 sqrA
-49e2d qqrA
-49e87 A j!
-49e8e A$j!
-49e95 A(j! 
-49edf @ (
-49ef0 tAqAsu 
-49f42 tuqqrA
-49f7f @ (
-49f90 tAqAsu 
-49fe2 tuqqrA
-4a018 @ (
-4a029 tAqAsu 
-4a07b tuqqrA
-4a0b1 @ (
-4a0c2 tAqAsu 
-4a114 tuqqrA
-4a14c @ (
-4a15d tAqAsu 
-4a1af tuqqrA
-4a1e7 @ (
-4a1f8 tAqAsu 
-4a24a tuqqrA
-4a28c tAqAsu 
-4a2de tuqqrA
-4a31a @ (
-4a32b tAqAsu 
-4a37d tuqqrA
-4a3e0 A j(
-4a3ef A$j(
-4a3fe A(j(
-4a411 tAqAsu 
-4a42e qErE
-4a46f tuqqrA
-4a48c A$j(
-4a49d A(j(
-4a4ce A j(
-4a505 tkAqu"
-4a5c5 qqrA
-4a659 tvqqrA
-4a68e jA|qj!
-4a6c7 jA|q"
-4a6ec kA|q 
-4a77e qvqqrA
-4a7f9 ||}!!B
-4a80d |}!"B
-4a815 }!# 
-4a847 A j!
-4a84e A$j!
-4a855 A(j! 
-4a873 B~~~!
-4a8b8 @ (
-4a8c9 tAqAsu 
-4a91b tuqqrA
-4a934  %|B
-4a93e  $|B
-4a972 @ (
-4a983 tAqAsu 
-4a9d5 tuqqrA
-4aa18 @ (
-4aa29 tAqAsu 
-4aa7b tuqqrA
-4aab9 @ (
-4aaca tAqAsu 
-4ab1c tuqqrA
-4ab3f | !W
-4ab4e | #W
-4ab58 } "U
-4ab60   |"
-4ab7f   |"&!
-4ab8a | &|!
-4abfe k"A
-4ac3c A j(
-4ac7c A$j(
-4ac91 A(j(
-4acbd A(j(
-4acd6 A$j(
-4acf1 q A
-4ad56 ||}!
-4adbf B~~~!
-4ae0a j" 
-4afe8 A j(
-4b079 vjjk!
-4b0ce A~ll!
-4b113 k" 
-4b14f j"!
-4b15f  j 
-4b194 j"!
-4b19b  j!
-4b1af j"!
-4b1b6  j!
-4b282 A j(
-4b2a1 n"k 
-4b2aa  j 
-4b2c3 A$j(
-4b2d5 A(j(
-4b315  H"
-4b36d A(j(
-4b37a A$j(
-4b408 A(j(
-4b412 A$j(
-4b657 A j(
-4b67c A(j(
-4b690 A$j(
-4b71d u! 
-4b73c A j(
-4b751 @  
-4b764  j 
-4b77d A$j(
-4b78f A(j(
-4b82c A(j(
-4b842 A$j(
-4b8b9 A@k!
-4babb Aj(
-4bad6 jjj 
-4bb02 Aj(
-4bb1d jjjj 
-4bb52 Aj(
-4bb6d jjjjj 
-4bbab Aj(
-4bbc6 jjjjjj 
-4bc0d Aj(
-4bc28 jjjjjjj 
-4bc50 A j(
-4bc78 Aj(
-4bc93 jjjjjjjj 
-4bcbc A$j(
-4bcc4 A j(
-4bcec Aj(
-4bd07 jjjjjjjjj 
-4bd31 A(j(
-4bd39 A$j(
-4bd41 A j(
-4bd69 Aj(
-4bd84 jjjjjjjjjj 
-4bdaf A,j(
-4bdb7 A(j(
-4bdbf A$j(
-4bdc7 A j(
-4bdef Aj(
-4be0a jjjjjjjjjjj 
-4be3d A0j(
-4be45 A,j(
-4be4d A(j(
-4be55 A$j(
-4be5d A j(
-4be85 Aj(
-4bea0 jjjjjjjjjjjj 
-4bed5 A4j(
-4bedd A0j(
-4bee5 A,j(
-4beed A(j(
-4bef5 A$j(
-4befd A j(
-4bf25 Aj(
-4bf40 jjjjjjjjjjjjj 
-4bf76 A8j(
-4bf7e A4j(
-4bf86 A0j(
-4bf8e A,j(
-4bf96 A(j(
-4bf9e A$j(
-4bfa6 A j(
-4bfce Aj(
-4bfe9 jjjjjjjjjjjjjj 
-4c040 Aj 
-4c06c AH6
-4c081 A j 
-4c08e A$j 
-4c09b A(j 
-4c0a8 A,j 
-4c0b5 A0j 
-4c0c2 A4j 
-4c0cf A8j 
-4c0dc A<j 
-4c1f4 A$j(
-4c207 A(j(
-4c237 A j(
-4c400 tAqAsu 
-4c416 quqq 
-4c423 sqrA
-4c479 tAqAsuqE
-4c4b7 sqrA
-4c567 u" 
-4c5ef A$j(
-4c609 A(j(
-4c647 A j(
-4c64d "H"
-4c654  H"
-4c6f4 |"    
-4c722 |"    
-4c752 "    
-4c77f "    
-4c794 q! 
-4c8f2 qqrA
-4c9ee qqrA
-4cad8 tAqAsu 
-4cb36 tuqq 
-4cb43 sqrA
-4cc1d tAqAsu 
-4cc7b tuqq 
-4cc88 sqrA
-4cced A j(
-4ccfe A$j(
-4cd1e A(j(
-4ce04 qvqqrA
-4ce89 qqrA
-4cf76 Aj(
-4cfe7 Aj(
-4d323 A F 
-4d36e q!A
-4d3c5 lj  
-4d49c A Fq
-4d4af j! 
-4d4c5 @ (
-4d53b trr6
-4d5ed q!A
-4d642 lj  
-4d8c3 q!A
-4d9d4 lj"tA
-4da40 A q"
-4da88 trr 
-4dc33 A@kB
-4df5b A~J A~Jq
-4e035  k 
-4e068 J A
-4e223 APj"
-4e270 APj"
-4e2c8 APj"
-4e2e6 Apjj6
-4e318 APj"
-4e336 Apjj6
-4e372 APj"
-4e390 Apjj6
-4e3a4 Apj 
-4e3b0 APj"
-4e456 AOj"
-4e4b5 APj"
-4e51e APj"
-4e5c2 APj"
-4e5f9 APj"
-4e67d APj"
-4e6c6 qA!F
-4e6fa APj"
-4e72e APj"
-4e788 APj"
-4e7d5 APj"
-4e817 APj"
-4e85c APj"
-4e897 APj"
-4e9e4 APj"
-4ea1e APj"
-4ea59 APj"
-4ea94 APj"
-4eae0 APj"
-4eb1a APj"
-4eb55 APj"
-4eb90 APj"
-4ec48 APj"
-4ec82 APj"
-4ecbd APj"
-4ecf8 APj"
-4ed99 A.F!
-4eda0 A:F!
-4edb1 
-4edcf rA.F
-4ede9 rA;F
-4ef94 APjA
-4efad qAPj!
-4efbf APjA
-4efe1 lAPj 
-4f094 jFrA
-4f0a8 jFrA
-4f0e7 jFrA
-4f0fb jFrA
-4f13a jFrA
-4f14e jFrA
-4f18d jFrA
-4f1a1 jFr!
-4f1b9 A?A< 
-4f22c ljA j!
-4f2e4 APj"
-4f33b APj"
-4f367 APj"
-4f3aa APj"
-4f3fb ljA.6
-4f445 A I! 
-4f4bb G qE
-4f589 APj"
-4f5c6 APj"
-4f621 APj"
-4f684 ljA$j 
-4f6dc j! 
-4f70d qA-F
-4f735 qAPj 
-4f73d APjA
-4f752 Alj"
-4f9b8 APj"
-4f9e4 A~j 
-4f9ed tkj6
-4f9fc Axjj6
-4fa1d APj"
-4fb78 A|j 
-4fe4c vA<qA
-4ffc7 t! 
-50027  jA
-500f3 A j(
-50103 A q6
-5026b A|j"
-50329 A|j"
-50382 AyjA
-506d7 Aj(
-50708 Aj(
-5080f ljA(j"
-50837 ljA,j 
-50854 ljA0j 
-50871 ljA4j 
-50888 ljA$j 
-50895 A?q6
-508a8 ljA(j"
-50936 ljA j 
-50fda qrrr!
-50fea ljA$j 
-513f5 tjvA
-5140e tjvA
-51497 rA A
-51603 GqqqE
-51838 q! 
-51925  E!
-51967  E"
-51a64 JqqE
-51a78  jj!
-51a8e @kj!
-51bd6 Aj!
-51bdf q! 
-51dd4  jj 
-53197 JrqE
-5325b Aqj!
-53262 A{j!
-535d2 A^j"
-535e6 APj"
-53618 AbjA
-53634 AKjA
-53650 A\j"
-5367d ACjA
-5368d AJj"
-53696 ALj"
-536da AujA
-537d7 A^j"
-537eb APj"
-5381d AbjA
-53839 AKjA
-53855 A\j"
-53882 ACjA
-53892 AJj"
-5389b ALj"
-538df AujA
-55240 lAXj"A
-552a7  j"
-55302  j"
-5535d  j"
-55541 Acj!
-5556c Akj"
-555b5 Auj"
-57b61 mljA
-5810b Gqr!
-58112 A|jA
-598c2 qvq 
-598ed qvq 
-59b01 A~j!
-5a18d sqr"
-5a1e4 sqr"
-5a23b sqr"
-5a416 sqr"
-5a46d sqr"
-5a4c4 sqr"
-5a51b sqr"
-5a5e1 sqr"
-5a7b3 sqr"
-5a80a sqr"
-5a8bf A j6
-5abd5 A(j6
-5aee1  j!! 
-5af19 A0j6
-5b221 A8j6
-5b50b A@k6
-5b5c3 tj"N
-5b5da tA~jm!
-5b608 m! 
-5b70d j!A
-5b719 @ !
-5b7b1 k! 
-5b7e3  t 
-5b829 j" 
-5b853 A}j!
-5b891 j! 
-5b901 t"A
-5b94a sq A
-5ba13 j"A
-5ba29 sqr:
-5ba99 j! 
-5bac7 A|j!
-5bb78 t q
-5bbe3 j"A
-5bc0f @ !
-5bc4a A~j 
-5bc5c A~j"
-5bc69 @ A
-5bc6e j" 
-5bc81 k"A
-5bd4f sqr"
-5c3ca  A q
-5c825 trr"
-5c9ba t j/
-5ca3d ojj,
-5cab6 jjn"
-5cb1c j! 
-5cb21 A j!
-5cb4d t j 
-5cb6e t j(
-5cd3a t j(
-5cd66 t j 
-5cd73 t j(
-5cec6 FqrE
-5d461 qA<H
-5d4ad qrk 
-5d4e4 kjA8F
-5d4ef jAHjA
-5d6c6 Aj 
-5d811 A@kB
-5d8ed A8j 
-5d8fe A@kA
-5d913 A@kA
-5d953 A4j(
-5d968 A$l 
-5d981 A$l 
-5d986 jA j(
-5dab7 Al 
-5dbf8 A8j(
-5dc1c A<j(
-5dc39 Al 
-5dd99 A@kA
-5ddb3 A@kA
-5ddd6 A@k(
-5ddfb A8j(
-5de13 A@kA
-5de40 Aj 
-5de5d Aj(
-5de72 A@kA
-5deb0 A@k(
-5ded5 A8j(
-5def8 A@k(
-5df1d A8j(
-5dfac A@k(
-5dfd1 A8j(
-5dfee Aj!
-5e03d A@k(
-5e062 A8j(
-5e086 A@kA
-5e098   (
-5e0d5 A4j(
-5e0e4 A@kA
-5e0ff A@kA
-5e11b A j 
-5e125 A$j 
-5e12f A(j 
-5e139 A,j 
-5e146 A0j!
-5e16e Aj(
-5e18c A@kA
-5e1b4 A@k(
-5e1d5 A8j(
-5e1f0 j" 
-5e202 A@k(
-5e227 A8j(
-5e24a A@k(
-5e26f A8j(
-5e292 A@k(
-5e2b7 A8j(
-5e2da A@k(
-5e2ff A8j(
-5e340 A@k(
-5e367 A8j(
-5e37e Aj!
-5e387 j! 
-5e3db A@k(
-5e400 A8j(
-5e424 A@kA
-5e444 A@k(
-5e46b A8j(
-5e48e A@kA
-5e4ad A4j 
-5e4df A@k(
-5e506 A8j(
-5e528 Aj"
-5e56d A$jA
-5e578 A,jA
-5e582 A0jA
-5e5ad A@kA
-5e5cf A,j"
-5e5f4 A@k!
-5e5fb A0j"
-5e622 A@k(
-5e649 A8j(
-5e6bc Axj6
-5e6f2 A@k(
-5e717 A8j(
-5e732 A@kA
-5e750 A@k(
-5e775 A8j(
-5e786 A@kA
-5e797 A0j"
-5e7d1 A@k!
-5e7f3 A@k(
-5e81a A8j(
-5e88d Axj6
-5e902 A$j"
-5e931 Aj!
-5e97d ?qs"
-5e993 Av"A
-5e9be Av"A
-5ea6f Atr6
-5ea8c A@kA
-5ea9a A@kA
-5eab0 A4j(
-5eac8 A@kA
-5eae6 A@kA
-5eb02 A@kA
-5eb36 Aj(
-5eb4b @ $
-5eb6b A4j!
-5eb81 A$j!
-5eba1 A$ljAj(
-5ebaf A$l 
-5ebbf A$l 
-5ebd3 A$l 
-5ebd8 jA j(
-5ebe6 A$l 
-5ec09 Al 
-5ec39 A@k(
-5ec5e A8j(
-5ec6c Al 
-5ec7b Al 
-5eca2 A@k(
-5ecc9 A8j(
-5ecdb A@k(
-5ed00 A8j(
-5ed3c A@k(
-5ed5d A8j(
-5ed7b A$l 
-5ed86 A$l 
-5ed98 A$l 
-5edab A$l 
-5edfd A4j"
-5ee9e A4j"
-5ef56 A4j"
-5f002 A4j"
-5f0af A4j"
-5f15c A4j"
-5f200 A4j"
-5f2a3 A4j"
-5f347 A4j"
-5f3eb A4j"
-5f480 A@kA
-5f492 A@kA
-5f4a4 A@kA
-5f4b6 A@kA
-5f4c8 A@kA
-5f4da A@kA
-5f4ec A@kA
-5f507 A<j(
-5f514 A8j(
-5f548 Al 
-5f578 A@k(
-5f59d A8j(
-5f5ab Al 
-5f5ba Al 
-5f5e1 A@k(
-5f608 A8j(
-5f61a A@k(
-5f63f A8j(
-5f67b A@k(
-5f69c A8j(
-5f6ba A@kA
-5f6cc A@kA
-5f6de A@kA
-5f70f A8j(
-5f720 A@k(
-5f748 A0j"
-5f7b9 A4j"
-5f7cc A$lA$j!
-5f836 A$j6
-5f898 A$l 
-5f993 j! 
-5f9b5 A@k 
-5fa90 A j 
-5fabf A(j 
-5faee A0j 
-5fb1d A8j 
-5fc74 APjA
-5fd84 APjA
-601a4 A~F"
-60213 A$j"
-60566 A<AA
-605ac A<AA
-60605 A<A!A
-606e2 qA j:
-607d9 qA*k
-6094e kA? 
-60956 A@k 
-6095b A@kA
-6096b A?j 
-60970 A?jA
-609f4 rrrEA
-60a29 FqrE
-60a77 A j 
-60add A j 
-60b43 A j 
-60ba9 A j 
-60c2e A j 
-60c95 A j 
-60d2c A j 
-60d93 A j 
-60dfa A j 
-60e65 A j 
-60eee A j 
-60f59 A j 
-60f99 tkA"A
-60fba tkA,A
-60fdb tkA=A
-61039 A"j"
-6104b A*j"
-61101 j" 
-61140 A)j"
-611ad A4j"
-61409 qA j:
-6151d Aj 
-61648 Aj(
-6172a j" 
-61c48 qA j:
-61c88 APjA
-61d2b qA j:
-61ff0 APjA
-62020 APjA
-6238a Aj(
-623c8 Aj(
-623f2 Aj(
-626b8 jA 6
-626f4 jA!6
-62730 jA"6
-627f3 Aj(
-6280e Aj(
-6283f Aj(
-62857 Aj(
-628bb Aj(
-62928 Aj(
-62950 Aj(
-62c85 Aj(
-62d3e Aj(
-62e55 Aj(
-62f09 jA:
-62f6c Aj!
-62f81 A j! 
-62f88 A$j!
-62f8f A(j!
-62f96 A,j!
-62f9d A0j!
-62fa4 A4j!
-62fab A8j!
-62fb2 A<j!
-633cc j! 
-63b8b A0j$
-63ba4 A$j!
-63bab A j!
-63f03 Alj!
-64043 qA j:
-6410a qA j:
-6414a APjA
-644da kA'A&A%A$A#A"A!A A
-6452b A GA
-64639 jA(oA
-64763 jA :
-64a29 jA :
-64d23 A|j"
-64dfb Azj"
-64f96 Aj(
-6527e APjA
-65295 A_qA
-65350 Aj(
-653cc Aj(
-654a1 Aj"
-6594b GqqE
-65bc0 AjA
-65be5 jA76
-65bed A jA
-65bf7 A$jA
-65d94 mjj"
-65daa qtr:
-6608f A,jA
-66124 AjA
-66149 jA76
-66151 A jA
-6615b A$jA
-66166 A,j(
-6620c Aj!
-6621c j! 
-66221 A j!
-66228 A$j!
-6636f @  
-666ac Aj(
-6675a Aj(
-6689e A"j 
-668cb A*j 
-668f8 A2j 
-66925 A:j 
-66d63 A%FqE
-66d9b A<F"
-66e79 A~j 
-6709b A j"
-670bb A(j"
-670e3 A0j"
-67103 A8j"
-67123 A@k"
-671f5 A j$
-676a0 AjA
-67899 A j"
-678b6 A(j"
-678d6 A0j"
-678f3 A8j"
-67931 A@k"
-67ab5 A j$
-67bfe A0j!
-67c14 A8j!
-67c4d A(j 
-67df5 tA0j
-67e19 A(jA
-67e23 A jA
-67e41 A$j 
-67e4b A,j 
-67e55 Aj"
-67e73 A0j6
-67e9b tA4j!
-67ec2 A$jA
-67ed6 A j 
-67ee0 A(j 
-67efe Aj 
-67f16 A4j6
-67f69 j" 
-67f73 A$jA
-67f87 A j 
-67f91 A(j 
-67fb1 Aj"
-67fcf A4j"
-681b9 A$j!
-681c0 A(j!
-681ce A j!
-681df j! 
-68260 @ (
-68311 A$j(
-6831b A(j(
-6832a A j(
-683bf A j 
-683d6 A$j 
-683e8 A(j 
-68455 (" 
-684ad H  
-684d7 j J
-6857d tA4j
-68599 A$jA
-685ad A j 
-685b7 A(j 
-685d7 Aj"
-685fa A4j"
-686e7 A$j(
-686f6 A j(
-68705 A(j(
-687aa A j"
-687bc A(j"(
-688cb A$j"
-68949 j (
-689ae A j(
-689bb A$j(
-689d1 A(j(
-68ad3 A j(
-68ae0 A$j(
-68af6 A(j(
-68beb A$j(
-68bf8 A(j(
-68c1b A j(
-68d0f A$j(
-68d1e A(j(
-68d58 A j(
-68e43 A$jA
-68e57 A j 
-68e64 A(j 
-68e8c A j(
-68e9c A$j(
-68eac A(j(
-68eca A jA
-68eda A$jA
-68eea A(jA
-68f09 Errr
-68f6f m"A
-68f9e jj A
-68fb6  lA
-69098  j!
-69135  j!
-691ae qljA
-69211 A$j(
-69221 A j(
-6922e A(j(
-692c9 j! 
-692ce A$j!
-692d5 A j!
-692dc A(j!
-692ed @ (
-69770 @ (
-697b7 A j(
-697d4 A$j(
-697f1 A(j(
-69919 H! 
-6995b  k 
-69979  j 
-69ab4 t j(
-69b45 j"(
-69b78 A Fq
-69c17 trr6
-69c75 A$j!
-69c7c A j!
-69c8a A(j!
-69c91 A$j!
-69c98 A j!
-69ca6 A(j!
-69cfe @ (
-69f15 Aj"
-6a00c A jA
-6a353 Aj(
-6a3ec Aj(
-6a4d2 A|j 
-6a4df A|j 
-6a555 A!A!A 
-6a6b5 A9G 
-6ab73 j! 
-6ad64 A~q6
-6ad95 A_q6
-6ae9d A}q6
-6b492 AjA
-6b4b0 AjA
-6b4cb AjA
-6b5cf qE"
-6b7e7 A j!
-6b808 M  
-6b8df M  
-6b9a7 Aqj!
-6bacf Aj(
-6bc64 Aj(
-6bd29 Aj(
-6bde4 Aj!
-6bdeb A j!
-6c096 A r"
-6c33d l A
-6c806 Axj!
-6cd38 Alj 
-6cd5a Alj 
-6cd9c Al 
-6ce16 Al 
-6ce6f Al 
-6ce9a Aj!
-6ceb1 lj! 
-6cf25 jA8j"
-6d060 jA0j!
-6d06e jA4j!A
-6d371 k"A
-6d39c  j6
-6d99b jA j!
-6dff4 P! 
-6e098  l"
-6e0a9 k" 
-6e125 k" 
-6e2a9  l"
-6e2ba k" 
-6e336 k" 
-6e4b7  l"
-6e4c8 k" 
-6e544 k" 
-6e607 j" 
-6f1ba k" 
-6f684 Axj6
-6fa6c qA.G
-6fab1 qA/G
-6fb37 qA/F
-6fc75 Aj(
-6fe0a Aj!
-6ff31 Aj(
-70195 j!  
-7019d j!! 
-701a5 j!" 
-701ad j!# 
-701b5 j!$ 
-701bd j! 
-7024b j!% 
-70252 j!* 
-70259 j!+ 
-70260 j!, 
-70275 j!& 
-7027a Aj!
-70283 j!' 
-7028a j!- 
-70291 j!( 
-70298 j!) 
-7029f j!. 
-702a6 j!/ 
-702ae j!0A
-703e3 @ A
-70414 @ $A
-7043b @ #A
-70462 @ "A
-70489 @ !A
-704b0 @  A
-706da j!1 
-706e8 A/GA/ 
-706fc A/GrE
-70702 @A/!
-708b1 APjA
-7092a A,F"
-7094b APjA
-70c37 A/GA/ 
-70c4b A/Gr
-70d00 A0j"
-71180 jA/;
-7124f Aj"
-713a2 Aj!
-7180a Aj"
-71881 jA8j.
-71895 jA0j 
-718ad jA4j 
-718ec jA@kC
-71900 jA<jC
-7194d jA0j 
-71967 jA4j 
-71982 jA:jA
-719bd jA8jA
-719f1 A:j"
-71a06 A0j!
-71a1b A4j"
-71a32 A4j!
-71a73 A8j"
-71aa3 A8j"
-71abd A0j(
-71ac7 A4j(
-71b89 Aj!
-71b9c ljA:j.
-71bb1 jA0j(
-71bc5 ljA4j(
-71bf7 A j(
-71c09 Aj(
-71c2d A0j(
-71c3f A$j(
-71c51 A(j(
-71c85 A j$
-71ca3 Aj! 
-71caa Aj"
-71ccc @ (
-71cd9 ljA8j.
-71cf7 jA0j(
-71d08 Alj"
-71d18 Al 
-71d29 Al 
-71d39 Al 
-71d4d Al 
-71d5d Al 
-71d7e Al 
-71d94 Al 
-71dad Al 
-71dc9 jA<j"
-71de7 jA<jC
-71dfb jA@kC
-71e7d A@kB
-71e9c A jA
-71ea9 A$jA
-71ed1 A,j"
-71edd A$j"
-71f04 A(j"
-71f29 A(j"
-71f5a Aj!
-71f8c ljA0j(
-71fa9 jA0j(
-721eb Aj*
-72241 A j*
-7225a A$j*
-72273 A(j*
-7228d A,j*
-722f8 vrj"
-72563 Aj(
-725a5 Aj(
-725e7 Aj(
-72629 Aj(
-7268f Aj(
-72762 jA@k"
-72906 Aj"
-72972 A0j"
-72999 A$j!
-729ee A0l 
-729fe A0l 
-72a10 A0l 
-72a23 A0l 
-72a3f A0l 
-72a44 jAj"
-72a68 A0l 
-72a70 j  
-72a85 A0l 
-72a9a A0lj"
-72aa2 Aj"
-72ab5 A0l 
-72ad0 A0l 
-72aeb A0l 
-72af0 jAj"
-72b06 A0l 
-72b21 A0l 
-72b3c A0l 
-72b57 A0l 
-72b72 A0l 
-72b77 jA j"
-72b8d A0l 
-72b92 jAj"
-72ba1 A0l 
-72bbb A0l 
-72bcf A0l 
-72be9 A0l 
-72bfd A0l 
-72c2a A0l 
-72c2f jA$jC
-72c3d A0l 
-72c42 jA(jC
-72c50 A0l 
-72c55 jA,jC
-72c8d A(j(
-72c97 A$j(
-72cc4 A0l 
-72cc9 jA$j 
-72ccf A0l 
-72cd4 jA$j*
-72cdd A0l 
-72cec A0l 
-72cf1 jA(j 
-72cf7 A0l 
-72cfc jA(j*
-72d05 A0l 
-72d0a jAj*
-72d17 A0l 
-72d1c jA,j 
-72d22 A0l 
-72d27 jA,j*
-72d30 A0l 
-72d84 A0l 
-72d89 jA$j*
-72d94 A0l 
-72d99 jA(j*
-72da4 A0l 
-72da9 jA,j*
-72db5 @  
-72dba A0l 
-72dca A0l 
-72dcf jAj*
-72ddd A0l 
-72e34 A0l 
-72e39 jA$j"
-72e4c A0l 
-72e51 jA(j"
-72e64 A0l 
-72e69 jA,j"
-72eed A,j(
-72f04 Aj!
-72f14 j! 
-72f19 A$j!
-72f43 Alj*
-72f51 Al 
-72f64 Al 
-72f6f Al 
-72f82 Al 
-72f8d Al 
-730fc Alj(
-7310a Al 
-7311a Al 
-73162 A0j!
-73182 A0lj 
-7318d Alj 
-731b4 A0lj 
-731bf Alj 
-73260 A j$
-7327f Aj"
-7328d j" 
-73512 A F 
-73576 @ (
-736cd j!A
-736d5 @ (
-73882 Aj"
-739ef Aj!
-73a9e A_qA
-73aaa APjA
-73b11 A_qA
-73b1d APjA
-73b6d uA k
-7402d A~j!) 
-74034 A|j!* 
-74043 j!+ 
-7404a j!, 
-7404f Aj!" 
-74058 j!- 
-7405f j!. 
-7406b A j!
-74074 j!# 
-74079 A,j"A
-74080 j!/ A
-74087 j!0 Aj!$ A
-74095 j!1 A
-7409c j!2 A
-740a6  A j!
-740b6 A(j!% 
-740c9  A(j!& 
-740d6 j!3 
-740dd j!4 
-740e2 Aj!' 
-740eb j!5 
-740f2 j!6 
-740fe A j!
-74107 j!  
-7410c A(j!( 
-74113 A$j!7 
-7411a A$j!8 A$j!9
-74135 @A4!
-7414e q!; 
-741c8 @A4!
-74201 trjA
-742f3   B
-7446e Aj"
-7468e A@k 
-74693 A@k(
-746af H (A
-74746 A@kB
-747a3 k!!A
-74870 @A2!
-748c1  !jA
-74931 @A2!
-749ec @A2!
-74a98 tA qr 
-74ccc A@k 
-74cd1 A@k(
-74d6f | &A 6
-74e4c !! &(
-75005 t !j(
-75283  ;t :qE
-754b0 A j"
-7552f A(jA
-7553a A$jA
-75584 AjA
-755b6 A jA
-755c0 A$jA
-755ca A(jA
-755d4 A,jA
-755de A0jA
-755e8 A4jA
-755f2 A8jA
-755fc A<jA
-75606 A@kA
-756c7 Aj!
-756d2 A(j"
-75724 A$j"
-75961 Aj!
-7598d A~jK
-75992 @A7!
-759c3 sjvA
-759d1 t j"
-75a3d A~jM
-75ad1 A j"
-75b6d A0j!
-75b95 v! 
-75bae  F"
-75f99 Aj(
-76004 j"I
-760f8 Aj(
-7612d Aj(
-76157 j!A
-76274 Aj"
-76288 A jA
-762bf j"#A
-762cb j"!A
-76441 A@kB
-76472 p !(
-766eb A(j(
-766f5 A(j(
-7683e j 6
-768a6 t "j(
-768d4 t "j(
-76a01 A~j6
-76b05 Auj6
-76dff @  
-76e63 A}j6
-76f8e A@kB
-77010 A@k(
-7703d Aj 
-7704f A j(
-7706f A$j(
-7708a A j 
-7708f A(j(
-7709a A$j 
-770aa A(j 
-770af A,j(
-770ba A,j 
-770ca A0j 
-770cf A0j(
-770da A4j 
-770df Aj(
-770ea A8j 
-770ef A4j(
-770fa A<j 
-7710a A@k 
-7710f A8j(
-77131 A<j(
-772bc  jA
-7735a  jA
-773f8  jA
-77496  jA
-775d4  jA
-77672  jA
-77710  jA
-777ae  jA
-77877 A|j"
-778ec  jA
-7798a  jA
-77a28  jA
-77aa0 j"I
-77afd jj" -
-77b3b j"I
-77b98 jj" -
-77bd9 j"I
-77c36 jj" -
-77c72 Aj(
-77c91 t j(
-78555 Aj(
-785cf  jA
-786b9 Aj"
-786cd A jA
-78723 Aj"
-78737 A jA
-7878d Aj"
-787a1 A jA
-788ad tts!
-78910 Alj"
-78b17 "j"
-78b2c j j!
-78b45 j! 
-78b5f k! 
-78bd3  j!
-78c07  k!
-78f35 tts!
-78f55 Alj"
-78f71 j"(
-7911c Alj"
-7917f Aj!
-7919b Aj!
-79274 qtr:
-7935c  jA
-7938a qtr:
-793d3 j! 
-79466 qtr:
-7951d qtr:
-79564 A$j 
-795b6 A(j"
-795dc A j"
-796aa j"A
-796b4 Aj"
-796f8 @ (
-797f1 Aj"
-79800 Aj(
-79931 Aj*
-79bef Aj!
-79c29 j"l"
-79ca0 Aj 
-79d75 jAj"
-79d87 jAj"
-7a0bc A|jj"
-7a16b r  
-7a17d trrG
-7a19e A j$
-7a1a5 Aj!
-7a1c3 j" 
-7a56d Aj"
-7a697 trr"
-7a8c4 Aj!
-7a9d5 Aj"
-7ad25 A jA
-7b261 j! 
-7b4ca j",
-7b566 Aj!
-7b5fb tjj,
-7b6a1 tjj,
-7b981 j",
-7bb3c tjj,
-7bb8b j! 
-7bcae Aj! 
-7bddb jA06
-7bdf9 A4j"
-7be03 A8j"
-7be67 A<j"
-7be73 A@k"
-7bf54 Aj"
-7bfb7 trr6
-7bfe8 trr6
-7c040 A j-
-7c067 trr!
-7c1d0 j!& 
-7c1d8 j!6 
-7c1e0 j!7 
-7c1e8 j!' 
-7c1fd A@k!
-7c204 A j!
-7c212 j!# 
-7c21d j!8 
-7c23d j!- 
-7c245 j!. 
-7c24d j!/ 
-7c255 j!0 
-7c25a Aj!% 
-7c264 j!( 
-7c26c j!) 
-7c274 j!* 
-7c27c j!+ 
-7c289 j!, 
-7c297 j!9 
-7c29e j!  
-7c2a5 j!! 
-7c2ad j!: 
-7c2b5 j!; 
-7c2bd j!< 
-7c2c5 j!= 
-7c2cd j!> 
-7c2d5 j!? 
-7c2dd j!@ 
-7c2e5 j!A 
-7c2ed j!B 
-7c2f5 j!C 
-7c2fd j!D 
-7c305 j!1 
-7c321 A!j!
-7c334 j"2-
-7c346 j"3-
-7c354 j"4-
-7c35c trr"
-7c382 jAj 
-7c3b1 j"F,
-7c6a4 @A)!
-7c701 @A.!
-7c74b @A1!
-7c795 Aj-
-7c9a6 Aj,
-7ca20 @A9!
-7ca5e @A<!
-7caa8 @A?!
-7caf2 Aj-
-7cc71 @ ,(
-7cf5a j"$M
-7cfdc  $k!
-7cfef  $j 
-7d080 @   
-7d0d9  $j 
-7d1b6 trr6
-7d1c8 Aj-
-7d1e7 trr6
-7d239 Aj"
-7d2ec @ 2-
-7d2f9 t 3-
-7d301 tr 4-
-7d30a trr"
-7d33b trr!
-7d370 t 3-
-7d378 tr 4-
-7d381 trrAj 
-7d38e kAj"
-7d5b3 j"!A
-7d5cd A8j"
-7d5d9 A4j"
-7d63e @ ! 
-7d646  # 6
-7d6de lllA
-7d6f8 @ A
-7d7c1 j"$ 
-7d804 t "j(
-7d817 jAxq!% 
-7d84c st!  $ 
-7d8bc  %j!
-7d979 Aj(
-7d984 Aj(
-7d98d Aj(
-7d995 Aj(
-7da5a  & 6 7 ' 
-7da85 t &j(
-7daa3 t 'j(
-7daf6  "ljlj!
-7db83 t &j(
-7dbdf t 'j(
-7dc02 ljlj!
-7dc1a jlj!
-7dc27 ljl!
-7dc61 str:
-7dce1 jAxq"" 
-7ddaa  "j!
-7df5b @ A
-7dfc1 A4j"
-7dfcb A8j"
-7dfd3 lllA
-7e2e3 k"A
-7e2e8  k A
-7e325 A~lj"
-7e340 J  
-7e431 j" 
-7e49d Aj"
-7e4af Aj"
-7e66c j" 
-7e6d4 Aj"
-7e6e3 Aj"
-7e6f8 Aj" 
-7e7ec j" 
-7e8d5 jlj6
-7e9a1 A_q6
-7ea3c A@kA
-7ebb0 A@kA
-7ece1 Aj(
-7eeb3 A,j(
-7eed8 j! 
-7f1df @ (
-7f246 @ (
-7f2ad @ (
-7f314 @ (
-7f37a @ (
-7f3e0 @ (
-7f446 @ (
-7f535 A|jj"
-7f741 trrAj"
-7f7e0 trrAj 
-7f816 A j"
-7f913 A j"
-7fa0e A j(
-7fa63 A$j(
-7fa76 A4j(
-7fa7d @  
-7faa1 A8j"
-7fafd A8j"
-7fb6a A<j"
-7fc1b A@k"
-7fcac A8j(
-7fda9 A|jj"
-7fe99 trrAj"
-7ff38 trrAj 
-7ffa7 @  
-808c2 trrAj"
-80961 trrAj 
-8099e Aj"
-80b30 Axq"
-80bdf j! 
-80bec A@k!
-80bf3 A j!
-80c08 l""lA
-80c1e Er"!
-80c23 !# !
-80c28 @  
-80d0a ljlj!
-80d33 lj! A
-80d3f   j 
-80df6 t! A
-80e03 l!$ 
-80e1e ljlj!%A
-80e36 ljl!
-80e41  $jlj!
-80efe j (
-80f2f j A
-80f66 j A
-80f8c Aj(
-80f95 Aj(
-80f9d j Aj(
-80fa8 Aj(
-80fd4 j A
-8100b j A
-81042 j A
-810bc j (
-810cb jAxq 
-8114d j A
-8115f jAxq 
-811e4 j A
-811f6 jAxq 
-81266 Aj(
-81273 Aj(
-8127b j Aj(
-8128d jAxq 
-81295 Aj(
-812a7 Aj(
-81312 j A
-81324 jAxq 
-813a9 j A
-813bb jAxq 
-8143a j A
-8144c jAxq 
-814b2 Aj"
-818ed G! 
-81a4c A@k$
-81a83 l"E
-81a93  lA
-81b0b jj! 
-81b21  j 
-81bed Aj 6
-81c01 A j!
-81c2e A,j!
-81c47 A$j 
-81c51 A(j 
-81c5b A8j!
-81c74 A0j 
-81ce5 A j! 
-81cec A,j!
-81cf3 A8j!
-81d1d A(j 
-81d36 A j! 
-81d3d A,j!
-81d44 A8j!
-81d53 A4j 
-81dad Al 
-820b0 A~lj"
-820ec Al 
-8216b Al 
-821cb A$j(
-821d5 A0j(
-821e3 Aj(
-82290 A@k"
-824ed A|j(
-824fa Axj 
-825d2 A|j"
-825de Axj"
-82700 Aj"
-8273d A@kB
-82849 Aj"
-82866 A|j(
-82873 Axj 
-82ae8 trr6
-82b0b ApjA
-82b19 ArjA
-82b27 A}jA
-82b35 AxjA
-82b41 sss"
-82b6d j"(
-82b87 Aj"
-82bce sqrjj!
-82c41 ssjjj!
-82cb4 xjj 
-82cc2 rqrjj!
-82d39 ssjjj!
-82e22 Aj"
-82f5c Aj 
-82fa3 Atj!
-82faa Axj!
-82fb6 Axj! 
-82fbd Azj!
-82fc4 A{j!
-83035  Kr
-8304f kAxq!
-83093 jkj"
-83190 Aj"
-8319d jjAxq!
-838ee s! 
-83939  j"
-83bd4 j"A
-83bdf @  
-83c34 J"E
-83e48 uljA
-84120 kljA
-841fc j"(
-8423e Aj(
-84260 lHrE
-8429f Aj(
-84321 ljA j(
-8435f jNqE
-8460b Aj"
-84648 @ A
-84661 vA?qA
-8469c vA?qA
-846d1 vA?qA
-846e6 vA?qA
-8487d @ A
-848da lAv
-8499a @ A
-84a60 A}jA
-84a86 @ A
-84b89 @ A
-84b9b v!A
-84cb6 j A
-84d25 A j(
-84d52 A4j!
-84d59 A0j!
-84d60 A,j"(
-84da3 mljA
-84e4a kADlA
-84e63 A(j(
-84e7d v! 
-84e89 A$j!
-84ebf  k!
-84ef2 mA0j!
-84f76  k!
-84faa PjlA
-84fe1 mA0j!
-8515f j" 
-8517c A j"
-8519d A<j 
-851a7 A@k 
-851b1 A8j 
-851cd ljA j"
-852d6 A$j 
-852e0 A(j 
-85308 ljA$j"
-85389 ljA j(
-85472 A0jAm!
-85480 @AA
-85487 kAok!
-85491 A|j!
-85498 Ao"
-85730 @ A
-8589d @  (
-859c4 ljA j(
-85a0f ljA j(
-85a5c ljA j(
-85a7a Aj(
-85aa9 ljA j(
-85af4 ljA j(
-85b2c ljA j(
-85b86 ljA j(
-85bb9 ljA j(
-85c10 ljA j(
-85c43 ljA j(
-85c9f ljA j(
-85cd6 ljA j(
-85da6 A j"
-85dc6 ljA$j 
-85de1 ljA(j(
-85e02 ljA4j(
-85e1d ljA0j(
-85e41 ljA,j(
-85e4e qrrr 
-85eb9 ljA j(
-85ec3  L 
-85ef1 lHrE
-85efb  l"
-85f33  A  
-85f39 E A
-85f4b ljA$j 
-85f7e ljA,j"
-85fc0 ljA(j(
-85ff5 ljA0j"(
-86052 tlj 
-860a8 ljA$j 
-860d1 ljA$j 
-86100 ljA(j(
-8611a ljA4j(
-8617e A j"
-8619e ljA$j 
-861b9 ljA(j(
-861da ljA4j(
-861f5 ljA0j(
-86219 ljA,j(
-86226 qrrr 
-86288 A j"
-862a0 A$j"
-862af Ahjj6
-862b8 A(j 
-863e0 AjA
-863f4 A jA
-8641e A$jA
-86482 A$j"
-86659 Eqqqqq
-8669b Eqqqqq
-866dd Eqqqqq
-8671f Eqqqqq
-8675d Eqqqqq
-86793 Eqqqqq
-867c9 Eqqqqq
-867ff Eqqqqq
-86816 qrE 
-86837 qrE 
-86858 qrE 
-86879 qrE 
-86be9 @A 
-86dbc Aj(
-88e3b A0j$
-88ecf A HA
-88edc A Hr
-88f97 Erq"
-89089 A j"
-89378 A@k!
-8937f A(j!
-89389 j! 
-8938e Aj!
-8953b A@k"
-89559 Aj6
-89561 Aj 
-8961a kljA
-89830 lA A
-89926 trrA
-8997c qrr6
-899c8 j! 
-89acd A@k$
-89ad4 A4j!
-89adb A0j!
-89ba1 Aj!
-89baf A j!
-89eb3 @A~ 
-89f7a A Hq
-89fff A Hq
-8a106 A HqE
-8a269 Aj"
-8a30a mkl 
-8a40b @A/ 
-8a888 AjA
-8a91d jAjA
-8acd5 A0j!
-8acdc A(j!
-8acf8 j! 
-8acfd A@k!
-8ae02 E (
-8ae08 A+JqE
-8ae47 j (
-8ae9b Aj"
-8b0a1 APj"
-8b11e APj"
-8b14e APj"
-8b177 APj"
-8b1e5 APj"
-8b211 APj"
-8b28f ljA j6
-8b2dd ljA$j 
-8b2fc ljA(j"
-8b315 ljA,j"
-8b32e ljA0j"
-8b3b9 A?q6
-8b3e1 @ (
-8b517 APj"
-8b535 AIjA
-8b59d APj"
-8b5c9 APj"
-8b8cc jA0A
-8ba0b Aj"
-8bb7a ljA$j 
-8bb99 (rrrr
-8bc79 ljA$j 
-8bf30 Aj"
-8c17d jj! 
-8c728  k 
-8ca32 ApqA
-8ccfd AjA
-8cd5e Aj(
-8ce4d Aj(
-8ce57 Aj(
-8ce8b Aj(
-8ce9c Aj(
-8cf28 Aj!
-8cf2f Aj!
-8d0a4 A r!
-8d142 Aj!
-8d149 Aj!
-8d16d vAjj-
-8d1a6 Aj!
-8d25c qA j:
-8d2ba qA j:
-8d31b jAxq 
-8d3e7 AvA
-8d557 AvA
-8d5b6 Axq 
-8d5e4 Axq 
-8d60b j" 
-8d77e  j 
-8d837 Axq!
-8d89b rrk 
-8d8fa Axq 
-8d984 krq"
-8d99a AvA
-8da21 Axq 
-8dcd3 rrk 
-8dd5d Axq 
-8dda6 Axq 
-8df70 ApqA
-8df85 A/j"
-8dfd5 A0j!
-8e1a8 A(jK!
-8e2c0 jA(6
-8e59a Axq"
-8e5b6 A~q6
-8e69a rrk 
-8e72c Axq 
-8e775 Axq 
-8e818 AQj"
-8e870 AXj"
-8e88b jA(6
-8e924 A~q6
-8ea0a rrk 
-8ea97 Axq 
-8eae0 Axq 
-8ef01 AXj"
-8ef1c jA(6
-8efb1 Axj"
-8efb8 A|j(
-8efc0 Axq"
-8f03a A~q6
-8f074 Aj(
-8f0a7 Aj 
-8f0d4 Aj(
-8f155 Aj 
-8f284 A~q6
-8f364 Aj(
-8f38b Aj 
-8f3ad Aj(
-8f42e Aj 
-8f503 Axq 
-8f596 Aj 
-8f5aa Aj 
-8f677 Axq 
-8f6c3 Axq 
-8f6e6 Aj 
-8f708 Aj 
-8f723 Aj 
-8f757 Aj 
-8f7e6 A|j(
-8f82c AxjA
-8f835 jAxq 
-8f861 A|j(
-8f869 AxqA
-8f89e Axq!
-8fa05 A~q6
-8fa69 Axqj"
-8fa93 Aj(
-8faba Aj 
-8fadc Aj(
-8fb5d Aj 
-8fd0b A~q6
-8fd42 Aj(
-8fd6b Aj 
-8fd8e Aj(
-8fe0f Aj 
-8fef2 A~q6
-8ffd2 Aj(
-8fff9 Aj 
-9001b Aj(
-9009c Aj 
-90171 Axq 
-90204 Aj 
-90218 Aj 
-902f7 Aj 
-90318 Axq 
-90364 Axq 
-90387 Aj 
-903a8 Aj 
-903c3 Aj 
-9040c A j$
-90425 A0j"
-9043d A,j"
-9044a Aj 
-9045b A<j(
-90492 A0qA
-90508 A j$
-90516 A<j(
-90538 Aj 
-905a4 A j$
-905b4 A$jA
-905cc A<j(
-9061d A0j$
-90624 A j!
-9065f Aj 
-90670 A<j"(
-9075c A r6
-90784 A,j(
-9078e A0j(
-90977 DIUUUUU
-909a3 DIUUUUU
-90a0a DLUUUUU
-90a58 A0j$
-90ac5 D1cb
-90ade D1cb
-90afe D1cb
-90b17 D1cb
-90b3c D1cb
-90b55 D1cb
-90b75 D1cb
-90b8e D1cb
-90c5e D1cb
-90c77 D1cb
-90c99 D1cb
-90cb2 D1cb
-90e2d D1cb
-90ebf qkA1J
-90f15 A}jA
-90fa7 Ahl"
-90fae Ahjj!
-9101a t j 
-9106a t j+
-910b8 t j+
-91377 t j 
-913a3 Ahj!
-9144a t j 
-914bc t j+
-91852 GqqE
-9188e APjA
-919ca A j!
-919dd Aj!
-91a2a A qA
-91a91 A r"
-91aa5 A q"
-91b43 qA+j:
-91b4c A~j"
-91c95 Adj"
-91d17 A|j"
-91d5c A|j"
-91d6d A|j"
-91d86 A|j"
-91f48 lAwjH
-9201f A-F"
-9206a A|j"
-92076 A|j"
-92103 A|j"
-92149 A{Jq
-9217e A|j(
-921ca lAwj!
-921d2 A rA
-92228 A rA
-92284 qA+j:
-9228d A~j"
-922e0 @ A
-9232f @ A0 
-923ad @ A0 
-923de Awj!
-924b2  A0 
-9254f jAxq"
-925fb A_q6
-92604 A0j"
-92620 A,j"
-92635 j" 
-926c6 A qr6
-926ee A@k$
-926f5 A(j!
-926fc A<j!
-92703 A8j" 
-92716 A(j"
-9271f A'j!
-92726 A0j"
-9282a   (
-9284d APj!
-9286e A`j"
-928ac A`j"
-928bd qErE
-928d5 qA*F
-92903 APjA
-92921 APjA
-92947 jA|q"
-929df @  
-92a01 @ (
-92a1b APjA
-92a2e APjA
-92a63 jA|q"
-92a7e   (
-92aa6 jA9K
-92ac6 A:ljA
-92baa A_q 
-930ac A qE
-930df lAPjj!
-93141 jA|q"
-93167 jA|q"
-9318e jA|q"
-931b5 jAxq"
-931db jA|q"
-9320d jA|q"
-93239 jA|q"
-9326a jA|q"
-93295 jAxq"
-9330f qA0r:
-93358 qA0r:
-93391 lkA0r:
-93456 wjqE
-93466 A|j"
-935b2 A?qA
-935da AvA
-935ea vA?qA
-935f9 A?qA
-93629 AvA?qA
-9363c vA?qA
-9364b A?qA
-936b2 A$j(
-93715 A$j(
-937a2 A r6
-937c6 A,j(
-937e4 A0j(
-93902 A-FA
-93956 A0Fq
-93985 A rA
-93a5d APj"
-93a9e APj"
-93ac9 ~" 
-93b0c APj"
-93d07  ~"
-93f32 A F 
-93f37 AwjA
-93f5e A j(
-93fc9 A$j(
-9400d A r6
-9401d A,j(
-94025 A0j(
-94105 wjqE
-942cb A~j"
-94386 A~j"
-9444d A`j!
-94508 A~jA
-94633 A`j!
-94657 kvr6
-9468b A jA
-947f4 wjqE
-9495e A jj!
-94977 A j"
-94a2e A0j$
-94a4f jA|q"
-94a6c A j!
-94a9b  qEA
-94b4a wjqE
-94b6d wjqE
-94b94 wjqE
-94d08 A-FA
-94d59 A rF
-94de9 A rG
-94eb7 APjA
-94f8f A rA
-95171 A r!
-9517c APj"
-95188 A.F"
-951a2 ~A.!
-95207 E A
-952a1 A rA
-95334 B`||"
-953aa ?fE"
-953e3 @B  
-95458 A H 
-95466 bqq"
-9552d j! 
-95604 A.F"
-9560b APj"
-95648 A0G!
-9567f APj 
-956e9 APj"
-956f3 A.F"
-95736 A rA
-9578d ~  (
-957b8 @  (
-9593d A}lj"
-959e3 Awj 
-95b2a Acj!
-95c55 v! 
-95c88 q l!
-95c90 Awj 
-95d67 A5j"
-95db1 ?A5 
-95ec2 qA~ 
-95ed9 @CfE"
-95efa A2j 
-95f0c Grq 
-95fb7 A-F!
-95fc3 APj"
-96002 APj!
-96017 APj 
-96052 APj"
-9606f BP| 
-960a1 APj"
-960e8 APjA
-9614e A j$
-961a3 qtr6
-962ea ApjrA
-9639e A0j$
-963a5 A j!
-964d2 A@k$
-964d9 A(j!
-964f2 A8j!
-966db A8j!
-9684b A$j(
-9688f A(j(
-96a57 A jA
-96a61 A,j 
-96b0f A!j!
-96b16 A.j!
-96bc9 A%F"
-96c31 jA|q"
-96c62 lAPjj!
-96ccf @ A
-96d75 A/qA
-96d8a A r 
-96f35 F""
-9704e j",
-9713d G! 
-97208 F qE
-975f3 jA|q"
-977b4 Aoq6
-9796a A~j 
-9799c trr"
-979cf trr"
-97a1d A}j 
-97a3e j"B
-97a8b t j"
-97a9c qtr6
-97c34 A?r!
-97cee t j(
-97eb4 A$j(
-97f7b wjqE
-97f98 A|j"
-980ed A(j(
-982c9 A j!
-9835b A rA
-9865f v$K{
-98672 Dn L
-9868a UUUUU
-986a8 D/lj,D
-98773 |jrE
-98acf A|q"
-98ad4 A@j!
-98b84 A@k!
-98b8b A@k!
-98c7c A|q"
-98c81 A@j!
-98d01 A@k!
-98fb0 5`qATPP\l<
-98fbb <Tl||||||||||||||`|``````h"
-991f9 ((((((
-9950c !!!!!!!!
-9976d RIFF
-99775 WAVEfmt 
-99791 data
-99908 codo
-a0d5e -Dt>
-a0d7d @ %z8
-a0ece 0123456789ABCDEF
-a0f36  !"#
-a0f56  !"#
-a1160 root_path
-a116a cdata_path
-a1175 joystick_index
-a1184 merge_joysticks
-a1194 button_keys
-a11a0  %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d
-a11ec live_notes
-a11f7 cursor_snap
-a1203 gui_theme
-a120d shift_glyphs
-a121a show_backup_messages
-a122f host_framerate_control
-a1246 content_filter
-a1255 boot_to_splore
-a1264 record_activity_log
-a1278 allow_function_keys
-a128c check_for_cart_updates
-a12a3 enable_gpio
-a12af flip_ampersand
-a12be auto_hide_mouse_cursor
-a12d5 aggressive_backups
-a12e8 periodic_backups
-a12f9 transform_screen
-a130a gfx_grid_lines
-a1319 capture_timestamps
-a132c max_prefetch_threads
-a1341 accept_future
-a134f version %s
-a135c 0.2.7
-a1362 // audio volume: 0..256 
-a137c volume %d
-a1389 // Location of pico-8's root folder
-a13ae root_path %s
-a13be // Location of cartridge save data
-a13e2 cdata_path %s
-a13f3 // Specify which player index joystick control begins at (0..7)
-a1434 joystick_index %d
-a1449 // Treat the first n controllers as if they were a single merged controller
-a1496 // e.g. merge_joysticks 2 --> P0 gets controllers 0,1, P1 gets controller 2..
-a14e5 merge_joysticks %d
-a14fb // Custom keyboard scancodes for buttons. player0 0..6, player1 0..5, menu_button, player2 0..5, player3 0..5
-a156a button_keys 
-a157e // Play notes as they are plotted in frequency mode
-a15b3 live_notes %d
-a15c3 // iff 1: when using keyboard cursor, snap to closest pixel / map cel
-a160a cursor_snap %d
-a161b // 0 default  1 dark blue background in code editor  2 black background in code editor   3 gray background in code editor   
-a1699 gui_theme %d
-a16a8 // scale of screenshots and gifs // 2 means 256x256
-a16dd screenshot_scale %d
-a16f2 gif_scale %d
-a1701 // maximum gif length in seconds (0..120; 0 means no gif recording)
-a1746 gif_len %d
-a1753 // when 1, reset the recording when pressing ctrl-9 (useful for creating a non-overlapping sequence)
-a17b9 gif_reset_mode %d
-a17cd // 0 for off. 1 for auto. 2 to allow control of a cart's framerate due to host machine's cpu capacity
-a1834 host_framerate_control %d
-a1850 // filter splore cartridges
-a186d // 0 off   1 on (exclude cartridge tagged as 'mature' by community)
-a18b2 splore_filter %d
-a18c5 // 0 off   1 on: always start in splore (same as pico8 -splore)
-a1906 boot_to_splore %d
-a191a // tab display width (1 ~ 4 spaces)
-a193f tab_width %d
-a194e // 0 off 1 on: draw tab characters as small vertical lines
-a198a draw_tabs %d
-a1999 // 0 off 1 on: record the current cartridge and editor view every 3 seconds (see [appdata]/activity.log.txt)
-a1a07 record_activity_log %d
-a1a20 // 0 off 1 on: allow F6..F9 (alternative: ctrl 6..9)
-a1a56 allow_function_keys %d
-a1a6f // 0 off 1 on: automatically check for a newer version of a BBS cart each time it is run.
-a1aca check_for_cart_updates %d
-a1ae6 flip_ampersand 1
-a1af9 // hide mouse cursor for n seconds when typing.
-a1b2a auto_hide_mouse_cursor %d
-a1b46 // 0 off 1 on: backup with a new timestamped filename on every run
-a1b8a // normally not needed -- was used for debugging crash-on-run
-a1bc9 aggressive_backups %d
-a1be1 // back up cartridge in editor every n minutes when not idle (0 for no periodic backups)
-a1c3b periodic_backups %d
-a1c51 // global screen transformations:
-a1c74 //  129 flip horizontally
-a1c8f //  130 flip vertically
-a1ca8 //  133 rotate CW 90 degrees
-a1cc6 //  134 rotate CW 180 degrees
-a1ce5 //  135 rotate CW 270 degrees
-a1d04 transform_screen %d
-a1d1a // 0 off  > 1: colour to draw pixel grid in the gfx editor at zoom:8 and zoom:4 (16 for black)
-a1d7a gfx_grid_lines %d
-a1d8e // file naming for screenshot / gif / wav captures
-a1dc2 // 0 sequential (foo_0.png, foo_1.png)    1 timestamp (foo_20240115_120823.png)
-a1e13 capture_timestamps %d
-a1e2b // how many threads to use for downloading carts in the background while in splore
-a1e7f // 0 to turn off pre-fetching -> carts are only downloaded once they are selected
-a1ed2 max_prefetch_threads %d
-a1eec // 1 to allow cartridges to load even if created by a future version of PICO-8
-a1f3c accept_future %d
-a1f4f {ciii = $0; iii = 0;}
-a1f65 "{iii = iii+1; return _cartname[ciii].charCodeAt(iii-1); }"
-a1fa1 [codo] bbs_wget_onload :: received. preparing to run. pstate.current_filename %s app.argv_filename %s
-a2008 wrote len: %d
-a2017 /bbs/get_cart.php
-a2029 lid=
-a202e filename_not_found.p8.png
-a2048 bbs_wget_onload: set current_filename to %s (derived from %s)
-a2087 could not fetch cart
-a209c "{ if (typeof _cartdat !=='undefined') return 1; return 0;}"
-a20d9 "{return _cartdat.length / 32768}"
-a20fc "{ _cdpos=_cdpos+1; return _cartdat[_cdpos-1]; }"
-a212e starting download
-a2141 loading embedded cartridge
-a215d joystick
-a2166 global_api
-a2171 kiosk
-a2177 gpio_base
-a2181 glitch_test
-a218f exec
-a2194 param
-a219c tv_frame
-a21a5 displays_x
-a21b0 displays_y
-a21bf url_code
-a21c8 url_gfx
-a21d4 let stateObj = { load_param_data : false }; history.pushState(stateObj, "PICO-8", "?");
-a222c function mkdir_0(d) { try { stat = FS.stat(d); } catch (e) { FS.mkdir(d); } } mkdir_0('/user_data'); FS.mount(IDBFS, {}, '/user_data'); FS.syncfs(true, function (err) { if (!err) { console.log("codo: mounted filesystem.\n"); codo_mounted_filesystem = 1; mkdir_0('/user_data/cdata'); mkdir_0('/user_data/cstore'); mkdir_0('/user_data/carts'); mkdir_0('/user_data/backup'); mkdir_0('/user_data/plates'); mkdir_0('/user_data/bbs'); mkdir_0('/user_data/bbs/carts'); mkdir_0('/user_data/bbs/labels'); } else { console.log("** could not mount filesystem\n"); console.log(err); } } );
-a246e /untitled.p8
-a247b /untitled_%d.p8
-a248b "{ Module.pico8Reset = function() { codo_command = 1;} ; Module.pico8ToggleSound = function() { codo_command = 3;} ; Module.pico8TogglePaused = function() { codo_command = 4; } ; Module.pico8SetPaused = function(p) { codo_command = 5; codo_command_p = 0; if (p) codo_command_p=1;} ; Module.pico8ToggleControlMenu = function() { codo_command = 7;} ; Module.pico8DragOver = function() { codo_command = 10;} ; Module.pico8DragStop = function() { codo_command = 11;} ; }"
-a265f carts/
-a2666 cdata/
-a266d pico8.dat
-a2677 data.pod
-a2680 RUNNING: %s
-a268d couldn't load %s
-a269f could not load %s
-a26b5 {var val=0; if (window.location.pathname.indexOf("widget.php") >= 0) val=1; return val;}
-a270e {var val=0; if (window.location.pathname.indexOf("pico-8.php") >= 0) val=1; return val;}
-a2767 a new version of this
-a277d cartridge is available
-a2794 %02d
-a2799 directory: /
-a27a6 directory: %s
-a27b4 not found
-a27be --more--
-a27c7 continue
-a27d0 reset cart
-a27db sound:on
-a27e4 sound:off
-a27ee volume: 01234567
-a27ff update cart
-a280b skip
-a2810 sound off (ctrl-m)
-a2823 sound on (ctrl-m)
-a2835 @@ reboot_machine() param_str_pending: %s
-a2860 download timed out
-a2873 downloading.. cancelled
-a288b .nfo
-a2890 /temp-
-a2897 could not find cart
-a28ab downloading.. ok
-a28bc loaded #%s (%d chars)
-a28d2 could not connect to bbs
-a28eb future version. please update!
-a290a  volume:              (ctrl-/+)
-a292a { if (typeof pico8_state !== 'undefined'){ pico8_state.is_paused = $0; pico8_state.sound_volume = $1; pico8_state.frame_number = $2; pico8_state.has_focus = $3; pico8_state.show_dpad = $4; pico8_state.request_pointer_lock = $5; pico8_state.require_page_navigate_confirmation = $6; pico8_state.shutdown_requested = $7; } }
-a2a6c "{var val=0; if (typeof codo_command !== 'undefined') {val=codo_command; codo_command=0;} return val}"
-a2ad3 "{var val=0; if (typeof codo_command_p !== 'undefined') {val=codo_command_p; codo_command_p=0;} return val}"
-a2b40 "{button_i = 0}"
-a2b51 "{var val=-1; if (typeof pico8_buttons !== 'undefined') {val = pico8_buttons[button_i]; button_i ++;} return val;}"
-a2bc5 "{var val = 0; if (typeof pico8_gamepads !== 'undefined') {val = pico8_gamepads.count;} return val;}"
-a2c2b ** failed to save screenshot
-a2c48 set video starting point
-a2c61 no video recorded (rec: ctrl-8)
-a2c81 ** failed to save video
-a2c99 joystick %d connected
-a2caf joystick %d disconnected
-a2cc8 if (typeof on_module_load !== 'undefined') { if (on_module_load) on_module_load(); }
-a2d1d @@ reboot_machine()
-a2d31 could not open file to save from web: %s
-a2d5b { download_browser_file(UTF8ToString($0, $1), UTF8ToString($2, $3)); }
-a2da2 data:image/%s;base64,
-a2db8 { if (typeof p8img !== 'undefined') { p8img.src=""; } p8img = document.createElement('img'); p8img.src = UTF8ToString($0, $1); p8img.style = 'width:128px; height:128px; image-rendering: pixelated; -ms-interpolation-mode: nearest-neighbor;'; if (typeof p8imgholder === 'undefined' || !p8imgholder){ p8imgholder = document.createElement('div'); p8imgholder.style.cssText = 'min-width:160px; display:table; position:fixed; top:20px; left:20px; padding:12px; background-color:#000; box-shadow: 2px 2px 8px rgba(16, 0, 48, 0.4);'; document.body.appendChild(p8imgholder); } if (p8imgholder) { while (p8imgholder.childElementCount > 0) p8imgholder.removeChild(p8imgholder.firstChild); var dismiss = document.createElement('div'); dismiss.style.cssText = 'display:table; font-size:10pt; color:#fff; padding:4px; cursor:pointer; margin-left:10px; float:right'; dismiss.addEventListener('click', function(){ p8img.src=""; while (p8imgholder.childElementCount > 0) p8imgholder.removeChild(p8imgholder.firstChild); p8imgholder.style.display="none"; }, false); dismiss.innerHTML = 'X'; p8imgholder.appendChild(dismiss); p8imgholder.appendChild(p8img); var info = document.createElement('div'); info.innerHTML = '<br> <font style="color:#bbb; font-size:8pt"><center> (right-click to save) </center></font>'; p8imgholder.appendChild(info); if (p8imgholder.style.display == "none") p8imgholder.style.display = ""; } }
-a3332 could not compress code
-a334b hexdump %d bytes to clipboard
-a3369 writing %d bytes (code only)
-a3386 writing %d bytes
-a339b future version: %d
-a33ae cartridge data is corrupted
-a33ca %s%s.p8%s
-a33d4 .rom
-a33d9 %s%s%s.p8
-a33e3 untitled
-a33ec backup/
-a33f4 %4d%02d%02d_%02d%02d%02d_
-a340e program over size limit
-a3427 compressed code size too large
-a3447 %d / %d bytes
-a3455 warning: compressed code too big
-a3476 to be exported or saved as png
-a3495 (saving .p8 anyway)
-a34a9 flattened #includes
-a34bd ** failed to save **
-a34d2 /user_data/cstore/%s%s
-a34ec prepare_loaded_cart: looking for sandboxed cart patch: %s
-a3527   found
-a3530   not found
-a353d warning: possible deprecated @@
-a355d legacy: pat %d swap chan: %d %d
-a357d print("archeos",98,34,7)
-a3596 --------------------------------
-a35b7 -- legacy 0.1.1 api injected
-a35d4 --------------------------------
-a35f6 function _validate(c) if (c._num==nil) then local i=0 while(c[i+1]~=nil) do i=i+1 end c._num=i c._max=i 
-a365f c._min=i+1 c._num = i c._ci = i end end 
-a3688 function foreach(c, f) if (c == nil) then return end _validate(c) if (c._max == nil) then return end for i=1,c._max do if (c[i] ~= nil) then c._ci = i f(c[i]) end end end function all(c) if (c == nil) then return function() end end _validate(c) local i=0 return function() i=i+1 while (c[i]==nil and i<c._max) do i=i+1 end if (c[i] ~= nil) then c._ci=i return c[i] end end end function add(c, i) if (c == nil) then return end _validate(c) for j=c._min,c._max+1 do if (c[j] == nil) then c._max = max(c._max,j) c._min = j+1 c._num = c._num+1 c[j]=i return i end end end function count(c) if (c == nil) then return 0 end _validate(c) return c._num end function del(c,i) if (c == nil) then return end _validate(c) if (i==nil) then return end if (c._ci==i) then c[c._ci]=nil c._min=min(c._min, c._ci) c._num=c._num-1 return else for j=1,c._max do if (c[j]==i) then c[j]=nil c._min=min(c._min,j) c._num=c._num-1 return end end end while (c._max>1 and c[c._max]==nil) do c._max=c._max-1 end end  nd=0
-a3a6a --------------------------------
-a3a8d legacy: 0.1.1 api injected
-a3aa8 .lua
-a3aad please speficy a filename
-a3ac7 *** no filename. not saved! ***
-a3ae7 can not overwrite bbs cart
-a3b02 * can not overwrite bbs cart! *
-a3b22 save failed
-a3b2e **** save failed ****
-a3b44 saved %s%s **temp disk**
-a3b5d saved %s%s%s **temp disk**
-a3b7c saving screenshot to: %s
-a3b96 %s_%%d.%s
-a3ba0 %s_%d%02d%02d_%02d%02d%02d.%s
-a3bbe %s.%s
-a3bc4 file output path: %s
-a3bda mount_embedded_cart: %s (%d chars) %s
-a3c01 ** mount_embedded_cart: failed to mount
-a3c29 could not load cartridge
-a3c42 can not load
-a3c4f p8m.png
-a3c57 p8m.png not supported
-a3c6d image is too large (128 max)
-a3c8a file is too large (512k max)
-a3ca7 { jsString = p8_dropped_cart; if (!jsString) return 0; var lengthBytes = lengthBytesUTF8(jsString)+1; var stringOnWasmHeap = _malloc(lengthBytes); stringToUTF8(jsString, stringOnWasmHeap, lengthBytes); return stringOnWasmHeap; }
-a3d8c { jsString = p8_dropped_cart_name; if (!jsString) return 0; var lengthBytes = lengthBytesUTF8(jsString)+1; var stringOnWasmHeap2 = _malloc(lengthBytes); stringToUTF8(jsString, stringOnWasmHeap2, lengthBytes); return stringOnWasmHeap2; }
-a3e79 loading url_str: %s
-a3e8e base64,
-a3e96 @@ setting as dropped image: %d %d
-a3eba @@ trying as data file. dat_f->len: %d
-a3ee2 could not find dropped file
-a3efe https://pico-8-edu.com/?c=
-a3f19 let stateObj = { load_param_data : true}; history.pushState(stateObj, 'PICO-8 URL Cart', '%s');
-a3f79 ** failed: url is too long
-a3f94 %d / 2040 chars
-a3fa4 no value
-a3fad userdata
-a3fb6 number
-a3fbd thread
-a3fc4 proto
-a3fca upval
-a3fd0 stack overflow
-a3fdf C stack overflow
-a3ff0 table overflow
-a3fff 'for' initial value must be a number
-a4024 'for' limit must be a number
-a4041 'for' step must be a number
-a4066 attempt to compare two %s values
-a4087 attempt to compare %s with %s
-a40a5 string length overflow
-a40bc concatenate
-a40c8 upvalue
-a40d0 index
-a40d6 attempt to modify %s '%s' (strings are immutable)
-a4108 attempt to %s %s '%s' (a %s value)
-a412b attempt to %s a %s value
-a4144 _ENV
-a4149 global
-a4150 field
-a4156 method
-a415d constant
-a4166 %0.5f
-a416c .9999
-a4172 .0000
-a4178 %0.3f
-a417e %0.4f
-a4184 get length of
-a4192 perform arithmetic on
-a41a8 table index is nil
-a41bb memory allocation error: block too big
-a41e2 loop in settable
-a41f3 loop in gettable
-a4204 attempt to yield across a C-call boundary
-a422e attempt to yield from outside a coroutine
-a4258 call
-a425d [string "
-a426d 0x%x
-a4272 invalid option '%%%c' to 'lua_pushfstring'
-a429d error in error handling
-a42b5 attempt to load a %s chunk (mode is '%s')
-a42df text
-a42e4 control structure too long
-a42ff labels/gotos
-a430c no visible label '%s' for <goto> at line %d (tab %d)
-a4341 <%s> at line %d not inside a loop
-a4363 <goto %s> at line %d (tab %d) jumps into the scope of local '%s'
-a43a4 too many %s (limit is %d)
-a43be %s:%d: %s
-a43c8 lexical element too long
-a43e1 '%s'
-a43e6 %s near %s
-a43f4 '%c'
-a43fc <number>
-a4405 <name>
-a440c <string>
-a4415 <eol>
-a441f opcodes
-a4427 %s expected
-a4433 C levels
-a443c (for index)
-a4448 (for limit)
-a4454 (for step)
-a445f function or expression too complex
-a4482 (for generator)
-a4492 (for state)
-a449e (for control)
-a44ac '=' or 'in' expected
-a44c1 label '%s' already defined on line %d (tab %d)
-a44f0 (for compound)
-a44ff unexpected symbol
-a4511 function arguments expected
-a452d items in a constructor
-a4544 functions
-a454e self
-a4553 <name> or '...' expected
-a456c constants
-a4576 local variables
-a4586 cannot use '...' outside a vararg function
-a45b1 %s expected (to close %s at line %d (tab %d))
-a45df function at line %d (tab %d)
-a45fc main function
-a460a too many %s (limit is %d) in %s
-a462a invalid long string delimiter
-a4648 unfinished string
-a465a hexadecimal digit expected
-a4675 invalid escape sequence
-a468d decimal escape too large
-a46ac malformed number
-a46bd unfinished long comment
-a46d5 unfinished long string
-a46ec chunk has too many lines
-a4705 upvalues
-a470e binary string
-a471c truncated
-a4726 not a
-a472c version mismatch in
-a4740 incompatible
-a474d corrupted
-a4757 %s: %s precompiled chunk
-a4770 invalid key to 'next'
-a4786 stack traceback:
-a479d Slnt
-a47ac  in 
-a47b1 function '%s'
-a47bf main chunk
-a47ca function <%s:%d>
-a47dd (...tail calls...)
-a47f0 =[C]
-a47f8 main
-a4801 for iterator
-a480e metamethod
-a4819 bad argument #%d (%s)
-a4831 calling '%s' on bad self (%s)
-a484f bad argument #%d to '%s' (%s)
-a4870 %s:%d: 
-a4878 %s expected, got %s
-a488c value expected
-a489b object length is not a number
-a48b9 __tostring
-a48c4 %s: %p
-a48cb __index
-a48d3 __newindex
-a48de __gc
-a48e3 __mode
-a48ea __len
-a48f0 __eq
-a48f5 __add
-a48fb __sub
-a4901 __mul
-a4907 __div
-a490d __mod
-a4913 __pow
-a4919 __and
-a491f __or
-a4924 __xor
-a492a __shl
-a4930 __shr
-a4936 __lshr
-a493d __rotl
-a4944 __rotr
-a494b __not
-a4951 __idiv
-a4958 __peek
-a495f __peek2
-a4967 __peek4
-a496f __unm
-a4975 __lt
-a497a __le
-a497f __concat
-a4988 __call
-a498f __metatable
-a499b nil or table expected
-a49b1 cannot change a protected metatable
-a49d5 table or string expected
-a49ee __pairs
-a49f6 __ipairs
-a49ff assertion failed!
-a4a11 index out of range
-a4a24 coroutine expected
-a4a37 corolib: too many arguments to resume
-a4a5d corolib: cannot resume dead coroutine
-a4a83 corolib: too many results to resume
-a4aa7 cannot resume non-suspended coroutine
-a4acd cannot resume dead coroutine
-a4aea running
-a4af2 suspended
-a4afc normal
-a4b03 dead
-a4b08 too many results to unpack
-a4b23 upload
-a4b2a { if (typeof pico8_state !== 'undefined'){ if (typeof pico8_state.system_messages === 'undefined') pico8_state.system_messages = new Array(); pico8_state.system_messages.push(UTF8ToString($0, $1)); } }
-a4bf4 _end_of_program
-a4c04 to close '
-a4c0f at line 
-a4c18 %d (tab %d)
-a4c24 unclosed %s at line %d (tab %d)
-a4c45 unclosed %s
-a4c51 -- pico-8 header
-a4c62 assertion failed
-a4c73 position out of bounds
-a4c8a not enough memory
-a4c9c <eof>
-a4ca2 theme 
-a4ca9 theme
-a4caf blue
-a4cb4 set theme to blue
-a4cc6 auto
-a4ccb set theme to auto
-a4cdd classic
-a4ce5 set theme to classic
-a4cfa config theme [value]
-a4d0f available themes:
-a4d21 draw_tabs 
-a4d2c draw_tabs
-a4d36 show_tabs 
-a4d41 show_tabs
-a4d4e tab characters on
-a4d64 tab characters off
-a4d77 config draw_tabs [on | off]
-a4d93 when on, tab characters are 
-a4db0 drawn in the code editor.
-a4dca current setting: on
-a4dde current setting: off
-a4df3 splore_filter 
-a4e02 splore_filter
-a4e10 filter on
-a4e1a filter off
-a4e25 config filter [on | off]
-a4e3e when on, cartridges tagged as
-a4e5c mature will not be downloaded.
-a4e7b filter is currently: on
-a4e93 filter is currently: off
-a4eac volume 
-a4eb4 set volume: %d
-a4ec3 config volume [val]
-a4ed7 val: 8 quiet .. 256 loud
-a4ef0 current volume: %d
-a4f03 gif_len 
-a4f0c set gif_len: %d
-a4f1c gif_len
-a4f24 config gif_len [seconds]
-a4f3d current gif_len: %d
-a4f51 gif_reset_mode 
-a4f61 set gif_reset_mode: %d
-a4f78 gif_reset_mode
-a4f87 config gif_reset_mode [mode]
-a4fa4  0: don't reset after recording
-a4fc4  1: reset after each recording
-a4fe3 current gif_reset_mode: %d
-a4ffe sfx_filters 
-a500b set sfx_filters: %d
-a501f gif_scale 
-a502a set gif_scale: %d
-a503c gif_scale
-a5046 config gif_scale [size]
-a505e current gif_scale: %d
-a5074 screenshot_scale 
-a5086 set screenshot_scale: %d
-a509f screenshot_scale
-a50b0 config screenshot_scale [size]
-a50cf current screenshot_scale: %d
-a50ec tab_width 
-a50f7 set tab_width: %d
-a5109 tab_width
-a5113 config tab_width [width]
-a512c current tab_width: %d
-a5142 config [setting]
-a5153 available settings:
-a5167 %d/%d %3.1f fps
-a5177 %d/%d %1.2f %1.2f
-a5189 resume()
-a5192 nothing to resume
-a51a4 stat(4)
-a51ac  _draw
-a51b3 program exceeds char limit
-a51ce %d / %d chars
-a51dd program too large
-a51ef %d / %d tokens
-a51ff -- pico-8 header
-a5215 local _refund_cpu_ = __refund_cpu__ 
-a523a local _pairs = __pairs__ 
-a5254 local _ipairs = __ipairs__ 
-a5270 local _type = __type 
-a5286 local _tostr = __tostr 
-a529e local _stop = __stop 
-a52b4 local _print = __print 
-a52cc local _printh = __printh 
-a52e6 local _tostring = __tostring__ 
-a5306 local _load = __load 
-a531c local _stat = stat 
-a5330 local _extcmd = __extcmd 
-a534a local __menuitem = _menuitem 
-a5368 local _yielded_to_escape_slice = __yielded_to_escape_slice 
-a53a4 local _coresume = __coresume 
-a53c2 local _select = __select 
-a53dc local _superyield = __superyield 
-a53fe local _last_menuitem_index = 0 
-a541e local _last_menuitem_callback = function() end 
-a544e local _mid = mid 
-a5460 _pausemenu=_pausemenu or {}
-a547c function menuitem(index_p, label, callback) 
-a54aa index_p = index_p or _last_menuitem_index 
-a54d6 callback = callback or _last_menuitem_callback 
-a5507 if (type(index_p)~="number") then stop("bad menuitem index") end 
-a554a local index = index_p & 0xff 
-a5569 if (index < 1 or index > 5) then return end
-a5596 _pausemenu[index] = {} 
-a55af _pausemenu[index].label = label 
-a55d1 _pausemenu[index].callback = callback 
-a55f9 __menuitem(index_p, label) 
-a5615 end 
-a561a function pairs(c)  if (c == nil) then return function() end end return _pairs (c) end 
-a5671 function ipairs(c) if (c == nil) then return function() end end return _ipairs(c) end 
-a56c8 function all(c) if (c == nil or #c == 0) then return function() end end 
-a5713 local i=1 
-a5720 local li=nil 
-a572f _refund_cpu_((#c >= 16) and -16 or -#c) 
-a575a return function() 
-a5770 if (c[i] == li) then i=i+1 end 
-a5793 while(c[i]==nil and i <= #c) do i=i+1 end 
-a57c1 li=c[i] 
-a57cc _refund_cpu_(-17) 
-a57e2 return li 
-a57ef end 
-a57f4 end 
-a57f9 function foreach(c,_f) for i in all(c) do _f(i) end end function tostr(...) 
-a5846 --[[ need to use tostring when metatable and mt.__tostring is set so that mt.__tostring works. see tests/meta*.p8 ]] 
-a58bc local p={...} 
-a58cb local a,b,max_depth = p[1],p[2],p[3] 
-a58f1 if (max_depth) then return _tostr(...) end 
-a591d if ((_type(a)=="table" and ((getmetatable(a) and getmetatable(a).__tostring) or b))) or ((_type(a)=="function" and b)) then 
-a599a  return _tostring(a)     else 
-a59b9  return _tostr(...) 
-a59ce end end 
-a59d7 --[[ print() should print nothing; print(nil) should print [nil]; stop() passes args to print so that can print in a colour]]
-a5a55 function stop(...)    if _select('#',...)==0 then _stop()   else local a={...} return _stop  (tostr(a[1]), _select(2,...)) end end 
-a5ad9 function print(...)   if _select('#',...)==0 then _print()  else local a={...} return _print (tostr(a[1]), _select(2,...)) end end 
-a5b5d function printh(...)  if _select('#',...)==0 then _printh() else local a={...} return _printh(tostr(a[1]), _select(2,...)) end end function load(...) 
-a5bf4 local res=_load(...) 
-a5c0a flip() --[[to superyield. ref:picoware]]
-a5c33 if (_stat(107) > 0) then return true end 
-a5c5d if (_stat(107) == -1) then return false, "could not find cart" end 
-a5ca1 if (_stat(107) == -2) then return false, "could not fetch cart" end 
-a5ce6 if (_stat(107) == -3) then return false, "could not connect to bbs" end 
-a5d2f if (_stat(107) < 0 or res == nil) then return false, "access denied" end 
-a5d79 return res end function extcmd(cmd, ...) 
-a5da3 local res=_extcmd(cmd, ...) 
-a5dc0 if (cmd=="go_back" or cmd=="breadcrumb") then 
-a5df0 flip() --[[to superyield]]
-a5e0b end 
-a5e10 return res end function coresume(c,...) 
-a5e39 _yielded_to_escape_slice(0) 
-a5e56 local ret = {_coresume(c,...)}
-a5e75 while (_yielded_to_escape_slice() and costatus(c) == "suspended") do 
-a5ebc _yielded_to_escape_slice(0) 
-a5eda ret = {_coresume(c,...)} 
-a5ef4 end 
-a5ef9 _yielded_to_escape_slice(0) 
-a5f16 return unpack(ret) end function flip() 
-a5f3e repeat 
-a5f47 local continue_menu = false 
-a5f65 for i=1,5 do 
-a5f74  local val = _get_menu_item_selected(i) 
-a5f9e  if (val) then 
-a5faf   _last_menuitem_index = i 
-a5fcc   _last_menuitem_callback = _pausemenu[i].callback 
-a6001   continue_menu = _pausemenu[i].callback(val) 
-a6031   if (val & 3 > 0) then continue_menu = true end 
-a6064  end 
-a606b end 
-a6071 if (continue_menu) then extcmd("pause", 1) _superyield() end  
-a60b0 until not continue_menu 
-a60c9 __flip() end end --[[ scope ]]__refund_cpu__ = nil __ipairs__ = nil __pairs__ = nil __tostr    = nil __stop     = nil __print    = nil __printh   = nil __load     = nil __extcmd   = nil __tostring__ = nil __yielded_to_escape_slice = nil __coresume = nil __select = nil __superyield = nil 
-a61ea (function() 
-a61fa  or 0.5 
-a6205  or 23130.5 
-a6214  or 20767.5 
-a6223  or 3 
-a622c  or 32125.5 
-a623b  or -18402.5 
-a624b  or -1632.5 
-a625a  or 20927.5 
-a6269  or -19008.5 
-a6279  or -26208.5 
-a6289  or -20192.5 
-a6299  or 0 
-a62a2  or -24351.5 
-a62b2  or -25792.5 
-a62c2  or 4 
-a62cb  or -20032.5 
-a62db  or -2560.5 
-a62ea  or 1 
-a62f3  or -20128.5 
-a6303  or 6943.5 
-a6311  or 2 
-a631a  or -2624.5 
-a6329  or 31455.5 
-a6338  or 5 
-a6341  or 3855.5 
-a634f  or 21845.5 ;
-a635d ; end )();
-a6368 local time,sub,chr,ord,tostr,tonum,add,del,deli,clip,color,pal,palt,fillp,pget,pset,sget,sset,fget,fset,circ,circfill,rect,rectfill,oval,ovalfill,line,spr,sspr=      time,sub,chr,ord,tostr,tonum,add,del,deli,clip,color,pal,palt,fillp,pget,pset,sget,sset,fget,fset,circ,circfill,rect,rectfill,oval,ovalfill,line,spr,sspr local mget,mset,tline,peek,poke,peek2,poke2,peek4,poke4,memcpy,memset,max,min,mid,flr,ceil,cos,sin,atan2,rand,srand,band,bor,bxor,bnot,shl,shr,lshr,rotl,rotr=       mget,mset,tline,peek,poke,peek2,poke2,peek4,poke4,memcpy,memset,max,min,mid,flr,ceil,cos,sin,atan2,rand,srand,band,bor,bxor,bnot,shl,shr,lshr,rotl,rotr; 
-a65ea 10388
-a65f0  nd=0 
-a65f7 %s %s()
-a65ff %s %s("%s")
-a660b splore()
-a6615  _end_of_program = 1 
-a662e     _end_of_program = 1 
-a6648     if (_init ~= nil) then _init() end
-a666f             _set_mainloop_exists(0)
-a6694     if (_mainloop ~= nil) then _set_mainloop_exists(1) end
-a66d0     if (_update60 ~= nil) then _set_fps(60) _update=nil else _set_fps(30) end
-a671f     if (_mainloop == nil and (_draw ~= nil or _update ~= nil or _update60 ~= nil)) then
-a6778     
-a677d _set_mainloop_exists(2)
-a6797     _mainloop = function() 
-a67b4         
-a67bd while (true) do
-a67d2 _update_buttons(_update60 and 1 or 2)
-a67fc     _startframe() 
-a6813     if (stat(7) == 60) then
-a6833     
-a6838 _mark_cpu(0) _update60() 
-a6856     elseif (stat(7) == 30 and _update60) then
-a6888     
-a688d _update60() _update_buttons(1) _mark_cpu(0) _update60()
-a68c9     elseif (stat(7) == 30 and _update) then
-a68f9     
-a68fe _mark_cpu(0) _update() 
-a691a     elseif (stat(7) == 15 and _update) then
-a694a     
-a694f _update()  _update_buttons(2) _mark_cpu(0) _update()
-a6988     end
-a6994     _mark_cpu(1)
-a69a9     if (_draw ~= nil) then
-a69ca local di,res=0,true 
-a69e5 while (di < stat(11) and res) do res = _map_display(di) if (res) then res=_draw() end di=di+1 end 
-a6a4e _map_display(0) 
-a6a6c     _mark_cpu(2)
-a6a82 _update_framerate()
-a6a9a     flip()
-a6aa8     end
-a6ab2     end
-a6abb     end
-a6ac5 if (_mainloop ~= nil) then _mainloop() end
-a6af0         
-a6afa syntax error
-a6b07 syntax error line %d (tab %d)
-a6b25 unexpected symbol near 'end'
-a6b42 unexpected end of line
-a6b59 %s line %d
-a6b66 -->8
-a6b6c .p8.png
-a6b74 bbs/
-a6b79 @@ run_cart() // lexaloffle_bbs_player: %d   pstate.param_str_pending: %s
-a6bc4 run_cart current_filename: %s running_filename: %s running_cart_lid: %s
-a6c0d stack traceback
-a6c1d '_mainloop
-a6c28 in function '
-a6c36 in %s line %d (tab %d)
-a6c4d in main chunk
-a6c5b at line %d (tab %d)
-a6c6f gc not running; could not perform emergency collection
-a6ca7 gc hard collect: %d -> %d (overhead:%d)
-a6cd0 out of memory
-a6cde runtime error line %d tab %d
-a6cfb runtime error
-a6d09 keyword hash collision: %s %s
-a6d28 goto
-a6d2d break
-a6d33 ipairs
-a6d3e ** EGifOpenFileName error %d: %s
-a6d60 saving gif to: %s
-a6d73 NETSCAPE2.0
-a6d7f ** EGifSpew() GIF_ERROR
-a6d98 [cart]
-a6d9f [/cart]
-a6da7 ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/
-a6de8 ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-
-a6e29 .p8l
-a6e2e .txt
-a6e33 .obj
-a6e38 .mtl
-a6e3d .svg
-a6e42 .pov
-a6e47 .sfd
-a6e4c .csv
-a6e51 .ppm
-a6e56 [%s]
-a6e5b __refund_cpu__
-a6e6a __pairs__
-a6e74 __ipairs__
-a6e7f __stop
-a6e86 __print
-a6e8e __printh
-a6e97 __tostr
-a6e9f __load
-a6ea6 __extcmd
-a6eaf __tostring__
-a6ebc tostring
-a6ec5 __type
-a6ecc __select
-a6ed5 __coresume
-a6ee0 __yielded_to_escape_slice
-a6efd mkdir
-a6f03 exit
-a6f08 file: %s%s
-a6f13 tokens:     %5d /  %d
-a6f29 chars:      %5d / %d
-a6f3e compressed: %5d / %d
-a6f53 unsaved changes
-a6f63 external changes
-a6f74 continue with shutdown? [y/n]
-a6f92 @@ pico-8 shutting down
-a6faa continue with reboot? [y/n]
-a6fc6 try: help <topic> instead. e.g.
-a6fe6 commands
-a6fef load <filename>  save <filename>
-a7010 run (or ctrl-r)  resume
-a7028 shutdown         reboot
-a7040 install_demos    ls
-a7054 cd <dirname>     mkdir <dirname>
-a7075 cd ..      to go up a directory
-a7095 keyconfig  to choose buttons
-a70b2 splore     to explore cartridges
-a70d3 help <topic>
-a70e0 press esc to toggle editor view
-a7100 alt+enter to toggle fullscreen
-a711f alt+f4 or ctrl-q to fastquit
-a713c ctrl-m/-/+ to adjust volume 
-a7159 can not save while running
-a7174 filename too long
-a7186 @url
-a718b @clip
-a7191 @clip.p8
-a719a @clip.png
-a71a4 @clip.p8.png
-a71b1 warning: label is blank
-a71c9 run cart and ctrl-7 to capture
-a71e8 _clip.p8.png
-a71f5 _clip.p8.png.hex
-a7206 copied to textfield -- press
-a7223 ctrl-c to copy to clipboard!
-a7240 failed to save to clipboard
-a725c * save failed *
-a726c illegal filename:
-a727e file already exists
-a7292 overwrite? [y/n]
-a72a3 saved %s%s
-a72ae could not save
-a72bd login unavailable
-a72cf mkdir [name]
-a72dc mkdir failed: illegal path name
-a72fc directory: /%s
-a730b %s%s/
-a7311 %s%s%s/
-a7319 cd: failed
-a7324 directory not found
-a733c label
-a7342 saved label
-a734e screen
-a7355 ** could not save screenshot
-a7372 saved image
-a737e generated screenshot
-a7397 rec_frames
-a73a2 video
-a73a8 @@ save gif result: %d video_clip_index: %d
-a73d5 no video recorded (0 frames)
-a73f2 ** could not save gif
-a7408 saved %d second gif
-a741c generated %d second gif
-a7434 audio_rec
-a743e audio_end
-a7448 pause
-a744e controls
-a7457 breadcrumb
-a7462 go_back
-a746a set_title
-a7474 set_filename
-a7481 unknown extcmd:%s
-a7493 downloading.. 
-a74a2 bad cartridge id
-a74b3 /bbs/cpost_lister3.php?nfo=1&version=%s%c&lid=%s
-a74e4 @dropped
-a74ed dropped.p8
-a74f8 loaded cartridge (%d chars)
-a7514 sorry, @clip is not available
-a7532 loaded %s%s (%d chars)
-a7549 could not load: future version
-a7568 could not load: code size > 64k
-a7588 could not load
-a7597 0x%08x
-a759e 0x%04x.%04x
-a75aa press ctrl-c to complete copy
-a75c8 printh: bad log file name
-a75e2 printh: too much log data (10mb max)
-a760b too many printh files
-a7627 printh: could not write file
-a7644 count
-a764a __flip
-a7651 __superyield
-a765e backup
-a7665 install_demos
-a7673 install_games
-a7681 keyconfig
-a768b mapdraw
-a7693 set_draw_slice
-a76a2 _menuitem
-a76ac next
-a76b1 inext
-a76b7 setmetatable
-a76c4 getmetatable
-a76d1 rawequal
-a76da rawlen
-a76e1 rawget
-a76e8 rawset
-a76ef assert
-a76f6 __trace
-a76fe trace
-a7704 holdframe
-a770e _startframe
-a771a _get_menu_item_selected
-a7732 _update_buttons
-a7742 _update_framerate
-a7754 _set_mainloop_exists
-a7769 _set_fps
-a7772 _mark_cpu
-a777c _map_display
-a7789 ** _map_display has been deprecated when running on a single display ** (see 0.2.6b release post)
-a77eb too many ord results
-a7800 devkit keyboard enabled
-a7818 devkit mouse enabled
-a782d { var str = window.location.hostname; return allocate(intArrayFromString(str), 'i8', ALLOC_NORMAL); }
-a7893 dset called before cartdata()
-a78b1 dget called before cartdata()
-a78cf high scores not implemented yet!
-a78f0 too many peek results
-a7906 cstore/
-a790e sandboxed_cstore file not found: %s
-a7933   --> using internal file: %s
-a7952 splore is not available
-a796a in this version.
-a797b installing games to /games/
-a7997 backed up %s%s
-a79a6 backups
-a79ae config
-a79b5 useage: folder [location]
-a79cf locations:
-a79da backups config bbs desktop
-a79f5 host allocation error
-a7a0b %dmb + %dk
-a7a17 no help topic under cursor
-a7a32 type the topic without <>. e.g.:
-a7a53 help gfx
-a7a5c about
-a7a62 pico-8
-a7a6a  pico-8 0.2.7
-a7a78 made by zep at pico pico cafe,
-a7a97 tokyo. this program is dedicated
-a7ab8 to tom, louis and nacci.
-a7ad1 pico-8 was made with sdl2, lua,
-a7af1 giflib, wiringpi, libb64, miniz,
-a7b12 libcurl, and gnu tools.
-a7b2a audio
-a7b35  audio api functions
-a7b4a music sfx
-a7b54 input
-a7b5a use the keyconfig command
-a7b74 to set default button keys.
-a7b91  input api functions
-a7ba6 btn btnp
-a7baf string
-a7bb6 strings
-a7bbf  strings
-a7bc8 strings in lua are immutable;
-a7be6 they can be created and joined
-a7c05 together, but not modified.
-a7c21 s = "foo"     
-a7c30 ?type(s)    -- string 
-a7c47 ?s == "foo" -- true
-a7c5b ?s.."boo"   -- fooboo (join)
-a7c78 ?s..(2+2)   -- foo4
-a7c8c ?s[1]       -- f
-a7c9d ?#s         -- 3 (length)
-a7cb8  string functions
-a7cca sub chr ord split tostr tonum
-a7ce9  length operator: #
-a7cfd gives the length of a string or
-a7d1d a table that is indexed with
-a7d3a integers starting at 1:
-a7d52 > ?#"the quick brown fox"
-a7d6f > a={1,2,3}
-a7d7b > ?#a
-a7d81 see also: tables strings
-a7d9a table
-a7da0 tables
-a7da8  tables
-a7db0 lua provides a single type for
-a7dcf structured data: the table. keys
-a7df0 and values in a table can be a
-a7e0f a mixture of any type, and thus
-a7e2f can be used as arrays, maps,
-a7e4c sets, or duck-typed objects.
-a7e69 tbl = {5,6,7} -- create a table
-a7e89 ?tbl[1] -- 5 (1-based)
-a7ea0 ?#tbl   -- 3 (1-based length)
-a7ebe z = {[0]=5,6} -- start at 0
-a7eda p = {x=4,y=4} -- string keys
-a7ef7 ?p.x          -- same as ?p["x"]
-a7f19  table functions
-a7f2a add del deli all foreach pairs
-a7f4e  lua cheatsheet
-a7f5e --  single line comment
-a7f76 --[[ comment that spans multiple
-a7f97 lines ]]
-a7fa0 local a       -- local variable
-a7fc0 x,y,z = 3,4,5 -- globals
-a7fd9 print(x==3)   -- print boolean
-a7ff8 function plus2(x) return x+2 end
-a8019 for i=10,90,5 do circ(i,5,i) end
-a803a while(x < 4) do x=x+1 end
-a8054 if (x != 4) then foo() end
-a806f if (x == 4) foo() -- shorthand
-a808f  extra topics
-a809d tables strings numbers logic
-a80ba function
-a80c3 return
-a80cb  keywords: function return
-a80e6 a function can take any number
-a8105 of arguments, and return any
-a8122 number of results:
-a8135 function foo(a, b)
-a8148   print("inside foo")
-a815e   return a + b, 3 -- 2 results
-a8181 > x,y = foo(8,9)
-a8192 > print(x)
-a81a0 > print(y)
-a81ab while
-a81b2  keyword: while
-a81c2 repeat a block of code while a
-a81e1 condition is true.
-a81f4 i = 3
-a81fa while i < 5 do
-a8209   print(i)
-a8214   i = i + 1
-a8220 --- output ---
-a8233  keyword: do
-a8240 denote the start of a block
-a825c of code. used by while and
-a8277 for loops.
-a8283  keyword: end
-a8291 denote the end of a block of
-a82ae code. used by while, if, for
-a82cb loops, and function definitions.
-a82ec repeat
-a82f3 until
-a82fa  keywords: repeat, until
-a8313 repeat a block of code until
-a8330 some condition is true at the
-a834e end of the block.
-a8360 this means that the block is
-a837d always executed at least once,
-a839c unlike while .. do .. end.
-a83b7 until i >= 5
-a83c7 then
-a83cc elseif
-a83d3 else
-a83d9  if, then, elseif, else
-a83f1 do something when something is
-a8410 true. else and elseif blocks are
-a8431 optional:
-a843b if x > y then
-a8449   print(x.." is more than "..y)
-a8469 if x < 4 then
-a8477   print("x is less that 4")
-a8493 elseif x < 6 then
-a84a5   print("x is 4 or 5")
-a84bc   print("x is 6 or more")
-a84d6 if (x<4) ?"x<4" -- shorthand
-a84fb  for loops
-a8506 repeat a block of code n times.
-a8526 for i=1,5 do
-a8533 -- result: 1 2 3 4 5
-a8548 a step size can be added:
-a8562 for i=1,8,2 do print(i) end
-a857e -- result: 1 3 5 7
-a8591 for loops can also be used to
-a85af iterate over tables.
-a85c4 see also: pairs all
-a85d8 true
-a85dd false
-a85e7 boolean
-a85f0  true false nil
-a8600 boolean variables can have the
-a861f value true or false. nil is a
-a863d special value that means false
-a865c in boolean expressions, and
-a8678 otherwise means 'undefined'.
-a8695 > ?zxc  -- not defined, so nil
-a86b4 > ?zxc and true
-a86c4 nil, unreferenced variables are
-a86e4 automatically garbage collected.
-a8705 > a=nil -- will be collected.
-a8723 types
-a872a  type(v)
-a8733 return the type of variable v
-a8751 as a string:
-a875e  nil
-a8763  boolean
-a876c  number
-a8774  string
-a877c  function
-a8786  table
-a878e  see also:
-a8799 numbers strings tables
-a87b1  keyword: local
-a87c1 declare a variable as local.
-a87de this binds the scope of the
-a87fa variable to the same block
-a8815 of code it was defined in.
-a8830 function foo(z)
-a8840   local y = z -- local to foo
-a885e   y = y + 1
-a886a   return y
-a8875 ?foo(10) -- 11
-a8884 ?y -- nil! there is no global y.
-a88c3 logic
-a88ca  logical expressions in lua
-a88e6 the logical operators are:
-a8901 and, or, and not
-a8912 ?5 > 3 and 5 > 4 -- true
-a892b ?1 > 5 and 5 > 4 -- false
-a8945 ?1 > 5 or  5 > 4 -- true
-a895e ?not (1 > 5)     -- true
-a8977 nil is considered false.
-a8990 relational operators:
-a89a6 < > <= >= == ~= (or !=)
-a89bf  assignment: =
-a89ce give the variable on lhs
-a89e7 the value of the rhs.
-a89fd > x = 3+5
-a8a07 > ?x
-a8a0c data
-a8a16  memory & data api functions
-a8a33 peek poke memset memcpy
-a8a4b reload cstore scoresub
-a8a62 cartdata dget dset
-a8a76  sfx(n,[chan],[offset],[len])
-a8a94 play sfx n (0..63)
-a8aa7 offset and len specify the start
-a8ac8 position and duration, and are
-a8ae7 given in number of notes.
-a8b01 chan   : the channel to play on
-a8b21 chan -1: use an unused channel
-a8b40 chan -2: stop sfx n on all chans
-a8b62  music(p,[fade_len],[mask]
-a8b7d play music starting from pattern
-a8b9e p. use p -1 to stop any music.
-a8bbd fade_len is given in ms (1000 is
-a8bde one second). mask is a bitfield
-a8bfe used to specify which channels
-a8c1d to reserve for music.
-a8c38  btn([b], [pl])
-a8c48 get button b state for player pl
-a8c69 or player 0 when pl is not given
-a8c8a b is a button index:
-a8cb8 btn() returns a bitfield for
-a8cd5 player 0 and 1
-a8ce4 glyphs
-a8cec  glyph values
-a8cfa glyphs ('
-a8d07 ') can be used
-a8d16 as part of regular variable
-a8d32 names, but single character
-a8d4e glyphs are also assigned special
-a8d6f values on boot:
-a8d80  buttons
-a8da2  fill patterns // fillp(
-a8dce see also: btn btnp fillp
-a8de7 btnp
-a8ded  btnp([b], [pl])
-a8dfe returns true when button b was
-a8e1d pressed by player pl (0..7).
-a8e3a pl defaults to 0 when not given.
-a8e5b btnp repeats every n frames:
-a8e78 0x5f5c initial delay (def: 15)
-a8e97 0x5f5f repeat delay  (def:  4)
-a8eb6 btnp only works when used from
-a8ed5 inside _update*(), _draw(), or
-a8ef4 between calls to flip().
-a8f0d help
-a8f16 topic
-a8f1c topics
-a8f24  help command
-a8f32 type help [topic] for help
-a8f4d topics are shown in blue.
-a8f67 press ctrl-u in the code editor
-a8f87 for help on whatever is under
-a8fa5 the cursor.
-a8fb2  main topics
-a8fbf gfx data audio system math lua
-a8fde math
-a8fe3 maths
-a8fea  math functions and operators
-a9008 cos sin atan2 sqrt srand rnd
-a9025 max min mid flr ceil sgn abs
-a9042 bnot band bor bxor
-a9055 shl shr lshr rotl rotr
-a906d  extra math topics
-a9080 numbers binary hex bitfields
-a90a6  cos(a)  sin(a)
-a90b6 gives the cosine and sine of a,
-a90d6 where 1.0 means one full turn.
-a90f9 x+cos(a), y+sin(a)
-a9110 0.25
-a9119 0.75
-a911e sin(a) is inverted to suit
-a9139 screenspace; one full turn of
-a9157 a from 0..1 starts on the right
-a9177 and goes anticlockwise.
-a918f atan2
-a9196  atan(dx, dy)
-a91a4 converts dx, dy into an angle
-a91c2 between 0..1. as with cos() and
-a91e2 sin(), the angle is taken to run
-a9203 anticlockwise in screenspace.
-a9221 x+dx, y+dy
-a922c angle = atan2(dx, dy)  -- 0.125
-a924c sqrt
-a9252  sqrt(x)
-a925b return the square root of x
-a927c  rnd([x])
-a9286    rnd({tbl})
-a9294 return a pseudo-random number
-a92b2 from 0 up to but not including
-a92d1 x, which defaults to 1
-a92e8 when a table is given, a random
-a9308 item from table is returned.
-a9325 srand
-a932c  srand(x)
-a9336 seed the rnd() number generator
-a9356 with x. the sequence of results
-a9376 from rnd() will be the same
-a9392 following a call to srand with
-a93b1 the same seed.
-a93c9  max(a,b) min(a,b) mid(a,b,c)
-a93e7 give the maximum, minimum of
-a9404 2 values, or the middle of
-a941f 3 values. missing arguments
-a943b are treated as 0.
-a944d ?max(3, 20)   -- 20
-a9461 ?mid(6, 7, 4) -- 6
-a9474 ?min(8)       -- 0
-a948b ceil
-a9491  flr(x) ceil(x)
-a94a1 round down or up to the closest
-a94c1 integer. flr(x) is similar to
-a94df using integer division by one,
-a94fe or stripping fractional bits:
-a951c ? 4.1 \ 1      --> 4
-a9531 ? 4.1 & 0xffff --> 4
-a9546 ? flr(4.1)     --> 4
-a955b ? flr(-2.3)    --> -3
-a9571 ? ceil(4.1)    --> 5
-a958b  sgn(x)
-a9593 returns -1 when x < 0,
-a95aa and 1 otherwise
-a95ba note that sgn(0) is 1, not 0.
-a95dd  abs(x)
-a95e5 return the absolute (positive)
-a9604 value of x:
-a9610 ? abs(-3)   --> 3
-a9622 ? abs(4)    --> 4
-a9634 the one exception is for
-a964d abs(-32768), which does not
-a9669 have a matching positive value,
-a9689 so 0x7fff.ffff is returned.
-a96a5 bnot
-a96ab  bnot(x)
-a96b4    ~x
-a96ba binary not. each bit in the
-a96d6 return value is set when the
-a96f3 corresponding bit in x is not
-a9711 set.
-a9716 in other words, flip all of the
-a9736 bits in x.
-a9741 > ?tostr(~0xff00.00fe, 1)
-a975b 0x00ff.ff01
-a9767 when used with two operands (e.g
-a9788 x~y), ~ means xor. see: bxor
-a97a5 band
-a97b0  band(x, y)
-a97bc    x & y
-a97c5 binary and. each bit in the
-a97e1 corresponding bits in x and
-a97fd y are both set.
-a980d truth table       |  0  |  1  
-a982c                ---------------
-a984b                 0 |  0  |  0  
-a986a                 1 |  0  |  1  
-a9889 > ?tostr(0xf0f & 0x123, 1)
-a98a4 0x0103.0000
-a98ba  bor(x, y)
-a98c5    x | y
-a98ce binary or. each bit in the
-a98e9 corresponding bit in either
-a9905 x or y is set.
-a9914                 0 |  0  |  1  
-a9933                 1 |  1  |  1  
-a9952 > ?tostr(0xf0f | 0x0f0, 1)
-a996d 0x0fff.0000
-a9979 bxor
-a9982  bxor(x, y)
-a998e    x ~ y
-a9997    x ^^ y     -- legacy
-a99af binary exclusive or. each bit
-a99cd in the return value is set when
-a99ed either of the corresponding bits
-a9a0e in x or y are set, but not both.
-a9a2f in other words, for each bit set
-a9a50 set in x, flip that bit in y.
-a9a6e                 1 |  1  |  0  
-a9a8d > ?tostr(0xf00 ~ 0x123, 1)
-a9aa8 0x0e23.0000
-a9ac0  shl(x, n)
-a9acb    x << n
-a9ad5 shift left. move all of the
-a9af1 bits in x left n places.
-a9b0a > ?tostr(0xff.0c << 8, 1)
-a9b24 0xff0c.0000
-a9b3c  shr(x, n)
-a9b47    x >> n
-a9b51 arithmetic shift right. move all
-a9b72 bits in x right n places. the
-a9b90 left-most bit is 'sticky', so
-a9bae that negative values remain
-a9bca negative.
-a9bd4 > ?tostr(0x80ca.fe >> 8, 1)
-a9bf0 0xff80.cafe
-a9bfc lshr
-a9c05 >>>=
-a9c0a    x >>> n
-a9c15 logical shift right. move all
-a9c33 bits in x right n places. zeros
-a9c53 come in from the left.
-a9c6a > ?tostr(0x80ca.fe >>> 8, 1)
-a9c87 0x0080.cafe
-a9c93 rotl
-a9c9c <<>=
-a9ca2  rotl(x, n)
-a9cae    x <<> n
-a9cb9 rotate bits left n places.
-a9cd4 > ?tostr(0xcafe.f00d <<> 4, 1)
-a9cf3 0xafef.00dc
-a9cff rotr
-a9d08 >><=
-a9d0e  rotr(x, n)
-a9d1a    x >>< n
-a9d25 rotate bits right n places.
-a9d41 > ?tostr(0xcafe.f00d >>< 4, 1)
-a9d60 0xdcaf.ef00
-a9d6c numbers
-a9d75  numbers
-a9d7e numbers in pico-8 are 16:16
-a9d9a fixed point. this means that
-a9db7 16 bits are used for the
-a9dd0 integer part, and 16 for the
-a9ded fractional part. the range of
-a9e0b possible values is:
-a9e1f -32768.0 to 32767.99999
-a9e37 numbers written in decimal are
-a9e56 rounded to the closest fixed
-a9e73 point value. to see the raw 32-
-a9e93 bit hexadecimal representation:
-a9eb3 > ?tostr(1/6, 1)
-a9ec4 0x0000.2aaa
-a9ed4 hexadecimal
-a9ee1  hexadecimal
-a9eee numbers can be written in hex
-a9f0c by prefixing them with "0x":
-a9f29 > print(0x3f)
-a9f3a hexidecimal notation is base-16
-a9f5a using character a..f for the
-a9f77 values 10..15. in the example
-a9f95 above, 0x30 means 48 (3*16) and
-a9fb5 the f means 15, so the result in
-a9fd6 decimal is: 48 + 15 -> 63.
-a9ff1 to convert from decimal to hex:
-aa011 > print(tostr(63, 1))
-aa027 0x003f.0000 -- all 32 bits shown
-aa048 binary
-aa050  binary
-aa058 numbers can be written in binary
-aa079 form by prefixing them with "0b"
-aa09a > print(0b1001.01)
-aa0ad 9.25
-aa0b2 8  |  4  |  2  |  1  | 1/2 | 1/4
-aa0d3 ---+-----+-----+-----+-----+----
-aa0f4 1  |  0  |  0  |  1  |  0  |  1 
-aa115 in the example above, the first
-aa135 1 is in the "8s" column, so the
-aa155 integer part is 8+1 = 9. after
-aa174 the decimal point, each 1 means
-aa194 1/2, 1/4, ... 1/65536. in this
-aa1b3 case the only 1 is in the 1/4ths
-aa1d4 column, so the result is 9.25
-aa1f2 bitfield
-aa1fb bitfields
-aa206  bitfields
-aa211 bitfields are numbers where each
-aa232 each bit has been assigned a
-aa24f particular meaning. pico-8 uses
-aa26f bitfields for the sprite flags,
-aa28f and sometimes as parameters and
-aa2af return values for api functions.
-aa2d0 to construct a bitfield, you can
-aa2f1 bor() the separate bits together
-aa312 and then test if each bit (flag)
-aa333 is set using band():
-aa348 > flags = 8|1 --set bits 3 and 0
-aa369 > ?(flags & 8) > 0 --check bit 3
-aa38a see also: binary bor band
-aa3ad  operator: + - += -=
-aa3c2 add, subtract.
-aa3d1 > ?3+4
-aa3d8 > x=7
-aa3de > x-=2
-aa3e5 when the result is greater than
-aa405 0x7fff.ffff, the result loops:
-aa424 > ?0x7fff + 1
-aa432 -32768
-aa440  operators: * / *= /=
-aa456 multiply two numbers, or divide
-aa476 one by the other.
-aa488 > ?3*4
-aa492 > x=8
-aa498 > x/=4
-aa49f the results of multiply overflow
-aa4c0 but the results of divide are
-aa4de clamped to -32768..0x7fff.ffff:
-aa4fe > ?tostr(500 / 0, 1)
-aa513 0x7fff.ffff
-aa525  integer divide operator: \
-aa541 gives the same result as a
-aa55c regular divide rounded down.
-aa579 > ?9\2 -- same as flr(9/2)
-aa594 > x = 16
-aa59d > x \= 3
-aa5ac  modulo operator: % %=
-aa5c3 x % y means: keep adding y
-aa5de or subtracting y from x until
-aa5fc 0 <= x < y.
-aa608 > ? 15 % 4
-aa613 for positive numbers, this is
-aa631 the same as diving x by y and
-aa64f y and returning the remainder.
-aa66e modulo is useful whenever you
-aa68c you need to wrap a number to
-aa6a9 a particular range. for example:
-aa6ca flr(t()%3) -- 0 1 2 0 1 2 ..
-aa6e7 see also: peek2 (e.g. %mem_addr)
-aa70e  exponent operator: ^ ^=
-aa727 x ^ y gives x to the power of y.
-aa748 y can be fractional.
-aa75d > ?5 ^ 3  --  same as 5*5*5
-aa77d > ?16 ^ 0.5
-aa789 note: x^y means bitwise xor in
-aa7a8 other languages! in pico-8 lua,
-aa7c8 xor is x~y (or legacy: x^^y)
-aa7ea  string join operator: .. ..=
-aa808 operands can also be non-string
-aa828 variables, and are automatically
-aa849 converted to complete the join.
-aa869 > ?"hello ".."world"
-aa87e hello world
-aa88a > x = 5
-aa892 > ?"x is: "..x
-aa8a1 x is 5
-aa8ad  arguments: ...
-aa8bd ... means 'remaining arguments'
-aa8dd function print_all(...)
-aa8f5  a={...}
-aa8fe  foreach(a, print)
-aa911 print_all(1,2,3)
-aa922 see also: select pack unpack
-aa93f select
-aa946 unpack
-aa94d pack
-aa953  select(..., n)
-aa963    pack(...)
-aa970    unpack(tbl)
-aa97f functions for dealing with a
-aa99c variable number of arguments.
-aa9ba select returns a given argument.
-aa9db pack converts any number of
-aa9f7 arguments into a table, and
-aaa13 unpack back into return values.
-aaa33 function foo(a, ...)
-aaa48   ?"arg2:"..select(1,...)
-aaa62   -- return all but first arg
-aaa80   return pack(...)
-aaa93 b = foo(unpack{1,2,3}) -- {2,3}
-aaab3 system
-aaabb  system api functions
-aaad1 run stop reset yield time
-aaaeb menuitem stat serial extcmd
-aab07 cocreate coresume costatus
-aab23  system commands
-aab34 load save import export info
-aab51 resume folder shutdown reboot
-aab6f splore backup login logout
-aab8b  callbacks
-aab96 _init _draw _update _update60
-aabb5  input
-aabbc _init
-aabc2 -------------------------------
-aabe3  _init()
-aabec when _init is defined, it is
-aac09 called once before entering the
-aac29 main _update / _draw loop.
-aac44 _draw
-aac4b  _draw()
-aac54 when _draw is defined in a
-aac6f program, it is called once
-aac8a per frame. this could be 15,
-aaca7 30 or 60 times per second.
-aacc2 the contents of the video
-aacdc memory is displayed once _draw
-aacfb returns -- there is no need to
-aad1a explicitly call flip().
-aad32 _update
-aad3a _update60
-aad45  _update() _update60()
-aad5c when _update or update60 is
-aad78 defined, it is called at 30 or
-aad97 60 times per second regardless
-aadb6 of the framerate (provided
-aadd1 there is sufficient cpu to
-aadec do so).
-aadf9  gfx api functions
-aae0c camera clip cls color pal palt
-aae2b fillp flip line rect rectfill
-aae49 rrect rrectfill oval ovalfill
-aae67 circ circfill pget pset
-aae7f print printh cursor
-aae93 map mget mset fget fset tline
-aaeb1 spr sspr sget sset
-aaec4 flip
-aaeca  flip()
-aaed2 flip the back page to the screen
-aaef3 and start the next frame.
-aaf0d note that programs that have a
-aaf2c _draw() function do not need to
-aaf4c call flip().
-aaf59 -- draw one star per frame
-aaf74 for i=1,100 do
-aaf87 ",rnd(128),rnd(128),rnd(16)
-aafa3  flip()
-aafab camera
-aafb3  camera(x, y)
-aafc1 set a screen offset of -x, -y
-aafdf for all drawing operations.
-aaffb camera() to reset
-ab00d clip
-ab013  clip(x, y, w, h, [clip_old])
-ab031 sets the clipping rectangle in
-ab050 pixels. when clip_old is true,
-ab06f clip the new clipping rectangle
-ab08f by the existing one.
-ab0a9  cls([col])
-ab0b5 clear the screen and reset the
-ab0d4 clipping rectangle. col defaults
-ab0f5 to black.
-ab0ff color
-ab106  color([col])
-ab114 set the current colour used by
-ab133 drawing functions. if col is
-ab150 not specified, defaults to 6.
-ab16e when a fill pattern is defined
-ab18d using fillp(), a second colour
-ab1ac is needed and can be specified
-ab1cb in the high 4 bits:
-ab1df color(0x87) -- red and white
-ab1fc the fill pattern itself can also
-ab21d be specified in colour arguments
-ab23e (see the manual for details).
-ab260 palette
-ab269  pal(c0, c1, [p])
-ab27b map colour c0 to c1 for pal p:
-ab29a 0 draw palette (default)
-ab2b3 1 display palette
-ab2c5 2 secondary palette
-ab2d9 use pal() to reset.
-ab2f1 palt
-ab2f7  palt(c, t)
-ab303 set the transparency for colour
-ab323 c to t (boolean). transparency
-ab342 is observed by spr(), sspr(),
-ab360 map() and tline().
-ab373 palt() to reset to defaults.
-ab390 when a single number argument
-ab3ae is given, it is taken to be a
-ab3cc bitfield of all 16 transparency
-ab3ec values starting from high bits.
-ab40c -- make cols 0..3 transparent:
-ab42b palt(0xf000)
-ab438 -- make colour 8 transparent:
-ab456 palt(8, true)
-ab464 fillp
-ab46b  fillp(p)
-ab475 p is a bitfield that specifies
-ab494 a 4X4 fill pattern observed by
-ab4b3 circ*(), rect*(), oval*(), pset
-ab4d3 and line(). bit 0xb.1 indicates
-ab4f3 transparency. the 16 bit layout:
-ab514  0x8000 0x4000 0x2000 0x1000
-ab531   0x800  0x400  0x200  0x100
-ab54e    0x80   0x40   0x20   0x10
-ab56b     0x8    0x4    0x2    0x1
-ab588  fillp(0x8421)  fillp(0x50a0)
-ab5a6  fillp(
-ab5ae ) fillp(
-ab5b7 ) fillp(
-ab5c2 line
-ab5c8  line(x0, y0, [x1, y1,] [col])
-ab5e7 draw a line from (x0,y0) to
-ab603 (x1,y1). when x1,y1 are not,
-ab620 given, the end of the last drawn
-ab641 line is used.
-ab64f rect
-ab654 rectfill
-ab65e  rect    (x0,y0,x1,y1,[col])
-ab67b    rectfill(x0,y0,x1,y1,[col])
-ab69a draw a rectangle or filled
-ab6b5 rectangle with points at
-ab6ce opposite corners given by
-ab6e8 (x0,y0), (x1,y1).
-ab6fa rrect
-ab700 rrectfill
-ab70b  rrect    (x,y,w,h,[r],[col])
-ab729    rrectfill(x,y,w,h,[r],[col])
-ab749 rectangle of size w X h, with
-ab767 rounded corners of radius r.
-ab784 oval
-ab789 ovalfill
-ab793  oval    (x0,y0,x1,y1,[col])
-ab7b0    ovalfill(x0,y0,x1,y1,[col])
-ab7cf draw an ellipsoid bounded by
-ab7ec the given rectangle.
-ab801 circ
-ab806 circfill
-ab810  circ    (x, y, r, [col])
-ab82a    circfill(x, y, r, [col])
-ab846 draw a circle at (x,y) with a
-ab864 radius of r. when a negative
-ab881 radius is given, nothing is
-ab89d drawn.
-ab8a9  map([tx, ty], [sx, sy],
-ab8c2    [tw, th], [layers]
-ab8d8 draw the map from tile tx, ty
-ab8f6 at screen position sx, sy.
-ab911 tw,th gives the width and height
-ab932 to draw in tiles.
-ab944 layers is a bitfield that means
-ab964 only sprites with the matching
-ab983 sprite flags should be drawn.
-ab9a1 sprite 0 is not drawn unless the
-ab9c2 bit at 0x5f36 & 0x8 is set.
-ab9de mget
-ab9e3 mset
-ab9e9  mget(x,y)
-ab9f4    mset(x,y,val)
-aba05 get or set the value of the map
-aba25 tile at x,y. when x,y is outside
-aba46 the map area, mget returns 0.
-aba64 fget
-aba69 fset
-aba6f  fget(n, [f])
-aba7d    fset(n, bitfield)
-aba92    fset(n, f, val)
-abaa5 get or set the value of a sprite
-abac6 flag f for sprite n. when f is
-abae5 omitted, all flags are retrieved
-abb06 /set as a single 8-bit bitfield.
-abb27 examples using sprite 2:
-abb40 fset(2, 4, true) -- set flag 4
-abb5f fset(2, 0xb)  -- set flags 0,1,3
-abb80 ?fget(2, 3)   -- true
-abb96 initial sprite flag states can
-abbb5 be set in the sprite editor.
-abbd2 tline
-abbd9  tline(x, y, x1, y1, mx, my,
-abbf6    [mdx, mdy], [layers])
-abc0f draw a textured line from (x,y)
-abc2f to (x1,y1), sampling colours
-abc4c from the map at each point.
-abc68 when layers is given, only tiles
-abc89 with matching flags are drawn.
-abca8 mx,my are map coords given in
-abcc6 tiles and incremented by mdx,
-abce4 mdy after each pixel is drawn.
-abd03 draw state:
-abd0f 0x5f38: loop width in tiles
-abd2b 0x5f39: loop height in tiles
-abd48 0x5f3a: offset x in tiles
-abd62 0x5f3b: offset y in tiles
-abd7c 0x5f36&0x8: draw sprite 0
-abd9b  spr(n, x, y, [w, h],
-abdb1    [flip_x], [flip_y]
-abdc7 draw sprite n at x, y
-abddd w (width) and h (height) are 1
-abdfc by default, and specify how many
-abe1d 8x8 sprites to draw.
-abe32 color 0 is not drawn by default
-abe52 (help palt for more information)
-abe73 flip_x, flip_y are booleans:
-abe90 when true, draw mirrored
-abea9 sspr
-abeaf  sspr(sx, sy, sw, sh, dx, dy,
-abecd    [dw, dh], [flip_w], [flip_h]
-abeed stretch sprite using the source
-abf0d rectangle sx, sy, sw, sh
-abf26 draw at the destination dx, dy
-abf45 with height dw, dh. when dw, dh
-abf65 are not given, use sw, sh
-abf7f when true, draw mirrored.
-abf99 sget
-abf9e sset
-abfa4  sget(x,y)
-abfaf    sset(x,y,val)
-abfc0 get or set the value of a pixel
-abfe0 in the spritesheet at x, y
-abffb pget
-ac000 pset
-ac006  pget(x,y)
-ac011    pset(x,y,val)
-ac022 on the screen at x, y
-ac038 print
-ac041  print(str, x, y, [col])
-ac05a    print(str, [col])
-ac06f print the string str at x, y
-ac08c or the current cursor position
-ac0ab shorthand: use ? on a single
-ac0c8 line without brackets:
-ac0df ?"hello"
-ac0e8 some p8scii codes:
-ac0fb \#3 set background col (0..f)
-ac119 \f7 set foreground col (0..f)
-ac137 \^i inverted mode
-ac149 \^w wide mode (^-w to disable)
-ac168 \^t tall mode (^-w to disable)
-ac187 \^p pinball mode
-ac198 \a beep
-ac1a0 printh
-ac1a8  printh(str, [filename],
-ac1c1    [overwrite], [to_desktop]
-ac1de print str to host. when pico-8
-ac1fd is running from a shell, the
-ac21a output is sent to that shell, or
-ac23b appended to a file when a
-ac255 filename is given.
-ac268 in the second case, any existing
-ac289 file is overwritten when
-ac2a2 overwrite is true. the file is
-ac2c1 saved to desktop when to_desktop
-ac2e2 is true.
-ac2eb cursor
-ac2f3  cursor(x, y, [col]
-ac307 set the cursor position
-ac31f if col is specified, also set the
-ac341 current draw colour.
-ac356 peek
-ac35b peek2
-ac361 peek4
-ac36c  peek(addr, [n])
-ac37d read a byte from memory at addr.
-ac39e when n is given, return n bytes 
-ac3bf read sequentially. integers and
-ac3df numbers can be read with peek2()
-ac400 and peek4 respectively.
-ac418 -- fetch 2 bytes of video ram
-ac436 a,b = peek(0x6000, 2)
-ac44c -- operator alternatives
-ac465 @addr  -- peek(addr)
-ac47a %addr  -- peek2(addr)
-ac490 $addr  -- peek4(addr)
-ac4a6 poke
-ac4ab poke2
-ac4b1 poke4
-ac4b8  poke(addr, val1, [val2, ...])
-ac4d7 write one or more bytes to ram
-ac4f6 starting from addr. integers
-ac513 and numbers can be written with
-ac533 poke2 and poke4.
-ac544 -- write 4 bytes to video ram
-ac562 poke2(0x7000, 0x4567, 0x89ab)
-ac580 memset
-ac588  memset(addr, val, len)
-ac5a0 write the 8-bit value val into
-ac5bf ram starting from addr, for
-ac5db len bytes.
-ac5e6 -- fill half of video memory
-ac603 memset(0x6000, 0xc8, 0x1000)
-ac620 memcpy
-ac628  memcpy(dest, src, len)
-ac640 copy len bytes from address src
-ac660 to dest. sections can be
-ac679 overlapping and do not need to
-ac698 be aligned.
-ac6a4 -- copy some of the video ram to
-ac6c5 -- the top of the screen
-ac6de memcpy(0x6000, 0x6800, 0x800)
-ac6fc reload
-ac704  reload(dest, src, len, [fn])
-ac722 similar to memcpy, but read
-ac73e from cartridge rom and write
-ac75b to ram at dest for len bytes.
-ac779 reload() reloads everything.
-ac796 the code section (>= 0x4300)
-ac7b3 is protected and can not be
-ac7cf accessed by reload / cstore.
-ac7ec when filename fn is given,
-ac807 data is read from a separate
-ac824 cartridge file.
-ac834 cstore
-ac83c  cstore(dest, src, len, [fn])
-ac85a from ram and write to cart rom
-ac879 at dest for len bytes.
-ac890 cstore() stores everything in
-ac8ae ram back to the cartridge.
-ac8c9 scoresub
-ac8d3  scoresub(tbl, score, [extra])
-ac8f2 submit a highscore to the bbs.
-ac911 tbl is a string identifying the
-ac931 table and can be <= 40 chars
-ac94e long. e.g. "level_1"
-ac963 score is a number. higher is
-ac980 better; the top 64 scores are
-ac99e returned in a table with fields:
-ac9bf name score extra date
-ac9d5 use scoresub(tbl) to grab the
-ac9f3 table state without submitting
-aca12 a score.
-aca1b extra is a binary string of
-aca37 metadata <= 768 bytes long.
-aca53 cartdata
-aca5d  cartdata(id)
-aca6b opens a permanent data storage
-aca8a slot to be accessed with dget()
-acaaa and dset() or by directly poke/
-acaca peeking ram at 0x5e00..0x5eff.
-acae9 id is a string <= 64 chars long
-acb09 that might not be unique (it is
-acb29 possible for two carts to share
-acb49 the same storage).
-acb5c cartdata() can only be called
-acb7a once per program -- it is not
-acb98 possible to use multiple data
-acbb6 storage slots in one program.
-acbd4 dget
-acbd9 dset
-acbdf  dget(i)
-acbe8    dset(i, val)
-acbf8 get/set the number in permanent
-acc18 data storage at index i (0..63).
-acc39 same as peek4(0x5e00+i*4) and
-acc57 poke4(0x5e00+i*4, val), after
-acc75 cartdata(id) has been used to
-acc93 map this memory range to storage
-accb4 calling dget or dset before
-accd0 cartdata(id) results in a run-
-accef time error.
-acd00  sub(str, pos0, [pos1])
-acd18 returns a substring of str, from
-acd39 pos0 until pos1, or #str when
-acd57 when pos1 is not given. pos0 and
-acd78 pos1 are 1-based, and include
-acd96 the characters at pos0, pos1.
-acdb4 negative values mean characters
-acdd4 from the end of the string.
-acdf0 ?sub("abcde",2,4) -- bcd
-ace09 ?sub("abcde",2  ) -- bcde
-ace23 ?sub("abcde",-2 ) -- de
-ace3b use s[i] to grab a single char:
-ace5b >s="abcd"
-ace65 >?s[3]
-ace73  chr(val0, [val1, val2 ...])
-ace90 convert one or more character
-aceae codes to a string.
-acec1 -- @
-acec6 ?chr(64) 
-aced0 -- hello
-aced9 ?chr(104,101,108,108,111)
-acef8  ord(str, [pos], [num])
-acf10 return one or more ordinal char
-acf30 values (0..255) from string str.
-acf51 when pos is out of range or str
-acf71 is not a string, returns nil.
-acf8f ?ord("@")      -- 64
-acfa4 ?ord("abc",2)  -- 98
-acfb9 -- 97,98,99
-acfc5 a,b,c = ord("abc",1,3)
-acfdc -- write ord values to screen
-acffa poke(0x7000,ord("stuvwxyz",1,8))
-ad01b split
-ad022  split(str, [sep], [numbers]
-ad03f split a string into a table of
-ad05e elements delimited by the
-ad078 separator sep ("," by default).
-ad098 when numbers is true, numerical
-ad0b8 tokens are stored as numbers
-ad0d5 instead of strings (true when
-ad0f3 not given).
-ad0ff split("1,2,3") -- {1,2,3}
-ad119 split("1,,2,") -- {1,"",2,""}
-ad137 split("one:two:3",":",false)
-ad154  --> {"one","two","3"}
-ad16b tostr
-ad172  tostr(val, [format])
-ad188 convert val to a string.
-ad1a1 format is a bitfield:
-ad1b7   0x1: write as raw hexadecimal
-ad1d7   0x2: write raw int32
-ad1ee ?tostr(17)   -- "17"
-ad203 ?tostr(17,1) -- "0x0011.0000"
-ad221 ?tostr(17,3) -- "0x00110000"
-ad23e ?tostr(17,2) -- "1114112"
-ad258 tonum
-ad25f  tonum(val, [format])
-ad275 convert val to a number, or
-ad291 return nothing when no number
-ad2af can be read.
-ad2bc   0x1: read val as hexadecimal
-ad2db        with no "0x" prefix
-ad2f6   0x2: read val as a raw int32
-ad315   0x4: return 0 when val can
-ad332        not be read as a number
-ad351 ?tonum("ff",0x1)      -- 255
-ad36e ?tonum("1114112",0x2) -- 17
-ad38a ?tonum("1234abcd",0x3)
-ad3a1  --> 0x1234.abcd
-ad3b7  add(tbl, val, [index])
-ad3cf add value val to end of table
-ad3ed tbl. equivalent to:
-ad401 tbl[#tbl + 1] = val
-ad415 if index is given, the new
-ad430 entry is inserted at that
-ad44a position.
-ad454 foo={10,20,30}
-ad463 add(foo,25,3) --> 10,20,25,30
-ad481 applies to tables indexed by
-ad49e integers starting at 1.
-ad4bb  del(tbl, val)
-ad4ca delete the first instance of
-ad4e7 val in table tbl and move the
-ad505 remaining entries up one place.
-ad525 returns the deleted item, or no
-ad545 value when nothing was deleted.
-ad565 a={1,10,2,3}
-ad572 del(a, 10) --> 1,2,3
-ad587 deli
-ad58d  deli(tbl, index)
-ad59f delete an item from table tbl
-ad5bd at a given index, and move the
-ad5dc when index is not given, delete
-ad5fc and return the last item:
-ad616 a={1,2,3,4}
-ad622 deli(a,2) --> 1,3,4
-ad636 deli(a)   --> 1,3
-ad64d  all(tbl)
-ad657 used in for loops to iterate
-ad674 over all items in a table.
-ad68f total = 0
-ad699 a={10,20,30}
-ad6a6 for n in all(a) do
-ad6b9   total += n
-ad6c6 ?n   -- 60
-ad6d1 foreach
-ad6da  foreach(tbl, func)
-ad6ee for each item in table tbl, call
-ad70f the function func with that item
-ad730 as an argument.
-ad740 > foreach({1,2,"hey"}, print)
-ad762 pairs
-ad769  pairs(tbl)
-ad775 used to iterate over all items
-ad794 in a table, including keys that
-ad7b4 are are not integers. each call
-ad7d4 to the function it generates
-ad7f1 returns both the key (k) and the
-ad812 value (v) for that item:
-ad82b a = {foo = 3, [1.5] = "blah"}
-ad849 for k,v in pairs(a) do
-ad860   print("k:"..k.."  v:"..v)
-ad87c k:foo  v:3
-ad887 k:1.5  v:blah
-ad89a  run([param_str])
-ad8ac run the program. when called
-ad8c9 when already running, the
-ad8e3 program is restarted.
-ad8f9 param_str is a string that can
-ad918 be accessed during runtime with
-ad938 stat(9).
-ad941 stop
-ad947  stop([message])
-ad958 stop the currently running
-ad973 program and optionally print
-ad990 a message.
-ad99b a stopped program can resumed
-ad9b9 with the resume command, or
-ad9d5 advanced by a single frame with
-ad9f5 a full stop.
-ada02 resume
-ada0a  > resume
-ada14    > .
-ada1b resume a program that was
-ada35 stopped either with stop() or
-ada53 by pressing escape.
-ada67 a single frame can be run by
-ada84 entering a full stop, and then
-adaa3 pressing enter to get subsequent
-adac4 frames.
-adacc reset
-adad3  reset()
-adadc restore the values in ram from
-adafb 0x5f00..0x5f7f to their default
-adb1b values.
-adb23 this includes the palette,
-adb3e camera position, clipping, and
-adb5d fill pattern.
-adb6b it can also be used from command
-adb8c line without the brackets. this
-adbac can be useful when the text is
-adbcb invisible because of palette
-adbe8 changes.
-adbf1 yield
-adbf8  yield()
-adc01 exit a coroutine and then
-adc1b resume at that point when
-adc35 coresume() is called.
-adc4b for an example, see:
-adc60 coresume
-adc69 cocreate
-adc72 coroutine
-adc7c coroutines
-adc88  cocreate(f)
-adc95    coresume(c, [p0, p1, ...])
-adcb3 create a coroutine from a
-adccd function f, and then run it
-adce9 with arguments p0, p1..
-add01 function hey()
-add10   print"doing something"
-add29   yield()
-add33   print"something else"
-add4b   print"finished"
-add5d c = cocreate(hey)
-add6f coresume(c)  -- doing something
-add8f coresume(c)  -- something else
-addae ?costatus(c) -- "suspended"
-addca costatus
-addd4  costatus(c)
-adde1 returns the status of a
-addf9 coroutine c as a string:
-ade12   running
-ade1c   suspended
-ade28   dead
-ade2f time
-ade37  time()
-ade3f    t()
-ade46 returns the number of seconds
-ade64 since the program started
-ade7e running, taken from the moment
-ade9d the current frame started.
-adeb8 menuitem
-adec2  menuitem(index, [label], [f])
-adee1 add an item to the pause menu 
-adf00 at slot index (1..5) with a
-adf1c label <= 16 chars long.
-adf34 f is a function that is called
-adf53 when the menu item is selected
-adf72 or the left or right buttons
-adf8f are pressed. it takes a single
-adfae bitfield parameter indicating
-adfcc which button was pressed.
-adfe6 menuitem(1, "foo", function(b)
-ae005  ?"selected foo:"..b
-ae01a end)
-ae01f when no label or callback is
-ae03c specified, the item is deleted.
-ae05c stat
-ae062  stat(x)
-ae06b get system status
-ae07d  0 memory usage (0..2048)
-ae097  1 cpu      (1.0 == 100%)
-ae0b1  4 clipboard contents
-ae0c7  6 parameter string
-ae0db  7 current framerate
-ae0f0  46..49 current playing sfx
-ae10c  50..53 note number (per chan)
-ae12b  54 currently playing pattern
-ae149  55 total patterns played
-ae163  56 ticks played on pattern
-ae17f  57 true when music playing
-ae19b  80..85 utc time; year..second
-ae1ba  90..95 local time
-ae1cd  100 breadcrumb label, or nil
-ae1eb serial
-ae1f3  serial(channel, addr, len)
-ae20f read/write data to a memory
-ae22b address for len bytes.
-ae242 channel:
-ae24b  0x000..0x0fe gpio pins (raspi)
-ae26b  0x0ff delay for len ms
-ae283  0x800 dropped file -- stat(120)
-ae2a4  0x802 dropped file
-ae2b8  0x804 stdin
-ae2c5  0x805 stdout
-ae2d3 extcmd
-ae2db  extcmd(cmd_str)
-ae2ec special system commands can be
-ae30b issued from a running program:
-ae32a pause: pause cart
-ae33c reset: reset cart
-ae34e go_back: return to previous cart
-ae36f label: set cart label
-ae385 screen: save a screenshot
-ae39f rec: set video start point
-ae3ba rec_frames: 1 frame per flip
-ae3d7 video: save a .gif to desktop
-ae3f5 audio_rec: start recording audio
-ae416 audio_end: save .wav to desktop
-ae436 shutdown: (for exported carts)
-ae455 folder: open current folder
-ae471 load
-ae477  > load filename
-ae488    load(filename, [breadcrumb],
-ae4a8    [param_str])
-ae4b8 load a cartridge. when called
-ae4d6 from a running program, the
-ae4f2 loaded cartridge is immediately
-ae512 run with param_str (accessible
-ae531 with stat(6)) and a menu item
-ae54f with the label breadcrumb is
-ae56c inserted, allowing the user to
-ae58b return to the previous cart.
-ae5a8 filenames starting with # are
-ae5c6 taken to be bbs cartridge ids.
-ae5e5 save
-ae5eb  > save filename
-ae5fc save the working cartridge to a
-ae61c file. when the file does not
-ae639 contain the .p8 extension, it is
-ae65a added automatically:
-ae66f > save foo
-ae67a saved foo.p8
-ae687 use .png in the filename to save
-ae6a8 a .p8.png cartridge. to capture
-ae6c8 a label beforehand, press ctrl-7
-ae6e9 to save to clipboard, use:
-ae704 >save @clip
-ae710 this can be pasted as text and
-ae72f is supported by the bbs.
-ae748 import
-ae750  > import filename
-ae763 import an image mapping to the
-ae782 current palette. unless -l is
-ae7a0 used, import to the spritesheet.
-ae7c1  -l     -- import cart label
-ae7de  -x num -- load at x position
-ae7fc  -y num -- load at y position
-ae81a > import -l mylabel.png
-ae832 export
-ae83a  > export filename 
-ae84e export a file based on type:
-ae86b  .png  spritesheet
-ae87e  .wav  current sfx or pattern
-ae89c  .bin  stand-alone binaries
-ae8b8  .html stand-alone web app
-ae8d3  .p8.png   save a copy
-ae8ea  .map.png  map visualisation
-ae907 export label:
-ae915 > export -l label.png
-ae92b tiny .rom format (code only):
-ae949 > export -t foo.p8.rom
-ae960 binary multicart:
-ae972 > export foo.bin cart2.p8 c3.p8
-ae992 info
-ae998  > info
-ae9a0 get some information about the
-ae9bf currently loaded cartridge:
-ae9db  filename
-ae9e5  capacity stats
-ae9f5  unsaved changes
-aea06 folder
-aea0e  > folder [which]
-aea20 open the current folder in the
-aea3f host's file navigator.
-aea56 when which is given, a special
-aea75 location is opened:
-aea89  backups
-aea92  config
-aea9a  bbs
-aea9f  desktop
-aeaa8 to open a folder from a running
-aeac8 cartridge that has been exported
-aeae9 to binary, use extcmd("folder".
-aeb09 shutdown
-aeb13  > shutdown
-aeb1f prompt for any unsaved changes
-aeb3e and then close pico-8.
-aeb55 for fast shutdown, use keys:
-aeb72  alt-f4 (windows)
-aeb84  ctrl-q (linux / mac)
-aeba2  > ls [path]
-aebaf list all of the carts in
-aebc8 the given path.
-aebd8 ls * to show hidden files
-aebf2 reboot
-aebfa  > reboot
-aec04 and then reboot pico-8.
-aec1c this is the recommended way to
-aec3b start a new empty project.
-aec56 splore
-aec5e  > splore
-aec68    > s
-aec6f open splore: pico-8's bbs
-aec89 cartridge browser.
-aec9c use left and right to switch
-aecb9 between cartridge lists, and
-aecd6 up and down to select a cart.
-aecf4 use 
-aecfb  to open a cartridge
-aed10 or the menu button for more
-aed2c options.
-aed35 login
-aed3b logout
-aed43  > login
-aed4c    > logout
-aed58 log in to your lexaloffle
-aed72 account. while logged in, users
-aed92 are able to submit high scores
-aedb1 using scoresub(), add stars to
-aedd0 carts, and sync bbs favourites.
-aedf0 [not implemented yet!]
-aee07 topic not found:
-aee1a  0123456789abcdefghijklmnopqrstuvwxyz!#%(){}[]<>+=/*:;.,~_
-aee55 if(_update60)_update=function()_update60()_update60()end
-aee8e if(_update60)_update=function()_update60()_update_buttons()_update60()end
-aeed8 GIF87a
-aeedf GIF89a
-aeeef %s%s.p8d.txt
-aeefc %08x
-aef01 too many cartdata() slots
-aef1b bad cart data id
-aef2c cart data id: bad char
-aef43 .wav
-aef48 .raw
-aef4d export is unavailable
-aef63 could not open file
-aef77 wrote %d file%c
-aef87 no recording in progress
-aefa0 sfx %d :: ticks %d
-aefb3 pattern %d
-aefc2 player key config
-aefd4 saved config.
-aefe2 press escape
-aefef to continue
-aeffb press key for:
-af00a del for default
-af01a esc to cancel
-af028 %s : %s
-af030 left
-af035 right
-af03e down
-af043 z / c / n
-af04d x / v / m
-af065 p / enter
-af06f p1 left    
-af07b p1 right   
-af087 p1 up      
-af093 p1 down    
-af0a3       
-af0ae       
-af0b5 p2 left    
-af0c1 p2 right   
-af0cd p2 up      
-af0d9 p2 down    
-af0e9       
-af0f4       
-af0fb pause      
-af107 lrudoxpcursors
-af116 z x/c v
-af11e s f e d
-af126 tab q w
-af12e        
-af136 %d joysticks detected
-af14c local
-af152 favourites
-af161 featured
-af16a work in progress
-af17f lucky draw
-af18a search
-af19d lucky
-af1a3 cat=7&sub=2
-af1af cat=7&sub=2&orderby=rating
-af1ca cat=7&sub=3
-af1d6 cat=7&sub=8
-af1e2 cat=7&orderby=lucky
-af1f6 cat=7&search=blah
-af208 .png
-af20d |%-20s |%-20s |%-6d |%-16s |%-20s |%s
-af234 could not load favourites file: %s
-af25c bbs/%d/
-af264 %stemp-%d.nfo
-af272 %s%d.p8.png
-af27e bbs/carts
-af288 %s/temp-%s.nfo
-af297 %s/%s.p8.png
-af2a4 %s/bbs/get_cart.php?cat=7&play_src=%d&lid=%s
-af2d1 bbs/labels/
-af2dd %s%s.png
-af2e6 run cart
-af2ef options
-af2f7 remove from favourites
-af30e favourite
-af318 carts by @%s
-af325 similar carts
-af333 search bbs thread
-af345 open thread in browser
-af35c [back]
-af363 edit cart
-af36d re-download
-af379 open in browser
-af389 back
-af38e volume
-af395 fullscreen
-af3a0 shutdown pico-8
-af3b0 cat=7&search=%s&max=32
-af3c7 bbs/temp_%s__.pip.png
-af3dd bbs/temp_%s.pip.png
-af3f1 bbs/%s.pip.png
-af400 /bbs/cpost_lister3.php?max=32&start_index=%d&%s&version=%s%c&cfil=%d
-af445 000207
-af44c download failed
-af460 title
-af466 author
-af471 catsub
-af478 [cache]/
-af481 [refresh]
-af48b [cache]
-af497 [search]
-af4a0 [update]
-af4a9 %d %d %d
-af4b2 [load more]
-af4be  abcdefghijklmnopqrstuvwxyz0123456789_-:
-af4e7 cancelled
-af4f1 download cancelled
-af504 splore_init
-af511 cat=7&orderby=favourites&uid=1
-af530 PICO-8
-af537 { if (typeof pico8_gpio !== 'undefined') pico8_gpio[$0]=$1}
-af573 {var val=0; if (typeof pico8_gpio !== 'undefined') val = pico8_gpio[$0]; return val}
-af5c8 hello.p8
-af5d1 api.p8
-af5d8 automata.p8
-af5e4 bounce.p8
-af5ee cast.p8
-af5f6 collide.p8
-af601 dots3d.p8
-af60b drippy.p8
-af615 jelpi.p8
-af61e sort.p8
-af626 wander.p8
-af630 waves.p8
-af639 15133
-af63f 19639
-af645 10022
-af64b 19488
-af651 18973
-af657 41422
-af65d 57201
-af663 celeste.p8.png
-af672 frog_home.p8.png
-af683 hug_arena.p8.png
-af694 archeos.p8.png
-af6a3 dusk_child.p8.png
-af6b5 8_legs_to_love.p8.png
-af6cb embrace.p8.png
-af6da celeste
-af6e2 frog home
-af6ec hug arena
-af6f6 tower of archeos
-af707 dusk child
-af712 8 legs to love
-af721 embrace
-af729 installing demo carts to /demos/
-af74a demos/
-af751 could not write to disk
-af769 favourites.txt
-af778 games/
-af77f #include 
-af789 can not #include
-af79a serial buffer overflow
-af7b1 %1023s
-af7b8 freq
-af7c1 type
-af7c6 brightness
-af7d1 invert
-af7d8 leds
-af7dd pico-8 0.2.7
-af7ea (c) 2014-25 lexaloffle games llp
-af80b booting cartridge..
-af81f [codo] %s
-af829 >codo_init
-af835 platform: %s
-af843 Emscripten
-af84e codo_system_init
-af860 codo_reset_timer
-af872 codo_gui_init
-af881 codo_keys_init
-af891 codo_text_init
-af8a1 codo_video_init
-af8b2 codo_mouse_init
-af8c3 codo_joystick_init
-af8dc width
-af8e2 height
-af8e9 window_x
-af8f2 window_y
-af8fb sound
-af901 music
-af907 software_blit
-af915 software_blitter
-af926 home
-af92b desktop
-af933 pixel_perfect
-af941 draw_rect
-af94b timeout
-af953 headless
-af95c perf_timing
-af968 framebuffer
-af974 emulate_textinput
-af986 deferred_dealloc
-af997 ext_display
-af9a3 preblit_scale
-af9b1 display
-af9b9 log_system_info
-af9cc %d,%d,%d,%d
-af9d8 >codo_exit
-af9e4 cmusic_stop
-af9f1 codo_main_exit
-afa01 codo_config_save
-afa13 codo_sound_exit
-afa24 codo_video_exit
-afa35 codo_joystick_exit
-afa49 codo_system_exit
-afa5b codo_items_created: %d
-afa73 FS.syncfs( false, function (err) { } );
-afa9b %20s:%03d   
-afaa8   .============================================================================,
-afaf9   |                                                                            |
-afb4a   |  To map key A to B (when A is pressed, it shows up as if B were pressed),  |
-afb9b   |  press A to get the scancode, and look up B in the list. Then, add it to   |
-afbec   |  map_scancodes in config.txt. For example, to map backspace (42) as        |
-afc3d   |  escape (41), and also right shift(229) as right cursor key (79):          |
-afc8e   |  map_scancodes 42=41,229=79                                                |
-afcdf   |  Note: this does not apply to textinput events mapped via kbd layout.      |
-afd30   `============================================================================'
-afd81 :: scancode viewer    // alt+f4 / ctrl-q to quit
-afdb2 %03d
-afdb7 pressed scancode:%4d    name:%16s
-afdda -scancodes
-afde5 codo_destroy_pod: cpod->items != 0
-afe09 Bad cpod_add_item type
-afe20 Bad cpod_add_item
-afe42 COM0
-afe47 COM1
-afe4c COM2
-afe51 COM3
-afe56 COM4
-afe5b COM5
-afe60 COM6
-afe65 COM7
-afe6a COM8
-afe6f COM9
-afe74 LPT0
-afe79 LPT1
-afe7e LPT2
-afe83 LPT3
-afe88 LPT4
-afe8d LPT5
-afe92 LPT6
-afe97 LPT7
-afe9c LPT8
-afea1 LPT9
-afea6 codo_load_pod_file: Unknown Chunk!
-afecd failed
-afed7 codo_load_pod: %s %s 
-afeee ** web file system not mounted. returning vdisk file: %s (%s)
-aff2d  -> returning vdisk file: %s (%s)
-aff50 codo_split_filename_ex: file_name too long
-aff7c "{return ((typeof p8_touch_detected === 'undefined') || !p8_touch_detected) ? 0 : 1;}"
-affd3 @@ default mix_buffer_size adjusted to 2048 (Mobile)
-b0008 config.txt
-b0013 Found config.txt
-b0028 %02d %s
-b0031 video_mode
-b003c  %d %d
-b0043 window_size
-b004f screen_size
-b005b windowed
-b0068 foreground_sleep_ms
-b007c background_sleep_ms
-b0090 sound_volume
-b009d music_volume
-b00aa mix_buffer_size
-b00ba windib
-b00c1 opengl_blit
-b00cd show_fps
-b00d6 large_window
-b00e3 frameless
-b00ed window_position
-b00fd new window position: %d, %d
-b011a sessions
-b0123 rmb_key
-b012b desktop_path
-b0138 fullscreen_method
-b014a blit_method
-b0156 read_controllers_in_background
-b0175 map_scancodes
-b0183 %d=%d
-b0189 use_wget
-b0197 sound_volume %d // 0..256
-b01b2 music_volume %d // 0..256
-b01d2 codo_save_png result: %d  file: %s
-b01f7 Assertion failed: %s
-b020d Could not allocate vertex
-b0227 Could not allocate bone_vertex
-b0246 Could not allocate poly
-b025e actor%d
-b0268 IHDR
-b026d PLTE
-b0272 bKGD
-b0277 pHYs
-b027c IDAT
-b0281 tIME
-b0286 zTXt
-b028b LodePNG
-b0293 20110221
-b029c iTXt
-b02a1 tEXt
-b02a6 tRNS
-b02ab codo_free fail %x %x
-b02c1 %08x%08x%08x%08x%08x
-b02d6 "{return document.hidden ? 1 : 0;}"
-b02fa codo_sound_init mix_buffer_size: %d
-b031f codo_set_screen %d %d %d %x
-b033c retrieving desktop resolution: %d %d
-b0362  window size: %d %d
-b0377  desktop size: %d %d
-b0391 %Y-%m-%d %H:%M:%S
-b03a3 %s/%s
-b03ab %d-%d-%d %d:%d:%d
-b0405 Return
-b040c Escape
-b0413 Backspace
-b0421 Space
-b042f Slash
-b0441 CapsLock
-b0471 PrintScreen
-b047d ScrollLock
-b0488 Pause
-b048e Insert
-b0495 Home
-b049a PageUp
-b04a1 Delete
-b04ac PageDown
-b04b5 Right
-b04bb Left
-b04c0 Down
-b04c8 Numlock
-b04d0 Keypad /
-b04d9 Keypad *
-b04e2 Keypad -
-b04eb Keypad +
-b04f4 Keypad Enter
-b0501 Keypad 1
-b050a Keypad 2
-b0513 Keypad 3
-b051c Keypad 4
-b0525 Keypad 5
-b052e Keypad 6
-b0537 Keypad 7
-b0540 Keypad 8
-b0549 Keypad 9
-b0552 Keypad 0
-b055b Keypad .
-b0564 Application
-b0570 Power
-b0576 Keypad =
-b05af Execute
-b05b7 Help
-b05bc Menu
-b05c1 Select
-b05c8 Stop
-b05cd Again
-b05d3 Undo
-b05dc Copy
-b05e1 Paste
-b05e7 Find
-b05ec Mute
-b05f1 VolumeUp
-b05fa VolumeDown
-b0605 Keypad ,
-b060e Keypad = (AS400)
-b061f AltErase
-b0628 SysReq
-b062f Cancel
-b0636 Clear
-b063c Prior
-b0642 Separator
-b0650 Oper
-b0655 Clear / Again
-b0663 CrSel
-b0669 ExSel
-b066f Keypad 00
-b0679 Keypad 000
-b0684 ThousandsSeparator
-b0697 DecimalSeparator
-b06a8 CurrencyUnit
-b06b5 CurrencySubUnit
-b06c5 Keypad (
-b06ce Keypad )
-b06d7 Keypad {
-b06e0 Keypad }
-b06e9 Keypad Tab
-b06f4 Keypad Backspace
-b0705 Keypad A
-b070e Keypad B
-b0717 Keypad C
-b0720 Keypad D
-b0729 Keypad E
-b0732 Keypad F
-b073b Keypad XOR
-b0746 Keypad ^
-b074f Keypad %
-b0758 Keypad <
-b0761 Keypad >
-b076a Keypad &
-b0773 Keypad &&
-b077d Keypad |
-b0786 Keypad ||
-b0790 Keypad :
-b0799 Keypad #
-b07a2 Keypad Space
-b07af Keypad @
-b07b8 Keypad !
-b07c1 Keypad MemStore
-b07d1 Keypad MemRecall
-b07e2 Keypad MemClear
-b07f2 Keypad MemAdd
-b0800 Keypad MemSubtract
-b0813 Keypad MemMultiply
-b0826 Keypad MemDivide
-b0837 Keypad +/-
-b0842 Keypad Clear
-b084f Keypad ClearEntry
-b0861 Keypad Binary
-b086f Keypad Octal
-b087c Keypad Decimal
-b088b Keypad Hexadecimal
-b089e Left Ctrl
-b08a8 Left Shift
-b08b3 Left Alt
-b08bc Left GUI
-b08c5 Right Ctrl
-b08d0 Right Shift
-b08dc Right Alt
-b08e6 Right GUI
-b08f0 ModeSwitch
-b08fb AudioNext
-b0905 AudioPrev
-b090f AudioStop
-b0919 AudioPlay
-b0923 AudioMute
-b092d MediaSelect
-b093d Mail
-b0942 Calculator
-b094d Computer
-b0956 AC Search
-b0960 AC Home
-b0968 AC Back
-b0970 AC Forward
-b097b AC Stop
-b0983 AC Refresh
-b098e AC Bookmarks
-b099b BrightnessDown
-b09aa BrightnessUp
-b09b7 DisplaySwitch
-b09c5 KBDIllumToggle
-b09d4 KBDIllumDown
-b09e1 KBDIllumUp
-b09ec Eject
-b09f2 Sleep
-b09f8 App1
-b09fd App2
-b0a02 AudioRewind
-b0a0e AudioFastForward
-b0a1f Unable to initialize SDL
-b0a38 if (typeof codo_key_buffer === 'undefined') codo_key_buffer = []; document.addEventListener('keydown', function(e) { var val = -1; if (e.key.length == 1) { val = e.key.charCodeAt(0); } else { if (e.key == "Tab") val = 9; if (e.key == "Enter") val = 13; if (e.key == "Backspace") val = 8; if (e.key == "Escape") val = 27; if (val == -1){ } } var el = document.getElementById("codo_textarea"); codo_key_buffer.push(val); });
-b0bdf var _codo_text_value = ""; var _codo_str_out = ""; var codo_wheel_dx = 0; var codo_wheel_dy = 0; addEventListener("mousedown", function(event){ if (typeof pico8_state !== 'undefined') if (event.target.tagName.toLowerCase() != "canvas") { pico8_state.clicked_outside = true; } });
-b0cf7 document.addEventListener('wheel', function(e){ dx = e.deltaX; if (dx < 0) dx = -1; if (dx > 0) dx = 1; if (e.deltaMode == 2) dx *= 4; if (typeof codo_wheel_dx !== 'undefined') codo_wheel_dx -= dx; dy = e.deltaY; if (dy < 0) dy = -1; if (dy > 0) dy = 1; if (e.deltaMode == 2) dy *= 4; if (typeof codo_wheel_dy !== 'undefined') codo_wheel_dy -= dy; });
-b0e59 ** FATAL ERROR: %s
-b0e6e SDL Error: %s
-b0e7d "{var ret = 0; if (typeof pico8_mouse !== 'undefined' && pico8_mouse.length > 0) ret=1; return ret;}"
-b0ee3 "{return pico8_mouse[0]}"
-b0efd "{return pico8_mouse[1]}"
-b0f17 function audio_log(msg) { if (window.console && window.console.log) { window.console.log("[codo] audio_init_webaudio "+msg); } } audio_log("audio_init"); var codo_audio_context; if (typeof Module === 'undefined') audio_log(" *** Module undefined"); else if (typeof Module.ccall === 'undefined') audio_log(" **** Module.ccall undefined"); else { var webAudioAPI = window.AudioContext || window.webkitAudioContext || window.mozAudioContext || window.oAudioContext || window.msAudioContext; if (webAudioAPI) { if (typeof pico8_audio_context !== 'undefined') { codo_audio_context = pico8_audio_context; audio_log("found pico8_audio_context"); } else if (typeof voxatron_audio_context !== 'undefined') { codo_audio_context = voxatron_audio_context; audio_log("found voxatron_audio_context"); } else { codo_audio_context = new webAudioAPI; audio_log("creating own audio context"); } if (codo_audio_context) { audio_log("Sample Rate: "+codo_audio_context.sampleRate); audio_log("Buffer Size: "+$0); node = codo_audio_context.createScriptProcessor($0, 1, 1); node.onaudioprocess = function(e) { var data = e.outputBuffer.getChannelData(0); var r = 22050.0 / codo_audio_context.sampleRate; var len0 = Math.floor(data.length * r); var len1 = data.length; var ptr = Module.ccall('mix_0', 'number', ['number', 'number'], [len0, len1]); for (var j = 0; j < data.length; j++) data[j] = Module.getValue(ptr + j*2, 'i16') / 0x8000; }; node.connect(codo_audio_context.destination); } else { audio_log("** failed to create codo_audio_context"); } } else { audio_log("** webAudioAPI not found"); } }
-b1544 "{return document.pointerLockElement ? 1 : 0;}"
-b1574 "if (typeof codo_key_buffer === 'undefined') codo_key_buffer = []; return codo_key_buffer.length > 0 ? 1 : 0;"
-b15e3 "if (typeof codo_key_buffer === 'undefined') codo_key_buffer = []; let val = codo_key_buffer.shift() | 0; return val;"
-b165a "{temp = (typeof codo_wheel_dx !== 'undefined') ? codo_wheel_dx:0; codo_wheel_dx = 0; return temp;}"
-b16bf "{temp = (typeof codo_wheel_dy !== 'undefined') ? codo_wheel_dy:0; codo_wheel_dy = 0; return temp;}"
-b1724 "{ if (document.hidden) return 0; el = (typeof codo_textarea === 'undefined') ? document.getElementById(\"codo_textarea\") : codo_textarea; if (el && el == document.activeElement) return 1; el = document.activeElement; return (!el || (el.tagName.toLowerCase() != \"input\" && el.tagName.toLowerCase() != \"textarea\")); }"
-b1867 "{ if ((typeof pico8_state) !== 'undefined') if (pico8_state.clicked_outside) { pico8_state.clicked_outside = false; return 1; } return 0; }"
-b18f5 el = (typeof codo_textarea === 'undefined') ? document.getElementById("codo_textarea") : codo_textarea; if (el && el.style.display != "none") { el.focus(); el.select(); }
-b19a0 el = (typeof codo_textarea === 'undefined') ? document.getElementById("codo_textarea") : codo_textarea; if (el && el.style.display != "none") { el.select(); }
-b1a3f "{return pico8_mouse[2]}"
-b1a59 /user_data/%s
-b1a67 "{var val=0; if (typeof codo_mounted_filesystem !== 'undefined') val=1; return val;}"
-b1abd @@ codo_mkdir failed; filesystem not mounted
-b1aea _dir_name="";
-b1af8 {_dir_name=_dir_name+String.fromCharCode($0);}
-b1b27 FS.createPath("", _dir_name, true, true);
-b1b51 [codo] exiting pointer lock
-b1b6d {Module['canvas'].exitPointerLock();}
-b1b93 @@ codo_wget_onerror: %s
-b1bad el = (typeof codo_textarea === 'undefined') ? document.getElementById("codo_textarea") : codo_textarea; if (el) { }
-b1c21 _codo_str_out="";
-b1c33 { _codo_str_out = Module.UTF8ToString($0, $1); }
-b1c64 "{ el = (typeof codo_textarea === 'undefined') ? document.getElementById(\"codo_textarea\") : codo_textarea; if (el) { el.value = _codo_str_out; return 0; } else return 1; }"
-b1d13 el = (typeof codo_textarea === 'undefined') ? document.getElementById("codo_textarea") : codo_textarea; if (el && el.style.display == "none" && ((typeof p8_touch_detected === 'undefined') || !p8_touch_detected)) { el.style.display = ""; el.focus(); el.select(); }
-b1e1b { Module.stringToUTF8(_codo_text_value, $0, $1); }
-b1e4e "el = (typeof codo_textarea === 'undefined') ? document.getElementById(\"codo_textarea\") : codo_textarea; if (el && el.style.display != \"none\" && el.value != \"\") { _codo_text_value = el.value; return 1; } return 0;"
-b1f2b %s%s
-b1f30 pico-8 cartridge
-b1f41 version %d
-b1f4c ##end_p8
-b1f55 __lua__
-b1f5d __gfx__
-b1f65 __gff__
-b1f6d __map__
-b1f75 __sfx__
-b1f7d __music__
-b1f87 __label__
-b1f91 __change_mask__
-b1fa1 __meta:
-b1fa9 %02x%02x%02x%02x
-b1fba %02x%1x%1x%1x
-b1fc8 %02x 
-b1fd2 pico-8 cartridge // http://www.pico-8.com
-b1ffd version %d
-b2009 __lua__
-b2012 __gfx__
-b201e __label__
-b2029 __gff__
-b2032 %02x
-b2037 __map__
-b2040 __sfx__
-b2049 %02x%x%x%x
-b2054 __music__
-b205f %02x%02x%02x%02x
-b2071 __change_mask__
-b2085 abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_
-b20cd (){}[]<>
-b20d6 !@#$%^&*:;.,~=+-/\`'"
-b20ec -+   0X0x
-b20f6 (null)
-b20fd -0X+0X 0X-0x+0x 0x
-b2125 infinity

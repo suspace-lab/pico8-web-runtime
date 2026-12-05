@@ -1,8 +1,0 @@
-A: exports/sfx_a/default/sfx_a.html (42741 bytes, sha256 9a5f5d7a686ca5e155e1f68da52d80ec7d1d3bf89dca64be6a97e6dd9695a512)
-B: exports/sfx_b/default/sfx_b.html (42741 bytes, sha256 2d5a3d64a4b7062fab6b51948a74b8b650c7a356addfcedf6243ad914c68c834)
-identical: False
-common prefix: 25403 (0x633b)
-common suffix: 17337 (0x43b9)
-byte differences: 1
-differing intervals: 1
-  replace: A[25403:25404] B[25403:25404] (1 differing bytes)

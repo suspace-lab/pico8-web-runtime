@@ -1,1 +1,0 @@
-cd '/Users/qiaosu/codes/pico8-web-runtime/exports/length_short/wasm' && SDL_VIDEODRIVER='dummy' SDL_AUDIODRIVER='dummy' '/Applications/PICO-8.app/Contents/MacOS/pico8' '/Users/qiaosu/codes/pico8-web-runtime/samples/length_short.p8' -export '-w length_short.html'

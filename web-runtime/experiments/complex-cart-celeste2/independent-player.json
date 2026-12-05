@@ -1,0 +1,51 @@
+{
+  "compiler": {
+    "code": {
+      "decoded_length": 45733,
+      "decoded_sha256": "264adcac68e2e706b04f3f1e751d1a28e91068d3412f12be11eb231ecf53d5ba",
+      "encoded_length": 12324,
+      "encoding": "pxa"
+    },
+    "compiler": "shrinko8-reader+lexaloffle-pxa-port",
+    "force_compress": false,
+    "official_cli_invoked": false,
+    "output": "experiments/complex-cart-celeste2/celeste2-independent.cart",
+    "payload_sha256": "31cca2b11a656630960bd72d3de73a10b1cad217061dd3b833aa42de10d97d03",
+    "payload_size": 32768,
+    "preprocessed_code_length": 45733,
+    "preprocessing": {
+      "include_separator_lfs": 3,
+      "official_oracle_version": "0.2.7"
+    },
+    "resource_sha256": "07c5c7e8a0d8b201f0ad3c9abc608517811b76c56a547ab5c710affbdcec2de1",
+    "resource_size": 17152,
+    "selection": {
+      "encoding": "pxa",
+      "forced_pxa_encoded_length": 12324,
+      "official_pxa_oracle_version": "0.2.7",
+      "official_pxa_wire_identity": true,
+      "official_selection_semantics_verified": true,
+      "rule": "force_pxa or pxa_size <= raw_size",
+      "unforced_encoded_length": 45733
+    },
+    "shrinko8_commit": "5bf57274b35f0533413cd03b12204c8765d14372",
+    "source": "external-carts/celeste2/celeste2-web.p8",
+    "tokens": {
+      "count": 8177,
+      "lexer_errors": [],
+      "limit": 8192,
+      "rules": "pico8-v0.2.7-compatible",
+      "within_limit": true
+    }
+  },
+  "compiler_manifest": "experiments/complex-cart-celeste2/celeste2-independent.json",
+  "official_cli_invoked": false,
+  "payload": "experiments/complex-cart-celeste2/celeste2-independent.cart",
+  "payload_sha256": "31cca2b11a656630960bd72d3de73a10b1cad217061dd3b833aa42de10d97d03",
+  "payload_size": 32768,
+  "player": "experiments/complex-cart-celeste2/player-independent/index.html",
+  "runtime": "public/runtime/runtime.js",
+  "runtime_reused": true,
+  "source": "external-carts/celeste2/celeste2-web.p8",
+  "wasm": "public/runtime/empty.wasm"
+}

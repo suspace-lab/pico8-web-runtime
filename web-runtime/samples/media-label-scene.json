@@ -1,0 +1,11 @@
+{
+  "preset": "gfx",
+  "template": "card",
+  "title": "MEDIA CART",
+  "author": "INDEPENDENT",
+  "commands": [
+    { "op": "rect", "args": [12, 18, 115, 108, 12] },
+    { "op": "circfill", "args": [64, 64, 24, 8] },
+    { "op": "print", "args": ["PICO", 56, 61, 7] }
+  ]
+}

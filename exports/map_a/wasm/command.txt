@@ -1,1 +1,0 @@
-cd '/Users/qiaosu/codes/pico8-web-runtime/exports/map_a/wasm' && SDL_VIDEODRIVER='dummy' SDL_AUDIODRIVER='dummy' '/Applications/PICO-8.app/Contents/MacOS/pico8' '/Users/qiaosu/codes/pico8-web-runtime/samples/map_a.p8' -export '-w map_a.html'

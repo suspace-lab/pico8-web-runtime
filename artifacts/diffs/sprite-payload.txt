@@ -1,9 +1,0 @@
-A: artifacts/payloads/sprite_a-cart-payload.bin (32768 bytes, sha256 5eb7a944b6a582991c27b7540e7532f8adb28dd4ca04e43fd01096741bbb97dd)
-B: artifacts/payloads/sprite_b-cart-payload.bin (32768 bytes, sha256 64f96bbbe953009f2bab45f05175bd1a596861c7f857ff5561d2374f41480e5c)
-identical: False
-common prefix: 193 (0xc1)
-common suffix: 32509 (0x7efd)
-byte differences: 4
-differing intervals: 2
-  replace: A[193:195] B[193:195] (2 differing bytes)
-  replace: A[257:259] B[257:259] (2 differing bytes)

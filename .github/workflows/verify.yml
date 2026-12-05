@@ -7,6 +7,9 @@ on:
 jobs:
   no-cli:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web-runtime
     steps:
       - uses: actions/checkout@v4
         with:
@@ -22,3 +25,35 @@ jobs:
       - name: Verify release provenance
         run: python3 scripts/build_release.py --output artifacts/ci-release
 
+  android:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: android-app
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: android-app/package-lock.json
+      - uses: android-actions/setup-android@v3
+      - name: Install Android SDK and NDK
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0" "ndk;27.2.12479018"
+      - name: Build and test offline editor
+        run: |
+          npm ci
+          npm run build:editor
+          node --test tests/cart-core.test.js
+      - name: Test PNG resource serializer
+        run: |
+          javac -d /tmp/pocket8-p8resource-test app/src/main/java/com/pocket8/studio/P8ResourceSource.java tests/P8ResourceSourceTest.java
+          java -cp /tmp/pocket8-p8resource-test com.pocket8.studio.P8ResourceSourceTest
+      - name: Lint and build release bundle
+        run: ./gradlew --no-daemon lint bundleRelease

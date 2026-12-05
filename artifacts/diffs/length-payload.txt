@@ -1,8 +1,0 @@
-A: artifacts/payloads/length_short-cart-payload.bin (32768 bytes, sha256 75dd762a9617bb04d524c9a4c42a26664acc6c87a167f1484a9264101c4e623d)
-B: artifacts/payloads/length_long-cart-payload.bin (32768 bytes, sha256 547612324fe99f2e48cbf64a46e4271553ac22e098564198b3587a0583f2a985)
-identical: False
-common prefix: 17152 (0x4300)
-common suffix: 15285 (0x3bb5)
-byte differences: 331
-differing intervals: 1
-  replace: A[17152:17483] B[17152:17483] (331 differing bytes)

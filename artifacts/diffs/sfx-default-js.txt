@@ -1,9 +1,0 @@
-A: exports/sfx_a/default/sfx_a.js (1669379 bytes, sha256 5a6bf7819fba4dd71379594e3dd54a1ff9cdbb2cd12a6d26e09348e7e90c025d)
-B: exports/sfx_b/default/sfx_b.js (1669379 bytes, sha256 1c66d5e4693d8ce99c2cf4b64c442557b60b8d1f025a13878b91a47d1c1f0b51)
-identical: False
-common prefix: 20 (0x14)
-common suffix: 1643390 (0x19137e)
-byte differences: 3
-differing intervals: 2
-  replace: A[20:21] B[20:21] (1 differing bytes)
-  replace: A[25987:25989] B[25987:25989] (2 differing bytes)

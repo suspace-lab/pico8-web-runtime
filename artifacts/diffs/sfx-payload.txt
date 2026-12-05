@@ -1,8 +1,0 @@
-A: artifacts/payloads/sfx_a-cart-payload.bin (32768 bytes, sha256 c00a2568f46c3845738a1fbcf3156519d31a787420201da80240062ce0db9a73)
-B: artifacts/payloads/sfx_b-cart-payload.bin (32768 bytes, sha256 8c2f9552a0465df7f6d3ad5451f4f95f2d37ff5a07d2ecd0381d9eab400fb178)
-identical: False
-common prefix: 12800 (0x3200)
-common suffix: 19967 (0x4dff)
-byte differences: 1
-differing intervals: 1
-  replace: A[12800:12801] B[12800:12801] (1 differing bytes)

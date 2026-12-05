@@ -1,3 +1,6 @@
-[submodule "third_party/shrinko8"]
-	path = third_party/shrinko8
+[submodule "web-runtime/third_party/shrinko8"]
+	path = web-runtime/third_party/shrinko8
 	url = https://github.com/thisismypassport/shrinko8.git
+[submodule "android-app/third_party/fake08"]
+	path = android-app/third_party/fake08
+	url = https://github.com/jtothebell/fake-08.git

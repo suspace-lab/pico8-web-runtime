@@ -1,9 +1,0 @@
-{
-  "name": "PICO-8 Web IDE research prototype",
-  "short_name": "PICO-8 IDE",
-  "start_url": "ide.html",
-  "display": "standalone",
-  "background_color": "#10141b",
-  "theme_color": "#1b5c78",
-  "description": "Local-first browser compiler and shared-runtime PICO-8 player"
-}

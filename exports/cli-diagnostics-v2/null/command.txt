@@ -1,1 +1,0 @@
-SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=null /Applications/PICO-8.app/Contents/MacOS/pico8 %s -export -w

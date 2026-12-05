@@ -1,4 +1,0 @@
-interface:
-  display_name: "PICO-8 Web Runtime"
-  short_description: "Safely extend the PICO-8 web compiler and player"
-  default_prompt: "Use $pico8-web-runtime to implement and validate a PICO-8 web runtime change."

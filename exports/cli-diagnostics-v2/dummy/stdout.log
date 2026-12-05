@@ -1,4 +1,0 @@
-EXPORT: -w constant_a.html
-constant_a.wasm
-constant_a.js
-constant_a.html

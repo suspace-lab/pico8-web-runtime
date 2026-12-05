@@ -1,9 +1,0 @@
-A: exports/map_a/default/map_a.js (1669439 bytes, sha256 6be8acdddf585d2a04c9807d07a3532106daa18d39f6da255831776d429f3d9b)
-B: exports/map_b/default/map_b.js (1669439 bytes, sha256 30b0eca8c31efcf3d1c97ccdbedaef6dd63d7cae4269d025f045c969f6e2704d)
-identical: False
-common prefix: 20 (0x14)
-common suffix: 1652832 (0x193860)
-byte differences: 2
-differing intervals: 2
-  replace: A[20:21] B[20:21] (1 differing bytes)
-  replace: A[16606:16607] B[16606:16607] (1 differing bytes)

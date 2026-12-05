@@ -1,0 +1,4 @@
+interface:
+  display_name: "PICO-8 Web Runtime"
+  short_description: "Build PICO carts, audio, graphics, and PNG media"
+  default_prompt: "Use $pico8-web-runtime to build and validate an independent PICO compiler or media capability."

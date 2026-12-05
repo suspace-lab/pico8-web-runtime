@@ -21,8 +21,17 @@ coverage/
 # Local compiler/runtime scratch output
 *.tmp
 *.cart.tmp
-artifacts/local/
-experiments/local/
+web-runtime/artifacts/local/
+web-runtime/experiments/local/
+
+# Android project-local output and machine configuration
+android-app/.gradle/
+android-app/**/build/
+android-app/local.properties
 
 # Sandboxed Git metadata (used when the host forbids a root .git directory)
 git-meta/
+
+# Generated exports kept local
+web-runtime/exports/
+web-runtime/artifacts/
