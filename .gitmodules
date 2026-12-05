@@ -4,3 +4,6 @@
 [submodule "android-app/third_party/fake08"]
 	path = android-app/third_party/fake08
 	url = https://github.com/jtothebell/fake-08.git
+[submodule "android-app"]
+	path = android-app
+	url = https://github.com/suspace-lab/pocket8-studio-android.git
