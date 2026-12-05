@@ -1,0 +1,110 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>PICO-8 input/audio/persistence smoke</title>
+<style>
+  body { margin: 0; background: #11151d; color: #e9edf7; font: 14px ui-monospace, monospace; }
+  #status, #log { margin: 16px; white-space: pre-wrap; }
+  #player { width: 100%; height: 720px; }
+</style>
+<div id="status">starting…</div>
+<pre id="log"></pre>
+<button id="start" type="button">Start smoke (user gesture)</button>
+<div id="player"></div>
+<script type="module">
+  import { Pico8Player } from "./player-sdk.js";
+
+  const status = document.querySelector("#status");
+  const logElement = document.querySelector("#log");
+  const startButton = document.querySelector("#start");
+  const write = value => { logElement.textContent += `${value}\n`; };
+  const player = new Pico8Player("#player");
+  const runtimeLogs = [];
+  let runningCount = 0;
+  player.addEventListener("running", () => { runningCount += 1; });
+  player.addEventListener("log", event => {
+    runtimeLogs.push(event.detail.message || "");
+    write(`runtime: ${event.detail.message || ""}`);
+  });
+  player.addEventListener("error", event => write(`error: ${event.detail.message}`));
+
+  async function waitForLog(pattern, fromIndex, timeoutMs = 20000) {
+    const deadline = Date.now() + timeoutMs;
+    while (Date.now() < deadline) {
+      const index = runtimeLogs.slice(fromIndex).findIndex(message => pattern.test(message));
+      if (index >= 0) return fromIndex + index;
+      await new Promise(resolve => setTimeout(resolve, 100));
+    }
+    return -1;
+  }
+
+  async function runSmoke(compiled) {
+    startButton.disabled = true;
+    try {
+    write("phase: first load");
+    await player.load(compiled.payload, { filename: compiled.filename });
+    const firstLogStart = runtimeLogs.length;
+    write("phase: first start");
+    player.start();
+    const firstRunLog = await waitForLog(/run_cart current_filename:/, firstLogStart);
+    write(`phase: first run observed=${firstRunLog >= 0}`);
+    const frame = document.querySelector("#player iframe");
+    player.setButtons(0x2);
+    const inputLog = await waitForLog(/INPUT_RIGHT/, firstLogStart, 5000);
+    player.setButtons(0);
+    const firstProbe = {
+      buttons: frame?.contentWindow?.pico8_buttons?.[0],
+      audio_state: frame?.contentWindow?.pico8_audio_context?.state,
+      audio_sample_rate: frame?.contentWindow?.pico8_audio_context?.sampleRate,
+      run_cart_seen: firstRunLog >= 0,
+      input_log_seen: inputLog >= 0,
+      save_log_seen: runtimeLogs.slice(firstLogStart).some(message => message.includes("SAVE_VALUE:")),
+    };
+    player.dispose();
+    write("phase: disposed first VM");
+    await new Promise(resolve => setTimeout(resolve, 250));
+    write("phase: second load");
+    await player.load(compiled.payload, { filename: compiled.filename });
+    write(`phase: second frame ready=${typeof player.iframe?.contentWindow?.p8_run_cart}`);
+    const secondLogStart = runtimeLogs.length;
+    write("phase: second start");
+    player.start();
+    write(`phase: second flags running=${player.iframe?.contentWindow?.p8_is_running} script=${!!player.iframe?.contentDocument?.querySelector("#e_script")}`);
+    const secondRunLog = await waitForLog(/run_cart current_filename:/, secondLogStart);
+    write(`phase: second run observed=${secondRunLog >= 0}`);
+    const secondSaveLog = await waitForLog(/SAVE_VALUE:42/, secondLogStart, 5000);
+    const secondProbe = {
+      run_cart_seen: secondRunLog >= 0,
+      persisted_value_log_seen: secondSaveLog >= 0,
+    };
+    const result = {
+      status: firstProbe.buttons === 2 && firstProbe.run_cart_seen && firstProbe.input_log_seen && secondProbe.run_cart_seen && secondProbe.persisted_value_log_seen ? "ok" : "partial",
+      first_run: firstProbe,
+      second_run: secondProbe,
+      running_count: runningCount,
+      official_cli_invoked: false,
+    };
+    window.__inputAudioPersistenceSmokeResult = result;
+    write(JSON.stringify(result));
+    status.textContent = `smoke ${result.status}`;
+    } catch (error) {
+    const result = { status: "error", message: error.stack || String(error) };
+    window.__inputAudioPersistenceSmokeResult = result;
+    write(result.message);
+    status.textContent = "smoke error";
+    } finally {
+      startButton.disabled = false;
+    }
+  }
+
+  try {
+    const payload = await (await fetch("../artifacts/independent-payloads/runtime_smoke.cart", { cache: "no-store" })).arrayBuffer();
+    const compiled = { payload, filename: "runtime_smoke.p8" };
+    status.textContent = "ready — click Start smoke";
+    startButton.addEventListener("click", () => { void runSmoke(compiled); }, { once: true });
+  } catch (error) {
+    const result = { status: "error", message: error.stack || String(error) };
+    window.__inputAudioPersistenceSmokeResult = result;
+    write(result.message);
+    status.textContent = "smoke error";
+  }
+</script>

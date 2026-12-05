@@ -1,0 +1,162 @@
+[
+  {
+    "absolute_error": 228,
+    "enter_threshold": -8,
+    "exact": 0,
+    "exit_threshold": -20,
+    "total": 15,
+    "window": 16
+  },
+  {
+    "absolute_error": 228,
+    "enter_threshold": -8,
+    "exact": 0,
+    "exit_threshold": -19,
+    "total": 15,
+    "window": 16
+  },
+  {
+    "absolute_error": 228,
+    "enter_threshold": -8,
+    "exact": 0,
+    "exit_threshold": -18,
+    "total": 15,
+    "window": 16
+  },
+  {
+    "absolute_error": 228,
+    "enter_threshold": -8,
+    "exact": 0,
+    "exit_threshold": -17,
+    "total": 15,
+    "window": 16
+  },
+  {
+    "absolute_error": 228,
+    "enter_threshold": -8,
+    "exact": 0,
+    "exit_threshold": -16,
+    "total": 15,
+    "window": 16
+  },
+  {
+    "absolute_error": 228,
+    "enter_threshold": -8,
+    "exact": 0,
+    "exit_threshold": -15,
+    "total": 15,
+    "window": 16
+  },
+  {
+    "absolute_error": 228,
+    "enter_threshold": -7,
+    "exact": 0,
+    "exit_threshold": -20,
+    "total": 15,
+    "window": 16
+  },
+  {
+    "absolute_error": 228,
+    "enter_threshold": -7,
+    "exact": 0,
+    "exit_threshold": -19,
+    "total": 15,
+    "window": 16
+  },
+  {
+    "absolute_error": 228,
+    "enter_threshold": -7,
+    "exact": 0,
+    "exit_threshold": -18,
+    "total": 15,
+    "window": 16
+  },
+  {
+    "absolute_error": 228,
+    "enter_threshold": -7,
+    "exact": 0,
+    "exit_threshold": -17,
+    "total": 15,
+    "window": 16
+  },
+  {
+    "absolute_error": 228,
+    "enter_threshold": -7,
+    "exact": 0,
+    "exit_threshold": -16,
+    "total": 15,
+    "window": 16
+  },
+  {
+    "absolute_error": 228,
+    "enter_threshold": -7,
+    "exact": 0,
+    "exit_threshold": -15,
+    "total": 15,
+    "window": 16
+  },
+  {
+    "absolute_error": 228,
+    "enter_threshold": -6,
+    "exact": 0,
+    "exit_threshold": -20,
+    "total": 15,
+    "window": 16
+  },
+  {
+    "absolute_error": 228,
+    "enter_threshold": -6,
+    "exact": 0,
+    "exit_threshold": -19,
+    "total": 15,
+    "window": 16
+  },
+  {
+    "absolute_error": 228,
+    "enter_threshold": -6,
+    "exact": 0,
+    "exit_threshold": -18,
+    "total": 15,
+    "window": 16
+  },
+  {
+    "absolute_error": 228,
+    "enter_threshold": -6,
+    "exact": 0,
+    "exit_threshold": -17,
+    "total": 15,
+    "window": 16
+  },
+  {
+    "absolute_error": 228,
+    "enter_threshold": -6,
+    "exact": 0,
+    "exit_threshold": -16,
+    "total": 15,
+    "window": 16
+  },
+  {
+    "absolute_error": 228,
+    "enter_threshold": -6,
+    "exact": 0,
+    "exit_threshold": -15,
+    "total": 15,
+    "window": 16
+  },
+  {
+    "absolute_error": 228,
+    "enter_threshold": -5,
+    "exact": 0,
+    "exit_threshold": -20,
+    "total": 15,
+    "window": 16
+  },
+  {
+    "absolute_error": 228,
+    "enter_threshold": -5,
+    "exact": 0,
+    "exit_threshold": -19,
+    "total": 15,
+    "window": 16
+  }
+]

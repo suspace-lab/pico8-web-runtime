@@ -1,0 +1,22 @@
+{
+  "cart_block_aligned": true,
+  "cart_block_count": 1,
+  "cart_block_size": 32768,
+  "cart_names": [
+    "constant_b.p8"
+  ],
+  "offsets": {
+    "cartdat_close_end": 66183,
+    "cartdat_declaration": 70,
+    "cartdat_values_end": 66181,
+    "cartdat_values_start": 84,
+    "cartname_declaration": 0,
+    "runtime_start": 66185
+  },
+  "output": "/Users/qiaosu/codes/pico8-web-runtime/artifacts/payloads/constant_b-cart-payload.bin",
+  "payload_sha256": "34d7a6e4d4d72a96d7709024bfacdcd292732baaf7f05a8b691535d748599fdc",
+  "payload_size": 32768,
+  "source_js": "/Users/qiaosu/codes/pico8-web-runtime/exports/constant_b/wasm/constant_b.js",
+  "source_js_sha256": "c751cdd66ee9244ddb669d6f9710c12ceda0a4ab0e12a057cd71fa6fa796eadc",
+  "source_js_size": 307893
+}

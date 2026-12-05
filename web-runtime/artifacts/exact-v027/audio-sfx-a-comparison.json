@@ -1,0 +1,20 @@
+{
+  "schema": "pico8-web-runtime/audio-comparison/v1",
+  "target": "PICO-8 EDU 0.2.7",
+  "oracle_sha256": "e657e14c1cda226bf1c9875981170eb79551f141f428c6fc12d06b9b2a69442c",
+  "fixture": "sfx_a.p8",
+  "sfx": 0,
+  "music_pattern": null,
+  "music_sequence": null,
+  "sample_rate": 22050,
+  "sample_format": "signed-int16-le",
+  "frames": 4096,
+  "leading_silence_frames": 184,
+  "expected_sha256": "ffff3cd337b81341d539119a213a7f63857a173ad33870b6db1a2d9e9bbc9473",
+  "actual_sha256": "ffff3cd337b81341d539119a213a7f63857a173ad33870b6db1a2d9e9bbc9473",
+  "exact": true,
+  "mismatch_count": 0,
+  "mismatch_ratio": 0,
+  "maximum_delta": 0,
+  "first_differences": []
+}

@@ -1,0 +1,25 @@
+{
+  "background": 1,
+  "commands": [
+    {"op":"camera","args":[]},{"op":"clip","args":[]},{"op":"pal","args":[]},{"op":"palt","args":[]},
+    {"op":"spr","args":[0,-4,-3]},
+    {"op":"spr","args":[1,8,-2,2,1]},
+    {"op":"spr","args":[1,27,2,2,1,true,false]},
+    {"op":"spr","args":[1,46,2,2,1,false,true]},
+    {"op":"spr","args":[1,65,2,2,1,true,true]},
+    {"op":"sspr","args":[0,0,8,8,2,16,3,5]},
+    {"op":"sspr","args":[0,0,8,8,8,16,13,7]},
+    {"op":"sspr","args":[4,2,12,6,24,16,17,9]},
+    {"op":"sspr","args":[120,0,12,8,44,16,18,12]},
+    {"op":"pal","args":[8,14]},{"op":"palt","args":[2,true]},{"op":"spr","args":[0,66,16]},{"op":"pal","args":[]},{"op":"palt","args":[]},
+    {"op":"camera","args":[5,3]},{"op":"clip","args":[80,16,28,22]},
+    {"op":"spr","args":[1,83,20,2,2]},{"op":"sspr","args":[0,0,16,8,95,29,16,8,true,false]},
+    {"op":"camera","args":[]},{"op":"clip","args":[]},
+    {"op":"map","args":[-1,0,2,45,5,2]},{"op":"map","args":[126,0,42,45,4,2]},{"op":"map","args":[0,0,78,45,4,2,1]},
+    {"op":"tline","args":[2,70,55,70,-1,0,0.125,0]},
+    {"op":"tline","args":[2,75,55,83,126.5,0,0.125,0.0625]},
+    {"op":"pal","args":[8,12]},{"op":"palt","args":[0,false]},
+    {"op":"tline","args":[65,70,124,88,0,0,0.25,0.125]},
+    {"op":"pal","args":[]},{"op":"palt","args":[]}
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "code": {
+    "decoded_length": 78,
+    "decoded_sha256": "1e6d8cc306158088c3d589496dd634ef4156cd46e3a6bcf6c5f970fd01e9d3cf",
+    "encoded_length": 78,
+    "encoding": "raw"
+  },
+  "compiler": "shrinko8-reader+lexaloffle-pxa-port",
+  "force_compress": false,
+  "official_cli_invoked": false,
+  "output": "artifacts/independent-payloads/map_a.cart",
+  "payload_sha256": "a9c906b5dc67805986af47241256a94b31b8fabfa8dbed25a0369cb0185a82a7",
+  "payload_size": 32768,
+  "preprocessed_code_length": 78,
+  "preprocessing": {
+    "include_separator_lfs": 3,
+    "official_oracle_version": "0.2.7"
+  },
+  "resource_sha256": "11d26ef1de97547a75f2ddcfce1c763464c19c24b5893c627577b7a1afd076d9",
+  "resource_size": 17152,
+  "selection": {
+    "encoding": "raw",
+    "forced_pxa_encoded_length": 82,
+    "official_pxa_oracle_version": "0.2.7",
+    "official_pxa_wire_identity": true,
+    "official_selection_semantics_verified": true,
+    "rule": "force_pxa or pxa_size <= raw_size",
+    "unforced_encoded_length": 78
+  },
+  "shrinko8_commit": "5bf57274b35f0533413cd03b12204c8765d14372",
+  "source": "samples/map_a.p8",
+  "tokens": {
+    "count": 20,
+    "lexer_errors": [],
+    "limit": 8192,
+    "rules": "pico8-v0.2.7-compatible",
+    "within_limit": true
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "end": 90,
+  "families": [
+    "mixed_random"
+  ],
+  "lengths": [
+    120,
+    140,
+    160,
+    180,
+    200
+  ],
+  "official_cli_invoked": true,
+  "pico8_binary": "/Applications/PICO-8.app/Contents/MacOS/pico8",
+  "pico8_binary_sha256": "e7e93cf1e5da31e4fd82eff9ac0d1eb75c49d50bf8a0ed31c4c13b7f2bc92819",
+  "pico8_version": "0.2.7",
+  "rows": [
+    {
+      "decoded_code_sha256": "59b5c1b9e82a80164cba2a771239d16934e10cbb791083da259805c6ceab3205",
+      "encoded_length": 82,
+      "encoding": "pxa",
+      "family": "mixed_random",
+      "header_hex": "0070786100780052",
+      "name": "mixed_random-120",
+      "official_cli_invoked": true,
+      "pxa_stats": {
+        "back_references": 1,
+        "consumed_bits": 653,
+        "literal_runs": 1,
+        "mtf_literals": 11
+      },
+      "requested_code_length": 120,
+      "rom_path": "artifacts/official-pxa-mixed-random-v027/roms/mixed_random-120.p8.rom",
+      "rom_sha256": "280b68bba24457141648b7a961d4295fec9e2dfb5f62a971287235d0d9ff8512",
+      "source_path": "artifacts/official-pxa-mixed-random-v027/sources/mixed_random-120.p8",
+      "source_sha256": "0549fe23b9e4d0536c316e16e9a3a346b93a5fb6b425d7212848f95b8efd7db9"
+    },
+    {
+      "decoded_code_sha256": "076ba286d136526a6a8ef6c5e21db669254c4dd37a23ebc5f10ede3381ea43eb",
+      "encoded_length": 96,
+      "encoding": "pxa",
+      "family": "mixed_random",
+      "header_hex": "00707861008c0060",
+      "name": "mixed_random-140",
+      "official_cli_invoked": true,
+      "pxa_stats": {
+        "back_references": 1,
+        "consumed_bits": 767,
+        "literal_runs": 1,
+        "mtf_literals": 21
+      },
+      "requested_code_length": 140,
+      "rom_path": "artifacts/official-pxa-mixed-random-v027/roms/mixed_random-140.p8.rom",
+      "rom_sha256": "ddb947d83ebf8515ba1ae701744e5c01187070e24fb34e5da85b25f40dde32c7",
+      "source_path": "artifacts/official-pxa-mixed-random-v027/sources/mixed_random-140.p8",
+      "source_sha256": "f6eb72daf7743d944945846d206d86a2bea63f24854415f4ea447ca16d4ed873"
+    },
+    {
+      "decoded_code_sha256": "bbe78801ce070ed4cc50f47caf9ecc763464c417fddc04ae101d02285799543a",
+      "encoded_length": 102,
+      "encoding": "pxa",
+      "family": "mixed_random",
+      "header_hex": "0070786100a00066",
+      "name": "mixed_random-160",
+      "official_cli_invoked": true,
+      "pxa_stats": {
+        "back_references": 1,
+        "consumed_bits": 816,
+        "literal_runs": 1,
+        "mtf_literals": 6
+      },
+      "requested_code_length": 160,
+      "rom_path": "artifacts/official-pxa-mixed-random-v027/roms/mixed_random-160.p8.rom",
+      "rom_sha256": "c0150e95be99c7d8faf94053a4601b98201f89ac8ca0093001ccc87832a69f37",
+      "source_path": "artifacts/official-pxa-mixed-random-v027/sources/mixed_random-160.p8",
+      "source_sha256": "32269672d0e0b0ec7b35eadfeb9ede9d9e521e47c9fd7019ac9f6c54e2dddf81"
+    },
+    {
+      "decoded_code_sha256": "b52a1f998e59bc8eb8cb14f603ce44adea4dd37dd666a855c6ffbf2c9e3c3367",
+      "encoded_length": 115,
+      "encoding": "pxa",
+      "family": "mixed_random",
+      "header_hex": "0070786100b40073",
+      "name": "mixed_random-180",
+      "official_cli_invoked": true,
+      "pxa_stats": {
+        "back_references": 1,
+        "consumed_bits": 919,
+        "literal_runs": 1,
+        "mtf_literals": 16
+      },
+      "requested_code_length": 180,
+      "rom_path": "artifacts/official-pxa-mixed-random-v027/roms/mixed_random-180.p8.rom",
+      "rom_sha256": "053a523149f49db232235836895915fad538019f938b6ebcd9c88fbb0c6fd1a5",
+      "source_path": "artifacts/official-pxa-mixed-random-v027/sources/mixed_random-180.p8",
+      "source_sha256": "f303d72b3685ba46f15b136f62a1a3094cf4f1079f6eaee616cc9f2d368bdbaa"
+    },
+    {
+      "decoded_code_sha256": "6cee147a645fe6d229037ff0a7f91f7d0cadb9ab9dd7f19d6199bea6dcd03a1a",
+      "encoded_length": 121,
+      "encoding": "pxa",
+      "family": "mixed_random",
+      "header_hex": "0070786100c80079",
+      "name": "mixed_random-200",
+      "official_cli_invoked": true,
+      "pxa_stats": {
+        "back_references": 1,
+        "consumed_bits": 967,
+        "literal_runs": 1,
+        "mtf_literals": 0
+      },
+      "requested_code_length": 200,
+      "rom_path": "artifacts/official-pxa-mixed-random-v027/roms/mixed_random-200.p8.rom",
+      "rom_sha256": "b98f3af652a83391ec3a3385a87920234ed25354499e46e2fe64fbc20001e16b",
+      "source_path": "artifacts/official-pxa-mixed-random-v027/sources/mixed_random-200.p8",
+      "source_sha256": "0625a925f489c5a0638bd96a5d38038b44af293eae6fc4e6693546435349c25b"
+    }
+  ],
+  "schema": "pico8-web-runtime.official-pxa-boundary",
+  "schema_version": 1,
+  "start": 76,
+  "summary": {
+    "content_dependent_lengths": {},
+    "pxa_min": 120,
+    "raw_max": null
+  },
+  "template": "samples/pxa_boundary_template.p8"
+}

@@ -1,0 +1,4 @@
+EXPORT: -w sprite_b.html
+sprite_b.wasm
+sprite_b.js
+sprite_b.html

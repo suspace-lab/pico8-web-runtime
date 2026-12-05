@@ -1,0 +1,37 @@
+{
+  "cart_block_aligned": true,
+  "cart_block_count": 2,
+  "cart_block_size": 32768,
+  "cart_names": [
+    "multicart_load_main.p8",
+    "multicart_load_data.p8"
+  ],
+  "offsets": {
+    "cartdat_close_end": 132396,
+    "cartdat_declaration": 105,
+    "cartdat_values_end": 132394,
+    "cartdat_values_start": 119,
+    "cartname_declaration": 0,
+    "runtime_start": 132398
+  },
+  "output": "/Users/qiaosu/codes/pico8-web-runtime/artifacts/payloads/multicart_load_main-cart-payload.bin",
+  "payload_sha256": "6ee58e862c9c0b5d4772626a842baec604629399d82195e587b4da0fb2299a4e",
+  "payload_size": 65536,
+  "source_js": "/Users/qiaosu/codes/pico8-web-runtime/exports/multicart_load_main/official-wasm/multicart_load_main.js",
+  "source_js_sha256": "f50652e88947b9dad154e7339044632cce0fc1517c88ad39b723eb2ce43f93c8",
+  "source_js_size": 374115,
+  "split_outputs": [
+    {
+      "index": 0,
+      "name": "multicart_load_main.p8",
+      "path": "/Users/qiaosu/codes/pico8-web-runtime/artifacts/payloads/multicart_load_main-cart-payloads/00-multicart_load_main.p8.bin",
+      "sha256": "5a6ccc629df2462a72863585e95ce7d2124779b3b911116a2bc228b598400fb3"
+    },
+    {
+      "index": 1,
+      "name": "multicart_load_data.p8",
+      "path": "/Users/qiaosu/codes/pico8-web-runtime/artifacts/payloads/multicart_load_main-cart-payloads/01-multicart_load_data.p8.bin",
+      "sha256": "854cb7f39ceb9d1c2c5fdbb47bef5e018e785c117d5484056144727940266b29"
+    }
+  ]
+}

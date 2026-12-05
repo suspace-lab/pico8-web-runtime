@@ -1,0 +1,8 @@
+A: exports/constant_a/default/constant_a.html (42746 bytes, sha256 a1997e126db4c91991520369fb369ce3dbe54153386d22809bb9ae189400f500)
+B: exports/constant_b/default/constant_b.html (42746 bytes, sha256 230b9f4eda80ddaaa4a81f81082cba22f1180c421492f68f5f8f39c49646925d)
+identical: False
+common prefix: 25408 (0x6340)
+common suffix: 17337 (0x43b9)
+byte differences: 1
+differing intervals: 1
+  replace: A[25408:25409] B[25408:25409] (1 differing bytes)

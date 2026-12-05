@@ -1,0 +1,35 @@
+{
+  "runtime": {
+    "version": "0.2.7",
+    "source": "experiments/hot-load-command-9/runtime/empty.html",
+    "same_module_and_document": true
+  },
+  "cases": [
+    {
+      "label": "raw source",
+      "fixture": "experiments/hot-load-command-9/carts/a.p8",
+      "transport": "direct data:text/plain;base64 URL through p8_dropped_cart",
+      "result": "failed",
+      "observed": [
+        "loading url_str: data:text/plain;base64,...",
+        "timeout waiting for runtime to report a.p8",
+        "no new run_cart/current_filename: a.p8"
+      ],
+      "evidence": "experiments/hot-load-command-9/browser-console-file-drop-2026-07-12.json"
+    },
+    {
+      "label": "valid PICO-8 PNG",
+      "fixture": "third_party/shrinko8/test_compare/genend.p8.png",
+      "transport": "official p8_drop_file with a real FileReader/File object",
+      "result": "failed",
+      "observed": [
+        "calling official p8_drop_file with File genend.p8.png (9266 bytes)",
+        "timeout waiting for runtime to report genend.p8.png",
+        "no new run_cart/current_filename: genend.p8.png"
+      ],
+      "evidence": "experiments/hot-load-command-9/browser-console-png-file-drop-2026-07-15.json"
+    }
+  ],
+  "interpretation": "Two different cart representations reach the visible command-9 bridge but do not produce a successful same-VM load. The supported product boundary remains VM recreation with shared runtime assets, not undocumented command-9 hot switching.",
+  "official_cli_invoked": false
+}

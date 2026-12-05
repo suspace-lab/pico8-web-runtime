@@ -1,0 +1,78 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Independent PICO media lab</title>
+<style>
+  :root{color-scheme:dark;font:15px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:#10131c;color:#e7e9f0}
+  body{max-width:920px;margin:0 auto;padding:32px}h1{margin-bottom:4px;color:#ffec27}p{color:#aeb6cb}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin:24px 0}
+  section{background:#191f2d;border:1px solid #30394d;border-radius:12px;padding:18px}h2{margin-top:0;color:#29adff}
+  canvas{width:100%;height:auto;image-rendering:pixelated;background:#000;border:1px solid #3e4961;border-radius:6px}
+  #label{max-width:384px}button{font:inherit;color:#fff;background:#7e2553;border:0;border-radius:6px;padding:9px 13px;margin:4px 5px 4px 0;cursor:pointer}button:hover{background:#ab5236}
+  pre{white-space:pre-wrap;color:#00e436}code{color:#ff77a8}
+</style>
+<h1>Independent PICO media lab</h1>
+<p>No official runtime is used. One deterministic resource payload is rendered to PCM/WAV, a 128×128 framebuffer, and a labelled lossless <code>.p8.png</code>.</p>
+<div class="grid">
+  <section><h2>Audio engine</h2><canvas id="wave" width="640" height="180"></canvas><div><button id="play">Play PCM</button><button id="wav">Download WAV</button></div></section>
+  <section><h2>Software renderer</h2><canvas id="label" width="128" height="128"></canvas><div><button id="frame-png">Download frame PNG</button><button id="rgb565">Download RGB565</button><button id="png">Download .p8.png</button></div></section>
+</div>
+<pre id="status">initializing…</pre>
+<script type="module">
+  import { createDefaultPayload } from "./cart-source.js";
+  import { encodeMusicCell, encodeSfxNote, writeMusicCell, writeSfxNote, writeSfxProperties } from "./cart-format.js";
+  import { encodeWav, renderMusicPatternPcm } from "./pico-audio-engine.js";
+  import { renderPicoScene } from "./pico-scene.js";
+  import { drawRendererToCanvas, encodeRendererPng } from "./pico-renderer-browser.js";
+  import { encodeSceneP8Png } from "./p8-png.js";
+
+  const payload = createDefaultPayload();
+  writeSfxProperties(payload, 0, { speed: 8, loopStart: 16, loopEnd: 0 });
+  for (let note = 0; note < 16; note += 1) {
+    writeSfxNote(payload, 0, note, encodeSfxNote({ pitch: 24 + (note * 5) % 24, instrument: note & 7, volume: 7, effect: note & 7 }));
+  }
+  writeMusicCell(payload, 0, 0, encodeMusicCell({ sfx: 0 }));
+  for (let channel = 1; channel < 4; channel += 1) writeMusicCell(payload, 0, channel, encodeMusicCell({ disabled: true }));
+  const pcm = renderMusicPatternPcm(payload, 0, { sampleRate: 22050, seed: 0x5038 });
+  const wav = encodeWav(pcm);
+
+  const commands = [];
+  for (let y = 0; y < 128; y += 8) commands.push({ op: "line", args: [0, y, 127, y, 3] });
+  for (let x = 0; x < 128; x += 8) commands.push({ op: "line", args: [x, 0, x, 127, 3] });
+  commands.push(
+    { op: "fillp", args: [0x5a5a] }, { op: "circfill", args: [64, 64, 43, 0x8c] }, { op: "fillp", args: [] },
+    { op: "circ", args: [64, 64, 44, 10] }, { op: "rect", args: [12, 12, 115, 115, 12] },
+    { op: "print", args: ["PCM + PIXELS", 42, 68, 11] },
+  );
+  const scene = { background: 1, template: "card", title: "PICO MEDIA", author: "INDEPENDENT", commands };
+  const renderer = renderPicoScene(payload, scene);
+
+  const labelCanvas = document.querySelector("#label");
+  drawRendererToCanvas(renderer, labelCanvas);
+  const waveCanvas = document.querySelector("#wave");
+  const wave = waveCanvas.getContext("2d");
+  wave.fillStyle = "#1d2b53"; wave.fillRect(0, 0, waveCanvas.width, waveCanvas.height);
+  wave.strokeStyle = "#008751"; wave.lineWidth = 1;
+  for (let x = 0; x < waveCanvas.width; x += 40) { wave.beginPath(); wave.moveTo(x, 0); wave.lineTo(x, waveCanvas.height); wave.stroke(); }
+  for (let y = 0; y < waveCanvas.height; y += 30) { wave.beginPath(); wave.moveTo(0, y); wave.lineTo(waveCanvas.width, y); wave.stroke(); }
+  wave.strokeStyle = "#00e436"; wave.lineWidth = 2; wave.beginPath();
+  for (let x = 0; x < waveCanvas.width; x += 1) {
+    const sample = pcm.samples[Math.floor(x * pcm.samples.length / waveCanvas.width)] || 0;
+    const y = waveCanvas.height / 2 - sample * waveCanvas.height * 0.43;
+    if (x) wave.lineTo(x, y); else wave.moveTo(x, y);
+  }
+  wave.stroke();
+
+  let context;
+  document.querySelector("#play").onclick = async () => {
+    context ||= new AudioContext(); await context.resume();
+    const buffer = context.createBuffer(1, pcm.samples.length, pcm.sampleRate); buffer.getChannelData(0).set(pcm.samples);
+    const source = context.createBufferSource(); source.buffer = buffer; source.connect(context.destination); source.start();
+  };
+  const download = (blob, name) => { const url = URL.createObjectURL(blob); const link = Object.assign(document.createElement("a"), { href: url, download: name }); link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); };
+  document.querySelector("#wav").onclick = () => download(new Blob([wav], { type: "audio/wav" }), "pico-media-lab.wav");
+  document.querySelector("#frame-png").onclick = async () => download(await encodeRendererPng(renderer), "pico-media-frame.png");
+  document.querySelector("#rgb565").onclick = () => download(new Blob([renderer.rgb565()], { type: "application/octet-stream" }), "pico-media-frame.rgb565");
+  document.querySelector("#png").onclick = async () => download(await encodeSceneP8Png(payload, scene), "pico-media-lab.p8.png");
+  document.querySelector("#status").textContent = JSON.stringify({ official_cli_invoked: false, pcm_frames: pcm.samples.length, sample_rate: pcm.sampleRate, wav_bytes: wav.length, framebuffer_bytes: renderer.pixels.length, rgb565_bytes: renderer.rgb565().length, scene_commands: commands.length, p8_png_payload_bytes: payload.length }, null, 2);
+</script>

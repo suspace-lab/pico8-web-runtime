@@ -1,0 +1,90 @@
+{
+  "file_a": {
+    "path": "/Users/qiaosu/codes/pico8-web-runtime/exports/constant_a/wasm/constant_a.js",
+    "size": 307893,
+    "sha256": "2a758266320535b5f94d63de272b6b0d0797870705889d3fa7a24d5ab08b5ed9"
+  },
+  "file_b": {
+    "path": "/Users/qiaosu/codes/pico8-web-runtime/exports/constant_b/wasm/constant_b.js",
+    "size": 307893,
+    "sha256": "c751cdd66ee9244ddb669d6f9710c12ceda0a4ab0e12a057cd71fa6fa796eadc"
+  },
+  "identical": false,
+  "common_prefix": 25,
+  "common_suffix": 160834,
+  "changed_core": {
+    "a_start": 25,
+    "a_end": 147059,
+    "b_start": 25,
+    "b_end": 147059
+  },
+  "byte_differences": 10,
+  "interval_count": 8,
+  "omitted_interval_count": 0,
+  "intervals": [
+    {
+      "kind": "replace",
+      "a_start": 25,
+      "a_end": 26,
+      "b_start": 25,
+      "b_end": 26,
+      "byte_differences": 1
+    },
+    {
+      "kind": "replace",
+      "a_start": 34823,
+      "a_end": 34825,
+      "b_start": 34823,
+      "b_end": 34825,
+      "byte_differences": 2
+    },
+    {
+      "kind": "replace",
+      "a_start": 34827,
+      "a_end": 34828,
+      "b_start": 34827,
+      "b_end": 34828,
+      "byte_differences": 1
+    },
+    {
+      "kind": "replace",
+      "a_start": 34830,
+      "a_end": 34831,
+      "b_start": 34830,
+      "b_end": 34831,
+      "byte_differences": 1
+    },
+    {
+      "kind": "replace",
+      "a_start": 34833,
+      "a_end": 34834,
+      "b_start": 34833,
+      "b_end": 34834,
+      "byte_differences": 1
+    },
+    {
+      "kind": "replace",
+      "a_start": 34836,
+      "a_end": 34837,
+      "b_start": 34836,
+      "b_end": 34837,
+      "byte_differences": 1
+    },
+    {
+      "kind": "replace",
+      "a_start": 34838,
+      "a_end": 34840,
+      "b_start": 34838,
+      "b_end": 34840,
+      "byte_differences": 2
+    },
+    {
+      "kind": "replace",
+      "a_start": 147058,
+      "a_end": 147059,
+      "b_start": 147058,
+      "b_end": 147059,
+      "byte_differences": 1
+    }
+  ]
+}

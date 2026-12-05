@@ -31,7 +31,3 @@ android-app/local.properties
 
 # Sandboxed Git metadata (used when the host forbids a root .git directory)
 git-meta/
-
-# Generated exports kept local
-web-runtime/exports/
-web-runtime/artifacts/

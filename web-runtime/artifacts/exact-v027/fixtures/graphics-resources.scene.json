@@ -1,0 +1,27 @@
+{
+  "background": 1,
+  "commands": [
+    {"op":"sset","args":[8,0,8]},
+    {"op":"sset","args":[15,0,9]},
+    {"op":"sset","args":[8,7,10]},
+    {"op":"sset","args":[15,7,11]},
+    {"op":"sset","args":[11,3,12]},
+    {"op":"sset","args":[12,3,13]},
+    {"op":"mset","args":[0,0,1]},
+    {"op":"mset","args":[1,0,1]},
+    {"op":"fset","args":[1,0,true]},
+    {"op":"spr","args":[1,2,2]},
+    {"op":"spr","args":[1,14,2,1,1,true,false]},
+    {"op":"spr","args":[1,26,2,1,1,false,true]},
+    {"op":"spr","args":[1,38,2,1,1,true,true]},
+    {"op":"sspr","args":[8,0,8,8,2,16,16,16]},
+    {"op":"sspr","args":[8,0,8,8,22,16,4,4]},
+    {"op":"pal","args":[8,14]},
+    {"op":"spr","args":[1,32,16]},
+    {"op":"pal","args":[]},
+    {"op":"map","args":[0,0,2,38,2,1,1]},
+    {"op":"palt","args":[0,false]},
+    {"op":"spr","args":[1,22,38]},
+    {"op":"palt","args":[]}
+  ]
+}

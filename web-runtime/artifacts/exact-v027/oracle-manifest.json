@@ -1,0 +1,22 @@
+{
+  "schema": "pico8-web-runtime/exact-oracle/v1",
+  "target": "PICO-8 EDU 0.2.7",
+  "runtime_url": "https://www.pico-8-edu.com/play/pico8_edu_0207.js",
+  "runtime_filename": "pico8_edu_0207.js",
+  "runtime_size": 2002331,
+  "runtime_sha256": "e657e14c1cda226bf1c9875981170eb79551f141f428c6fc12d06b9b2a69442c",
+  "shell_url": "https://www.pico-8-edu.com/",
+  "shell_size": 94689,
+  "shell_sha256": "3bc719939554b03bc6640c32c9dbaa77df1dbbf301f943efdf74120f4e3450ae",
+  "required_markers": [
+    "EMSCRIPTEN_START_ASM",
+    "_codo_mixer_callback",
+    "_mix_0",
+    "p8_file_chooser"
+  ],
+  "redistributed": false,
+  "acceptance": {
+    "graphics": "128x128 palette-index framebuffer equality",
+    "audio": "signed int16 PCM equality at 22050 Hz"
+  }
+}

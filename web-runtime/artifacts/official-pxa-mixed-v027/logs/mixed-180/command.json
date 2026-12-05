@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "/Applications/PICO-8.app/Contents/MacOS/pico8",
+    "/Users/qiaosu/codes/pico8-web-runtime/web-runtime/artifacts/official-pxa-mixed-v027/sources/mixed-180.p8",
+    "-export",
+    "-t mixed-180.p8.rom"
+  ],
+  "cwd": "/Users/qiaosu/codes/pico8-web-runtime/web-runtime/artifacts/official-pxa-mixed-v027/roms",
+  "environment": {
+    "SDL_AUDIODRIVER": "dummy",
+    "SDL_VIDEODRIVER": "dummy"
+  }
+}

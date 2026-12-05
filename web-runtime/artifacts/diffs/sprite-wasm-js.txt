@@ -1,0 +1,13 @@
+A: exports/sprite_a/wasm/sprite_a.js (307963 bytes, sha256 1deb29decd94ac70c1635cd8bd98fc8f6511741a771e1eabe61ec5986a841040)
+B: exports/sprite_b/wasm/sprite_b.js (307963 bytes, sha256 3dd1f14f10a390907f5967aa525d49e4537a813aff24b38f34dbc80b58705949)
+identical: False
+common prefix: 23 (0x17)
+common suffix: 160834 (0x27442)
+byte differences: 8
+differing intervals: 6
+  replace: A[23:24] B[23:24] (1 differing bytes)
+  replace: A[496:498] B[496:498] (2 differing bytes)
+  replace: A[501:502] B[501:502] (1 differing bytes)
+  replace: A[633:635] B[633:635] (2 differing bytes)
+  replace: A[638:639] B[638:639] (1 differing bytes)
+  replace: A[147128:147129] B[147128:147129] (1 differing bytes)

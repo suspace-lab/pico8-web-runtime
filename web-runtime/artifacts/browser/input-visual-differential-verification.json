@@ -1,0 +1,15 @@
+{
+  "run_id": "input-visual-differential-20260715",
+  "page": "public/input-visual-smoke.html",
+  "transport": "Player SDK setButtons -> pico8_buttons[0]",
+  "all_results": "ok",
+  "fixtures": {
+    "frame_counter": {"frame_number": "20->42->62->134", "buttons": "0->2->0", "input_behavior": true, "frame_advanced": true},
+    "animated_simple": {"frame_number": "22->44->64->136", "buttons": "0->2->0", "input_behavior": true, "frame_advanced": true, "canvas_non_black": "0->16384->0"},
+    "animated_modulo": {"frame_number": "22->42->64->136", "buttons": "0->2->0", "input_behavior": true, "frame_advanced": true, "canvas_changed": true},
+    "animated_printh": {"frame_number": "22->44->64->136", "buttons": "0->2->0", "input_behavior": true, "frame_advanced": true, "input_log_seen": true, "canvas_non_black": "0->16384->0"},
+    "animated_fixed": {"source_change": "print('right '..btn(1)) -> print('right '..tostr(btn(1)))", "frame_number": "22->44->64->136", "buttons": "0->2->0", "input_behavior": true, "frame_advanced": true, "input_log_seen": true, "canvas_changed": true}
+  },
+  "conclusion": "The earlier animated_input partial was caused by concatenating the boolean returned by btn(1) directly into a string. The same runtime, input bridge, modulo arithmetic, rectfill, and printh pass when that value is converted with tostr(). This is a Lua cart type error, not a runtime/input transport failure.",
+  "limits": ["The smoke uses host-setButtons rather than browser keyboard focus.", "This does not prove audible WebAudio playback or cross-VM save persistence."]
+}

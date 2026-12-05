@@ -1,0 +1,253 @@
+[
+  {
+    "decoded_code_equal": true,
+    "encoded_stream_differing_bytes": 0,
+    "encoded_stream_equal": true,
+    "encoded_stream_first_difference": null,
+    "independent": {
+      "decoded_length": 88,
+      "decoded_sha256": "31f116656ff390559da098a065cd1aa646a23e9dc6477022bc7a3625115e25f8",
+      "encoded_length": 88,
+      "encoding": "pxa",
+      "header_hex": "0070786100580058",
+      "path": "artifacts/independent-payloads/sprite_a.cart",
+      "payload_sha256": "5eb7a944b6a582991c27b7540e7532f8adb28dd4ca04e43fd01096741bbb97dd",
+      "pxa_stats": {
+        "back_references": 7,
+        "literal_runs": 0,
+        "mtf_literals": 65
+      }
+    },
+    "interpretation": "byte-exact PXA match",
+    "name": "sprite_a",
+    "official": {
+      "decoded_length": 88,
+      "decoded_sha256": "31f116656ff390559da098a065cd1aa646a23e9dc6477022bc7a3625115e25f8",
+      "encoded_length": 88,
+      "encoding": "pxa",
+      "header_hex": "0070786100580058",
+      "path": "artifacts/payloads/sprite_a-cart-payload.bin",
+      "payload_sha256": "5eb7a944b6a582991c27b7540e7532f8adb28dd4ca04e43fd01096741bbb97dd",
+      "pxa_stats": {
+        "back_references": 7,
+        "literal_runs": 0,
+        "mtf_literals": 65
+      }
+    },
+    "resource_bytes_equal": true
+  },
+  {
+    "decoded_code_equal": true,
+    "encoded_stream_differing_bytes": 0,
+    "encoded_stream_equal": true,
+    "encoded_stream_first_difference": null,
+    "independent": {
+      "decoded_length": 88,
+      "decoded_sha256": "31f116656ff390559da098a065cd1aa646a23e9dc6477022bc7a3625115e25f8",
+      "encoded_length": 88,
+      "encoding": "pxa",
+      "header_hex": "0070786100580058",
+      "path": "artifacts/independent-payloads/sprite_b.cart",
+      "payload_sha256": "64f96bbbe953009f2bab45f05175bd1a596861c7f857ff5561d2374f41480e5c",
+      "pxa_stats": {
+        "back_references": 7,
+        "literal_runs": 0,
+        "mtf_literals": 65
+      }
+    },
+    "interpretation": "byte-exact PXA match",
+    "name": "sprite_b",
+    "official": {
+      "decoded_length": 88,
+      "decoded_sha256": "31f116656ff390559da098a065cd1aa646a23e9dc6477022bc7a3625115e25f8",
+      "encoded_length": 88,
+      "encoding": "pxa",
+      "header_hex": "0070786100580058",
+      "path": "artifacts/payloads/sprite_b-cart-payload.bin",
+      "payload_sha256": "64f96bbbe953009f2bab45f05175bd1a596861c7f857ff5561d2374f41480e5c",
+      "pxa_stats": {
+        "back_references": 7,
+        "literal_runs": 0,
+        "mtf_literals": 65
+      }
+    },
+    "resource_bytes_equal": true
+  },
+  {
+    "decoded_code_equal": true,
+    "encoded_stream_differing_bytes": 0,
+    "encoded_stream_equal": true,
+    "encoded_stream_first_difference": null,
+    "independent": {
+      "decoded_length": 96,
+      "decoded_sha256": "c5fee767a59e8bcc6cadc962fd36ab648ddf5fc30542c901c31d5b48b9882e32",
+      "encoded_length": 90,
+      "encoding": "pxa",
+      "header_hex": "007078610060005a",
+      "path": "artifacts/independent-payloads/sfx_a.cart",
+      "payload_sha256": "c00a2568f46c3845738a1fbcf3156519d31a787420201da80240062ce0db9a73",
+      "pxa_stats": {
+        "back_references": 5,
+        "literal_runs": 0,
+        "mtf_literals": 71
+      }
+    },
+    "interpretation": "byte-exact PXA match",
+    "name": "sfx_a",
+    "official": {
+      "decoded_length": 96,
+      "decoded_sha256": "c5fee767a59e8bcc6cadc962fd36ab648ddf5fc30542c901c31d5b48b9882e32",
+      "encoded_length": 90,
+      "encoding": "pxa",
+      "header_hex": "007078610060005a",
+      "path": "artifacts/payloads/sfx_a-cart-payload.bin",
+      "payload_sha256": "c00a2568f46c3845738a1fbcf3156519d31a787420201da80240062ce0db9a73",
+      "pxa_stats": {
+        "back_references": 5,
+        "literal_runs": 0,
+        "mtf_literals": 71
+      }
+    },
+    "resource_bytes_equal": true
+  },
+  {
+    "decoded_code_equal": true,
+    "encoded_stream_differing_bytes": 0,
+    "encoded_stream_equal": true,
+    "encoded_stream_first_difference": null,
+    "independent": {
+      "decoded_length": 96,
+      "decoded_sha256": "c5fee767a59e8bcc6cadc962fd36ab648ddf5fc30542c901c31d5b48b9882e32",
+      "encoded_length": 90,
+      "encoding": "pxa",
+      "header_hex": "007078610060005a",
+      "path": "artifacts/independent-payloads/sfx_b.cart",
+      "payload_sha256": "8c2f9552a0465df7f6d3ad5451f4f95f2d37ff5a07d2ecd0381d9eab400fb178",
+      "pxa_stats": {
+        "back_references": 5,
+        "literal_runs": 0,
+        "mtf_literals": 71
+      }
+    },
+    "interpretation": "byte-exact PXA match",
+    "name": "sfx_b",
+    "official": {
+      "decoded_length": 96,
+      "decoded_sha256": "c5fee767a59e8bcc6cadc962fd36ab648ddf5fc30542c901c31d5b48b9882e32",
+      "encoded_length": 90,
+      "encoding": "pxa",
+      "header_hex": "007078610060005a",
+      "path": "artifacts/payloads/sfx_b-cart-payload.bin",
+      "payload_sha256": "8c2f9552a0465df7f6d3ad5451f4f95f2d37ff5a07d2ecd0381d9eab400fb178",
+      "pxa_stats": {
+        "back_references": 5,
+        "literal_runs": 0,
+        "mtf_literals": 71
+      }
+    },
+    "resource_bytes_equal": true
+  },
+  {
+    "decoded_code_equal": true,
+    "encoded_stream_differing_bytes": 0,
+    "encoded_stream_equal": true,
+    "encoded_stream_first_difference": null,
+    "independent": {
+      "decoded_length": 2112,
+      "decoded_sha256": "edddd397020c98657e7dda27a3f93abbe82f19334a98c43e12833570231ed585",
+      "encoded_length": 332,
+      "encoding": "pxa",
+      "header_hex": "007078610840014c",
+      "path": "artifacts/independent-payloads/length_long.cart",
+      "payload_sha256": "547612324fe99f2e48cbf64a46e4271553ac22e098564198b3587a0583f2a985",
+      "pxa_stats": {
+        "back_references": 42,
+        "literal_runs": 0,
+        "mtf_literals": 153
+      }
+    },
+    "interpretation": "byte-exact PXA match",
+    "name": "length_long",
+    "official": {
+      "decoded_length": 2112,
+      "decoded_sha256": "edddd397020c98657e7dda27a3f93abbe82f19334a98c43e12833570231ed585",
+      "encoded_length": 332,
+      "encoding": "pxa",
+      "header_hex": "007078610840014c",
+      "path": "artifacts/payloads/length_long-cart-payload.bin",
+      "payload_sha256": "547612324fe99f2e48cbf64a46e4271553ac22e098564198b3587a0583f2a985",
+      "pxa_stats": {
+        "back_references": 42,
+        "literal_runs": 0,
+        "mtf_literals": 153
+      }
+    },
+    "resource_bytes_equal": true
+  },
+  {
+    "decoded_code_equal": true,
+    "encoded_stream_differing_bytes": 0,
+    "encoded_stream_equal": true,
+    "encoded_stream_first_difference": null,
+    "independent": {
+      "decoded_length": 166,
+      "decoded_sha256": "25be2ab08d1384235ffa53f754f76c4f3f6d5e55ea325f109e292891454f1a70",
+      "encoded_length": 147,
+      "encoding": "pxa",
+      "header_hex": "0070786100a60093",
+      "path": "artifacts/independent-payloads/multicart_load_main.cart",
+      "payload_sha256": "5a6ccc629df2462a72863585e95ce7d2124779b3b911116a2bc228b598400fb3",
+      "pxa_stats": {
+        "back_references": 11,
+        "literal_runs": 1,
+        "mtf_literals": 86
+      }
+    },
+    "interpretation": "byte-exact PXA match",
+    "name": "multicart_load_main",
+    "official": {
+      "decoded_length": 166,
+      "decoded_sha256": "25be2ab08d1384235ffa53f754f76c4f3f6d5e55ea325f109e292891454f1a70",
+      "encoded_length": 147,
+      "encoding": "pxa",
+      "header_hex": "0070786100a60093",
+      "path": "artifacts/payloads/multicart_load_main-cart-payloads/00-multicart_load_main.p8.bin",
+      "payload_sha256": "5a6ccc629df2462a72863585e95ce7d2124779b3b911116a2bc228b598400fb3",
+      "pxa_stats": {
+        "back_references": 11,
+        "literal_runs": 1,
+        "mtf_literals": 86
+      }
+    },
+    "resource_bytes_equal": true
+  },
+  {
+    "decoded_code_equal": true,
+    "encoded_stream_differing_bytes": 0,
+    "encoded_stream_equal": true,
+    "encoded_stream_first_difference": null,
+    "independent": {
+      "decoded_length": 62,
+      "decoded_sha256": "c027b45b7d60ffa9edc68f7a72acc9733f38724622a8573ac097b4222c388ac3",
+      "encoded_length": 62,
+      "encoding": "raw",
+      "header_hex": "66756e6374696f6e",
+      "path": "artifacts/independent-payloads/multicart_load_data.cart",
+      "payload_sha256": "854cb7f39ceb9d1c2c5fdbb47bef5e018e785c117d5484056144727940266b29",
+      "pxa_stats": {}
+    },
+    "interpretation": "byte-exact PXA match",
+    "name": "multicart_load_data",
+    "official": {
+      "decoded_length": 62,
+      "decoded_sha256": "c027b45b7d60ffa9edc68f7a72acc9733f38724622a8573ac097b4222c388ac3",
+      "encoded_length": 62,
+      "encoding": "raw",
+      "header_hex": "66756e6374696f6e",
+      "path": "artifacts/payloads/multicart_load_main-cart-payloads/01-multicart_load_data.p8.bin",
+      "payload_sha256": "854cb7f39ceb9d1c2c5fdbb47bef5e018e785c117d5484056144727940266b29",
+      "pxa_stats": {}
+    },
+    "resource_bytes_equal": true
+  }
+]

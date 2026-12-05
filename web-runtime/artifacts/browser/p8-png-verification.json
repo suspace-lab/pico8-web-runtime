@@ -1,0 +1,18 @@
+{
+  "status": "ok",
+  "page": "public/p8-png-smoke.html",
+  "fixture": "third_party/shrinko8/test_compare/genend.p8.png",
+  "dimensions": {"width": 160, "height": 205},
+  "fixture_bytes": 9266,
+  "encoded_bytes": 9812,
+  "payload_bytes": 32768,
+  "payload_sha256": "f3f6318fd10c9fafaedd3687b485f538f7058decc39a0ab4b50cc6b6be9f2157",
+  "round_trip_sha256": "f3f6318fd10c9fafaedd3687b485f538f7058decc39a0ab4b50cc6b6be9f2157",
+  "python_parser": "scripts/p8_png_check.py",
+  "official_cli_invoked": false,
+  "notes": [
+    "The fixture payload was independently compiled from genend.p8 and matched byte-for-byte.",
+    "The browser smoke decoded, re-encoded, and decoded again with identical 32768-byte payload SHA-256.",
+    "The container preserves cart payload bits only; the source text and PNG label/trailer are not reconstructed."
+  ]
+}

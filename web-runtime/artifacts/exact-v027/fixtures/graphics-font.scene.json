@@ -1,0 +1,9 @@
+{
+  "background": 0,
+  "commands": [
+    {"op":"print","args":[" !\"#$%&'()*+,-./01234567",0,0,7]},
+    {"op":"print","args":["89:;<=>?@ABCDEFGHIJKLMNO",0,8,7]},
+    {"op":"print","args":["PQRSTUVWXYZ[\\]^_`abcdefg",0,16,7]},
+    {"op":"print","args":["hijklmnopqrstuvwxyz{|}~",0,24,7]}
+  ]
+}

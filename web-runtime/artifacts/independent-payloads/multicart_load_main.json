@@ -1,0 +1,39 @@
+{
+  "code": {
+    "decoded_length": 166,
+    "decoded_sha256": "25be2ab08d1384235ffa53f754f76c4f3f6d5e55ea325f109e292891454f1a70",
+    "encoded_length": 147,
+    "encoding": "pxa"
+  },
+  "compiler": "shrinko8-reader+lexaloffle-pxa-port",
+  "force_compress": false,
+  "official_cli_invoked": false,
+  "output": "artifacts/independent-payloads/multicart_load_main.cart",
+  "payload_sha256": "5a6ccc629df2462a72863585e95ce7d2124779b3b911116a2bc228b598400fb3",
+  "payload_size": 32768,
+  "preprocessed_code_length": 166,
+  "preprocessing": {
+    "include_separator_lfs": 3,
+    "official_oracle_version": "0.2.7"
+  },
+  "resource_sha256": "57eee9fa94becff27929baa7de5b4f5fd75705abf73837141d75830059060c09",
+  "resource_size": 17152,
+  "selection": {
+    "encoding": "pxa",
+    "forced_pxa_encoded_length": 147,
+    "official_pxa_oracle_version": "0.2.7",
+    "official_pxa_wire_identity": true,
+    "official_selection_semantics_verified": true,
+    "rule": "force_pxa or pxa_size <= raw_size",
+    "unforced_encoded_length": 166
+  },
+  "shrinko8_commit": "5bf57274b35f0533413cd03b12204c8765d14372",
+  "source": "samples/multicart_load_main.p8",
+  "tokens": {
+    "count": 29,
+    "lexer_errors": [],
+    "limit": 8192,
+    "rules": "pico8-v0.2.7-compatible",
+    "within_limit": true
+  }
+}

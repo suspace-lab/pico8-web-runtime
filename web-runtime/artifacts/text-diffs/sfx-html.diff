@@ -1,0 +1,11 @@
+--- exports/sfx_a/default/sfx_a.html
++++ exports/sfx_b/default/sfx_b.html
+@@ -630,7 +630,7 @@
+ 
+ 		}
+ 		e.type = "application/javascript";
+-		e.src = "sfx_a.js";
++		e.src = "sfx_b.js";
+ 		e.id = "e_script";
+ 		
+ 		document.body.appendChild(e); // load and run

@@ -1,0 +1,128 @@
+{
+  "end": 90,
+  "families": [
+    "mixed"
+  ],
+  "lengths": [
+    120,
+    140,
+    160,
+    180,
+    200
+  ],
+  "official_cli_invoked": true,
+  "pico8_binary": "/Applications/PICO-8.app/Contents/MacOS/pico8",
+  "pico8_binary_sha256": "e7e93cf1e5da31e4fd82eff9ac0d1eb75c49d50bf8a0ed31c4c13b7f2bc92819",
+  "pico8_version": "0.2.7",
+  "rows": [
+    {
+      "decoded_code_sha256": "9cde2d75b51f51f6a3fd57ea98b441377b63f8e117483332ed19e55b6a7eb2a2",
+      "encoded_length": 58,
+      "encoding": "pxa",
+      "family": "mixed",
+      "header_hex": "007078610078003a",
+      "name": "mixed-120",
+      "official_cli_invoked": true,
+      "pxa_stats": {
+        "back_references": 2,
+        "consumed_bits": 463,
+        "literal_runs": 1,
+        "mtf_literals": 9
+      },
+      "requested_code_length": 120,
+      "rom_path": "artifacts/official-pxa-mixed-v027/roms/mixed-120.p8.rom",
+      "rom_sha256": "b8a816cc60245e76ac635ddcb7820c1f3546fb46c65f4a4a1a17af56ce848fc5",
+      "source_path": "artifacts/official-pxa-mixed-v027/sources/mixed-120.p8",
+      "source_sha256": "9531a31ce84ab712b59f9223d9c0ccd7c8999987f81c56e3aa52c36f7f007bb7"
+    },
+    {
+      "decoded_code_sha256": "52dbdcd6689b57f908e337c48bf9baa1fb03722ee07837e363ebdf6add4578a2",
+      "encoded_length": 59,
+      "encoding": "pxa",
+      "family": "mixed",
+      "header_hex": "00707861008c003b",
+      "name": "mixed-140",
+      "official_cli_invoked": true,
+      "pxa_stats": {
+        "back_references": 2,
+        "consumed_bits": 472,
+        "literal_runs": 1,
+        "mtf_literals": 9
+      },
+      "requested_code_length": 140,
+      "rom_path": "artifacts/official-pxa-mixed-v027/roms/mixed-140.p8.rom",
+      "rom_sha256": "cd0fedb7230abc773e1d15af5178036ee4c595b562a807e93ffa645673e30d4f",
+      "source_path": "artifacts/official-pxa-mixed-v027/sources/mixed-140.p8",
+      "source_sha256": "b5adbab715a06d8c8ee3d7ec95cbfaa3db8241e790a353fe7fcd7cd6466fa5fe"
+    },
+    {
+      "decoded_code_sha256": "afc63c56df4c2dec9602aaefd9f28f78f309ad07b1f1ecf71a314df344ddd32c",
+      "encoded_length": 61,
+      "encoding": "pxa",
+      "family": "mixed",
+      "header_hex": "0070786100a0003d",
+      "name": "mixed-160",
+      "official_cli_invoked": true,
+      "pxa_stats": {
+        "back_references": 2,
+        "consumed_bits": 481,
+        "literal_runs": 1,
+        "mtf_literals": 9
+      },
+      "requested_code_length": 160,
+      "rom_path": "artifacts/official-pxa-mixed-v027/roms/mixed-160.p8.rom",
+      "rom_sha256": "7a621e40a9053cc40c79371f006c477faf6a32b9884ce9be530f123d5929b3a7",
+      "source_path": "artifacts/official-pxa-mixed-v027/sources/mixed-160.p8",
+      "source_sha256": "9b40d01d3996207985bca891c129a014e2b8c79deccdda4f0b14652fb92a8752"
+    },
+    {
+      "decoded_code_sha256": "676e81fbca0ea84aefd7e646087894defc2c8e9a2201db114e944214c922f54f",
+      "encoded_length": 61,
+      "encoding": "pxa",
+      "family": "mixed",
+      "header_hex": "0070786100b4003d",
+      "name": "mixed-180",
+      "official_cli_invoked": true,
+      "pxa_stats": {
+        "back_references": 2,
+        "consumed_bits": 484,
+        "literal_runs": 1,
+        "mtf_literals": 8
+      },
+      "requested_code_length": 180,
+      "rom_path": "artifacts/official-pxa-mixed-v027/roms/mixed-180.p8.rom",
+      "rom_sha256": "249925df82c30e026a8b681a27f38db0480b3c6b28f5eaf961d4f15b3646fc6c",
+      "source_path": "artifacts/official-pxa-mixed-v027/sources/mixed-180.p8",
+      "source_sha256": "e4c1f5116a5ef2d9666133e2d8d3471123de7b2a40079aa32dc2073e62eede51"
+    },
+    {
+      "decoded_code_sha256": "00af013a0b75fefbda760e956c9bf56d78a908ed60f4e18958c2371b7fe9eaa9",
+      "encoded_length": 63,
+      "encoding": "pxa",
+      "family": "mixed",
+      "header_hex": "0070786100c8003f",
+      "name": "mixed-200",
+      "official_cli_invoked": true,
+      "pxa_stats": {
+        "back_references": 2,
+        "consumed_bits": 499,
+        "literal_runs": 1,
+        "mtf_literals": 9
+      },
+      "requested_code_length": 200,
+      "rom_path": "artifacts/official-pxa-mixed-v027/roms/mixed-200.p8.rom",
+      "rom_sha256": "fa0254fa91e51936c5d9e3a45b1d1de5ab05b22f494eed03e7d61b4bd66838ee",
+      "source_path": "artifacts/official-pxa-mixed-v027/sources/mixed-200.p8",
+      "source_sha256": "dcdce13b167fd06c0b21700f984640f1da7c3cb3615a25e1923d287013e0867e"
+    }
+  ],
+  "schema": "pico8-web-runtime.official-pxa-boundary",
+  "schema_version": 1,
+  "start": 76,
+  "summary": {
+    "content_dependent_lengths": {},
+    "pxa_min": 120,
+    "raw_max": null
+  },
+  "template": "samples/pxa_boundary_template.p8"
+}

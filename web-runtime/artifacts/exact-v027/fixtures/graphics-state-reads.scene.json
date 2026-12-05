@@ -1,0 +1,29 @@
+{
+  "background": 1,
+  "commands": [
+    {"op":"camera","args":[]},
+    {"op":"clip","args":[]},
+    {"op":"color","args":[9]},
+    {"op":"pset","args":[2,2]},
+    {"op":"color","args":[10]},
+    {"op":"line","args":[2,4,8,4]},
+    {"op":"cursor","args":[2,7,11]},
+    {"op":"print","args":["abc"]},
+    {"op":"cursor","args":[2,14,12]},
+    {"op":"print","args":["x\nz"]},
+    {"op":"pset","args":[20,2,8]},
+    {"op":"pset","args":[21,2,{"read":{"op":"pget","args":[20,2]}}]},
+    {"op":"camera","args":[3,4]},
+    {"op":"pset","args":[26,8,9]},
+    {"op":"pset","args":[30,8,{"read":{"op":"pget","args":[23,4]}}]},
+    {"op":"camera","args":[]},
+    {"op":"sset","args":[8,0,13]},
+    {"op":"pset","args":[30,2,{"read":{"op":"sget","args":[8,0]}}]},
+    {"op":"mset","args":[0,0,14]},
+    {"op":"pset","args":[31,2,{"read":{"op":"mget","args":[0,0]}}]},
+    {"op":"fset","args":[1,10]},
+    {"op":"pset","args":[32,2,{"read":{"op":"fget","args":[1]}}]},
+    {"op":"fset","args":[2,3,true]},
+    {"op":"pset","args":[33,2,{"if":{"read":{"op":"fget","args":[2,3]}},"then":15,"else":8}]}
+  ]
+}

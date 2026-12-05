@@ -1,0 +1,13 @@
+{
+  "schema": "pico8-web-runtime/graphics-comparison/v1",
+  "target": "PICO-8 EDU 0.2.7",
+  "oracle_sha256": "e657e14c1cda226bf1c9875981170eb79551f141f428c6fc12d06b9b2a69442c",
+  "fixture": "graphics-font.p8",
+  "expected_sha256": "7f7382960265eac9aab64884217dea63f2090d4e099e8aa14256c2cdbf74bd01",
+  "actual_sha256": "7f7382960265eac9aab64884217dea63f2090d4e099e8aa14256c2cdbf74bd01",
+  "exact": true,
+  "mismatch_count": 0,
+  "mismatch_ratio": 0,
+  "colour_pairs": {},
+  "first_differences": []
+}

@@ -1,0 +1,2 @@
+Superseded by manual-cli-export-evidence.txt, which keeps only the matched local-manual lines
+needed to establish the CLI and HTML export behavior.

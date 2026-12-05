@@ -1,0 +1,39 @@
+{
+  "code": {
+    "decoded_length": 94,
+    "decoded_sha256": "f541ab08f9761a663f1c988e0e7259116cd2408387c0141517f7a0721d60dfac",
+    "encoded_length": 83,
+    "encoding": "pxa"
+  },
+  "compiler": "shrinko8-reader+lexaloffle-pxa-port",
+  "force_compress": false,
+  "official_cli_invoked": false,
+  "output": "artifacts/independent-payloads/frame_counter.cart",
+  "payload_sha256": "f6dee6433d71e6646aa448d16d0f0129d812b87e569348264c67dc166369c4b4",
+  "payload_size": 32768,
+  "preprocessed_code_length": 94,
+  "preprocessing": {
+    "include_separator_lfs": 3,
+    "official_oracle_version": "0.2.7"
+  },
+  "resource_sha256": "57eee9fa94becff27929baa7de5b4f5fd75705abf73837141d75830059060c09",
+  "resource_size": 17152,
+  "selection": {
+    "encoding": "pxa",
+    "forced_pxa_encoded_length": 83,
+    "official_pxa_oracle_version": "0.2.7",
+    "official_pxa_wire_identity": true,
+    "official_selection_semantics_verified": true,
+    "rule": "force_pxa or pxa_size <= raw_size",
+    "unforced_encoded_length": 94
+  },
+  "shrinko8_commit": "5bf57274b35f0533413cd03b12204c8765d14372",
+  "source": "experiments/player-runtime-smoke/frame_counter.p8",
+  "tokens": {
+    "count": 23,
+    "lexer_errors": [],
+    "limit": 8192,
+    "rules": "pico8-v0.2.7-compatible",
+    "within_limit": true
+  }
+}

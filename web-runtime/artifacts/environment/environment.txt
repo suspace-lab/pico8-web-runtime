@@ -1,0 +1,29 @@
+collected_at_utc=2026-07-14T18:35:55Z
+working_root=/Users/qiaosu/codes/pico8-web-runtime
+uname=Darwin IBN5100 25.5.0 Darwin Kernel Version 25.5.0: Tue Jun  9 22:28:17 PDT 2026; root:xnu-12377.121.10~1/RELEASE_ARM64_T8142 arm64
+ProductName:		macOS
+ProductVersion:		26.5.2
+BuildVersion:		25F84
+pico8_app=/Applications/PICO-8.app
+pico8_bin=/Applications/PICO-8.app/Contents/MacOS/pico8
+pico8_bundle_version=0.2.7
+/Applications/PICO-8.app/Contents/MacOS/pico8: Mach-O universal binary with 2 architectures: [x86_64:Mach-O 64-bit executable x86_64] [arm64]
+/Applications/PICO-8.app/Contents/MacOS/pico8 (for architecture x86_64):	Mach-O 64-bit executable x86_64
+/Applications/PICO-8.app/Contents/MacOS/pico8 (for architecture arm64):	Mach-O 64-bit executable arm64
+e7e93cf1e5da31e4fd82eff9ac0d1eb75c49d50bf8a0ed31c4c13b7f2bc92819  /Applications/PICO-8.app/Contents/MacOS/pico8
+pico8_size=2957720 pico8_mtime=2025-08-19T20:45:54+0800
+/Applications/PICO-8.app/Contents/MacOS/pico8.dat: data
+91212d55b540ef2abf9d5df7bb46fb87f41c35f3e9d108ebd8680debab020be2  /Applications/PICO-8.app/Contents/MacOS/pico8.dat
+pico8_dat_size=11243101 pico8_dat_mtime=2025-08-19T20:45:54+0800
+manual=/Users/qiaosu/Downloads/pico-8/pico-8_manual.txt
+7d10b93e24010ec779d49d42a59a320d59f0a61a01d343c1ab1db4e6840e0d74  /Users/qiaosu/Downloads/pico-8/pico-8_manual.txt
+====================================================================================================
+    PICO-8 User Manual
+====================================================================================================
+
+PICO-8 v0.2.7
+https://www.pico-8.com
+(c) Copyright 2014-2025 Lexaloffle Games LLP
+Author: Joseph White // hey@lexaloffle.com
+
+PICO-8 is built with:

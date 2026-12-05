@@ -1,0 +1,1 @@
+PICO8_HOME=/Users/qiaosu/codes/pico8-web-runtime/exports/cli-diagnostics/home SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy

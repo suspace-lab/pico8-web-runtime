@@ -1,0 +1,70 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>PICO-8 music resource smoke</title>
+<style>
+  body { margin: 0; padding: 16px; background: #11151d; color: #e9edf7; font: 14px ui-monospace, monospace; }
+  #status, #log { white-space: pre-wrap; }
+  #player { width: 100%; height: 720px; }
+</style>
+<div id="status">ready — click the button</div>
+<button id="run" type="button">Run music resource smoke</button>
+<pre id="log"></pre>
+<div id="player"></div>
+<script type="module">
+  import { Pico8Player } from "./player-sdk.js";
+
+  const status = document.querySelector("#status");
+  const logElement = document.querySelector("#log");
+  const runButton = document.querySelector("#run");
+  const player = new Pico8Player("#player");
+  const runtimeLogs = [];
+  const write = value => { logElement.textContent = `${value}\n`; };
+  player.addEventListener("log", event => {
+    const message = String(event.detail.message || "");
+    runtimeLogs.push(message);
+  });
+  player.addEventListener("error", event => runtimeLogs.push(`ERROR:${event.detail.message || ""}`));
+
+  const sleep = milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds));
+  async function runSmoke() {
+    runButton.disabled = true;
+    try {
+      const response = await fetch("./carts/music_resource.cart", { cache: "no-store" });
+      if (!response.ok) throw new Error(`payload HTTP ${response.status}`);
+      const payload = new Uint8Array(await response.arrayBuffer());
+      const expectedMusicBytes = [0x92, 0xb4, 0xd6, 0x78];
+      const payloadMusicBytes = Array.from(payload.slice(0x3100, 0x3104));
+      const payloadMatches = expectedMusicBytes.every((value, index) => payloadMusicBytes[index] === value);
+      await player.load(payload, { filename: "music_resource.p8" });
+      player.start();
+      const deadline = Date.now() + 12000;
+      while (Date.now() < deadline && !runtimeLogs.some(message => message.includes("MUSIC_BYTES:"))) await sleep(100);
+      const bytesLog = runtimeLogs.find(message => message.includes("MUSIC_BYTES:")) || null;
+      const statLog = runtimeLogs.find(message => message.includes("MUSIC_STAT57:")) || null;
+      const running = runtimeLogs.some(message => message.includes("run_cart current_filename:"));
+      const result = {
+        status: payloadMatches && running && Boolean(bytesLog) && Boolean(statLog) ? "ok" : "partial",
+        fixture: "music_resource.p8",
+        payload_music_bytes: payloadMusicBytes,
+        expected_music_bytes: expectedMusicBytes,
+        payload_matches: payloadMatches,
+        runtime_bytes_log: bytesLog,
+        runtime_stat57_log: statLog,
+        running,
+        runtime_errors: runtimeLogs.filter(message => /^ERROR|exception|rejection/i.test(message)),
+        official_cli_invoked: false,
+      };
+      window.__musicResourceSmokeResult = result;
+      write(JSON.stringify(result, null, 2));
+      status.textContent = `music resource smoke ${result.status}`;
+    } catch (error) {
+      const result = { status: "error", message: error.stack || String(error), official_cli_invoked: false };
+      window.__musicResourceSmokeResult = result;
+      write(JSON.stringify(result, null, 2));
+      status.textContent = "music resource smoke error";
+    } finally {
+      runButton.disabled = false;
+    }
+  }
+  runButton.addEventListener("click", () => { void runSmoke(); }, { once: true });
+</script>

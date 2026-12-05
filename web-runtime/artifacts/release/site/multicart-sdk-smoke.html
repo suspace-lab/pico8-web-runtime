@@ -1,0 +1,75 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>PICO-8 multicart SDK smoke</title>
+<style>
+  body { margin: 0; background: #11151d; color: #e9edf7; font: 14px ui-monospace, monospace; }
+  #status, #log { margin: 16px; white-space: pre-wrap; }
+  #player { width: 100%; height: 720px; }
+</style>
+<div id="status">starting…</div>
+<pre id="log"></pre>
+<div id="player"></div>
+<script type="module">
+  import { BrowserCompiler } from "./compiler-client.js";
+  import { Pico8Player } from "./player-sdk.js";
+
+  const status = document.querySelector("#status");
+  const log = document.querySelector("#log");
+  const write = value => { log.textContent += `${value}\n`; };
+  const player = new Pico8Player("#player");
+  let running = false;
+  player.addEventListener("loaded", event => {
+    write(`loaded ${event.detail.cartCount} carts: ${event.detail.cartNames.join(", ")}`);
+  });
+  player.addEventListener("running", event => {
+    running = true;
+    status.textContent = `running ${event.detail.filename}`;
+    write("running event received");
+  });
+  player.addEventListener("error", event => {
+    status.textContent = "player error";
+    write(event.detail.message);
+  });
+
+  try {
+    const compiler = new BrowserCompiler("./compiler-worker.js");
+    await compiler.ready;
+    const [aSource, bSource] = await Promise.all([
+      fetch("../samples/constant_a.p8", { cache: "no-store" }).then(response => response.arrayBuffer()),
+      fetch("../samples/constant_b.p8", { cache: "no-store" }).then(response => response.arrayBuffer()),
+    ]);
+    const [a, b] = await Promise.all([
+      compiler.compile({ "constant_a.p8": aSource }, "constant_a.p8"),
+      compiler.compile({ "constant_b.p8": bSource }, "constant_b.p8"),
+    ]);
+    await player.loadCarts([
+      { payload: a.payload, filename: "main.p8" },
+      { payload: b.payload, filename: "data.p8" },
+    ]);
+    player.start();
+    if (!running) {
+      await new Promise((resolve, reject) => {
+        const timer = setTimeout(() => reject(new Error("timed out waiting for running event")), 8000);
+        player.addEventListener("running", () => { clearTimeout(timer); resolve(); }, { once: true });
+      });
+    }
+    const frame = document.querySelector("#player iframe");
+    const cartCount = frame?.contentWindow?._cartdat?.length / 0x8000;
+    const names = frame?.contentWindow?._cartname;
+    const result = {
+      status: running && cartCount === 2 && names?.length === 2 ? "ok" : "failed",
+      cart_count: cartCount,
+      cart_names: names,
+      payload_bytes: frame?.contentWindow?._cartdat?.length,
+      running,
+    };
+    window.__multicartSmokeResult = result;
+    write(JSON.stringify(result));
+    if (result.status === "ok") status.textContent = "multicart smoke passed";
+    else status.textContent = "multicart smoke failed";
+  } catch (error) {
+    status.textContent = "smoke failed";
+    write(error.stack || String(error));
+    window.__multicartSmokeResult = { status: "error", message: error.stack || String(error) };
+  }
+</script>

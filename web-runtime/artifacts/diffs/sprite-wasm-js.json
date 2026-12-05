@@ -1,0 +1,74 @@
+{
+  "file_a": {
+    "path": "/Users/qiaosu/codes/pico8-web-runtime/exports/sprite_a/wasm/sprite_a.js",
+    "size": 307963,
+    "sha256": "1deb29decd94ac70c1635cd8bd98fc8f6511741a771e1eabe61ec5986a841040"
+  },
+  "file_b": {
+    "path": "/Users/qiaosu/codes/pico8-web-runtime/exports/sprite_b/wasm/sprite_b.js",
+    "size": 307963,
+    "sha256": "3dd1f14f10a390907f5967aa525d49e4537a813aff24b38f34dbc80b58705949"
+  },
+  "identical": false,
+  "common_prefix": 23,
+  "common_suffix": 160834,
+  "changed_core": {
+    "a_start": 23,
+    "a_end": 147129,
+    "b_start": 23,
+    "b_end": 147129
+  },
+  "byte_differences": 8,
+  "interval_count": 6,
+  "omitted_interval_count": 0,
+  "intervals": [
+    {
+      "kind": "replace",
+      "a_start": 23,
+      "a_end": 24,
+      "b_start": 23,
+      "b_end": 24,
+      "byte_differences": 1
+    },
+    {
+      "kind": "replace",
+      "a_start": 496,
+      "a_end": 498,
+      "b_start": 496,
+      "b_end": 498,
+      "byte_differences": 2
+    },
+    {
+      "kind": "replace",
+      "a_start": 501,
+      "a_end": 502,
+      "b_start": 501,
+      "b_end": 502,
+      "byte_differences": 1
+    },
+    {
+      "kind": "replace",
+      "a_start": 633,
+      "a_end": 635,
+      "b_start": 633,
+      "b_end": 635,
+      "byte_differences": 2
+    },
+    {
+      "kind": "replace",
+      "a_start": 638,
+      "a_end": 639,
+      "b_start": 638,
+      "b_end": 639,
+      "byte_differences": 1
+    },
+    {
+      "kind": "replace",
+      "a_start": 147128,
+      "a_end": 147129,
+      "b_start": 147128,
+      "b_end": 147129,
+      "byte_differences": 1
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "status": "ok",
+  "page": "public/ide.html",
+  "compiler": "Pyodide 0.26.2",
+  "official_cli_invoked": false,
+  "compile": {
+    "status": "Compiled main.p8 — 32768 byte payload",
+    "cart_bytes": 32768,
+    "resource_bytes": 17152,
+    "code_bytes": 15616,
+    "flags_nonzero_bytes": 256,
+    "music_nonzero_bytes": 256,
+    "sfx_nonzero_bytes": 64
+  },
+  "resource_edits": {
+    "flags": {
+      "input": 129,
+      "status": "Asset changed — Run uses the edited payload",
+      "flags_nonzero_bytes": 257,
+      "selected_flag_value": 129
+    },
+    "music": {
+      "input": 66,
+      "status": "Asset changed — Run uses the edited payload",
+      "selected_music_value": 66
+    },
+    "sfx": {
+      "info_index": 0,
+      "info_input": 77,
+      "status": "Asset changed — Run uses the edited payload",
+      "sfx_nonzero_bytes": 65,
+      "selected_sfx_info": [77, 1, 0, 0]
+    }
+  },
+  "evidence": "Browser locators exercised #compile, #asset-kind, #asset-value, and #asset-info-value on the fresh cache-busted IDE page."
+}

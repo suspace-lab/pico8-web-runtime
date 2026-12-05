@@ -1,0 +1,32 @@
+{
+  "algorithm_reference": {
+    "commit": "814991a2571ad3970e386cef48f3b148aa1c27b9",
+    "path": "source/cart.cpp",
+    "project": "FAKE-08",
+    "upstream_credit": "Zepto8 src/pico8/code.cpp"
+  },
+  "back_references": 42,
+  "cart_index": 0,
+  "cart_name": null,
+  "code_capacity": 15616,
+  "code_offset": 17152,
+  "consumed_bits": 2649,
+  "declared_decoded_length": 2112,
+  "decoded_length": 2112,
+  "decoded_sha256": "edddd397020c98657e7dda27a3f93abbe82f19334a98c43e12833570231ed585",
+  "encoded_length": 332,
+  "encoded_limit_bits": 2656,
+  "encoding": "pxa",
+  "expected_length": 2112,
+  "expected_p8": "/Users/qiaosu/codes/pico8-web-runtime/samples/length_long.p8",
+  "expected_sha256": "edddd397020c98657e7dda27a3f93abbe82f19334a98c43e12833570231ed585",
+  "header_hex": "007078610840014c",
+  "literal_runs": 0,
+  "matches_expected_p8_lua": true,
+  "mtf_literals": 153,
+  "output": "/Users/qiaosu/codes/pico8-web-runtime/artifacts/code/length_long.lua",
+  "payload_sha256": "547612324fe99f2e48cbf64a46e4271553ac22e098564198b3587a0583f2a985",
+  "payload_size": 32768,
+  "source": "/Users/qiaosu/codes/pico8-web-runtime/artifacts/payloads/length_long-cart-payload.bin",
+  "source_kind": "binary_payload"
+}

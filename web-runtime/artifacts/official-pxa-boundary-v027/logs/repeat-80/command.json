@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "/Applications/PICO-8.app/Contents/MacOS/pico8",
+    "/Users/qiaosu/codes/pico8-web-runtime/web-runtime/artifacts/official-pxa-boundary-v027/sources/repeat-80.p8",
+    "-export",
+    "-t repeat-80.p8.rom"
+  ],
+  "cwd": "/Users/qiaosu/codes/pico8-web-runtime/web-runtime/artifacts/official-pxa-boundary-v027/roms",
+  "environment": {
+    "SDL_AUDIODRIVER": "dummy",
+    "SDL_VIDEODRIVER": "dummy"
+  }
+}

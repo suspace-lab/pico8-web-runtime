@@ -1,0 +1,15 @@
+A: exports/constant_a/wasm/constant_a.js (307893 bytes, sha256 2a758266320535b5f94d63de272b6b0d0797870705889d3fa7a24d5ab08b5ed9)
+B: exports/constant_b/wasm/constant_b.js (307893 bytes, sha256 c751cdd66ee9244ddb669d6f9710c12ceda0a4ab0e12a057cd71fa6fa796eadc)
+identical: False
+common prefix: 25 (0x19)
+common suffix: 160834 (0x27442)
+byte differences: 10
+differing intervals: 8
+  replace: A[25:26] B[25:26] (1 differing bytes)
+  replace: A[34823:34825] B[34823:34825] (2 differing bytes)
+  replace: A[34827:34828] B[34827:34828] (1 differing bytes)
+  replace: A[34830:34831] B[34830:34831] (1 differing bytes)
+  replace: A[34833:34834] B[34833:34834] (1 differing bytes)
+  replace: A[34836:34837] B[34836:34837] (1 differing bytes)
+  replace: A[34838:34840] B[34838:34840] (2 differing bytes)
+  replace: A[147058:147059] B[147058:147059] (1 differing bytes)

@@ -1,0 +1,380 @@
+{
+  "cart_files": [
+    {
+      "path": "carts/a.cart",
+      "sha256": "dc4a058e67f13d8cf89e6846b5da19e51b013e7ba36677356d30d725d9e05bd6",
+      "size": 32768
+    },
+    {
+      "path": "carts/b.cart",
+      "sha256": "34d7a6e4d4d72a96d7709024bfacdcd292732baaf7f05a8b691535d748599fdc",
+      "size": 32768
+    },
+    {
+      "path": "carts/music_resource.cart",
+      "sha256": "1740d4d1c6ea8c013c06f794b36e7646c9a1aba841f4258ea678d5d1bb95983e",
+      "size": 32768
+    }
+  ],
+  "compiler_archive": {
+    "path": "compiler/shrinko8-runtime.zip",
+    "sha256": "15309bc6a40814096dd0393ab8d73a62fc91b877e594f7eb450010891df559f5",
+    "size": 153587
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "fd2e7edd68d54946f8609b384f8a921cf21a4ac874dbc0ba08e6197c940ddefb",
+      "size": 2929
+    },
+    {
+      "path": "audio-gesture-smoke.html",
+      "sha256": "0a6d60e9be910642008aa6e5f8a2a3706b4531e1d82065f02e00078361734efc",
+      "size": 3400
+    },
+    {
+      "path": "bootstrap.js",
+      "sha256": "b1058af97664f8ea502e54c07b65bc535e7a485a39f4fa3d80ee2b55921f37b9",
+      "size": 10759
+    },
+    {
+      "path": "cart-format-smoke.html",
+      "sha256": "5221848ff664d741f823e547fbcbf356e3a91de5a9c0416e4c00ffe9975b9a29",
+      "size": 1949
+    },
+    {
+      "path": "cart-format.js",
+      "sha256": "4e90027b827a91a63d54da2c1de7c9062c0a38b38528fc13c2cd2c0cdc4e7601",
+      "size": 7671
+    },
+    {
+      "path": "cart-source.js",
+      "sha256": "3536e52e7f20b2509800ec476c4b201e9c8dc5e5d7da6f6523a08af1b0ccd58b",
+      "size": 13306
+    },
+    {
+      "path": "carts/a.cart",
+      "sha256": "dc4a058e67f13d8cf89e6846b5da19e51b013e7ba36677356d30d725d9e05bd6",
+      "size": 32768
+    },
+    {
+      "path": "carts/b.cart",
+      "sha256": "34d7a6e4d4d72a96d7709024bfacdcd292732baaf7f05a8b691535d748599fdc",
+      "size": 32768
+    },
+    {
+      "path": "carts/music_resource.cart",
+      "sha256": "1740d4d1c6ea8c013c06f794b36e7646c9a1aba841f4258ea678d5d1bb95983e",
+      "size": 32768
+    },
+    {
+      "path": "compiler/manifest.json",
+      "sha256": "58847395b39ad00aaff40c60fd5e8d3c1958456a15695e83576fbdf61873c024",
+      "size": 3199
+    },
+    {
+      "path": "compiler/pyodide/0.26.2/pyodide-lock.json",
+      "sha256": "0cb7ca8faf9c35af92b4d261996ddd51dd9a6c1074ee59279f1570d67af29644",
+      "size": 105980
+    },
+    {
+      "path": "compiler/pyodide/0.26.2/pyodide.asm.js",
+      "sha256": "704e56d209d8b867c8dd42e754a246db0175e448d59a46530803bdddfdfc78e0",
+      "size": 1229628
+    },
+    {
+      "path": "compiler/pyodide/0.26.2/pyodide.asm.wasm",
+      "sha256": "8f631d8453672664131b2d4c9c41f3adf5d32e9efda2cb421d3fdf38cab57a21",
+      "size": 10087885
+    },
+    {
+      "path": "compiler/pyodide/0.26.2/pyodide.js",
+      "sha256": "037907919d58ac79dbee2eee57e96507b79fad58260ab847dc6200443915c20f",
+      "size": 14767
+    },
+    {
+      "path": "compiler/pyodide/0.26.2/python_stdlib.zip",
+      "sha256": "0dd443755a0244ae3052f2e0834413d68c43f362c651edd47b785ea9d26e4853",
+      "size": 2341761
+    },
+    {
+      "path": "compiler/pyodide/LICENSE",
+      "sha256": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5",
+      "size": 16725
+    },
+    {
+      "path": "compiler/shrinko8-runtime.zip",
+      "sha256": "15309bc6a40814096dd0393ab8d73a62fc91b877e594f7eb450010891df559f5",
+      "size": 153587
+    },
+    {
+      "path": "compiler-client.js",
+      "sha256": "c65bb6c682424b6eb885e03e5549c1f6d010debf0c4714e0db5ee28eb7aeef0b",
+      "size": 2124
+    },
+    {
+      "path": "compiler-performance-smoke.html",
+      "sha256": "2175cda353dd543acf1cf5694026119023c43eb5196b0e7f33bfe62182722d98",
+      "size": 1710
+    },
+    {
+      "path": "compiler-smoke.html",
+      "sha256": "6ffd65f940a6030cf01a3db0ed4f8d5d1ebe1b0d9a7cb344676e4df7c194fa2c",
+      "size": 1589
+    },
+    {
+      "path": "compiler-state-smoke.html",
+      "sha256": "a920cd14a02e5301403419345942e8b903e102433aef5f7473f776bdddc07577",
+      "size": 2829
+    },
+    {
+      "path": "compiler-worker.js",
+      "sha256": "5cd8167c80b323506d08393622bb94796a5098c9097d7967708037c361b7269e",
+      "size": 5605
+    },
+    {
+      "path": "compiler.html",
+      "sha256": "28fba10dee8dcbf2d0d8ea2690a060af524adee32968eaea08e9f65bc22a3c29",
+      "size": 5721
+    },
+    {
+      "path": "core/project-model.js",
+      "sha256": "038580e425e82c7d63517365240f9ebf2e6d8b807e083ca16d9f1b53a7901279",
+      "size": 8165
+    },
+    {
+      "path": "core/project-templates.js",
+      "sha256": "ea00598e269c15098bfe78fcf16a955f8720d1ddce822c7f1292ba64a820ec71",
+      "size": 3764
+    },
+    {
+      "path": "core/resource-workspaces.js",
+      "sha256": "17fda157f2fc976b2ad8714d6baca5017659b2abda4f4606a300e67c3021469f",
+      "size": 1632
+    },
+    {
+      "path": "core/runtime-core.js",
+      "sha256": "8b5a2379114762d644afec16ab129c7fcd304a54e6affb28bfed51d78e801a2a",
+      "size": 2911
+    },
+    {
+      "path": "hot-switch-reset-smoke.html",
+      "sha256": "61e860f3c3e98dbabe3bfc3065ee7b2c1edd31b48552427688687e81b4303b60",
+      "size": 5650
+    },
+    {
+      "path": "ide-persistence-smoke.html",
+      "sha256": "2c6767710f26caf2d82183e121226f3383f783a58d7e27d0b6617c7223058be4",
+      "size": 4434
+    },
+    {
+      "path": "ide.css",
+      "sha256": "c02bcf68166dbf52c0fa45f269541747eeda3fe55daf55542ac9cc9bb833c388",
+      "size": 24029
+    },
+    {
+      "path": "ide.html",
+      "sha256": "1d6069e5cdfb2b776b7a45b2c4b659e5e43d12461f3b79f645652718a5301150",
+      "size": 8048
+    },
+    {
+      "path": "ide.js",
+      "sha256": "d62598066c66614e57d7959e665c3ecebbe339928aa2a4e72a03ea7703353c90",
+      "size": 48559
+    },
+    {
+      "path": "index.html",
+      "sha256": "c462a93e3f53efc50536d5542ae0538aae33b82c9189e90abc7f6e2570845547",
+      "size": 45000
+    },
+    {
+      "path": "input-audio-persistence-smoke.html",
+      "sha256": "e139508e7c0f5fa1295c1b26838d170f4b0ab4a98601a297ea4483e5e259b271",
+      "size": 4883
+    },
+    {
+      "path": "input-visual-smoke.html",
+      "sha256": "f1015559166b746b214fc982826c8c6ee1696d9adf438f3b4df3da00ed59663a",
+      "size": 8511
+    },
+    {
+      "path": "manifest.json",
+      "sha256": "17957676e71106a22717f8ede311c22e3e2d0394042c8767494cb01acf0d7d99",
+      "size": 1916
+    },
+    {
+      "path": "media-lab.html",
+      "sha256": "17f5485a2a4a456659ae7b5b925232e1632bbe4ba937d0707af061fcbd5aaf72",
+      "size": 5879
+    },
+    {
+      "path": "multicart-load-smoke.html",
+      "sha256": "db72f1f0f67f8cbd585ef0236e62123b9ae02b2c911873e975e12e00a5b8d639",
+      "size": 4306
+    },
+    {
+      "path": "multicart-sdk-smoke.html",
+      "sha256": "565921598f4cb2c116e4f5307ec97f8202e738f9bca7b099641bb208442c1647",
+      "size": 3031
+    },
+    {
+      "path": "music-resource-smoke.html",
+      "sha256": "c5e89cb1dd33ec72181bfa241ecd6afdc1fe56cf90511e50579d4432f6df8eb3",
+      "size": 3386
+    },
+    {
+      "path": "p8-png-smoke.html",
+      "sha256": "2009bce4ce8b5fa03ece4cb04235775b048fee561dd18cbe3e907e1ad1533b44",
+      "size": 2593
+    },
+    {
+      "path": "p8-png.js",
+      "sha256": "5dc1032e8622f41b7e063db30a3c14cdd670928612101c0f2d9f5b7a0f832f50",
+      "size": 5586
+    },
+    {
+      "path": "pico-audio-engine.js",
+      "sha256": "0f560b9ed7d5bca74c3e77611116dd9eeab56d4d35e88e696e6d87eb8e5febcc",
+      "size": 33991
+    },
+    {
+      "path": "pico-renderer-browser.js",
+      "sha256": "36c5a44200bee8e4b6daa8f87d170617311dae9e2b34ad7b33fa30a382d550c7",
+      "size": 1387
+    },
+    {
+      "path": "pico-renderer.js",
+      "sha256": "a46a5747201a3f6d666350e9780e3f84ddbd12d81210cdcf6acd06cca7841ecf",
+      "size": 31743
+    },
+    {
+      "path": "pico-scene.js",
+      "sha256": "f3afe79d5fe2c939eae388cc6a58e82d7aaf9af335e1ff3f538a8ff3e8cd8dca",
+      "size": 4571
+    },
+    {
+      "path": "player-controls-smoke.html",
+      "sha256": "de62da5efee6fabf392015f45e6f0a1631c2d3cbe9ae2ef4c51a242544e5d163",
+      "size": 3698
+    },
+    {
+      "path": "player-load-reload-smoke.html",
+      "sha256": "1a6bf383cb71583b63285a45b49b157a2a9058d42d9e36e6ec4221ec2b19f7d0",
+      "size": 2209
+    },
+    {
+      "path": "player-sdk-smoke.html",
+      "sha256": "cb1b1a7d13992350421dccb1013ee038cce2c01a189965a356a7708bbd062482",
+      "size": 2058
+    },
+    {
+      "path": "player-sdk.js",
+      "sha256": "3c2f02d2d25eb441a05fd94874d73775520d51ee3d528a06db55ac827e18eae3",
+      "size": 10552
+    },
+    {
+      "path": "player-start-reload-smoke.html",
+      "sha256": "fe4bebdafae2c6a6666fb703af2ab944bb7cc2233697a4d61fe96e4182bf1cb3",
+      "size": 2743
+    },
+    {
+      "path": "player.html",
+      "sha256": "bbb1f9eaf97be2c888789dbaf587bfce1fe70be6cab282352fb937d76f56179a",
+      "size": 42745
+    },
+    {
+      "path": "project-store.js",
+      "sha256": "d0ae84bbc6694171295199fe711c11ee7ae44cc96dcf2787ba5e54890164a7b4",
+      "size": 11221
+    },
+    {
+      "path": "pwa-manifest.json",
+      "sha256": "d5c4cf38264917ae08f84c6bbc47d9ef592b68f7b39e3f18238d6b40bb169439",
+      "size": 277
+    },
+    {
+      "path": "resource-audio-preview.js",
+      "sha256": "9493db2f83838f8006d1ad9668ba890ab004bb51401c659831c3aeb832928b81",
+      "size": 2406
+    },
+    {
+      "path": "resource-workspace-smoke.html",
+      "sha256": "50347538b80d868c378d00605451b9d4d1f04ca53bbb3088e47da8c5fd3bbef6",
+      "size": 8099
+    },
+    {
+      "path": "resource-workspace.js",
+      "sha256": "f4f85458a9b567dcfc9c7b0bb956b64c0d6bd77b4208160776210be8e9f603e7",
+      "size": 52972
+    },
+    {
+      "path": "runtime/empty.wasm",
+      "sha256": "bcaf84b38af47bf0a32e02f8455714a2ce6b0868d2c3c1be0ecf2a15512ab92b",
+      "size": 729399
+    },
+    {
+      "path": "runtime/runtime.js",
+      "sha256": "9f870fb7c16ea27c328070761c6da28eff5493361494a04168506a26eb33b1dd",
+      "size": 241703
+    },
+    {
+      "path": "save-persistence-smoke.html",
+      "sha256": "aa16e6c7d1bf41a397e60132ae8c0144047705e0b3fd693322a92049c8aaf514",
+      "size": 3953
+    },
+    {
+      "path": "service-worker.js",
+      "sha256": "cd0ca419b7566ed83271cb660d51d891f3fe8d11ab2b39a67e06e2f2c68eb5e8",
+      "size": 2191
+    }
+  ],
+  "official_cli_invoked": false,
+  "official_runtime_version": "PICO-8 v0.2.7",
+  "offline_scope": "player shell, compiler archive, and pinned Pyodide core are same-origin cached; CDN is only an explicit fallback",
+  "pyodide_assets": [
+    {
+      "path": "compiler/pyodide/0.26.2/pyodide-lock.json",
+      "sha256": "0cb7ca8faf9c35af92b4d261996ddd51dd9a6c1074ee59279f1570d67af29644",
+      "size": 105980
+    },
+    {
+      "path": "compiler/pyodide/0.26.2/pyodide.asm.js",
+      "sha256": "704e56d209d8b867c8dd42e754a246db0175e448d59a46530803bdddfdfc78e0",
+      "size": 1229628
+    },
+    {
+      "path": "compiler/pyodide/0.26.2/pyodide.asm.wasm",
+      "sha256": "8f631d8453672664131b2d4c9c41f3adf5d32e9efda2cb421d3fdf38cab57a21",
+      "size": 10087885
+    },
+    {
+      "path": "compiler/pyodide/0.26.2/pyodide.js",
+      "sha256": "037907919d58ac79dbee2eee57e96507b79fad58260ab847dc6200443915c20f",
+      "size": 14767
+    },
+    {
+      "path": "compiler/pyodide/0.26.2/python_stdlib.zip",
+      "sha256": "0dd443755a0244ae3052f2e0834413d68c43f362c651edd47b785ea9d26e4853",
+      "size": 2341761
+    },
+    {
+      "path": "compiler/pyodide/LICENSE",
+      "sha256": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5",
+      "size": 16725
+    }
+  ],
+  "release_format": 1,
+  "runtime_files": [
+    {
+      "path": "runtime/empty.wasm",
+      "sha256": "bcaf84b38af47bf0a32e02f8455714a2ce6b0868d2c3c1be0ecf2a15512ab92b",
+      "size": 729399
+    },
+    {
+      "path": "runtime/runtime.js",
+      "sha256": "9f870fb7c16ea27c328070761c6da28eff5493361494a04168506a26eb33b1dd",
+      "size": 241703
+    }
+  ],
+  "source_manifest": "public/manifest.json"
+}

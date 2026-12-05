@@ -1,0 +1,39 @@
+{
+  "code": {
+    "decoded_length": 230,
+    "decoded_sha256": "aeef86bfc06d4805d1d09f2a7851624f4722070514394fdce6885d1c4e3f02a0",
+    "encoded_length": 157,
+    "encoding": "pxa"
+  },
+  "compiler": "shrinko8-reader+lexaloffle-pxa-port",
+  "force_compress": false,
+  "official_cli_invoked": false,
+  "output": "artifacts/independent-payloads/music_resource.cart",
+  "payload_sha256": "1740d4d1c6ea8c013c06f794b36e7646c9a1aba841f4258ea678d5d1bb95983e",
+  "payload_size": 32768,
+  "preprocessed_code_length": 230,
+  "preprocessing": {
+    "include_separator_lfs": 3,
+    "official_oracle_version": "0.2.7"
+  },
+  "resource_sha256": "5ce91cec34eebb376dcf47a6c5fce8a7e37deb32152e360f5ffa75694c95121d",
+  "resource_size": 17152,
+  "selection": {
+    "encoding": "pxa",
+    "forced_pxa_encoded_length": 157,
+    "official_pxa_oracle_version": "0.2.7",
+    "official_pxa_wire_identity": true,
+    "official_selection_semantics_verified": true,
+    "rule": "force_pxa or pxa_size <= raw_size",
+    "unforced_encoded_length": 230
+  },
+  "shrinko8_commit": "5bf57274b35f0533413cd03b12204c8765d14372",
+  "source": "samples/music_resource.p8",
+  "tokens": {
+    "count": 52,
+    "lexer_errors": [],
+    "limit": 8192,
+    "rules": "pico8-v0.2.7-compatible",
+    "within_limit": true
+  }
+}

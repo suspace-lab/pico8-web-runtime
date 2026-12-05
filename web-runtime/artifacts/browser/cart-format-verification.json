@@ -1,0 +1,20 @@
+{
+  "url": "http://127.0.0.1:8126/public/cart-format-smoke.html",
+  "status": "ok",
+  "before": {
+    "sprite_0_0": 0,
+    "sprite_3_3": 0,
+    "map_7_7": 0
+  },
+  "after": {
+    "sprite_0_0": 15,
+    "map_7_7": 42
+  },
+  "summary": {
+    "cart_bytes": 32768,
+    "resource_bytes": 17152,
+    "code_bytes": 15616,
+    "gfx_nonzero_bytes": 1,
+    "map_nonzero_bytes": 1
+  }
+}

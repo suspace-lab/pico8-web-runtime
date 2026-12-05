@@ -1,0 +1,22 @@
+{
+  "background": 1,
+  "commands": [
+    {"op": "pset", "args": [2, 3, 8]},
+    {"op": "line", "args": [4, 5, 20, 11, 9]},
+    {"op": "rect", "args": [30, 5, 40, 15, 10]},
+    {"op": "rectfill", "args": [45, 5, 55, 15, 11]},
+    {"op": "circ", "args": [12, 32, 7, 12]},
+    {"op": "circfill", "args": [32, 32, 7, 13]},
+    {"op": "oval", "args": [45, 25, 61, 39, 14]},
+    {"op": "ovalfill", "args": [68, 25, 84, 39, 15]},
+    {"op": "camera", "args": [5, 7]},
+    {"op": "pset", "args": [95, 39, 7]},
+    {"op": "camera", "args": []},
+    {"op": "clip", "args": [100, 5, 10, 10]},
+    {"op": "rectfill", "args": [95, 0, 115, 20, 6]},
+    {"op": "clip", "args": []},
+    {"op": "fillp", "args": [23130]},
+    {"op": "rectfill", "args": [5, 50, 20, 65, 36]},
+    {"op": "fillp", "args": []}
+  ]
+}

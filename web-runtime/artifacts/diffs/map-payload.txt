@@ -1,0 +1,8 @@
+A: artifacts/payloads/map_a-cart-payload.bin (32768 bytes, sha256 a9c906b5dc67805986af47241256a94b31b8fabfa8dbed25a0369cb0185a82a7)
+B: artifacts/payloads/map_b-cart-payload.bin (32768 bytes, sha256 5a4dff5a3a7fd4f9aa8889e3d7cb47c754fdb69ea3d2ee93a1d9b593be07fbe1)
+identical: False
+common prefix: 8199 (0x2007)
+common suffix: 24568 (0x5ff8)
+byte differences: 1
+differing intervals: 1
+  replace: A[8199:8200] B[8199:8200] (1 differing bytes)

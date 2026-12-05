@@ -1,0 +1,12 @@
+file	/usr/bin/file
+shasum	/usr/bin/shasum
+sha256sum	/sbin/sha256sum
+strings	/usr/bin/strings
+xxd	/usr/bin/xxd
+cmp	/usr/bin/cmp
+node	/opt/homebrew/bin/node
+npm	/opt/homebrew/bin/npm
+python3	/opt/homebrew/bin/python3
+wasm-objdump	MISSING
+wasm2wat	MISSING
+wasm-tools	MISSING

@@ -1,0 +1,8 @@
+A: artifacts/payloads/constant_a-cart-payload.bin (32768 bytes, sha256 dc4a058e67f13d8cf89e6846b5da19e51b013e7ba36677356d30d725d9e05bd6)
+B: artifacts/payloads/constant_b-cart-payload.bin (32768 bytes, sha256 34d7a6e4d4d72a96d7709024bfacdcd292732baaf7f05a8b691535d748599fdc)
+identical: False
+common prefix: 17165 (0x430d)
+common suffix: 15597 (0x3ced)
+byte differences: 6
+differing intervals: 1
+  replace: A[17165:17171] B[17165:17171] (6 differing bytes)

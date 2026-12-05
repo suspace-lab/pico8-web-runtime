@@ -1,0 +1,160 @@
+{
+  "compiler": "pinned Shrinko8",
+  "independent_rule": "force_pxa or pxa_size <= raw_size",
+  "interpretation": "This sweep characterizes Shrinko8 candidate sizes. The official selection semantics use PXA on size ties, but a different candidate bitstream can still change the selected representation.",
+  "official_cli_invoked": false,
+  "official_oracle": "artifacts/official-pxa-boundary-v027/report.json",
+  "official_selection_is_content_dependent": true,
+  "rows": [
+    {
+      "decoded_length": 76,
+      "encoded_length": 19,
+      "encoding": "pxa",
+      "forced_pxa_encoded_length": 19,
+      "official_cli_invoked": false,
+      "preprocessed_code_length": 76,
+      "target_preprocessed_length": 76,
+      "unforced_raw_encoded_length": 76
+    },
+    {
+      "decoded_length": 77,
+      "encoded_length": 19,
+      "encoding": "pxa",
+      "forced_pxa_encoded_length": 19,
+      "official_cli_invoked": false,
+      "preprocessed_code_length": 77,
+      "target_preprocessed_length": 77,
+      "unforced_raw_encoded_length": 77
+    },
+    {
+      "decoded_length": 78,
+      "encoded_length": 20,
+      "encoding": "pxa",
+      "forced_pxa_encoded_length": 20,
+      "official_cli_invoked": false,
+      "preprocessed_code_length": 78,
+      "target_preprocessed_length": 78,
+      "unforced_raw_encoded_length": 78
+    },
+    {
+      "decoded_length": 79,
+      "encoded_length": 18,
+      "encoding": "pxa",
+      "forced_pxa_encoded_length": 18,
+      "official_cli_invoked": false,
+      "preprocessed_code_length": 79,
+      "target_preprocessed_length": 79,
+      "unforced_raw_encoded_length": 79
+    },
+    {
+      "decoded_length": 80,
+      "encoded_length": 19,
+      "encoding": "pxa",
+      "forced_pxa_encoded_length": 19,
+      "official_cli_invoked": false,
+      "preprocessed_code_length": 80,
+      "target_preprocessed_length": 80,
+      "unforced_raw_encoded_length": 80
+    },
+    {
+      "decoded_length": 81,
+      "encoded_length": 20,
+      "encoding": "pxa",
+      "forced_pxa_encoded_length": 20,
+      "official_cli_invoked": false,
+      "preprocessed_code_length": 81,
+      "target_preprocessed_length": 81,
+      "unforced_raw_encoded_length": 81
+    },
+    {
+      "decoded_length": 82,
+      "encoded_length": 21,
+      "encoding": "pxa",
+      "forced_pxa_encoded_length": 21,
+      "official_cli_invoked": false,
+      "preprocessed_code_length": 82,
+      "target_preprocessed_length": 82,
+      "unforced_raw_encoded_length": 82
+    },
+    {
+      "decoded_length": 83,
+      "encoded_length": 18,
+      "encoding": "pxa",
+      "forced_pxa_encoded_length": 18,
+      "official_cli_invoked": false,
+      "preprocessed_code_length": 83,
+      "target_preprocessed_length": 83,
+      "unforced_raw_encoded_length": 83
+    },
+    {
+      "decoded_length": 84,
+      "encoded_length": 19,
+      "encoding": "pxa",
+      "forced_pxa_encoded_length": 19,
+      "official_cli_invoked": false,
+      "preprocessed_code_length": 84,
+      "target_preprocessed_length": 84,
+      "unforced_raw_encoded_length": 84
+    },
+    {
+      "decoded_length": 85,
+      "encoded_length": 20,
+      "encoding": "pxa",
+      "forced_pxa_encoded_length": 20,
+      "official_cli_invoked": false,
+      "preprocessed_code_length": 85,
+      "target_preprocessed_length": 85,
+      "unforced_raw_encoded_length": 85
+    },
+    {
+      "decoded_length": 86,
+      "encoded_length": 21,
+      "encoding": "pxa",
+      "forced_pxa_encoded_length": 21,
+      "official_cli_invoked": false,
+      "preprocessed_code_length": 86,
+      "target_preprocessed_length": 86,
+      "unforced_raw_encoded_length": 86
+    },
+    {
+      "decoded_length": 87,
+      "encoded_length": 18,
+      "encoding": "pxa",
+      "forced_pxa_encoded_length": 18,
+      "official_cli_invoked": false,
+      "preprocessed_code_length": 87,
+      "target_preprocessed_length": 87,
+      "unforced_raw_encoded_length": 87
+    },
+    {
+      "decoded_length": 88,
+      "encoded_length": 19,
+      "encoding": "pxa",
+      "forced_pxa_encoded_length": 19,
+      "official_cli_invoked": false,
+      "preprocessed_code_length": 88,
+      "target_preprocessed_length": 88,
+      "unforced_raw_encoded_length": 88
+    },
+    {
+      "decoded_length": 89,
+      "encoded_length": 20,
+      "encoding": "pxa",
+      "forced_pxa_encoded_length": 20,
+      "official_cli_invoked": false,
+      "preprocessed_code_length": 89,
+      "target_preprocessed_length": 89,
+      "unforced_raw_encoded_length": 89
+    },
+    {
+      "decoded_length": 90,
+      "encoded_length": 21,
+      "encoding": "pxa",
+      "forced_pxa_encoded_length": 21,
+      "official_cli_invoked": false,
+      "preprocessed_code_length": 90,
+      "target_preprocessed_length": 90,
+      "unforced_raw_encoded_length": 90
+    }
+  ]
+}

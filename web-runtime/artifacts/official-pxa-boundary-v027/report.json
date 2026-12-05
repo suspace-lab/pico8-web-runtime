@@ -1,0 +1,613 @@
+{
+  "end": 90,
+  "families": [
+    "repeat",
+    "cycle"
+  ],
+  "official_cli_invoked": true,
+  "pico8_binary": "/Applications/PICO-8.app/Contents/MacOS/pico8",
+  "pico8_binary_sha256": "e7e93cf1e5da31e4fd82eff9ac0d1eb75c49d50bf8a0ed31c4c13b7f2bc92819",
+  "pico8_version": "0.2.7",
+  "rows": [
+    {
+      "decoded_code_sha256": "8667b2e18f00b2cfeed11c544538f6ac1beb43e36089bf058f6bfbbe93bcad6c",
+      "encoded_length": 21,
+      "encoding": "pxa",
+      "family": "repeat",
+      "header_hex": "00707861004c0015",
+      "name": "repeat-76",
+      "official_cli_invoked": true,
+      "pxa_stats": {
+        "back_references": 1,
+        "consumed_bits": 166,
+        "literal_runs": 0,
+        "mtf_literals": 7
+      },
+      "requested_code_length": 76,
+      "rom_path": "artifacts/official-pxa-boundary-v027/roms/repeat-76.p8.rom",
+      "rom_sha256": "1b80a3df3e3b69d1dc8c529378f9160d56394dcbb6213e33342cf739daa59849",
+      "source_path": "artifacts/official-pxa-boundary-v027/sources/repeat-76.p8",
+      "source_sha256": "d4a41eecae8daf9c7f7951056b4fc7a612e254887082b4336591cfcbb444c3d2"
+    },
+    {
+      "decoded_code_sha256": "c00da21b52bf5c6464c5d1dacd9093886e24cbd82e0ce093726c6a6e1bb2b1c6",
+      "encoded_length": 76,
+      "encoding": "raw",
+      "family": "cycle",
+      "header_hex": "613d310a2d2d3031",
+      "name": "cycle-76",
+      "official_cli_invoked": true,
+      "pxa_stats": {},
+      "requested_code_length": 76,
+      "rom_path": "artifacts/official-pxa-boundary-v027/roms/cycle-76.p8.rom",
+      "rom_sha256": "c00da21b52bf5c6464c5d1dacd9093886e24cbd82e0ce093726c6a6e1bb2b1c6",
+      "source_path": "artifacts/official-pxa-boundary-v027/sources/cycle-76.p8",
+      "source_sha256": "a0a8fb738d2a19eb21bd8f8a2bab7d0ba2f5e8ee1a680834754b9128d6eda2b0"
+    },
+    {
+      "decoded_code_sha256": "10ec0e2e88847950b7ebf05c3cc02b9e5f19e288f9ff9d34b4e765a0cc1da7bf",
+      "encoded_length": 21,
+      "encoding": "pxa",
+      "family": "repeat",
+      "header_hex": "00707861004d0015",
+      "name": "repeat-77",
+      "official_cli_invoked": true,
+      "pxa_stats": {
+        "back_references": 1,
+        "consumed_bits": 166,
+        "literal_runs": 0,
+        "mtf_literals": 7
+      },
+      "requested_code_length": 77,
+      "rom_path": "artifacts/official-pxa-boundary-v027/roms/repeat-77.p8.rom",
+      "rom_sha256": "eccd524d08b0426c853ee45bcafe64a4ced0d73385890b2a48aea42a3f6a3024",
+      "source_path": "artifacts/official-pxa-boundary-v027/sources/repeat-77.p8",
+      "source_sha256": "b6fc6fc0e87f57774894fe49b77783f724cef213826ed73f8b691ce96dd9a2e7"
+    },
+    {
+      "decoded_code_sha256": "989894acdea4f6360b229ea8464fe8b0b6c1318925467365f9175eb9e47c6419",
+      "encoded_length": 77,
+      "encoding": "raw",
+      "family": "cycle",
+      "header_hex": "613d310a2d2d3031",
+      "name": "cycle-77",
+      "official_cli_invoked": true,
+      "pxa_stats": {},
+      "requested_code_length": 77,
+      "rom_path": "artifacts/official-pxa-boundary-v027/roms/cycle-77.p8.rom",
+      "rom_sha256": "989894acdea4f6360b229ea8464fe8b0b6c1318925467365f9175eb9e47c6419",
+      "source_path": "artifacts/official-pxa-boundary-v027/sources/cycle-77.p8",
+      "source_sha256": "2ec9ba5c2ce80a26775ba3903e017cd4f80d04647514c06bbe3e3293bd4d5bb0"
+    },
+    {
+      "decoded_code_sha256": "a823881403c0268ba814e09c7eb4b4f227a38414310db180548a04f4065fd602",
+      "encoded_length": 21,
+      "encoding": "pxa",
+      "family": "repeat",
+      "header_hex": "00707861004e0015",
+      "name": "repeat-78",
+      "official_cli_invoked": true,
+      "pxa_stats": {
+        "back_references": 1,
+        "consumed_bits": 166,
+        "literal_runs": 0,
+        "mtf_literals": 7
+      },
+      "requested_code_length": 78,
+      "rom_path": "artifacts/official-pxa-boundary-v027/roms/repeat-78.p8.rom",
+      "rom_sha256": "37041d0ddb38264331781ba0b9b4654ba4e5388130c7f57d51f8dc7ba70b91c2",
+      "source_path": "artifacts/official-pxa-boundary-v027/sources/repeat-78.p8",
+      "source_sha256": "1a1fb14b351b693c65edef314e89dc8908dbe4a22bd4a63bbde231f22b0fe301"
+    },
+    {
+      "decoded_code_sha256": "24df349aa21fa3ffc5dc846b3b515b0c7677c7587138154c9be6246420536831",
+      "encoded_length": 78,
+      "encoding": "raw",
+      "family": "cycle",
+      "header_hex": "613d310a2d2d3031",
+      "name": "cycle-78",
+      "official_cli_invoked": true,
+      "pxa_stats": {},
+      "requested_code_length": 78,
+      "rom_path": "artifacts/official-pxa-boundary-v027/roms/cycle-78.p8.rom",
+      "rom_sha256": "24df349aa21fa3ffc5dc846b3b515b0c7677c7587138154c9be6246420536831",
+      "source_path": "artifacts/official-pxa-boundary-v027/sources/cycle-78.p8",
+      "source_sha256": "374d49e45a1618fe999029a885f5fdf02fc922900ef0edf887d10a7cd2762b14"
+    },
+    {
+      "decoded_code_sha256": "0ef71f543eb48b88e058117c3acbd6dfa57fda3eca87b15bf32a55a94e109bc8",
+      "encoded_length": 21,
+      "encoding": "pxa",
+      "family": "repeat",
+      "header_hex": "00707861004f0015",
+      "name": "repeat-79",
+      "official_cli_invoked": true,
+      "pxa_stats": {
+        "back_references": 1,
+        "consumed_bits": 166,
+        "literal_runs": 0,
+        "mtf_literals": 7
+      },
+      "requested_code_length": 79,
+      "rom_path": "artifacts/official-pxa-boundary-v027/roms/repeat-79.p8.rom",
+      "rom_sha256": "b1f8fe67850dad35befadbad0c252a79858ca32c53d77c3d36cba12ebaa42735",
+      "source_path": "artifacts/official-pxa-boundary-v027/sources/repeat-79.p8",
+      "source_sha256": "736050122a7143bb73b8b352bbee77a629d893c4764027f873a8250eb0e01c19"
+    },
+    {
+      "decoded_code_sha256": "adfa49c3111918976c1dfce32f975d28ded9d780ce96793998df790b28bab63f",
+      "encoded_length": 79,
+      "encoding": "raw",
+      "family": "cycle",
+      "header_hex": "613d310a2d2d3031",
+      "name": "cycle-79",
+      "official_cli_invoked": true,
+      "pxa_stats": {},
+      "requested_code_length": 79,
+      "rom_path": "artifacts/official-pxa-boundary-v027/roms/cycle-79.p8.rom",
+      "rom_sha256": "adfa49c3111918976c1dfce32f975d28ded9d780ce96793998df790b28bab63f",
+      "source_path": "artifacts/official-pxa-boundary-v027/sources/cycle-79.p8",
+      "source_sha256": "bac1b533d2f0ea8c77484beca64ae0183f56353c616e58d232e1223e116cf538"
+    },
+    {
+      "decoded_code_sha256": "7dc170152ba862e889e5e61060369dec22babf1746ab1527c04a6e02c306fba4",
+      "encoded_length": 22,
+      "encoding": "pxa",
+      "family": "repeat",
+      "header_hex": "0070786100500016",
+      "name": "repeat-80",
+      "official_cli_invoked": true,
+      "pxa_stats": {
+        "back_references": 1,
+        "consumed_bits": 169,
+        "literal_runs": 0,
+        "mtf_literals": 7
+      },
+      "requested_code_length": 80,
+      "rom_path": "artifacts/official-pxa-boundary-v027/roms/repeat-80.p8.rom",
+      "rom_sha256": "37e9c225ca18065f24328b42c404809dc60f2ba8bce493beab2f18ddda150b0d",
+      "source_path": "artifacts/official-pxa-boundary-v027/sources/repeat-80.p8",
+      "source_sha256": "2455c5ceec3600f9ca53096bf4bd2612abbc446f4d23920508e725572985e253"
+    },
+    {
+      "decoded_code_sha256": "146ebcb43c5a426d07e8ebb390e27f2c71effc65608aa1022c2168b4727df810",
+      "encoded_length": 80,
+      "encoding": "raw",
+      "family": "cycle",
+      "header_hex": "613d310a2d2d3031",
+      "name": "cycle-80",
+      "official_cli_invoked": true,
+      "pxa_stats": {},
+      "requested_code_length": 80,
+      "rom_path": "artifacts/official-pxa-boundary-v027/roms/cycle-80.p8.rom",
+      "rom_sha256": "146ebcb43c5a426d07e8ebb390e27f2c71effc65608aa1022c2168b4727df810",
+      "source_path": "artifacts/official-pxa-boundary-v027/sources/cycle-80.p8",
+      "source_sha256": "ea7cd070022e47f2df8df68d84e4b46371322e9ec26e5733fddc772be8111f23"
+    },
+    {
+      "decoded_code_sha256": "745be1adea854cdbcae3e2aad69a585577dab30c3846005448970994351fca92",
+      "encoded_length": 22,
+      "encoding": "pxa",
+      "family": "repeat",
+      "header_hex": "0070786100510016",
+      "name": "repeat-81",
+      "official_cli_invoked": true,
+      "pxa_stats": {
+        "back_references": 1,
+        "consumed_bits": 169,
+        "literal_runs": 0,
+        "mtf_literals": 7
+      },
+      "requested_code_length": 81,
+      "rom_path": "artifacts/official-pxa-boundary-v027/roms/repeat-81.p8.rom",
+      "rom_sha256": "f69bce7834bfe80524787fa9128bf5d7b07c67f6127d5a29f1164087a8d60f2d",
+      "source_path": "artifacts/official-pxa-boundary-v027/sources/repeat-81.p8",
+      "source_sha256": "72de86eea1311e44ede2422444d532da2959c770df5764bd1d26a1aa230e1968"
+    },
+    {
+      "decoded_code_sha256": "5e08daa18677647d1203613021bd83f60b9b8d8bc53828160dcae7cde0e90944",
+      "encoded_length": 81,
+      "encoding": "raw",
+      "family": "cycle",
+      "header_hex": "613d310a2d2d3031",
+      "name": "cycle-81",
+      "official_cli_invoked": true,
+      "pxa_stats": {},
+      "requested_code_length": 81,
+      "rom_path": "artifacts/official-pxa-boundary-v027/roms/cycle-81.p8.rom",
+      "rom_sha256": "5e08daa18677647d1203613021bd83f60b9b8d8bc53828160dcae7cde0e90944",
+      "source_path": "artifacts/official-pxa-boundary-v027/sources/cycle-81.p8",
+      "source_sha256": "fdb24a5938339837ebeb0dfae77371adaeae7490f554bdddd9f188f019a14aa6"
+    },
+    {
+      "decoded_code_sha256": "60d25b5093ac16e9195a71f4c115bca0a655bb6f3182ec41206d388adffe3d53",
+      "encoded_length": 22,
+      "encoding": "pxa",
+      "family": "repeat",
+      "header_hex": "0070786100520016",
+      "name": "repeat-82",
+      "official_cli_invoked": true,
+      "pxa_stats": {
+        "back_references": 1,
+        "consumed_bits": 169,
+        "literal_runs": 0,
+        "mtf_literals": 7
+      },
+      "requested_code_length": 82,
+      "rom_path": "artifacts/official-pxa-boundary-v027/roms/repeat-82.p8.rom",
+      "rom_sha256": "852a7b85657e2b9f25e5eafba1d1b81e4341b7ff91542d17bd56961d47c242f9",
+      "source_path": "artifacts/official-pxa-boundary-v027/sources/repeat-82.p8",
+      "source_sha256": "7a8586803c232837ea4e098915436002e8c2b56618749bcd16f57ee20a41ce87"
+    },
+    {
+      "decoded_code_sha256": "07e1d6c59ea0d61bddbcae713cc69f61cec8aad63fae94cc188e5d05cd690c63",
+      "encoded_length": 82,
+      "encoding": "raw",
+      "family": "cycle",
+      "header_hex": "613d310a2d2d3031",
+      "name": "cycle-82",
+      "official_cli_invoked": true,
+      "pxa_stats": {},
+      "requested_code_length": 82,
+      "rom_path": "artifacts/official-pxa-boundary-v027/roms/cycle-82.p8.rom",
+      "rom_sha256": "07e1d6c59ea0d61bddbcae713cc69f61cec8aad63fae94cc188e5d05cd690c63",
+      "source_path": "artifacts/official-pxa-boundary-v027/sources/cycle-82.p8",
+      "source_sha256": "9a33726a337413db6e34f04020bc05b778a6891e7b41f403099f2104de52955b"
+    },
+    {
+      "decoded_code_sha256": "aef76d208c533d20a5b51ff106105c84200a7d76f41dc7628f6d531b3bfa4739",
+      "encoded_length": 22,
+      "encoding": "pxa",
+      "family": "repeat",
+      "header_hex": "0070786100530016",
+      "name": "repeat-83",
+      "official_cli_invoked": true,
+      "pxa_stats": {
+        "back_references": 1,
+        "consumed_bits": 169,
+        "literal_runs": 0,
+        "mtf_literals": 7
+      },
+      "requested_code_length": 83,
+      "rom_path": "artifacts/official-pxa-boundary-v027/roms/repeat-83.p8.rom",
+      "rom_sha256": "f30189d501dbfbbea59c65bfbf9281c9bd4839f91f7a50d3a35a0a3fa5008384",
+      "source_path": "artifacts/official-pxa-boundary-v027/sources/repeat-83.p8",
+      "source_sha256": "72cf464391648af50b82a3aba9bd4783abe59f3c35f09eb7660c233664396d4b"
+    },
+    {
+      "decoded_code_sha256": "12bdb191d6acd42f2fe916bf8dd7b9d23368f68b8a44ffb94e2a0a3f2a0dbb15",
+      "encoded_length": 83,
+      "encoding": "raw",
+      "family": "cycle",
+      "header_hex": "613d310a2d2d3031",
+      "name": "cycle-83",
+      "official_cli_invoked": true,
+      "pxa_stats": {},
+      "requested_code_length": 83,
+      "rom_path": "artifacts/official-pxa-boundary-v027/roms/cycle-83.p8.rom",
+      "rom_sha256": "12bdb191d6acd42f2fe916bf8dd7b9d23368f68b8a44ffb94e2a0a3f2a0dbb15",
+      "source_path": "artifacts/official-pxa-boundary-v027/sources/cycle-83.p8",
+      "source_sha256": "91498638c5ceda51f8089fe6bd30529c5eb55320c9bc32c45514488d95662939"
+    },
+    {
+      "decoded_code_sha256": "e38df46607cf0472212aa6c4e65fa107a03061bc01e0c9ba34ae02b6872e9782",
+      "encoded_length": 22,
+      "encoding": "pxa",
+      "family": "repeat",
+      "header_hex": "0070786100540016",
+      "name": "repeat-84",
+      "official_cli_invoked": true,
+      "pxa_stats": {
+        "back_references": 1,
+        "consumed_bits": 169,
+        "literal_runs": 0,
+        "mtf_literals": 7
+      },
+      "requested_code_length": 84,
+      "rom_path": "artifacts/official-pxa-boundary-v027/roms/repeat-84.p8.rom",
+      "rom_sha256": "1028c195c0163e6916ad370002fe4da40d4253886501745e765c9686a446a2da",
+      "source_path": "artifacts/official-pxa-boundary-v027/sources/repeat-84.p8",
+      "source_sha256": "f888f22f13dc6a006c297f610b2b53bd85ded66c5a8c5f61f3e8f1a5e5ec476d"
+    },
+    {
+      "decoded_code_sha256": "4ab32e79d4fce1a483263539d4dc9927861b6018e95b52ac103c2bf70a639a21",
+      "encoded_length": 84,
+      "encoding": "raw",
+      "family": "cycle",
+      "header_hex": "613d310a2d2d3031",
+      "name": "cycle-84",
+      "official_cli_invoked": true,
+      "pxa_stats": {},
+      "requested_code_length": 84,
+      "rom_path": "artifacts/official-pxa-boundary-v027/roms/cycle-84.p8.rom",
+      "rom_sha256": "4ab32e79d4fce1a483263539d4dc9927861b6018e95b52ac103c2bf70a639a21",
+      "source_path": "artifacts/official-pxa-boundary-v027/sources/cycle-84.p8",
+      "source_sha256": "831fc1a30aea4bd32ffb8eaff9a40c8164584910fdb274492ede66dee0c3f27f"
+    },
+    {
+      "decoded_code_sha256": "c1abf1f54c29064580b600ec7ca6788abcb681f3c126a67465e634c134403ba3",
+      "encoded_length": 22,
+      "encoding": "pxa",
+      "family": "repeat",
+      "header_hex": "0070786100550016",
+      "name": "repeat-85",
+      "official_cli_invoked": true,
+      "pxa_stats": {
+        "back_references": 1,
+        "consumed_bits": 169,
+        "literal_runs": 0,
+        "mtf_literals": 7
+      },
+      "requested_code_length": 85,
+      "rom_path": "artifacts/official-pxa-boundary-v027/roms/repeat-85.p8.rom",
+      "rom_sha256": "820570b89d005e840da7eabe5b03331faa6139ee1ac000e1b4e66609ec1f0c96",
+      "source_path": "artifacts/official-pxa-boundary-v027/sources/repeat-85.p8",
+      "source_sha256": "75d42276d5e473659117ebf41b6c386ca6045d20d38a6bf7db49b8e88316fbb4"
+    },
+    {
+      "decoded_code_sha256": "315aaaf7629e345b4db4fb4a5e2d88c3969c2b3d6be7f31c62281f4259c0271a",
+      "encoded_length": 85,
+      "encoding": "raw",
+      "family": "cycle",
+      "header_hex": "613d310a2d2d3031",
+      "name": "cycle-85",
+      "official_cli_invoked": true,
+      "pxa_stats": {},
+      "requested_code_length": 85,
+      "rom_path": "artifacts/official-pxa-boundary-v027/roms/cycle-85.p8.rom",
+      "rom_sha256": "315aaaf7629e345b4db4fb4a5e2d88c3969c2b3d6be7f31c62281f4259c0271a",
+      "source_path": "artifacts/official-pxa-boundary-v027/sources/cycle-85.p8",
+      "source_sha256": "8cf1afce7751ba22ff917771c8c32a810887a2dc94d5624db576b691affe1f24"
+    },
+    {
+      "decoded_code_sha256": "d011d8f5a3ac76f70bc0ee2e4e282df1550c4a366e5ae9ea2a7bccfbcff32ea3",
+      "encoded_length": 22,
+      "encoding": "pxa",
+      "family": "repeat",
+      "header_hex": "0070786100560016",
+      "name": "repeat-86",
+      "official_cli_invoked": true,
+      "pxa_stats": {
+        "back_references": 1,
+        "consumed_bits": 169,
+        "literal_runs": 0,
+        "mtf_literals": 7
+      },
+      "requested_code_length": 86,
+      "rom_path": "artifacts/official-pxa-boundary-v027/roms/repeat-86.p8.rom",
+      "rom_sha256": "48abcf9e9c63ea2739f3b676de8d2fddd899b59c5075f357e87172f90e4d6484",
+      "source_path": "artifacts/official-pxa-boundary-v027/sources/repeat-86.p8",
+      "source_sha256": "b9294024ffe773bc76f470d93a1246a54af7a49351aa43943d5f9921f935dc31"
+    },
+    {
+      "decoded_code_sha256": "afa35a5ac16ddaab2fea917b2e26a0c81216a179117dfafa5a3965ac00987ee1",
+      "encoded_length": 86,
+      "encoding": "pxa",
+      "family": "cycle",
+      "header_hex": "0070786100560056",
+      "name": "cycle-86",
+      "official_cli_invoked": true,
+      "pxa_stats": {
+        "back_references": 1,
+        "consumed_bits": 685,
+        "literal_runs": 1,
+        "mtf_literals": 17
+      },
+      "requested_code_length": 86,
+      "rom_path": "artifacts/official-pxa-boundary-v027/roms/cycle-86.p8.rom",
+      "rom_sha256": "48d926f2ea0cae109aca1810942b613c52aeb748e73cba4140100e8799ba367c",
+      "source_path": "artifacts/official-pxa-boundary-v027/sources/cycle-86.p8",
+      "source_sha256": "2cd02d98b281db1c45d1b111ad96ee5bcd92ff81e712cff57926c669897de274"
+    },
+    {
+      "decoded_code_sha256": "cfeda1c04d192559a024fdc734208781a070a878c24618f9d71edf2bbd10d562",
+      "encoded_length": 22,
+      "encoding": "pxa",
+      "family": "repeat",
+      "header_hex": "0070786100570016",
+      "name": "repeat-87",
+      "official_cli_invoked": true,
+      "pxa_stats": {
+        "back_references": 1,
+        "consumed_bits": 172,
+        "literal_runs": 0,
+        "mtf_literals": 7
+      },
+      "requested_code_length": 87,
+      "rom_path": "artifacts/official-pxa-boundary-v027/roms/repeat-87.p8.rom",
+      "rom_sha256": "cd283183ec881122e49e0d11553cea50bd613fb705d3d24f9ee056362b127ac0",
+      "source_path": "artifacts/official-pxa-boundary-v027/sources/repeat-87.p8",
+      "source_sha256": "3c4c72e9109a08bea168ca124660b8595295b0c555ea3d4ee7585d9452b973dd"
+    },
+    {
+      "decoded_code_sha256": "8a61320754583a67e0246a04e48f9b997b7d5163203e9c53ee00eeab53a0f9d3",
+      "encoded_length": 86,
+      "encoding": "pxa",
+      "family": "cycle",
+      "header_hex": "0070786100570056",
+      "name": "cycle-87",
+      "official_cli_invoked": true,
+      "pxa_stats": {
+        "back_references": 1,
+        "consumed_bits": 685,
+        "literal_runs": 1,
+        "mtf_literals": 17
+      },
+      "requested_code_length": 87,
+      "rom_path": "artifacts/official-pxa-boundary-v027/roms/cycle-87.p8.rom",
+      "rom_sha256": "d1799ee853743c8e8e1d0e708e5c723bfcf594b1b57294cbb41c8925bffbac51",
+      "source_path": "artifacts/official-pxa-boundary-v027/sources/cycle-87.p8",
+      "source_sha256": "ba8f126eeb393a17066be4e5cd75a1d5fa50003005a2d3350dc01bb3e53faa99"
+    },
+    {
+      "decoded_code_sha256": "d39f0471c9d6a49482787a021e2c343d59ee8d1d969b67e5bfd4b346fefd8db4",
+      "encoded_length": 22,
+      "encoding": "pxa",
+      "family": "repeat",
+      "header_hex": "0070786100580016",
+      "name": "repeat-88",
+      "official_cli_invoked": true,
+      "pxa_stats": {
+        "back_references": 1,
+        "consumed_bits": 172,
+        "literal_runs": 0,
+        "mtf_literals": 7
+      },
+      "requested_code_length": 88,
+      "rom_path": "artifacts/official-pxa-boundary-v027/roms/repeat-88.p8.rom",
+      "rom_sha256": "fbaad13aec82e0af7105938c794571e0f5b48dcf2051aae11121e4f5b4b9afe0",
+      "source_path": "artifacts/official-pxa-boundary-v027/sources/repeat-88.p8",
+      "source_sha256": "308334b9564ad94f0ed892bd89ec6829f65576597ad31a9c4d81146d3151c872"
+    },
+    {
+      "decoded_code_sha256": "989bb11b6c087dc86ab0f111c10a7869a9a95022fe82491ae5ec7ed0b4758b1d",
+      "encoded_length": 86,
+      "encoding": "pxa",
+      "family": "cycle",
+      "header_hex": "0070786100580056",
+      "name": "cycle-88",
+      "official_cli_invoked": true,
+      "pxa_stats": {
+        "back_references": 1,
+        "consumed_bits": 685,
+        "literal_runs": 1,
+        "mtf_literals": 17
+      },
+      "requested_code_length": 88,
+      "rom_path": "artifacts/official-pxa-boundary-v027/roms/cycle-88.p8.rom",
+      "rom_sha256": "0c870c4beb8e1bffce9f928b36097c8bdafe1c00037120b572b813959f091136",
+      "source_path": "artifacts/official-pxa-boundary-v027/sources/cycle-88.p8",
+      "source_sha256": "1f925688927efb1a1a2cdb1c20da7f7069831abfdb51a33d7d04dbe69e75a4b8"
+    },
+    {
+      "decoded_code_sha256": "d8916837f3cdcf5cc7c00d2b48708e27d10d1e5bb41c9bb278319af649773ee1",
+      "encoded_length": 22,
+      "encoding": "pxa",
+      "family": "repeat",
+      "header_hex": "0070786100590016",
+      "name": "repeat-89",
+      "official_cli_invoked": true,
+      "pxa_stats": {
+        "back_references": 1,
+        "consumed_bits": 172,
+        "literal_runs": 0,
+        "mtf_literals": 7
+      },
+      "requested_code_length": 89,
+      "rom_path": "artifacts/official-pxa-boundary-v027/roms/repeat-89.p8.rom",
+      "rom_sha256": "7c839a763fb8adac61b93f3cd344cee597ac743de6cc6ed28cd2839b52728b36",
+      "source_path": "artifacts/official-pxa-boundary-v027/sources/repeat-89.p8",
+      "source_sha256": "b164a5b4672853551debdd10c596794bc4e0609e29b93c728313320c48d73bc9"
+    },
+    {
+      "decoded_code_sha256": "cd49253dde41b86da2f7d6aef116a47c1dd0afd1c36d3ab338b60e8ea02af78a",
+      "encoded_length": 86,
+      "encoding": "pxa",
+      "family": "cycle",
+      "header_hex": "0070786100590056",
+      "name": "cycle-89",
+      "official_cli_invoked": true,
+      "pxa_stats": {
+        "back_references": 1,
+        "consumed_bits": 685,
+        "literal_runs": 1,
+        "mtf_literals": 17
+      },
+      "requested_code_length": 89,
+      "rom_path": "artifacts/official-pxa-boundary-v027/roms/cycle-89.p8.rom",
+      "rom_sha256": "fde118528aceec72ee5460cebd42b41520ab9c867e03af15a4ec20ca45336d23",
+      "source_path": "artifacts/official-pxa-boundary-v027/sources/cycle-89.p8",
+      "source_sha256": "accde74f6abd696712050f6601f0dc0c99021396753c6a363a900f2bec8717bd"
+    },
+    {
+      "decoded_code_sha256": "a3ee30fb090ab8663323b5a5d773458791a551875e4f94089bc353727c7a8b5c",
+      "encoded_length": 22,
+      "encoding": "pxa",
+      "family": "repeat",
+      "header_hex": "00707861005a0016",
+      "name": "repeat-90",
+      "official_cli_invoked": true,
+      "pxa_stats": {
+        "back_references": 1,
+        "consumed_bits": 172,
+        "literal_runs": 0,
+        "mtf_literals": 7
+      },
+      "requested_code_length": 90,
+      "rom_path": "artifacts/official-pxa-boundary-v027/roms/repeat-90.p8.rom",
+      "rom_sha256": "d7f7bab08acb6442429de981459d9290dc262f75a72badced15ec66ebb96fae0",
+      "source_path": "artifacts/official-pxa-boundary-v027/sources/repeat-90.p8",
+      "source_sha256": "41d1b552cd2e6dd84650d42e3f50ba6b0a4d7b8514f72abd400644e77768a860"
+    },
+    {
+      "decoded_code_sha256": "1e0629686c4660d2f52616e8ad1fd20b6a1b9ca012262e3b20f7bf7db1d7c123",
+      "encoded_length": 86,
+      "encoding": "pxa",
+      "family": "cycle",
+      "header_hex": "00707861005a0056",
+      "name": "cycle-90",
+      "official_cli_invoked": true,
+      "pxa_stats": {
+        "back_references": 1,
+        "consumed_bits": 685,
+        "literal_runs": 1,
+        "mtf_literals": 17
+      },
+      "requested_code_length": 90,
+      "rom_path": "artifacts/official-pxa-boundary-v027/roms/cycle-90.p8.rom",
+      "rom_sha256": "ee2901e4f8b4160e368399787a3c11044be2f00f964031a926b3c5c049ea0b44",
+      "source_path": "artifacts/official-pxa-boundary-v027/sources/cycle-90.p8",
+      "source_sha256": "444d76b6f57716d040b7cd8a7096af4b8d144a53b4c4d13fd1c4440ae4d15bcc"
+    }
+  ],
+  "schema": "pico8-web-runtime.official-pxa-boundary",
+  "schema_version": 1,
+  "start": 76,
+  "summary": {
+    "content_dependent_lengths": {
+      "76": [
+        "pxa",
+        "raw"
+      ],
+      "77": [
+        "pxa",
+        "raw"
+      ],
+      "78": [
+        "pxa",
+        "raw"
+      ],
+      "79": [
+        "pxa",
+        "raw"
+      ],
+      "80": [
+        "pxa",
+        "raw"
+      ],
+      "81": [
+        "pxa",
+        "raw"
+      ],
+      "82": [
+        "pxa",
+        "raw"
+      ],
+      "83": [
+        "pxa",
+        "raw"
+      ],
+      "84": [
+        "pxa",
+        "raw"
+      ],
+      "85": [
+        "pxa",
+        "raw"
+      ]
+    },
+    "pxa_min": 76,
+    "raw_max": 85
+  },
+  "template": "samples/pxa_boundary_template.p8"
+}

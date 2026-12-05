@@ -1,0 +1,40 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>PICO-8 local compiler performance smoke</title>
+<pre id="result">starting…</pre>
+<script type="module">
+  import { BrowserCompiler } from "./compiler-client.js";
+
+  const result = document.querySelector("#result");
+  const started = performance.now();
+  // The query makes the worker request unambiguous in browser/network evidence.
+  const compiler = new BrowserCompiler("./compiler-worker.js?perf=local");
+  try {
+    const ready = await compiler.ready;
+    const readyAt = performance.now();
+    const source = await fetch("../samples/constant_a.p8", { cache: "no-store" }).then(response => {
+      if (!response.ok) throw new Error(`source HTTP ${response.status}`);
+      return response.arrayBuffer();
+    });
+    const compileStarted = performance.now();
+    const compiled = await compiler.compile({ "constant_a.p8": source }, "constant_a.p8");
+    const completed = performance.now();
+    result.textContent = JSON.stringify({
+      status: "ok",
+      pyodide: ready.pyodide,
+      pyodide_mode: ready.pyodide_mode,
+      pyodide_index: ready.pyodide_index,
+      init_ms: Math.round(readyAt - started),
+      compile_ms: Math.round(completed - compileStarted),
+      total_ms: Math.round(completed - started),
+      compiler: compiled.manifest.compiler,
+      official_cli_invoked: compiled.official_cli_invoked,
+      filename: compiled.filename,
+      source_bytes: source.byteLength,
+      payload_size: compiled.payload.byteLength,
+      payload_sha256: compiled.manifest.payload_sha256,
+    }, null, 2);
+  } catch (error) {
+    result.textContent = JSON.stringify({ status: "error", error: error.stack || String(error) }, null, 2);
+  }
+</script>

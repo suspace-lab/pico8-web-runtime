@@ -1,0 +1,1 @@
+/Applications/PICO-8.app/Contents/MacOS/pico8 samples/constant_a.p8 -export "-w constant_a.html"
